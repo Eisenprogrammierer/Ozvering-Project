@@ -82,6 +82,31 @@ def test_automata_screen_opens_processes_and_emulation():
     app.quit()
 
 
+def test_automata_header_text_stays_out_of_button_gaps():
+    """Длинная шапка не должна просвечивать между верхними кнопками."""
+
+    from view.screens.automata_screen import AutomataScreen
+
+    app, campaign = _app_with_campaign()
+    campaign.title = "Империя: " + "очень длинное название " * 4
+    screen = AutomataScreen(app, campaign)
+    surface = pygame.Surface((1280, 720))
+    screen.draw(surface)
+
+    background = tuple(surface.get_at((0, 0))[:3])
+    reports = screen._reports_rect()
+    gaps = [
+        (reports.right, screen._processes_rect().left),
+        (screen._processes_rect().right, screen._emulation_rect().left),
+        (screen._emulation_rect().right, screen._chat_rect().left),
+    ]
+    for left, right in gaps:
+        for x in range(left, right):
+            for y in range(reports.top, reports.bottom):
+                assert tuple(surface.get_at((x, y))[:3]) == background
+    app.quit()
+
+
 def test_processes_overlay_lists_active_process():
     from view.screens.campaign_overlays import ProcessesOverlay
 

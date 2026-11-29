@@ -104,8 +104,16 @@ class AutomataDrawMixin:
     def draw(self, screen):
         player = self._player()
         title = self.campaign.title
+        # Шапка разбита на две зоны. Слева — название, время и лидер,
+        # справа под кнопками — цель, курс и прогресс. Раньше цель
+        # рисовалась на одной строке с кнопками «ДОКЛАДЫ» и «В РАБОТЕ»,
+        # поэтому длинный текст уходил под них.
+        header_width = self._reports_rect().x - 40
         screen.blit(
-            self.app.font_title.render(title, True, TEXT), (24, 12)
+            self.app.font_title.render(
+                fit_line(self.app.font_title, title, header_width), True, TEXT
+            ),
+            (24, 4),
         )
         status = "время %s · скорость %s · цикл %d · слоты %d/%d" % (
             self.campaign.time_label(),
@@ -117,7 +125,10 @@ class AutomataDrawMixin:
         if self.campaign.outcome:
             status += " · исход: %s" % self.campaign.outcome
         screen.blit(
-            self.app.font_small.render(status, True, MUTED), (24, 52)
+            self.app.font_small.render(
+                fit_line(self.app.font_small, status, 400), True, MUTED
+            ),
+            (24, 48),
         )
         if player is not None:
             subtitle = "%s · %s" % (
@@ -125,37 +136,42 @@ class AutomataDrawMixin:
                 player.record.get("role_title", "лидер"),
             )
             screen.blit(
-                self.app.font_small.render(subtitle, True, ACCENT), (24, 74)
+                self.app.font_small.render(
+                    fit_line(self.app.font_small, subtitle, 400), True, ACCENT
+                ),
+                (24, 68),
             )
         goal = self._goal_text()
         if goal:
             screen.blit(
                 self.app.font_tiny.render(
-                    fit_line(self.app.font_tiny, goal, 820), True, MUTED
+                    fit_line(self.app.font_tiny, goal, 826), True, MUTED
                 ),
-                (430, 33),
+                (430, 56),
             )
         course = self._course_label()
         if course:
             screen.blit(
                 self.app.font_tiny.render(
-                    fit_line(self.app.font_tiny, course, 820), True, ACCENT
+                    fit_line(self.app.font_tiny, course, 826), True, ACCENT
                 ),
-                (430, 52),
+                (430, 71),
             )
         progress = self._progress_text()
         if progress:
             screen.blit(
-                self.app.font_tiny.render(progress, True, DIM),
-                (430, 70),
+                self.app.font_tiny.render(
+                    fit_line(self.app.font_tiny, progress, 826), True, DIM
+                ),
+                (430, 86),
             )
         risk = self._risk_text()
         if risk:
             screen.blit(
                 self.app.font_tiny.render(
-                    fit_line(self.app.font_tiny, risk, 820), True, WARN
+                    fit_line(self.app.font_tiny, risk, 400), True, WARN
                 ),
-                (430, 86),
+                (24, 88),
             )
         self._draw_progress_bar(screen)
 

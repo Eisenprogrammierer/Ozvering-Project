@@ -190,9 +190,9 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         from campaign.chronicle import score_share
 
         share = score_share(self.campaign)
-        width = 820
-        height = 3
-        x, y = 430, 100
+        width = 826
+        height = 2
+        x, y = 430, 102
         pygame.draw.rect(
             screen, PANEL_BORDER, (x, y, width, height), border_radius=2
         )
@@ -202,7 +202,10 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
                 screen, ACCENT, (x, y, filled, height), border_radius=2
             )
         pygame.draw.line(
-            screen, MUTED, (x + width // 2, y - 2), (x + width // 2, y + 7)
+            screen,
+            MUTED,
+            (x + width // 2, y - 2),
+            (x + width // 2, y + height + 1),
         )
 
     def _player(self):
