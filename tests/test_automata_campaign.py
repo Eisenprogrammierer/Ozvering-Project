@@ -1041,3 +1041,113 @@ def test_core_rejects_self_character_interactions():
         campaign.player_side, player["id"], options[0]["id"]
     )
     assert result["ok"] is False
+
+
+def test_character_transfer_vacates_post_and_persists_in_snapshot():
+    campaign = AutomataCampaign(
+        _preset("empire_campaign", seed=13), seed=13
+    )
+    character = campaign.faction("red").character("char_red_002")
+    assert character.campaign_post_id == "chief_of_staff"
+
+    option = next(
+        item
+        for item in campaign.character_interaction_options(
+            "red", character.campaign_id
+        )
+        if item["id"] == "transfer"
+    )
+    assert option["target"] == "organ"
+    assert option["enabled"] is True
+    assert any(target["enabled"] for target in option["targets"])
+
+    started = campaign.perform_character_interaction(
+        "red", character.campaign_id, "transfer", target_id="justice"
+    )
+    assert started["ok"] is True
+    assert started["started"] is True
+    assert started["duration"] > 0.0
+    campaign.advance_time(started["duration"] + 1)
+
+    applied = campaign.last_character_result
+    assert applied["ok"] is True
+    assert applied["kind"] == "transfer"
+    assert applied["from_organ_id"] == "imperial_staff"
+    assert applied["to_organ_id"] == "justice"
+    assert applied["vacated_post"] == "Начальник Генерального штаба"
+    assert character.campaign_organ_id == "justice"
+    assert character.campaign_post_id == ""
+    vacancies = {
+        item["post_id"]
+        for item in campaign.vacancy_board("red")
+    }
+    assert "chief_of_staff" in vacancies
+    assert any(
+        item["post_id"] == "chief_of_staff"
+        for item in campaign.snapshot()["vacancies"]
+    )
+
+    restored = AutomataCampaign(
+        _preset("empire_campaign", seed=13),
+        seed=13,
+        snapshot=campaign.save_snapshot(),
+    )
+    saved = restored.faction("red").character("char_red_002")
+    assert saved.campaign_organ_id == "justice"
+    assert saved.campaign_post_id == ""
+    assert any(
+        item["post_id"] == "chief_of_staff"
+        for item in restored.vacancy_board("red")
+    )
+
+
+def test_character_transfer_requires_target_organ():
+    campaign = AutomataCampaign(
+        _preset("empire_campaign", seed=13), seed=13
+    )
+    result = campaign.perform_character_interaction(
+        "red", "char_red_002", "transfer"
+    )
+    assert result["ok"] is False
+    assert "орган" in result["reason"].lower()
+    assert campaign.faction("red").character(
+        "char_red_002"
+    ).campaign_organ_id == "imperial_staff"
+
+
+def test_personal_relations_seed_axes_debt_and_executor_bonus():
+    campaign = AutomataCampaign(
+        _preset("empire_campaign", seed=13), seed=13
+    )
+    faction = campaign.faction("red")
+    character = faction.character("char_red_002")
+    assert character.campaign_personal_relations == {
+        "patron": "char_red_001",
+        "rival": "char_red_003",
+        "debt": "char_red_006",
+    }
+    patron_axes = campaign.relations.view("char_red_002")[
+        "char_red_001"
+    ]
+    rival_axes = campaign.relations.view("char_red_002")[
+        "char_red_003"
+    ]
+    assert patron_axes["trust"] > 0.0
+    assert patron_axes["respect"] > 0.0
+    assert rival_axes["affinity"] < 0.0
+    assert any(
+        item.kind == "debt"
+        and item.creditor == "char_red_006"
+        and item.debtor == "char_red_002"
+        for item in campaign.obligations
+    )
+
+    assert campaign._personal_relation_bonus(
+        character, {"organ_id": "imperial_staff"}, faction
+    ) > 0.0
+    assert campaign._personal_relation_bonus(
+        character, {"organ_id": "justice"}, faction
+    ) < 0.0
+    assert campaign._personal_relation_bonus(
+        character, {"organ_id": "propaganda"}, faction
+    ) > 0.0

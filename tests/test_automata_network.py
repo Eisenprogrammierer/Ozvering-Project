@@ -104,7 +104,7 @@ def test_network_screen_selects_character_and_applies_character_action():
     option = next(
         item
         for item in screen._character_interaction_options()
-        if item["enabled"]
+        if item["enabled"] and item.get("target") != "organ"
     )
     screen.select_character_interaction(option["id"])
     before_turn = campaign.turn
@@ -368,3 +368,65 @@ def test_portrait_placeholder_is_square_and_cached():
     second = portrait_surface("characters/missing", "Иван Тестов", 32)
     assert first.get_size() == (32, 32)
     assert first is second
+
+
+def test_network_screen_transfers_character_to_chosen_organ():
+    from campaign.automata import AutomataCampaign
+    from view.app import App
+    from view.screens.automata_network import AutomataNetworkScreen
+
+    preset = _preset()
+    campaign = AutomataCampaign(preset, seed=13)
+    app = App()
+    app.storyline_interpreter = None
+    app.campaign_preset = preset
+    screen = AutomataNetworkScreen(app, campaign)
+    surface = pygame.Surface((1280, 720))
+    screen.draw(surface)
+
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN,
+            pos=screen._characters_tab_rect.center,
+            button=1,
+        )
+    )
+    assert screen.mode == "characters"
+    assert screen.select_character("char_red_002") is True
+
+    option = next(
+        item
+        for item in screen._character_interaction_options()
+        if item["id"] == "transfer"
+    )
+    assert option["target"] == "organ"
+    screen.select_character_interaction("transfer")
+    assert "орган-цель" in screen.message.lower()
+
+    rect = screen.organ_rect("justice")
+    assert rect is not None
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN,
+            pos=rect.center,
+            button=1,
+        )
+    )
+    assert screen.selected_transfer_organ_id == "justice"
+    screen.apply_character_interaction()
+
+    assert screen.last_result is not None
+    assert screen.last_result["ok"] is True
+    assert screen.last_result["started"] is True
+    assert screen.last_result["to_organ_id"] == "justice"
+    screen.draw(surface)
+
+    campaign.advance_time(screen.last_result["duration"] + 1)
+    character = campaign.faction("red").character("char_red_002")
+    assert character.campaign_organ_id == "justice"
+    assert character.campaign_post_id == ""
+    assert any(
+        item["post_id"] == "chief_of_staff"
+        for item in campaign.vacancy_board("red")
+    )
+    app.quit()

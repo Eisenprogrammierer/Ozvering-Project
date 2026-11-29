@@ -48,18 +48,24 @@ class AutomataNetworkEventsMixin:
             self.mode = "automata"
             self.selected_automaton_interaction_id = None
             self.selected_automaton_target_id = None
+            self.selected_character_interaction_id = None
+            self.selected_transfer_organ_id = None
             self.message = ""
             return
         if self._organs_tab_rect.collidepoint(pos):
             self.mode = "organs"
             self.selected_automaton_interaction_id = None
             self.selected_automaton_target_id = None
+            self.selected_character_interaction_id = None
+            self.selected_transfer_organ_id = None
             self.message = ""
             return
         if self._characters_tab_rect.collidepoint(pos):
             self.mode = "characters"
             self.selected_automaton_interaction_id = None
             self.selected_automaton_target_id = None
+            self.selected_character_interaction_id = None
+            self.selected_transfer_organ_id = None
             self._sync_character_selection()
             self.message = ""
             return
@@ -70,6 +76,11 @@ class AutomataNetworkEventsMixin:
                     and self.selected_automaton_interaction_id is not None
                 ):
                     self.select_automaton_target(organ_id)
+                elif (
+                    self.mode == "characters"
+                    and self._selected_transfer_option() is not None
+                ):
+                    self.select_transfer_target(organ_id)
                 else:
                     self.select_organ(organ_id)
                 return

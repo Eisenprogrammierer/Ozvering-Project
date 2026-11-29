@@ -92,3 +92,63 @@ def test_chat_orders_only_for_player_side():
     screen.character_id = screen._default_character(screen.side)
     screen.session = screen._session()
     assert screen.session.bridge.allow_actions is False
+
+
+def _rival_chat():
+    _pygame, screen = _chat_screen()
+    assert screen.session is not None
+    assert screen.session.bridge.allow_actions is False
+    return screen
+
+
+def _ask(screen, question):
+    screen.input_text = question
+    screen._send()
+    return screen._history()[-1]["text"]
+
+
+def test_chat_sees_new_relation_in_next_answer():
+    """Кэш сессии не прячет изменение отношений между ходами."""
+
+    screen = _rival_chat()
+    first = _ask(screen, "Как ты ко мне относишься?")
+    session = screen.session
+    campaign = screen.campaign
+    campaign.relations.set(
+        session.knowledge.speaker_id,
+        session.knowledge.player_id,
+        {"affinity": 0.9, "trust": 0.9},
+    )
+    second = _ask(screen, "Как ты ко мне относишься?")
+    assert first != second
+    assert "расположение" in second
+    assert "очень высокое" in second
+
+
+def test_chat_sees_new_belief_in_next_answer():
+    """Новое убеждение говорящего попадает в следующий ответ."""
+
+    from bdi import Belief
+
+    screen = _rival_chat()
+    first = _ask(screen, "Что ты думаешь о Торговой планете?")
+    assert "зависит" in first
+    session = screen.session
+    campaign = screen.campaign
+    faction = campaign.factions[session.knowledge.side]
+    speaker = next(
+        item
+        for item in faction.characters
+        if item.campaign_id == session.knowledge.speaker_id
+    )
+    speaker.bdi.beliefs.append(
+        Belief(
+            subject=session.knowledge.faction_id,
+            predicate="sees_as_enemy",
+            object="faction:amber",
+            source="test",
+        )
+    )
+    second = _ask(screen, "Что ты думаешь о Торговой планете?")
+    assert second != first
+    assert "врагом" in second

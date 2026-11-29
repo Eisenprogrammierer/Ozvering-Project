@@ -230,6 +230,76 @@ class AgentKnowledge:
     def facts_for(self, relation: str) -> Tuple[Fact, ...]:
         return tuple(self._by_rel.get(str(relation), ()))
 
+    def reload(self, campaign: Any, view: Any = None) -> bool:
+        """Перечитать снимок кампании, сохранив идентичность объекта.
+
+        Диалоговая сессия живёт дольше одного ответа, а отношения и
+        убеждения в кампании меняются между ходами. Планировщик, фолбэк
+        и стилевой слой держат ссылку именно на этот ``AgentKnowledge``,
+        поэтому снимок обновляется на месте: подменить объект значило бы
+        оставить часть слоёв со старыми данными.
+
+        Возвращает ``False``, если кампания не даёт нужного снимка;
+        тогда разговор продолжается на прежнем знании.
+        """
+
+        if campaign is None or not self.speaker_id:
+            return False
+        if not hasattr(campaign, "factions"):
+            return False
+        try:
+            fresh = build_knowledge(
+                self.catalog,
+                campaign,
+                self.side,
+                self.speaker_id,
+                view=self.view if view is None else view,
+            )
+        except Exception:
+            return False
+        self._adopt(fresh)
+        return True
+
+    def _adopt(self, fresh: "AgentKnowledge") -> None:
+        """Перенести поля свежего снимка, не меняя ``id(self)``."""
+
+        for axis in tuple(self.relation_axes):
+            attribute = "relation_" + axis
+            if hasattr(self, attribute):
+                delattr(self, attribute)
+        for axis in tuple(self.player_relation_axes):
+            attribute = "player_relation_" + axis
+            if hasattr(self, attribute):
+                delattr(self, attribute)
+        for name in (
+            "facts",
+            "entities",
+            "world",
+            "clock",
+            "run_id",
+            "speaker_name",
+            "speaker_post",
+            "faction_name",
+            "player_name",
+            "player_post",
+            "player_faction",
+            "player_side",
+            "player_gender",
+            "player_organ_id",
+            "view",
+            "perception",
+            "relation_axes",
+            "player_relation_axes",
+        ):
+            setattr(self, name, getattr(fresh, name))
+        self._player_faction_id = fresh._player_faction_id
+        for axis, value in self.relation_axes.items():
+            setattr(self, "relation_" + axis, value)
+        for axis, value in self.player_relation_axes.items():
+            setattr(self, "player_relation_" + axis, value)
+        self._by_rel = fresh._by_rel
+        self._lexemes = fresh._lexemes
+
     def facts_with_group(
         self, relation: str, group: str
     ) -> Tuple[Fact, ...]:

@@ -12,5 +12,8 @@
     "changed": "cf_changed",
     "unchanged": "cf_unchanged",
     "unknown": "cf_unknown"
+  },
+  "outcomes_with_reasons": {
+    "changed": "cf_changed_reason"
   }
 }

@@ -577,6 +577,8 @@ class AutomataProcessesMixin:
                 label,
                 description,
             )
+        if kind == "transfer":
+            return self._apply_character_transfer(faction, record)
         return {"ok": False, "reason": "неизвестный процесс"}
 
     def _finish_process(self, record):
@@ -595,6 +597,7 @@ class AutomataProcessesMixin:
             "organ",
             "automaton",
             "character",
+            "transfer",
         ):
             result = self._finish_interaction_process(record)
             record["finished"] = round(float(self.elapsed), 6)

@@ -98,6 +98,129 @@ class AutomataCoreMixin:
             if machines:
                 self.organ_machines[side] = machines
 
+    def _seed_personal_relations(self):
+        """Развернуть личные роли персонажей в отношения и обязательства.
+
+        Пост может объявить ``patron``/``rival``/``debt`` — id другого
+        поста той же фракции. Здесь роли разрешаются в id персонажей и
+        один раз переносятся в ``RelationStore`` и журнал обязательств.
+        Дальше отношения живут своей жизнью: игры могут их менять, а
+        выбор исполнителя читает уже актуальные оси.
+        """
+
+        model = _as_mapping(
+            _as_mapping(self._agency_model()).get("personal_relations")
+        )
+        patron_axes = _as_mapping(model.get("patron"))
+        rival_axes = _as_mapping(model.get("rival"))
+        debt_model = _as_mapping(model.get("debt"))
+        for faction in self.factions.values():
+            by_post = {}
+            for character in faction.characters:
+                post_id = _text(
+                    getattr(character, "campaign_post_id", "")
+                )
+                if post_id:
+                    by_post[post_id] = character
+            for character in faction.characters:
+                raw = _as_mapping(
+                    getattr(
+                        character, "campaign_personal_relations", {}
+                    )
+                )
+                if not raw:
+                    continue
+                resolved = {}
+                character_id = _text(
+                    getattr(character, "campaign_id", "")
+                )
+                for role in ("patron", "rival", "debt"):
+                    target = by_post.get(_text(raw.get(role)))
+                    target_id = _text(
+                        getattr(target, "campaign_id", "")
+                    )
+                    if (
+                        target is None
+                        or not target_id
+                        or target_id == character_id
+                    ):
+                        continue
+                    resolved[role] = target_id
+                    if role == "patron":
+                        self.relations.add(
+                            character_id,
+                            target_id,
+                            {
+                                axis: _number(value)
+                                for axis, value in patron_axes.items()
+                                if axis != "reverse_affinity"
+                            },
+                        )
+                        reverse = _number(
+                            patron_axes.get("reverse_affinity"), 0.0
+                        )
+                        if reverse:
+                            self.relations.add(
+                                target_id,
+                                character_id,
+                                {"affinity": reverse},
+                            )
+                    elif role == "rival":
+                        self.relations.add(
+                            character_id,
+                            target_id,
+                            {
+                                axis: _number(value)
+                                for axis, value in rival_axes.items()
+                                if axis != "reverse_affinity"
+                            },
+                        )
+                        reverse = _number(
+                            rival_axes.get("reverse_affinity"), 0.0
+                        )
+                        if reverse:
+                            self.relations.add(
+                                target_id,
+                                character_id,
+                                {"affinity": reverse},
+                            )
+                    elif role == "debt":
+                        self._seed_personal_debt(
+                            target_id,
+                            character_id,
+                            _number(debt_model.get("amount"), 1.0),
+                        )
+                character.campaign_personal_relations = resolved
+
+    def _seed_personal_debt(self, creditor, debtor, amount):
+        """Добавить личный долг, если такого открытого ещё нет."""
+
+        for item in self.obligations:
+            if (
+                item.status == "open"
+                and item.kind == "debt"
+                and item.creditor == creditor
+                and item.debtor == debtor
+            ):
+                return item
+        try:
+            return self.obligations.add(
+                creditor,
+                debtor,
+                "debt",
+                max(0.0, _number(amount, 1.0)),
+                created_day=self.turn,
+                note="личный долг",
+            )
+        except CampaignError as error:
+            logger.warning(
+                "Личный долг %s → %s пропущен: %s",
+                debtor,
+                creditor,
+                error,
+            )
+            return None
+
     def _seed_obligations(self):
         """Развернуть стартовые обязательства из постов персонажей.
 

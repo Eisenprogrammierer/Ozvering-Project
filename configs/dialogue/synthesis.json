@@ -635,6 +635,14 @@
    ],
    "end": "."
   },
+  "cf_changed_reason": {
+   "requires": ["reasons"],
+   "parts": [
+    {"kind": "literal", "text": "Если бы это было иначе, вывод разошёлся бы здесь:"},
+    {"kind": "items", "source": "reasons", "separator": "; "}
+   ],
+   "end": "."
+  },
   "cf_unchanged": {
    "parts": [
     {"kind": "literal", "text": "Даже если бы это было иначе,"},

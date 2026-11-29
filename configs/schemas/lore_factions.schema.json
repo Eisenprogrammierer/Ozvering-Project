@@ -131,6 +131,15 @@
               }
             }
           ]
+        },
+        "patron": {
+          "type": "string"
+        },
+        "rival": {
+          "type": "string"
+        },
+        "debt": {
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -164,6 +173,18 @@
         },
         "relations": {
           "type": "object"
+        },
+        "target": {
+          "type": "string"
+        },
+        "vacate_post": {
+          "type": "boolean"
+        },
+        "post_after_transfer": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number"
         },
         "template": {
           "$ref": "#/$defs/template"
@@ -365,6 +386,15 @@
               "items": {
                 "type": "object"
               }
+            },
+            "patron": {
+              "type": "string"
+            },
+            "rival": {
+              "type": "string"
+            },
+            "debt": {
+              "type": "string"
             }
           },
           "additionalProperties": false

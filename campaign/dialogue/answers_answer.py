@@ -674,7 +674,25 @@ class AnswerAnswerMixin:
         result = self.counterfactual.compare(
             relation, args, remove=remove, add=add
         )
-        if not result.construction:
+        # D3.2: расходящийся шаг вывода превращаем в причину. Причина
+        # берётся из тех же правил синтеза, что и обычный ответ, поэтому
+        # новых шаблонов на каждое отношение не нужно. Если причину
+        # назвать нельзя, остаётся прежний текст «изменилось бы».
+        reasons: List[str] = []
+        for difference in result.differences:
+            clause = self.realizer.statement(
+                difference.rel, difference.args
+            )
+            if clause:
+                reasons.append(clause.rstrip(". "))
+        construction = result.construction
+        if reasons:
+            alternative = self.counterfactual.construction_for(
+                result.outcome, with_reasons=True
+            )
+            if alternative:
+                construction = alternative
+        if not construction:
             return self._unknown(plan.id)
         target = _resolve(
             str(plan.answer.get("target") or ""), captures
@@ -687,6 +705,7 @@ class AnswerAnswerMixin:
             "differences": result.differences,
             "removed": result.removed,
             "added": result.added,
+            "reasons": reasons,
             "target": target,
             "target_name": (
                 self.knowledge.name(target) if target else ""
@@ -695,7 +714,7 @@ class AnswerAnswerMixin:
         }
         if consequent is not None:
             data["consequent"] = consequent
-        text = self.realizer.construction(result.construction, data)
+        text = self.realizer.construction(construction, data)
         if not text:
             return self._unknown(plan.id)
         return Answer(

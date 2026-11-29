@@ -25,6 +25,8 @@ class AutomataNetworkSelectionMixin:
         self.selected_interaction_id = None
         self.selected_automaton_interaction_id = None
         self.selected_automaton_target_id = None
+        self.selected_character_interaction_id = None
+        self.selected_transfer_organ_id = None
         self.message = ""
         self.last_result = None
         return True
@@ -42,6 +44,8 @@ class AutomataNetworkSelectionMixin:
         self.selected_interaction_id = None
         self.selected_automaton_interaction_id = None
         self.selected_automaton_target_id = None
+        self.selected_character_interaction_id = None
+        self.selected_transfer_organ_id = None
         self._sync_character_selection()
         self.message = ""
         return True
@@ -132,6 +136,7 @@ class AutomataNetworkSelectionMixin:
         self.mode = "characters"
         self.selected_character_id = str(character_id)
         self.selected_character_interaction_id = None
+        self.selected_transfer_organ_id = None
         self.message = ""
         return True
 
@@ -147,7 +152,38 @@ class AutomataNetworkSelectionMixin:
         if option is None:
             return False
         self.selected_character_interaction_id = option["id"]
-        self.message = ""
+        self.selected_transfer_organ_id = None
+        if option.get("target") == "organ":
+            self.message = "Выберите орган-цель в графе."
+        else:
+            self.message = ""
+        return True
+
+    def select_transfer_target(self, organ_id):
+        option = self._selected_transfer_option()
+        if option is None:
+            self.message = "Сначала выберите действие «Перевести»."
+            return False
+        target = next(
+            (
+                item
+                for item in option.get("targets", ())
+                if item["id"] == str(organ_id)
+            ),
+            None,
+        )
+        if target is None:
+            self.message = "Этот орган не подходит для перевода."
+            return False
+        if not target.get("enabled"):
+            self.message = str(
+                target.get("reason") or "Перевод в этот орган недоступен."
+            )
+            return False
+        self.selected_transfer_organ_id = target["id"]
+        self.message = "Перевод в «%s». Нажмите «Применить»." % (
+            target.get("name") or target["id"]
+        )
         return True
 
     def _slots_label(self):

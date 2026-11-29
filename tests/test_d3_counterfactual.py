@@ -384,3 +384,35 @@ def test_consequent_becomes_comparison_target(tmp_path):
     assert answer.data["args"] == ("faction:blue", "faction:red")
     assert answer.data["outcome"] == "changed"
     assert answer.data["removed"] == (war,)
+
+
+# --- D3.2: причина изменения ---------------------------------------
+
+
+def test_changed_counterfactual_names_the_reason(tmp_path):
+    """Расходящийся шаг вывода попадает в текст как причина."""
+
+    catalog = _catalog(_copy_configs(tmp_path))
+    war = Fact("at_war_with", ("faction:red", "faction:blue"))
+    planner = _planner(catalog, [war])
+    answer = planner.plan(
+        _counterfactual(
+            _with_sem("fight", "faction:red", "faction:blue")
+        )
+    )
+    assert answer.data["outcome"] == "changed"
+    assert answer.data["reasons"]
+    assert "вывод разошёлся бы здесь:" in answer.text
+    assert "воюет" in answer.text or "войн" in answer.text
+
+
+def test_unchanged_counterfactual_has_no_reasons(tmp_path):
+    catalog = _catalog(_copy_configs(tmp_path))
+    planner = _planner(catalog, [])
+    answer = planner.plan(
+        _counterfactual(
+            _with_sem("fight", "faction:red", "faction:green")
+        )
+    )
+    assert answer.data["outcome"] == "unknown"
+    assert answer.data["reasons"] == []

@@ -201,6 +201,9 @@ class AutomataInteractionsMixin:
             "character_id",
             "source_organ_id",
             "target_organ_id",
+            "from_organ_id",
+            "to_organ_id",
+            "to_organ_name",
             "relation",
         ):
             if key in interaction:
@@ -799,12 +802,23 @@ class AutomataInteractionsMixin:
             self_blocked = bool(
                 is_self and not interaction.get("allow_self", False)
             )
+            target_kind = _text(interaction.get("target"))
+            targets = (
+                self.character_transfer_options(side, character_id)
+                if target_kind == "organ"
+                else []
+            )
+            target_ready = bool(
+                any(item.get("enabled") for item in targets)
+            )
             if self_blocked:
                 reason = "нельзя применять к самому себе"
             elif not affordable:
                 reason = "не хватает состояния"
             elif left > 0:
                 reason = "перезарядка ещё %d" % left
+            elif target_kind == "organ" and not target_ready:
+                reason = "нет доступного органа-цели"
             else:
                 reason = ""
             options.append(
@@ -818,6 +832,8 @@ class AutomataInteractionsMixin:
                     "description": str(
                         interaction.get("description") or ""
                     ),
+                    "target": target_kind,
+                    "targets": targets,
                     "cost": {
                         str(key): round(_number(value), 6)
                         for key, value in cost.items()
@@ -840,7 +856,10 @@ class AutomataInteractionsMixin:
                         interaction.get("allow_self", False)
                     ),
                     "enabled": bool(
-                        affordable and left <= 0 and not self_blocked
+                        affordable
+                        and left <= 0
+                        and not self_blocked
+                        and (target_kind != "organ" or target_ready)
                     ),
                     "reason": reason,
                 }
@@ -1047,7 +1066,13 @@ class AutomataInteractionsMixin:
         return result
 
     def perform_character_interaction(
-        self, side, character_id, interaction_id, *, defer=True
+        self,
+        side,
+        character_id,
+        interaction_id,
+        *,
+        target_id=None,
+        defer=True,
     ):
         """Применить действие к выбранному персонажу.
 
@@ -1084,6 +1109,18 @@ class AutomataInteractionsMixin:
                 "reason": option.get("reason")
                 or "взаимодействие недоступно",
             }
+        if option.get("target") == "organ":
+            if not target_id:
+                return {
+                    "ok": False,
+                    "reason": "выберите орган-цель",
+                }
+            return self.perform_character_transfer(
+                side,
+                character_id,
+                target_id,
+                defer=defer,
+            )
         interaction = copy.deepcopy(dict(option["interaction"]))
         interaction["character_id"] = str(
             getattr(character, "campaign_id", character_id)
@@ -1120,4 +1157,254 @@ class AutomataInteractionsMixin:
                 ] = self.turn
             self._spend_player_action(side)
             result["actions_left"] = self.actions_left
+        return result
+
+    def _transfer_spec(self, faction):
+        """Найти описание перевода в данных фракции."""
+
+        for item in getattr(faction, "character_interactions", ()) or ():
+            if str(item.get("id")) == "transfer":
+                return dict(item)
+        return None
+
+    def character_transfer_options(self, side, character_id):
+        """Куда можно перевести персонажа и почему нельзя.
+
+        Перевод — длительное действие: вариант лишь сообщает, есть ли
+        орган-цель и хватает ли состояния. Само перемещение начинает
+        ``perform_character_transfer`` и завершается по часам.
+        """
+
+        faction = self.faction(side)
+        if faction is None or faction.dissolved:
+            return []
+        character = faction.character(character_id)
+        if character is None:
+            return []
+        spec = self._transfer_spec(faction)
+        if spec is None:
+            return []
+        current = _text(getattr(character, "campaign_organ_id", ""))
+        assets = derived_assets(faction)
+        cost = _as_mapping(spec.get("cost"))
+        affordable = all(
+            assets.get(str(key), 0.0) + 1e-9 >= _number(value, 0.0)
+            for key, value in cost.items()
+        )
+        dead = bool(
+            getattr(
+                character,
+                "is_dead",
+                getattr(character, "dead", False),
+            )
+        )
+        player = bool(getattr(character, "campaign_is_player", False))
+        left = self._character_cooldown_left(character, spec)
+        options = []
+        for organ in faction.organs:
+            if str(organ.id) == current:
+                reason = "персонаж уже служит в этом органе"
+            elif dead:
+                reason = "персонаж недоступен"
+            elif player:
+                reason = "персонажем игрока управляет игрок"
+            elif not affordable:
+                reason = "не хватает состояния"
+            elif left > 0:
+                reason = "перезарядка ещё %d" % left
+            else:
+                reason = ""
+            options.append(
+                {
+                    "id": str(organ.id),
+                    "organ_id": str(organ.id),
+                    "name": str(organ.name),
+                    "from_organ_id": current,
+                    "cost": {
+                        str(key): round(_number(value), 6)
+                        for key, value in cost.items()
+                    },
+                    "duration": round(
+                        self._interaction_duration("transfer", spec), 6
+                    ),
+                    "enabled": not reason,
+                    "reason": reason,
+                }
+            )
+        return options
+
+    def perform_character_transfer(
+        self, side, character_id, organ_id, *, defer=True
+    ):
+        """Перевести персонажа в другой орган длительным действием."""
+
+        if self.finished:
+            return {"ok": False, "reason": "кампания завершена"}
+        if not defer:
+            gate = self._player_action_gate(side)
+            if gate:
+                return {"ok": False, "reason": gate}
+        faction = self.faction(side)
+        if faction is None or faction.dissolved:
+            return {"ok": False, "reason": "фракция недоступна"}
+        character = faction.character(character_id)
+        if character is None:
+            return {"ok": False, "reason": "персонаж не найден"}
+        target = faction.organ(organ_id)
+        if target is None:
+            return {"ok": False, "reason": "орган не найден"}
+        option = next(
+            (
+                item
+                for item in self.character_transfer_options(
+                    side, character_id
+                )
+                if item["id"] == str(target.id)
+            ),
+            None,
+        )
+        if option is None:
+            return {"ok": False, "reason": "перевод недоступен"}
+        if not option.get("enabled"):
+            return {
+                "ok": False,
+                "reason": option.get("reason") or "перевод недоступен",
+            }
+        spec = self._transfer_spec(faction)
+        if spec is None:
+            return {"ok": False, "reason": "перевод не описан в данных"}
+        interaction = copy.deepcopy(spec)
+        interaction["character_id"] = str(
+            getattr(character, "campaign_id", character_id)
+        )
+        interaction["from_organ_id"] = _text(
+            getattr(character, "campaign_organ_id", "")
+        )
+        interaction["to_organ_id"] = str(target.id)
+        interaction["to_organ_name"] = str(target.name)
+        cooldown = int(_number(interaction.get("cooldown"), 0))
+        if defer:
+            result = self._start_interaction_process(
+                side,
+                "transfer",
+                interaction,
+                label=str(interaction.get("label") or "Перевести"),
+                description=str(interaction.get("description") or ""),
+                target_id=interaction["character_id"],
+                target_name=str(getattr(character, "name", "")),
+            )
+            if result.get("ok") and cooldown > 0:
+                character.campaign_cooldowns["transfer"] = self.turn
+            return result
+        for key, value in _as_mapping(interaction.get("cost")).items():
+            faction.add_asset(key, -_number(value))
+        record = {
+            "side": faction.side,
+            "target_id": interaction["character_id"],
+            "target_name": str(getattr(character, "name", "")),
+            "interaction": interaction,
+            "label": interaction.get("label"),
+        }
+        result = self._apply_character_transfer(faction, record)
+        if result.get("ok"):
+            if cooldown > 0:
+                character.campaign_cooldowns["transfer"] = self.turn
+            self._spend_player_action(side)
+            result["actions_left"] = self.actions_left
+        return result
+
+    def _apply_character_transfer(self, faction, record):
+        """Сменить орган персонажа и освободить прежний пост."""
+
+        interaction = _as_mapping(record.get("interaction"))
+        character = faction.character(
+            record.get("target_id") or interaction.get("character_id")
+        )
+        if character is None:
+            return {"ok": False, "reason": "персонаж не найден"}
+        if bool(
+            getattr(
+                character,
+                "is_dead",
+                getattr(character, "dead", False),
+            )
+        ):
+            return {"ok": False, "reason": "персонаж недоступен"}
+        target = faction.organ(
+            interaction.get("to_organ_id") or record.get("to_organ_id")
+        )
+        if target is None:
+            return {"ok": False, "reason": "орган-цель не найден"}
+        source = faction.organ(
+            getattr(character, "campaign_organ_id", "")
+        )
+        if source is not None and str(source.id) == str(target.id):
+            return {
+                "ok": False,
+                "reason": "персонаж уже служит в этом органе",
+            }
+        character.campaign_organ_id = str(target.id)
+        vacated = ""
+        if bool(interaction.get("vacate_post", False)):
+            vacated = _text(getattr(character, "campaign_post", ""))
+            character.campaign_post_id = ""
+            character.campaign_post = _text(
+                interaction.get("post_after_transfer"),
+                "Прикомандирован",
+            )
+        result = {
+            "ok": True,
+            "turn": self.turn,
+            "side": faction.side,
+            "kind": "transfer",
+            "interaction_id": str(interaction.get("id") or "transfer"),
+            "label": str(
+                interaction.get("label") or record.get("label") or "Перевести"
+            ),
+            "description": str(interaction.get("description") or ""),
+            "character_id": str(
+                getattr(character, "campaign_id", "")
+            ),
+            "character_name": str(getattr(character, "name", "")),
+            "from_organ_id": str(source.id) if source is not None else "",
+            "from_organ_name": (
+                str(source.name) if source is not None else ""
+            ),
+            "to_organ_id": str(target.id),
+            "to_organ_name": str(target.name),
+            "post": str(getattr(character, "campaign_post", "") or ""),
+            "vacated_post": vacated,
+        }
+        detail = "ход %d: %s → персонаж «%s» переведён в «%s»%s" % (
+            self.turn,
+            faction.name,
+            result["character_name"],
+            target.name,
+            ("; освобождён пост «%s»" % vacated) if vacated else "",
+        )
+        self.events.append(
+            {
+                "turn": self.turn,
+                "kind": "character",
+                "text": detail,
+                "side": faction.side,
+                "character_id": result["character_id"],
+                "actor": faction.name,
+            }
+        )
+        if len(self.events) > EVENT_LOG_LIMIT:
+            self.events = self.events[-EVENT_LOG_LIMIT:]
+        self._record_narrative(
+            "character",
+            actor=faction.name,
+            actor_side=faction.side,
+            target=result["character_name"],
+            target_side=faction.side,
+            action_id=result["interaction_id"],
+            label=result["label"],
+            success=True,
+            character_id=result["character_id"],
+            organ_id=str(target.id),
+        )
+        self.last_character_result = result
         return result

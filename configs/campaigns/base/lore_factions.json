@@ -127,6 +127,9 @@
           "archetype": "veteran",
           "force": 13.0,
           "organ_id": "imperial_staff",
+          "patron": "leader",
+          "rival": "justice",
+          "debt": "propaganda",
           "leverage": [
             {
               "creditor": "player",
@@ -141,42 +144,51 @@
           "title": "Министр юстиции",
           "archetype": "commissar",
           "force": 8.0,
-          "organ_id": "justice"
+          "organ_id": "justice",
+          "patron": "leader",
+          "rival": "abwehr"
         },
         {
           "id": "guard",
           "title": "Начальник Гвардейского корпуса",
           "archetype": "veteran",
           "force": 7.0,
-          "organ_id": "guard"
+          "organ_id": "guard",
+          "patron": "leader"
         },
         {
           "id": "abwehr",
           "title": "Начальник Абвера",
           "archetype": "scout",
           "force": 5.0,
-          "organ_id": "abwehr"
+          "organ_id": "abwehr",
+          "patron": "chief_of_staff",
+          "rival": "propaganda"
         },
         {
           "id": "propaganda",
           "title": "Начальник пропагандистской службы",
           "archetype": "commissar",
           "force": 4.0,
-          "organ_id": "propaganda"
+          "organ_id": "propaganda",
+          "patron": "chief_of_staff",
+          "rival": "abwehr"
         },
         {
           "id": "intendant",
           "title": "Интендант",
           "archetype": "rifleman",
           "force": 3.0,
-          "organ_id": "medical"
+          "organ_id": "medical",
+          "debt": "chief_of_staff"
         },
         {
           "id": "cathedral",
           "title": "Глава Имперского собора",
           "archetype": "chaplain",
           "force": 2.0,
-          "organ_id": "cathedral"
+          "organ_id": "cathedral",
+          "rival": "justice"
         }
       ],
       "line_posts": [
@@ -1042,49 +1054,59 @@
           "title": "Начальник федерального генштаба",
           "archetype": "veteran",
           "force": 13.0,
-          "organ_id": "general_staff"
+          "organ_id": "general_staff",
+          "patron": "leader",
+          "rival": "information"
         },
         {
           "id": "information",
           "title": "Министр информации",
           "archetype": "scout",
           "force": 8.0,
-          "organ_id": "propaganda"
+          "organ_id": "propaganda",
+          "patron": "leader",
+          "rival": "chief_of_staff"
         },
         {
           "id": "diplomacy",
           "title": "Глава дипломатического ведомства",
           "archetype": "rifleman",
           "force": 7.0,
-          "organ_id": "diplomacy"
+          "organ_id": "diplomacy",
+          "patron": "leader",
+          "rival": "information"
         },
         {
           "id": "precision",
           "title": "Командир корпуса высокоточных вооружений",
           "archetype": "veteran",
           "force": 5.0,
-          "organ_id": "precision"
+          "organ_id": "precision",
+          "rival": "diplomacy"
         },
         {
           "id": "rights",
           "title": "Правозащитник",
           "archetype": "medic",
           "force": 4.0,
-          "organ_id": "rights"
+          "organ_id": "rights",
+          "rival": "information"
         },
         {
           "id": "intendant",
           "title": "Интендант",
           "archetype": "rifleman",
           "force": 3.0,
-          "organ_id": "field_corps"
+          "organ_id": "field_corps",
+          "debt": "chief_of_staff"
         },
         {
           "id": "channel",
           "title": "Связной Торговой планеты",
           "archetype": "scout",
           "force": 2.0,
-          "organ_id": "diplomacy"
+          "organ_id": "diplomacy",
+          "patron": "diplomacy"
         }
       ],
       "line_posts": [
@@ -1900,35 +1922,41 @@
           "title": "Голос Земли",
           "archetype": "chaplain",
           "force": 13.0,
-          "organ_id": "preaching"
+          "organ_id": "preaching",
+          "patron": "leader",
+          "rival": "network"
         },
         {
           "id": "network",
           "title": "Хранитель сети общин",
           "archetype": "scout",
           "force": 8.0,
-          "organ_id": "communities"
+          "organ_id": "communities",
+          "rival": "voice"
         },
         {
           "id": "rite",
           "title": "Мастер обряда",
           "archetype": "chaplain",
           "force": 7.0,
-          "organ_id": "rites"
+          "organ_id": "rites",
+          "patron": "leader"
         },
         {
           "id": "care",
           "title": "Служитель милосердия",
           "archetype": "medic",
           "force": 5.0,
-          "organ_id": "charity"
+          "organ_id": "charity",
+          "rival": "rite"
         },
         {
           "id": "memory",
           "title": "Хранитель памяти",
           "archetype": "scout",
           "force": 4.0,
-          "organ_id": "scriptorium"
+          "organ_id": "scriptorium",
+          "patron": "leader"
         }
       ],
       "line_posts": [
@@ -2642,35 +2670,41 @@
           "title": "Директор по логистике",
           "archetype": "rifleman",
           "force": 13.0,
-          "organ_id": "port"
+          "organ_id": "port",
+          "patron": "leader",
+          "rival": "trade"
         },
         {
           "id": "intelligence",
           "title": "Начальник отдела информации",
           "archetype": "scout",
           "force": 8.0,
-          "organ_id": "intelligence"
+          "organ_id": "intelligence",
+          "patron": "leader"
         },
         {
           "id": "trade",
           "title": "Главный переговорщик",
           "archetype": "scout",
           "force": 7.0,
-          "organ_id": "trade"
+          "organ_id": "trade",
+          "rival": "logistics"
         },
         {
           "id": "security",
           "title": "Начальник безопасности",
           "archetype": "veteran",
           "force": 5.0,
-          "organ_id": "security"
+          "organ_id": "security",
+          "rival": "intelligence"
         },
         {
           "id": "medicine",
           "title": "Директор медицинской службы",
           "archetype": "medic",
           "force": 4.0,
-          "organ_id": "engineering"
+          "organ_id": "engineering",
+          "debt": "leader"
         }
       ],
       "line_posts": [
@@ -4359,6 +4393,25 @@
       },
       "hints": {
         "essence": "social_apology"
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Перевести",
+      "description": "Перевод в другой орган занимает слот и дни. Старый пост освобождается, новый орган получает человека.",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "target": "organ",
+      "vacate_post": true,
+      "post_after_transfer": "Прикомандирован",
+      "template": {
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "transfer"
       }
     }
   ]

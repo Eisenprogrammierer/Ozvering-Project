@@ -61,6 +61,14 @@ class AutomataNetworkDrawMixin:
         )
         if self.mode == "automata" and self._selected_automaton_interaction():
             hint = "ВЫБЕРИТЕ АВТОМАТ-ЦЕЛЬ В ГРАФЕ"
+        elif (
+            self.mode == "characters"
+            and self._selected_transfer_option() is not None
+        ):
+            hint = "ВЫБЕРИТЕ ОРГАН-ЦЕЛЬ В ГРАФЕ"
+        else:
+            hint = ""
+        if hint:
             surf = self.app.font_tiny.render(hint, True, WARN)
             screen.blit(
                 surf,
@@ -76,6 +84,7 @@ class AutomataNetworkDrawMixin:
         degrees = organ_degrees(faction.organs)
         path = self._path_ids()
         target_ids = self._automaton_target_ids()
+        transfer_ids = self._transfer_target_ids()
 
         drawn = set()
         for organ_id, neighbors in links.items():
@@ -138,14 +147,18 @@ class AutomataNetworkDrawMixin:
             on_path = organ.id in path
             is_target = organ.id == self.selected_automaton_target_id
             is_candidate = organ.id in target_ids
+            is_transfer_target = (
+                organ.id == self.selected_transfer_organ_id
+            )
+            is_transfer_candidate = organ.id in transfer_ids
             fill = (34, 48, 68) if selected else (
                 (27, 38, 54) if on_path else (22, 28, 40)
             )
             pygame.draw.rect(screen, fill, rect, border_radius=6)
-            if is_target:
+            if is_target or is_transfer_target:
                 border_color = GOOD
                 border_width = 3
-            elif is_candidate:
+            elif is_candidate or is_transfer_candidate:
                 border_color = WARN
                 border_width = 2
             else:
@@ -776,6 +789,11 @@ class AutomataNetworkDrawMixin:
         )
         if ongoing:
             budget += " · в работе %d" % len(ongoing)
+        vacancies = self.campaign.vacancy_board(
+            self.campaign.player_side
+        )
+        if vacancies:
+            budget += " · вакансии %d" % len(vacancies)
         if self.campaign.outcome:
             budget += " · исход: %s" % self.campaign.outcome
         screen.blit(
@@ -841,6 +859,8 @@ class AutomataNetworkDrawMixin:
         )
         if self.mode == "characters":
             enabled = self.selected_character_interaction_id is not None
+            if self._selected_transfer_option() is not None:
+                enabled = self.selected_transfer_organ_id is not None
         elif self.mode == "automata":
             enabled = (
                 self.selected_automaton_interaction_id is not None
@@ -856,6 +876,12 @@ class AutomataNetworkDrawMixin:
             and self.selected_automaton_interaction_id
         ):
             label = "Выберите цель в графе"
+            color = DIM
+        elif (
+            self.mode == "characters"
+            and self._selected_transfer_option() is not None
+        ):
+            label = "Выберите орган в графе"
             color = DIM
         else:
             label = "Выберите действие"

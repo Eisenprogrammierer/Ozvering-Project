@@ -70,6 +70,25 @@ class CounterfactualEngine:
     def enabled(self) -> bool:
         return bool(self.spec and self.allowed)
 
+    def construction_for(self, outcome: str, with_reasons=False) -> str:
+        """Конструкция для исхода; при наличии причин — отдельный текст.
+
+        ``outcomes_with_reasons`` задаёт альтернативную конструкцию для
+        случаев, когда реализатор может назвать расходящийся шаг вывода.
+        Нет записи — используется обычная конструкция исхода, поэтому
+        старые каталоги ведут себя как раньше.
+        """
+
+        if self.spec is None:
+            return ""
+        if with_reasons:
+            alternative = self.spec.outcomes_with_reasons.get(
+                str(outcome)
+            )
+            if alternative:
+                return str(alternative)
+        return str(self.spec.outcomes.get(str(outcome), "") or "")
+
     def with_facts(
         self,
         remove: Iterable[Fact] = (),

@@ -46,6 +46,17 @@ class AutomataNetworkActionsMixin:
                     result.get("target_integrity_after", 0.0),
                 ),
             )
+        elif result.get("kind") == "transfer":
+            self.message = "%s → %s: %s%s" % (
+                result.get("character_name", "персонаж"),
+                result.get("to_organ_name", "орган"),
+                result.get("label", "перевод"),
+                (
+                    "; освобождён пост «%s»" % result["vacated_post"]
+                    if result.get("vacated_post")
+                    else ""
+                ),
+            )
         elif result.get("kind") == "character" or "character_name" in result:
             self.message = "%s: %s; %s" % (
                 result.get("character_name", "персонаж"),
@@ -185,15 +196,29 @@ class AutomataNetworkActionsMixin:
         if self.campaign.finished:
             self.message = "Кампания уже завершена."
             return None
+        if option.get("target") == "organ":
+            if self.selected_transfer_organ_id is None:
+                self.message = "Выберите орган-цель в графе."
+                return None
+            target = self._selected_transfer_target()
+            if target is None or not target.get("enabled"):
+                self.message = str(
+                    target.get("reason")
+                    if target
+                    else "Орган-цель недоступен."
+                )
+                return None
         self.campaign.ensure_clock()
         result = self.campaign.perform_character_interaction(
             self.campaign.player_side,
             self.selected_character_id,
             self.selected_character_interaction_id,
+            target_id=self.selected_transfer_organ_id,
         )
         result = dict(result)
-        result["kind"] = "character"
+        result.setdefault("kind", "character")
         self.selected_character_interaction_id = None
+        self.selected_transfer_organ_id = None
         slots = self.campaign.slot_state(self.campaign.player_side)
         logger.info(
             "Сеть: персонаж %s → %s; цикл %d; слоты %d/%d",
@@ -228,6 +253,7 @@ class AutomataNetworkActionsMixin:
         self.selected_automaton_interaction_id = None
         self.selected_automaton_target_id = None
         self.selected_character_interaction_id = None
+        self.selected_transfer_organ_id = None
         slots = self.campaign.slot_state(self.campaign.player_side)
         self.message = (
             "Цикл завершён. Цикл %d; слоты %d/%d."

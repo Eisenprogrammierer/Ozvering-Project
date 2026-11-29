@@ -329,6 +329,7 @@ class AutomataCampaign(
         for faction in self.factions.values():
             self._init_character_agency(faction)
         self._seed_obligations()
+        self._seed_personal_relations()
         self._build_machines()
         if snapshot:
             self.load_snapshot(snapshot)

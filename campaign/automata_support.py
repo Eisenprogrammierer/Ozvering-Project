@@ -508,6 +508,13 @@ def _character_from_record(record, seed):
         for item in (record.get("leverage") or ())
         if isinstance(item, Mapping)
     ]
+    character.campaign_personal_relations = {
+        str(role): str(value)
+        for role, value in _as_mapping(
+            record.get("personal_relations")
+        ).items()
+        if str(role).strip() and str(value).strip()
+    }
     character.campaign_cooldowns = {}
     return character
 
@@ -736,8 +743,7 @@ class FactionRuntime:
                         getattr(character, "campaign_agency", {})
                     ).get("trust", 0.5)),
                     6,
-                ),
-                "grievance": round(
+                ),                "grievance": round(
                     _clamp(_as_mapping(
                         getattr(character, "campaign_agency", {})
                     ).get("grievance", 0.0)),
@@ -765,6 +771,13 @@ class FactionRuntime:
                     ).get("last_order", "")
                     or ""
                 ),
+            },
+            "personal_relations": {
+                str(role): str(target)
+                for role, target in _as_mapping(
+                    getattr(character, "campaign_personal_relations", {})
+                ).items()
+                if str(role).strip() and str(target).strip()
             },
         }
 

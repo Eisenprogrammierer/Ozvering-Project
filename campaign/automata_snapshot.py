@@ -171,6 +171,7 @@ class AutomataSnapshotMixin:
             "log": list(self.log[-SNAPSHOT_TAIL:]),
             "obligations": self.obligations.to_list(),
             "relations": self.relations.snapshot(),
+            "vacancies": self.vacancy_board(),
             "dispatch": self.dispatch.snapshot(),
         }
 
@@ -253,6 +254,26 @@ class AutomataSnapshotMixin:
                         "id": str(
                             getattr(character, "campaign_id", "") or ""
                         ),
+                        "post": str(
+                            getattr(character, "campaign_post", "") or ""
+                        ),
+                        "post_id": str(
+                            getattr(character, "campaign_post_id", "") or ""
+                        ),
+                        "organ_id": str(
+                            getattr(character, "campaign_organ_id", "") or ""
+                        ),
+                        "personal_relations": {
+                            str(role): str(target)
+                            for role, target in _as_mapping(
+                                getattr(
+                                    character,
+                                    "campaign_personal_relations",
+                                    {},
+                                )
+                            ).items()
+                            if str(role).strip() and str(target).strip()
+                        },
                         "needs": {
                             str(key): float(value)
                             for key, value in character.needs.items()
@@ -670,6 +691,20 @@ class AutomataSnapshotMixin:
                 )
                 if not saved:
                     continue
+                # Пост и орган — состояние, а не только стартовые данные:
+                # перевод персонала обязан переживать сохранение.
+                if saved.get("post") is not None:
+                    character.campaign_post = str(
+                        saved.get("post") or ""
+                    )
+                if "post_id" in saved:
+                    character.campaign_post_id = str(
+                        saved.get("post_id") or ""
+                    )
+                if saved.get("organ_id") is not None:
+                    character.campaign_organ_id = str(
+                        saved.get("organ_id") or ""
+                    )
                 for key, value in _as_mapping(saved.get("needs")).items():
                     if key in character.needs:
                         character.needs[key] = _clamp(value)
@@ -747,6 +782,16 @@ class AutomataSnapshotMixin:
                     character.campaign_goal = dict(saved["goal"])
                 if isinstance(saved.get("agency"), Mapping):
                     character.campaign_agency = dict(saved["agency"])
+                if isinstance(
+                    saved.get("personal_relations"), Mapping
+                ):
+                    character.campaign_personal_relations = {
+                        str(role): str(target)
+                        for role, target in saved[
+                            "personal_relations"
+                        ].items()
+                        if str(role).strip() and str(target).strip()
+                    }
                 if "mind" in saved:
                     character.mind = str(
                         saved.get("mind") or "steady"

@@ -102,9 +102,18 @@ class AutomataNetworkCoreMixin:
     def _character_interaction_options(self):
         if self.selected_character_id is None:
             return []
-        return self.campaign.character_interaction_options(
-            self.campaign.player_side, self.selected_character_id
+        options = list(
+            self.campaign.character_interaction_options(
+                self.campaign.player_side, self.selected_character_id
+            )
         )
+        # Действия с выбором цели (перевод) показываются первыми: в
+        # длинном списке социальных взаимодействий они иначе не влезают
+        # в видимые строки панели.
+        options.sort(
+            key=lambda item: 0 if item.get("target") == "organ" else 1
+        )
+        return options
 
     def _selected_interaction(self):
         if self.selected_interaction_id is None:
@@ -167,6 +176,35 @@ class AutomataNetworkCoreMixin:
                 item
                 for item in self._character_interaction_options()
                 if item["id"] == self.selected_character_interaction_id
+            ),
+            None,
+        )
+
+    def _selected_transfer_option(self):
+        option = self._selected_character_interaction()
+        if option is None or option.get("target") != "organ":
+            return None
+        return option
+
+    def _transfer_target_ids(self):
+        option = self._selected_transfer_option()
+        if option is None or self.mode != "characters":
+            return set()
+        return {
+            target["id"]
+            for target in option.get("targets", ())
+            if target.get("enabled")
+        }
+
+    def _selected_transfer_target(self):
+        option = self._selected_transfer_option()
+        if option is None or self.selected_transfer_organ_id is None:
+            return None
+        return next(
+            (
+                target
+                for target in option.get("targets", ())
+                if target["id"] == self.selected_transfer_organ_id
             ),
             None,
         )
@@ -329,7 +367,7 @@ class AutomataNetworkCoreMixin:
     def _interaction_rows(self):
         if self.mode == "characters":
             interaction_top = SIDE_RECT.y + 244
-            options = self._character_interaction_options()[:4]
+            options = self._character_interaction_options()[:5]
         elif self.mode == "automata":
             interaction_top = SIDE_RECT.y + 104
             options = self._automaton_interaction_options()[:4]

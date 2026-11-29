@@ -411,6 +411,45 @@ class AutomataCharactersMixin:
             "goal": str(goal.get("label") or ""),
         }
 
+    def _personal_relation_bonus(self, character, action, faction):
+        """Вклад личных ролей в выбор исполнителя работы.
+
+        Покровитель и должник тянут человека в свой орган, соперник —
+        отталкивает. Роли разрешены при старте кампании из постов и
+        переживают снимок; если роли нет, вклад нулевой. Значения весов
+        лежат в ``ai_model.character_agency.personal_relations.executor``.
+        """
+
+        if character is None or faction is None:
+            return 0.0
+        roles = _as_mapping(
+            getattr(character, "campaign_personal_relations", {})
+        )
+        if not roles:
+            return 0.0
+        organ_id = _text(action.get("organ_id"))
+        if not organ_id:
+            return 0.0
+        model = _as_mapping(
+            _as_mapping(self._agency_model()).get("personal_relations")
+        )
+        weights = _as_mapping(model.get("executor"))
+        bonus = 0.0
+        for role, key, sign in (
+            ("patron", "patron_bonus", 1.0),
+            ("rival", "rival_penalty", -1.0),
+            ("debt", "debt_bonus", 1.0),
+        ):
+            target = faction.character(roles.get(role))
+            if target is None:
+                continue
+            if not _same_id(
+                getattr(target, "campaign_organ_id", ""), organ_id
+            ):
+                continue
+            bonus += sign * _number(weights.get(key), 0.0)
+        return bonus
+
     def _choose_executor(self, side, action):
         """Выбрать исполнителя работы по цели, компетентности и органу.
 
@@ -458,6 +497,9 @@ class AutomataCharactersMixin:
                 )
             ):
                 score += organ_bonus
+            score += self._personal_relation_bonus(
+                character, action, faction
+            )
             if score > best_score + 1e-9:
                 best = character
                 best_score = score
@@ -703,3 +745,55 @@ class AutomataCharactersMixin:
         }
         total["sides"] = sides
         return total
+
+    def vacancy_board(self, side=None):
+        """Незанятые посты фракции: вакансии для найма и переводов.
+
+        Пост считается занятым, пока в нём есть живой персонаж с тем же
+        ``campaign_post_id``. Перевод с ``vacate_post`` очищает пост,
+        поэтому вакансия сразу появляется на доске. Доска ничего не
+        меняет: это срез данных для UI и диалога.
+        """
+
+        sides = (
+            [str(side)]
+            if side is not None
+            else list(self.factions)
+        )
+        rows = []
+        for item in sides:
+            faction = self.faction(item)
+            if faction is None or faction.dissolved:
+                continue
+            filled = {
+                _text(getattr(character, "campaign_post_id", ""))
+                for character in faction.characters
+                if not bool(
+                    getattr(
+                        character,
+                        "is_dead",
+                        getattr(character, "dead", False),
+                    )
+                )
+            }
+            for post in faction.record.get("posts") or ():
+                if not isinstance(post, Mapping):
+                    continue
+                post_id = _text(post.get("id"))
+                if not post_id or post_id in filled:
+                    continue
+                organ_id = _text(post.get("organ_id"))
+                organ = faction.organ(organ_id)
+                rows.append(
+                    {
+                        "side": faction.side,
+                        "faction_id": faction.id,
+                        "post_id": post_id,
+                        "title": _text(post.get("title"), post_id),
+                        "organ_id": organ_id,
+                        "organ_name": (
+                            str(organ.name) if organ is not None else ""
+                        ),
+                    }
+                )
+        return rows

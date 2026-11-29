@@ -352,9 +352,15 @@ class CampaignCodexScreen(BaseScreen):
         if not self._player_owned(item):
             return []
         if self.tab == "characters":
-            return self.campaign.character_interaction_options(
-                self._player_side(), item.get("id")
-            )
+            # Действия с выбором цели (перевод) живут в экране сети:
+            # в кодексе нет выбора органа-цели.
+            return [
+                option
+                for option in self.campaign.character_interaction_options(
+                    self._player_side(), item.get("id")
+                )
+                if option.get("target") != "organ"
+            ]
         organ_id = self._organ_id(item)
         if organ_id is None:
             return []

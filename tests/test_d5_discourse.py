@@ -388,3 +388,40 @@ def test_empty_discourse_is_ok(tmp_path):
         item for item in problems if "discourse" in item.lower()
     ]
     assert discourse_problems == []
+
+
+def test_avoid_recent_holds_over_long_conversation(tmp_path):
+    """Антиповтор связок работает на длинной серии ответов.
+
+    Проверяем не один ход, а последовательность: окно ``avoid_recent``
+    не даёт выбрать ту же связку дважды подряд, а регистр остаётся тем,
+    что выбран стилевым слоем, — антиповтор не «переключает» стиль.
+    """
+
+    catalog = _catalog(_copy_configs(tmp_path))
+    planner, style = _planner(catalog, "official")
+    style = StyleSpec(
+        id=style.id,
+        label=style.label,
+        register=style.register,
+        features=style.features,
+        selection={**dict(style.selection), "avoid_recent": 2},
+    )
+    planner.set_style(style)
+    planner.realizer.memory = DialogueMemory(catalog.state)
+    answer = Answer(
+        "explanation",
+        "Империя считает Республику незаконной.",
+        "p1",
+        data={"reason": "Эдикт объявил её мятежом"},
+    )
+    chosen = []
+    for _ in range(8):
+        result = planner._discourse(answer)
+        trace = (result.data or {}).get("discourse_trace") or ()
+        if trace:
+            chosen.append(trace[0]["id"])
+    assert len(chosen) >= 4
+    for previous, current in zip(chosen, chosen[1:]):
+        assert previous != current
+    assert planner.style.register == style.register

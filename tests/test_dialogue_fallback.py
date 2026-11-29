@@ -48,7 +48,44 @@ NATURAL_QUESTIONS = (
     "Что слышно?",
     "Ты мне доверяешь?",
     "Расскажи о войне.",
+    # Реальные формулировки игроков: сила, отношения, союзники, цели.
+    "Ты сильный?",
+    "Насколько ты силён?",
+    "Какая у тебя сила?",
+    "Много ли у тебя людей?",
+    "Что ты обо мне думаешь?",
+    "Как ты ко мне относишься?",
+    "Почему ты меня не любишь?",
+    "Ты меня ненавидишь?",
+    "Какие у тебя планы?",
+    "Какова твоя цель?",
+    "Чего ты хочешь?",
+    "У тебя есть союзники?",
+    "С кем ты в союзе?",
+    "Кто твои союзники?",
+    "У тебя много врагов?",
 )
+
+
+# Фраза → правило фолбэка. Таблица фиксирует не только «ответ есть»,
+# но и то, что свободная формулировка попадает в задуманную ветку.
+FALLBACK_RULES = {
+    "Ты сильный?": "strength_own",
+    "Насколько ты силён?": "strength_own",
+    "Какая у тебя сила?": "strength_own",
+    "Много ли у тебя людей?": "strength",
+    "Что ты обо мне думаешь?": "attitude_player",
+    "Как ты ко мне относишься?": "attitude_player",
+    "Почему ты меня не любишь?": "attitude_player",
+    "Ты меня ненавидишь?": "attitude_player",
+    "Какие у тебя планы?": "goal_own",
+    "Какова твоя цель?": "goal_own",
+    "Чего ты хочешь?": "goal_own",
+    "У тебя есть союзники?": "allies_own",
+    "С кем ты в союзе?": "allies_own",
+    "Кто твои союзники?": "allies_own",
+    "У тебя много врагов?": "war_status_enemy",
+}
 
 
 def test_natural_questions_get_substantive_answers(red):
@@ -246,3 +283,15 @@ def test_intention_coerce_is_hostile():
     decision = session.style_decision()
     assert decision.style_id == "hostile"
     assert decision.rule_id == "intention_coerce_hostile"
+
+
+@pytest.mark.parametrize("question,rule", sorted(FALLBACK_RULES.items()))
+def test_natural_phrase_uses_intended_fallback_rule(question, rule):
+    """Свободная формулировка попадает в задуманную ветку фолбэка."""
+
+    session = build_session("red", seed=13)
+    turn = session.respond(question)
+    assert turn.source == "fallback:" + rule
+    assert turn.answer.kind != "unknown"
+    assert turn.answer.text.strip()
+    assert "не знаю" not in turn.answer.text.casefold()

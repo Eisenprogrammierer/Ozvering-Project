@@ -447,6 +447,12 @@ class CounterfactualSpec:
     relations: Tuple[str, ...] = ()
     max_steps: int = 2
     outcomes: Mapping[str, str] = field(default_factory=dict)
+    # D3.2: отдельные конструкции для исхода ``changed``, когда удалось
+    # назвать расходящийся шаг вывода. Пустой словарь сохраняет прежний
+    # текст «изменилось бы» без причины.
+    outcomes_with_reasons: Mapping[str, str] = field(
+        default_factory=dict
+    )
 
 
 @dataclass(frozen=True)

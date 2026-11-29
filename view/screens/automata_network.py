@@ -92,6 +92,7 @@ class AutomataNetworkScreen(
             characters[0]["id"] if characters else None
         )
         self.selected_character_interaction_id = None
+        self.selected_transfer_organ_id = None
         self.character_scroll = 0
         self.message = ""
         self.last_result = None

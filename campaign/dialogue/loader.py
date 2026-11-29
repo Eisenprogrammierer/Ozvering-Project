@@ -785,10 +785,18 @@ def load_counterfactual(root: Path) -> CounterfactualSpec:
         for key, value in _mapping(raw.get("outcomes")).items()
         if str(value)
     }
+    outcomes_with_reasons = {
+        str(key): str(value)
+        for key, value in _mapping(
+            raw.get("outcomes_with_reasons")
+        ).items()
+        if str(value)
+    }
     return CounterfactualSpec(
         relations=relations,
         max_steps=max(1, max_steps),
         outcomes=outcomes,
+        outcomes_with_reasons=outcomes_with_reasons,
     )
 
 

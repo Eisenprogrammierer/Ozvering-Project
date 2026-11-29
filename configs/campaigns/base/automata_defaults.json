@@ -686,6 +686,9 @@
         "social_threat": {"class": "hour", "amount": 1.0},
         "social_offer": {"class": "hour", "amount": 1.0},
         "social_apology": {"class": "hour", "amount": 1.0}
+      },
+      "transfer": {
+        "transfer": {"class": "day", "amount": 2.0}
       }
     },
     "settlement": {
@@ -1250,6 +1253,27 @@
       "order_grievance": 0.15,
       "executor_organ_bonus": 0.25,
       "competence_weight": 0.2,
+      "personal_relations": {
+        "patron": {
+          "trust": 0.2,
+          "respect": 0.2,
+          "affinity": 0.1,
+          "reverse_affinity": 0.1
+        },
+        "rival": {
+          "affinity": -0.2,
+          "fear": 0.05,
+          "reverse_affinity": -0.15
+        },
+        "debt": {
+          "amount": 1.0
+        },
+        "executor": {
+          "patron_bonus": 0.2,
+          "rival_penalty": 0.25,
+          "debt_bonus": 0.15
+        }
+      },
       "competence_traits": [
         "discipline",
         "loyalty",
@@ -2008,6 +2032,25 @@
       },
       "hints": {
         "essence": "social_apology"
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Перевести",
+      "description": "Перевод в другой орган занимает слот и дни. Старый пост освобождается, новый орган получает человека.",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "target": "organ",
+      "vacate_post": true,
+      "post_after_transfer": "Прикомандирован",
+      "template": {
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "transfer"
       }
     },
     {

@@ -307,7 +307,8 @@ campaign.geometry_bearing("red", "staff", "field", "rear")
   `reform`, `purge`, `resupply`), его целостность и состояние;
 * «ПЕРСОНАЛ» — список персонажей фракции с должностью, органом и моралью;
   для выбранного человека доступны `promote`, `reward`, `reassure`,
-  `interrogate` (набор задаётся `character_interactions`).
+  `interrogate`, `transfer` (набор задаётся `character_interactions`).
+  Для перевода орган-цель выбирается кликом по узлу графа.
 
 Кампания идёт в **реальном времени**. У неё нет кнопки «завершить ход»:
 игровой клок (`advance_time(dt)`) непрерывно двигает время, запускает
@@ -934,6 +935,7 @@ campaign.advance(organ_action={"organ_id": "imperial_staff",
 | `reward` | награда | статус и усталость ↓, мораль ↑ |
 | `reassure` | поддержка | страх, тревога и одиночество ↓, мораль ↑ |
 | `interrogate` | допрос | страх и тревога ↑, лояльность ↓, знание ↑ |
+| `transfer` | перевод | человек меняет орган, прежний пост освобождается |
 
 У взаимодействия есть `cost`, `needs`, `personality`, `morale`,
 необязательный `organ_integrity` и `cooldown`. Действие меняет
@@ -945,6 +947,24 @@ campaign.character_options("red")
 campaign.character_interaction_options("red", "<character_id>")
 campaign.perform_character_interaction("red", "<character_id>", "promote")
 ```
+
+Перевод отличается тем, что требует орган-цель: у опции есть `target:
+"organ"` и список `targets` с причинами отказа. Длительность берётся из
+`action_process.interaction_durations.transfer` (два дня), а по завершении
+меняются `campaign_organ_id`, `campaign_post_id` и `campaign_post`; старый
+пост попадает в `vacancy_board(side)`. Удобная обёртка:
+
+```python
+campaign.character_transfer_options("red", "<character_id>")
+campaign.perform_character_transfer("red", "<character_id>", "justice")
+```
+
+Посты могут объявлять личные роли `patron`, `rival`, `debt` — id другого
+поста той же фракции. При старте кампании они разрешаются в id персонажей,
+переносятся в `RelationStore` и `ObligationLedger` и сохраняются в снимке.
+`_choose_executor` учитывает роли: работа в органе покровителя или
+кредитора получает бонус, в органе соперника — штраф. Веса лежат в
+`ai_model.character_agency.personal_relations`.
 
 Как и влияние на орган, это стоит одно действие и не завершает ход.
 Перезарядка персонажа считается отдельно от перезарядки органа и

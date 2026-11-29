@@ -503,6 +503,11 @@ def _make_character(
     if is_player:
         morale += float(PRESET_DEFAULTS["morale_player_bonus"])
     morale = max(0.0, min(float(PRESET_DEFAULTS["morale_max"]), morale))
+    personal_relations = {}
+    for role in ("patron", "rival", "debt"):
+        value = post_data.get(role) or defaults.get(role) or ""
+        if str(value).strip():
+            personal_relations[role] = str(value).strip()
     return {
         "id": char_id,
         "name": name.full,
@@ -541,6 +546,7 @@ def _make_character(
         "is_player": bool(is_player),
         "is_faction_leader": bool(is_leader),
         "campaign_role_id": "",
+        "personal_relations": personal_relations,
         "biography": "%s — %s фракции «%s»."
         % (name.full, post.get("title") or "боец", cfg["name"]),
     }
@@ -1015,6 +1021,13 @@ def _build_faction_record(
         "population": _as_int(cfg.get("population"), 0),
         "actions": _action_records(cfg),
         "organs": _organ_records(cfg),
+        # Посты — часть данных фракции: по ним считаются вакансии после
+        # перевода персонала, даже если человек уже ушёл с поста.
+        "posts": [
+            dict(item)
+            for item in (cfg.get("posts") or ())
+            if isinstance(item, Mapping) and item.get("id")
+        ],
         "subfactions": _subfaction_records(cfg),
         "geometry": dict(cfg.get("geometry") or {}),
         "organ_interactions": [

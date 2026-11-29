@@ -180,6 +180,20 @@ class DialogueSession:
     def ask(self, text: str) -> Answer:
         return self.respond(text).answer
 
+    def refresh_knowledge(self) -> bool:
+        """Перечитать отношения и убеждения кампании перед ответом.
+
+        Сессия чата кэшируется, поэтому без обновления агент отвечал бы
+        по снимку, снятому при открытии разговора, и не замечал бы ни
+        новых отношений, ни новых убеждений. Обновление read-only: оно
+        не меняет кампанию и не трогает состояние разговора.
+        """
+
+        campaign = getattr(self.bridge, "campaign", None)
+        if campaign is None or not hasattr(campaign, "factions"):
+            return False
+        return self.knowledge.reload(campaign)
+
     def _authority(self) -> bool:
         """Есть ли у игрока полномочия по фактам знания."""
 
@@ -391,6 +405,7 @@ class DialogueSession:
         )
 
     def respond(self, text: str) -> Turn:
+        self.refresh_knowledge()
         self.state.begin_turn(self.knowledge.clock)
         self._hint_style = self.style_hint(text)
         sem, parse, source = self._interpret(text)
