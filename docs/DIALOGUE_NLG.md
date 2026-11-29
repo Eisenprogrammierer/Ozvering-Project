@@ -478,7 +478,11 @@ Unicode NFC, `ё → е` для поиска, нижний регистр для
   доказанной ветки. Ограничение — `max_steps`.
 - **Синтез.** Конструкции `cf_changed` / `cf_unchanged` /
   `cf_unknown` в `synthesis.json`. Исход → конструкция — из
-  `counterfactual.json: outcomes`.
+  `counterfactual.json: outcomes`. Для `changed` есть
+  `outcomes_with_reasons` → `cf_changed_reason`: причина собирается из
+  `differences` теми же правилами синтеза, что и обычный ответ, поэтому
+  отдельных шаблонов на каждое отношение не нужно. Если причину назвать
+  нельзя, остаётся прежний `cf_changed`.
 - **Планы.** `cf_explain` (прямой NP-объект), `cf_explain_with`
   (PP-объект: «воюет с …») и `cf_explain_yesno` (`have → has_organ`).
 - **D6.2c.** `world.predicate_relations` резолвит предикат разбора в
@@ -489,9 +493,10 @@ Unicode NFC, `ё → е` для поиска, нижний регистр для
 
 **Границы D3.2.** Пересчёт 1–2 шага, только факты, никаких побочных
 эффектов, никаких изменений кампании. Сквозные сценарии достижимы:
-`believe`, `have` и `fight` дают `changed`. Открыто: использование
-`differences` в тексте («изменилось бы потому, что …») и расширение
-whitelist по P8/P9. Тесты — `tests/test_d3_counterfactual.py`.
+`believe`, `have` и `fight` дают `changed`. Причины в тексте
+(«изменилось бы потому, что …») реализованы через `differences` и
+`cf_changed_reason`; открыто только расширение whitelist по P8/P9.
+Тесты — `tests/test_d3_counterfactual.py`.
 
 ---
 
@@ -711,10 +716,10 @@ style_context.json` (автовыбор).
    прямым замыканием Soar (`configs/soar/inference.soar`,
    `SoarInference`); в поставке включён `inference_backend=soar`,
    ответы, порядок решений и `ProofStep` совпадают с `InferenceEngine`.
-10. **D3.2 в тексте ответа.** Сейчас `cf_*` конструкции не используют
-    `differences`/`removed`/`added`. «Изменилось бы потому, что …» —
-    открытый хвост D6.2. Сквозные контрфакты после D6.2c достижимы и
-    дают `changed`.
+10. **D3.2 в тексте ответа.** Закрыто: `cf_changed_reason` собирает
+    причину из `differences` через `outcomes_with_reasons`, а при
+    отсутствии причины остаётся `cf_changed`. Сквозные контрфакты после
+    D6.2c достижимы и дают `changed`; открыт только whitelist отношений.
 
 ---
 

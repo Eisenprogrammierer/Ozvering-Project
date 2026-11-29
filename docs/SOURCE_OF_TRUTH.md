@@ -808,7 +808,7 @@ D7.4 (описание сцены из story/log/events).
   `dispatch_news.py`, `dispatch_reports.py`, `dispatch_resolve.py`,
   `dispatch_intercepts.py`, `dispatch_briefing.py`, `dispatch_effects.py`,
   `dispatch_queue.py` и `dispatch_support.py`. Публичный API и формат
-  снимка не менялись; полный набор 2026-11-29 — 2359 тестов, зелёный.
+  снимка не менялись; полный набор 2026-11-29 — 2383 теста, зелёный.
 - `WorldEngine` разложен тем же способом: `campaign/world.py` — фасад
   с `__init__`, загрузчиками и `build_world`; реализация — в
   `campaign/world_core.py` (свойства, такт, день, журнал, LOD),
@@ -829,8 +829,17 @@ D7.4 (описание сцены из story/log/events).
   решения, перехваты), `automata_snapshot.py` (снимок, сохранение, аудит),
   `automata_support.py` (константы, помощники, `FactionRuntime`).
   Алиасы `interact_organ`/`interact_automaton`/`interact_character` и
-  `to_dict` сохранены как атрибуты класса; публичный API и формат снимка
-  не менялись.
+  `to_dict` сохранены как атрибуты класса; публичный API прежний, снимок
+  получил обратносовместимые поля поста, органа, личных ролей и вакансий.
+- В кампании автоматов появился длительный перевод персонала:
+  `character_interactions.transfer` требует орган-цель (`target: organ`),
+  длительность берётся из `action_process.interaction_durations.transfer`,
+  по завершении меняются `campaign_organ_id`/`campaign_post_id`, а старый
+  пост уходит в `vacancy_board(side)` и в ключ снимка `vacancies`.
+  Посты могут объявлять `patron`/`rival`/`debt`; при старте они
+  разрешаются в id персонажей, попадают в `RelationStore` и
+  `ObligationLedger` и учитываются `_choose_executor`. В UI сети цель
+  перевода выбирается кликом по узлу; кодекс целевые действия скрывает.
 - View-слой разрезан по тем же швам. `view/app.py` — фасад `App` и точка
   входа `main`; реализация — в `app_core.py` (инициализация, окно, ввод,
   цикл), `app_storyline.py` (запуск сюжетов), `app_scenes.py` (сцены и
