@@ -38,8 +38,8 @@ def test_canon_independent_of_hashseed():
             [
                 sys.executable,
                 "-c",
-                "import simulation as S; print(S.run_batch(10, "
-                "quiet=True)[2])",
+                "from experiments import simulation as S; "
+                "print(S.run_batch(10, quiet=True)[2])",
             ],
             cwd=ROOT,
             capture_output=True,

@@ -27,7 +27,6 @@ pip install -r requirements-dev.txt   # pytest, pycodestyle
 
 ```bash
 python3 main.py                  # кампания (современный клиент)
-python3 main.py --classic        # легаси-слой ui/
 python3 main.py --arena          # только арена
 python3 main.py --automata       # редактор автоматов
 python3 main.py --fullscreen     # полноэкранный режим
@@ -248,7 +247,7 @@ seed'ов, а метрики (победы, поражения, `neutral`, ус�
    документов приоритет у него.
 2. Сверьтесь с [`TODO.md`](TODO.md):
    возможно, задача уже закрыта или имеет принятое решение.
-3. Не меняйте канон 4-2-1 и легаси `simulation.py` без явного обоснования:
+3. Не меняйте канон 4-2-1 и ядро `warfare_support.py` без явного обоснования:
    это воспроизводимый baseline, а не активный игровой поток.
 
 ### 3.2. Правила кода

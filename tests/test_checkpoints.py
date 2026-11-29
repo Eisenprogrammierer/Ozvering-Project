@@ -5,7 +5,6 @@ import pytest
 from agents import BDIPolicy, MLPPolicy, QTablePolicy, load_policy
 from core41 import Action, Observation
 from core41.types import Transition
-from ui.battlefield import BattlefieldModel
 
 
 def _observation():
@@ -108,16 +107,6 @@ def test_match_engine_loads_bdi_checkpoint(tmp_path):
 
     assert isinstance(match.ai.policy, BDIPolicy)
     assert match.ai.policy.weights == source.weights
-
-
-def test_battlefield_loads_bdi_checkpoint(tmp_path):
-    path = tmp_path / "bdi.json"
-    source = _save_bdi(path)
-
-    model = BattlefieldModel(seed=3, checkpoint=str(path))
-
-    assert isinstance(model.enemy.agent.policy, BDIPolicy)
-    assert model.enemy.agent.policy.weights == source.weights
 
 
 def _write_policy(path, kind="bdi", version=None, mtime=None):

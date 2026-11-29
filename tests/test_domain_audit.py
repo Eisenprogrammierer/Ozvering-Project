@@ -1,10 +1,10 @@
 import ast
 import pathlib
 
-SIM = pathlib.Path(__file__).resolve().parents[1] / "simulation.py"
+SIM = pathlib.Path(__file__).resolve().parents[1] / "warfare_support.py"
 
 
-CORE = ("resolve_attack", "_apply_transfer", "run_tick", "play_game")
+CORE = ("resolve_attack", "_apply_transfer", "run_tick")
 
 
 DOMAIN_TOKENS = (
@@ -47,7 +47,7 @@ def test_core_has_no_domain_branch():
     for name in CORE:
         assert (
             name in funcs
-        ), f"ядро изменилось: в simulation.py нет функции {name!r}"
+        ), f"ядро изменилось: в warfare_support.py нет функции {name!r}"
         bad = sorted(
             ident
             for ident in _identifiers(funcs[name])

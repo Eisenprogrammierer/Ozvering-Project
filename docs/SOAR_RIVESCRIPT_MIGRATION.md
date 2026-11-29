@@ -161,7 +161,7 @@
 | RL | `agents/policies.py`, `core41/env.py`, `campaign/env.py` | чекпойнты | арена, автопилот, `CampaignEnv` |
 | Хроника | `chronicle.py` | `chronicle_phrases.json` | проекция журнала, не ИИ |
 
-**Базовая линия для сравнения:** полный `pytest` на 2026-11-28 — 2425
+**Базовая линия для сравнения:** полный `pytest` на 2026-11-29 — 2359
 тестов (тайминг-тест Soar под полной нагрузкой нестабилен, отдельно
 проходит);
 `campaign.content_lint` и `campaign.dialogue.lint` — чистые. Любая фаза

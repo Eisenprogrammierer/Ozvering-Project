@@ -1,7 +1,7 @@
 import pathlib
 import re
 
-import simulation as S
+import warfare_support as S
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODEL_MD = ROOT / "docs" / "history" / "MODEL.md"

@@ -14,10 +14,11 @@
 > 12 черт характера, 16 желаний BDI, 15 делений, каталог личности,
 > архетипы, имена, события и UI-контент.
 > Каталоги `configs/strategy/`, `configs/environments/`,
-> `configs/presets/`, `configs/classes/`, `configs/view/` и корневой
-> `campaigns/` пока содержат только `.gitkeep` — это заготовки под свои
-> данные. `tests/fixtures/content/` остаётся изолированным набором для
-> тестов и не является игровым контентом.
+> `configs/presets/`, `configs/classes/`, `configs/view/` пока содержат
+> только `.gitkeep` — это заготовки под свои данные. Каталог `campaigns/`
+> остаётся выходным каталогом пресетов (`save_preset()`), в поставке пуст.
+> `tests/fixtures/content/` остаётся изолированным набором для тестов и не
+> является игровым контентом.
 
 ## 1. Правила
 
@@ -27,7 +28,7 @@
    `configs/naming/classes/`,
    `configs/naming/interactions/`, `configs/storylines/`, `configs/roles/`,
    `configs/worlds/`, `configs/campaigns/`, `configs/content/`,
-   `configs/characters/`, `campaigns/`. Новый файл сразу попадает в обход
+   `configs/characters/`. Новый файл сразу попадает в обход
    без правки кода. Общие фракции и работы кампаний подключаются не
    сканированием, а полем `factions_path` из шаблона.
 3. **Удаление файла = удаление контента.** Ссылки на удалённый id должны

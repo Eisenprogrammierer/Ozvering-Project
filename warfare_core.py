@@ -7,7 +7,7 @@ import random
 
 import character_traits as CT
 import bdi as BDI
-import simulation as S
+import warfare_support as S
 
 # Потребности, подписи и темпы роста — данные BDI, а не копия в Python.
 _BDI_CONFIG = BDI.load_bdi()

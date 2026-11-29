@@ -6,7 +6,7 @@ import pytest
 import information
 import lod
 import observability
-import simulation as S
+from experiments import simulation as S
 
 
 def test_entropy_bounds_and_ratchet():

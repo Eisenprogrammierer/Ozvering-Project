@@ -39,7 +39,7 @@
 * `faction_leader` сохранён для старых тестов и легаси-потока «Хартия Агоры».
   У роли есть тег `legacy`, поэтому `RoleSelectScreen` не показывает её в
   обычном списке.
-* Канон `simulation.py` и `warfare.py` не изменяется. `campaign/world.py` не
+* Канон `warfare_support.py` и `warfare.py` не изменяется. `campaign/world.py` не
   импортирует pygame и не зависит от RTS-состояния.
 * **`campaign/world.py` — библиотечный модуль, а не точка входа.** Запускать
   игру нужно через `venv/bin/python main.py --view` (или `--campaign`), а

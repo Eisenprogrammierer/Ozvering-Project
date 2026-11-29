@@ -1,6 +1,6 @@
 from core41.types import Action, Observation, Transition
 
-import simulation as S
+import warfare_support as S
 
 from .policies import BDIPolicy
 

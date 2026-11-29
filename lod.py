@@ -1,6 +1,6 @@
 import math
 
-import simulation as S
+import warfare_support as S
 
 LOD1, LOD2, LOD3 = 1, 2, 3
 

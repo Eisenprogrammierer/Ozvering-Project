@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pygame
 
-from ui import theme
-from ui.widgets import Button, Widget
+from .kit import theme
+from .kit.widgets import Button, Widget
 
 CANVAS_BG = (15, 17, 23)
 GRID = (25, 28, 36)

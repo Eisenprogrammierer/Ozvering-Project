@@ -1,19 +1,15 @@
 """Точка входа игры (B2: единый запуск, `python3 main.py`).
 
-Режимы (флаги взаимозаменяемы со сценой/приложением):
+Режимы (флаг выбирает приложение):
   (без флага) / --view  сюжетная кампания «Операция Озверин» (`view/`,
                          современный клиент — режим по умолчанию);
   --campaign            то же, что `--view`;
   --arena / --engine    дуэль напрямую (`game_engine`);
-  --classic / --ui      классическое меню `ui/` (легаси-клиент): «Поле боя
-                         (RTS)», «Взаимодействие», «Кампания» (запускает
-                         view-клиент), «Как играть»;
-  --automata / --editor редактор автоматов;
-  --interaction         сцена взаимодействия (`ui`, scene=interaction).
+  --automata / --editor редактор автоматов.
 
-Прочие флаги (--scene NAME, --checkpoint PATH, --fullscreen/-f,
---speed, --sickness, --health-factors, --no-auto-checkpoint,
---checkpoints-dir, --list-checkpoints) пробрасываются выбранному приложению.
+Прочие флаги (--checkpoint PATH, --fullscreen/-f, --speed, --sickness,
+--health-factors, --no-auto-checkpoint, --checkpoints-dir,
+--list-checkpoints) пробрасываются выбранному приложению.
 
 Журнал пишется только по флагу ``--log`` (свой путь — ``--log-file``).
 Каждый запуск перезаписывает файл, размер ограничен.
@@ -28,14 +24,12 @@ import sys
 USAGE = (
     "usage: main.py [--view|--campaign] [--arena|--engine] "
     "[--automata|--editor]\n"
-    "               [--classic|--ui] [--interaction] [--scene NAME]\n"
     "               [--checkpoint PATH] [--checkpoints-dir DIR]\n"
     "               [--list-checkpoints] [--fullscreen|-f] [--speed S]\n"
     "               [--sickness X] [--health-factors ...] [--log]\n"
     "               [--log-file PATH] [--help|-h]\n"
     "\n"
     "  (без флага)  кампания (view/), режим по умолчанию\n"
-    "  --classic    классическое меню ui/ (легаси)\n"
     "  --log        писать журнал в operation_ozverin.log\n"
     "  --log-file   свой путь журнала (включает --log)\n"
 )
@@ -114,11 +108,7 @@ def main(argv=None):
 
     configure_logging(enabled=log_enabled, path=log_path or None)
     automata = ("--automata" in argv) or ("--editor" in argv)
-    view = ("--view" in argv) or ("--campaign" in argv)
     arena = ("--arena" in argv) or ("--engine" in argv)
-    classic = ("--classic" in argv) or ("--ui" in argv)
-    interaction = "--interaction" in argv
-    scene = "--scene" in argv
     argv = [
         a
         for a in argv
@@ -130,13 +120,8 @@ def main(argv=None):
             "--campaign",
             "--arena",
             "--engine",
-            "--classic",
-            "--ui",
-            "--interaction",
         )
     ]
-    if interaction and "--scene" not in argv:
-        argv.extend(["--scene", "interaction"])
     sys.argv = [sys.argv[0]] + argv
     if arena:
         import game_engine
@@ -146,10 +131,6 @@ def main(argv=None):
         from automata.app import main as automata_main
 
         return automata_main(argv)
-    if classic or interaction or (scene and not view):
-        from ui.app import main as ui_main
-
-        return ui_main(argv)
     from view.app import main as view_main
 
     return view_main(argv)

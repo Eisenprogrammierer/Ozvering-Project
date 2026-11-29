@@ -2,7 +2,7 @@
 
 > Контент-инструмент Ozvering-Project. Живёт в пакете [`automata/`](../automata),
 > не импортирует `pygame` в чистой модели и не меняет канон
-> `simulation.py`/`warfare.py`.
+> `warfare_support.py`/`warfare.py`.
 
 ## 1. Что это и чего здесь нет
 

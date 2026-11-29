@@ -292,7 +292,7 @@ def test_text_input_typing_cancel_and_rejection(app):
 
 def test_state_id_rename_rebuilds_inspector_callbacks(app):
     import pygame
-    from ui import widgets
+    from automata.kit import widgets
     from automata.ui import TextInput
 
     scene = _editor(app)

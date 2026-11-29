@@ -917,9 +917,10 @@ MAX_CATCHUP_DAYS = 7
 
 ---
 
-## 11. Легаси `simulation.py`
+## 11. Ядро warfare-дуэли `warfare_support.py`
 
-**Код:** `simulation.py`, `p_success()`.
+**Код:** `warfare_support.py`, `p_success()`; архивная копия полного
+движка — `experiments/simulation.py`.
 
 Старый канон дуэлей использует другую формулу:
 
@@ -930,9 +931,10 @@ logit   = K_MASS · ln(mass) − penalty
 p       = P_BASE / (1 + e^(−logit))
 ```
 
-Это **не** активный игровой поток: `simulation.py` остаётся
-воспроизводимым baseline и легаси-каноном. Активные сцены (`game_engine.py`,
-`ui/battlefield.py`) используют `core41`.
+Это **не** активный игровой поток арены: `warfare_support.py` —
+нейтральное ядро warfare-модулей, а полный легаси-движок с `RLAgent`
+архивно лежит в `experiments/simulation.py`. Активные сцены
+(`game_engine.py`, `view/`) используют `core41`.
 
 ---
 

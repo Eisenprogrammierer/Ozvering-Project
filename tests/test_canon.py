@@ -1,4 +1,4 @@
-import simulation as S
+from experiments import simulation as S
 
 EXPECTED = {"RL": 1, "UtilityAI": 9, None: 0}
 

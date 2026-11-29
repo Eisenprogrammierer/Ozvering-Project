@@ -1,6 +1,6 @@
 # Демо: запуск и готовность
 
-> **Дата проверки:** 2026-11-28.
+> **Дата проверки:** 2026-11-29.
 > Канон проекта — [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md), открытые
 > задачи — [`TODO.md`](TODO.md).
 
@@ -22,7 +22,6 @@ venv/bin/python main.py
 | `venv/bin/python main.py --campaign` | то же, явный флаг |
 | `venv/bin/python main.py --automata` | редактор автоматов |
 | `venv/bin/python main.py --arena` | дуэль-арена |
-| `venv/bin/python main.py --classic` | легаси-меню `ui/` |
 | `venv/bin/python main.py --list-checkpoints` | список чекпойнтов без окна |
 | `venv/bin/python -m campaign.dialogue.lint` | проверка диалоговых данных |
 | `venv/bin/python -m campaign.content_lint` | проверка контента |
@@ -44,7 +43,6 @@ venv/bin/python main.py
 | Чат «СВЯЗЬ» | `tests/test_view_dialogue_chat.py` | ответ агента, тон вычисляется |
 | Арена | `main.py --arena`, `tests/test_gui_smoke.py` | открывается и возвращает в меню |
 | Редактор автоматов | `main.py --automata` | открывается, цикл работает |
-| Легаси-меню | `main.py --classic` | открывается |
 | Сохранения и настройки | `tests/test_save_system.py`, `tests/test_view_settings.py` | сейв/загрузка, настройки переживают перезапуск |
 | Headless-смоук | `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python -m pytest -q tests/test_gui_smoke.py` | зелёный |
 
@@ -64,25 +62,22 @@ venv/bin/python main.py
 - при старте в консоль попадает безобидное предупреждение
   «Базовый военный мир не собран»: старый военный мир не нужен
   современным сюжетам и собирается только по запросу;
-- легаси-слой ещё в репозитории: `--classic` опирается на `ui/`,
-  `--arena` — на `game_engine.py` (ядро `core41`), редактор автоматов —
-  на UI-кит `ui/`; `simulation.py` остаётся baseline дуэлей.
+- легаси-клиент `ui/` удалён: его UI-кит переехал в `automata/kit/`,
+  а полный легаси-движок дуэлей архивно лежит в `experiments/simulation.py`;
+  `--arena` работает на `game_engine.py` (ядро `core41`).
 
 ## 4. Что доделать после демо
 
 Приоритеты и подробности — в [`TODO.md`](TODO.md). Коротко:
 
-### 4.1. Легаси-слой (P0)
+### 4.1. Легаси-слой (сделано)
 
-- вынести общие примитивы `ui/theme.py`, `ui/widgets.py`, `ui/scene.py`
-  в активный слой (их использует редактор автоматов), затем удалить
-  `ui/`, легаси-тесты и флаги `--classic`/`--ui`/`--interaction`;
-- вынести из `simulation.py` нужные активному коду `Agent`,
-  `UtilityAI`, `Environment` и константы в нейтральный модуль, перевести
-  `warfare*.py`, `organizations/runtime.py`, `lod.py`, затем удалить
-  `simulation.py` и легаси-дуэльные эксперименты;
-- убрать fallback `--scene` без `--view`, каталоги `scenarios/` и
-  верхнеуровневый `campaigns/`, если они не нужны активным слоям.
+Легаси-клиент `ui/` удалён, UI-кит перенесён в `automata/kit/`; ядро
+`warfare_support.py` заменило `simulation.py` в активных модулях, полный
+движок архивно лежит в `experiments/simulation.py`; легаси-флаги клиента
+убраны; `scenarios/maps/` нужен `view/`, а `campaigns/` остаётся
+выходным каталогом пресетов `save_preset()`. Остаётся свести свободный
+режим к специфике общего сюжета кампании (см. TODO §0.1).
 
 ### 4.2. Играбельность и контент (P1)
 
@@ -99,7 +94,7 @@ venv/bin/python main.py
 - Windows/macOS-сборка и CI-артефакт;
 - разрезать оставшиеся крупные модули (`game_engine.py`,
   `view/support/world.py`) и разорвать
-  `campaign → organizations.runtime → simulation`.
+  `campaign → organizations.runtime → warfare_support`.
 
 ### 4.4. ИИ (P1, отдельным треком)
 

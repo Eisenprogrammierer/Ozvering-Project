@@ -6,7 +6,7 @@
 > быстро найти нужный из них.
 >
 > **Дата сверки:** 2026-11-28. Проверялось по коду и тестам, а не только
-> по README. Полный набор — 2425 тестов, прогон зелёный (≈1371 с; тайминг-тест
+> по README. Полный набор — 2359 тестов, прогон зелёный (≈1257 с; тайминг-тест
 > Soar под полной нагрузкой нестабилен и проходит отдельно). Если документ
 > расходится с кодом, доверяйте коду и тестам; расхождение лучше сразу
 > исправлять.
@@ -125,13 +125,9 @@ venv/bin/python main.py
 | То же явно | `venv/bin/python main.py --view` / `--campaign` | работает |
 | Арена-дуэль | `venv/bin/python main.py --arena` | работает |
 | Редактор автоматов | `venv/bin/python main.py --automata` | работает |
-| Легаси-клиент `ui/` | `venv/bin/python main.py --classic` | работает |
-| Экран взаимодействий | `venv/bin/python main.py --interaction` | работает |
-| Легаси RTS-поле сразу | `venv/bin/python main.py --scene battlefield` | работает |
-| Альтернативные точки входа | `venv/bin/python -m view`, `-m ui`, `-m automata` | работают |
+| Альтернативные точки входа | `venv/bin/python -m view`, `-m automata` | работают |
 
-`--scene` без `--view` уходит в легаси-клиент `ui/`; это сохранено для
-старых команд. `--fullscreen`/`-f`, `--checkpoint`, `--speed`,
+`--fullscreen`/`-f`, `--checkpoint`, `--speed`,
 `--sickness`, `--health-factors`, `--no-auto-checkpoint`,
 `--checkpoints-dir` пробрасываются выбранному приложению.
 `--list-checkpoints` печатает список и не открывает окно.
@@ -153,12 +149,11 @@ venv/bin/python main.py
 | Потребность | С чего начать | Ключевые файлы | Проверка |
 |---|---|---|---|
 | «Хочу просто поиграть» | §1.3, [`HOWTO.md`](HOWTO.md) §1 | `main.py`, `view/app.py` | `tests/test_gui_smoke.py` |
-| «Хочу запустить конкретный режим» | §1.4, [`history/UI.md`](history/UI.md), [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `main.py` | `tests/test_ui.py` |
-| «Хочу понять модель мира» | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/`, `simulation.py`, `warfare.py` | `tests/test_core41.py`, `tests/test_canon.py` |
+| «Хочу запустить конкретный режим» | §1.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `main.py` | `tests/test_view.py` |
+| «Хочу понять модель мира» | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/`, `warfare_support.py`, `warfare.py` | `tests/test_core41.py`, `tests/test_warfare.py` |
 | «Хочу понять формулы» | [`FORMULAS.md`](FORMULAS.md) | `core41/model.py`, `core41/arena.py`, `campaign/` | `tests/test_math_model.py`, профильные тесты |
 | «Хочу править контент без кода» | §5.2, [`CONTENT.md`](CONTENT.md) | `configs/` | `tests/test_content_pipeline.py` |
 | «Хочу править современный GUI» | §5.3, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `view/` | `tests/test_gui_smoke.py`, `tests/test_view_*.py` |
-| «Хочу править легаси-GUI» | §5.3, [`history/UI.md`](history/UI.md) | `ui/` | `tests/test_ui.py` |
 | «Хочу менять кампанию автоматов» | §5.4, [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) | `campaign/automata.py`, `campaign/fractal.py`, `campaign/geometry.py`, `configs/campaigns/` | `tests/test_automata_campaign.py`, `tests/test_automata_network.py`, `tests/test_geometry.py` |
 | «Хочу обучить агента» | §5.6, [`AGENTS.md`](AGENTS.md), [`HOWTO.md`](HOWTO.md) §2 | `agents/`, `core41/` | `tests/test_train_cli.py` |
 | «Хочу добавить механику» | §5.5 | слой по §3.2 | профильные тесты |
@@ -178,17 +173,16 @@ venv/bin/python main.py
 
 | Путь | Что это | Роль |
 |---|---|---|
-| `main.py` | диспетчер запуска | флаги → `view/`, `ui/`, `game_engine`, `automata/` |
+| `main.py` | диспетчер запуска | флаги → `view/`, `game_engine`, `automata/` |
 | `view/` | современный клиент | меню, роли, новелла, документ, кампания автоматов, мир, RTS, чат, сейвы |
-| `ui/` | легаси-клиент | сценный слой: меню, нарратив, арена, RTS, взаимодействия, пауза |
-| `game_engine.py` | автономная арена | `core41`-дуэль + HUD, встраивается в `view/` |
+| `game_engine.py` | автономная арена | `core41`-дуэль + HUD |
 | `automata/` | редактор автоматов | граф состояний/переходов, JSON-хранилище, без игровой модели |
 | `core41/` | целевой срез 4-2-1 | арена, дуэль, здоровье/болезнь/раны, часы, среда |
 | `campaign/` | дневной мир и кампания | роли, пресеты, `WorldEngine`, `CampaignEnv`, `AutomataCampaign`, BDI игрока и NPC (`actor.py`, `character.py`), суточная рутина `routine.py`, политика NPC `npc_policy.py` и метрики решений `npc_decisions.py`, сеть органов `fractal.py`, производные активы `faction_state.py`, доклады (`dispatch.py` + `dispatch_*.py`), метрики `qualitative.py`, аудит `audit.py`, сейвы |
 | `campaign/dialogue/` | детерминированный диалог | парсер, вывод, план ответа, синтез, стили, дискурс, сравнения, контрфакты, речевые действия, память |
 | `agents/` | обучаемые политики | BDI/QTable/MLP, чекпойнты, `agents.train` |
 | `warfare.py` | войсковые автоматы | персонажи (`warfare_character.py`), константы и приказы (`warfare_core.py`), отделения, станы, симуляция |
-| `simulation.py` | легаси-канон дуэлей | воспроизводимый baseline, не активный игровой поток |
+| `warfare_support.py` | ядро warfare-дуэли | `Agent`/`UtilityAI`/`Environment`, воспроизводимый baseline; полный движок — архив в `experiments/simulation.py` |
 
 ### 3.2. Слои и зависимости
 
@@ -202,8 +196,6 @@ main.py
   │    │    └─ warfare.py / core41
   │    ├─ view/support/  адаптеры, сейвы, время, эффекты
   │    └─ view/ui/       менеджер экранов, HUD, виджеты, ассеты
-  ├─ ui/          легаси GUI
-  │    └─ game_engine.py → core41
   ├─ game_engine.py
   └─ automata/    независимый редактор
 ```
@@ -224,8 +216,8 @@ main.py
   для состава фракций и организаций. Импорт ленивый (внутри фабрик
   персонажей), поэтому `import campaign.automata` не загружает `warfare`;
   границу стережёт `tests/test_architecture_boundaries.py`.
-* `view/` и `ui/` — представление и ввод. Логику лучше держать в чистых
-  модулях (`campaign/`, `ui/battlefield.py`, `interaction/`), а экран — тонким.
+* `view/` — представление и ввод. Логику лучше держать в чистых модулях
+  (`campaign/`, `interaction/`), а экран — тонким.
 * `configs/` — данные, а не код. Новый контент по возможности добавляется
   JSON-файлом и загрузчиком, без новой ветки `if` в Python.
 
@@ -269,12 +261,10 @@ GUI существует и играется, но это **рабочий пе�
 
 * `tests/test_gui_smoke.py` поднимает настоящий цикл `view.App.run()` под
   dummy SDL: меню, переход в кампанию, экран мира, быстрая кампания.
-* `tests/test_ui.py` проверяет все легаси-сцены, навигацию, паузу, сейвы,
-  настройки, поле боя, взаимодействия.
 * `tests/test_view_world.py`, `tests/test_view_rts.py`,
   `tests/test_view_strategy.py`, `tests/test_campaign.py` содержат
   headless-проверки современного клиента.
-* Полный набор 2026-11-28: **2425 тестов**, зелёный (≈1371 с; тайминг-тест
+* Полный набор 2026-11-29: **2359 тестов**, зелёный (≈1257 с; тайминг-тест
   Soar под полной нагрузкой нестабилен и проходит отдельно).
 * Профильные диалоговые тесты D0–D5.4 зелёные: `test_dialogue.py`,
   `test_d1_dialogue.py`, `test_d1_5_synthesis.py`, `test_d2_state.py`,
@@ -310,8 +300,6 @@ GUI существует и играется, но это **рабочий пе�
   `DialogueChatScreen` (§5.9); приказ или речевой акт меняет кампанию,
   обычный вопрос остаётся read-only.
 * Арена `game_engine` и редактор автоматов.
-* Легаси-клиент `ui/` со сценами меню, нарратива, поля боя, взаимодействий,
-  паузы и сохранений.
 
 ### 4.3. Известные ограничения
 
@@ -379,7 +367,7 @@ GUI существует и играется, но это **рабочий пе�
 2. [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) — детализация целевой
    модели мира.
 3. [`history/MODEL.md`](history/MODEL.md) — историческая спецификация
-   легаси-`simulation.py`.
+   архивного легаси-движка (`experiments/simulation.py`).
 4. [`WARFARE.md`](WARFARE.md) — персонажи, потребности, черты, отделения,
    мораль и паника.
 5. [`ALGORITHMS.md`](ALGORITHMS.md) — точные формулы арены, признаки
@@ -392,7 +380,7 @@ GUI существует и играется, но это **рабочий пе�
   арена;
 * `warfare.py` — войсковые автоматы (фасад: `warfare_core.py`,
   `warfare_character.py`);
-* `simulation.py` — легаси-канон, не активный игровой поток;
+* `warfare_support.py` — ядро warfare-дуэли, не активный игровой поток;
 * `campaign/world.py` — дневной мир должностного лица: фасад
   `WorldEngine`, реализация — в `world_core.py`, `world_entities.py`,
   `world_relations.py`, `world_career.py`, `world_actions.py`,
@@ -458,7 +446,6 @@ venv/bin/python -m pytest -q tests/test_docs_sync.py
 | Клиент | Папка | Когда использовать |
 |---|---|---|
 | современный | `view/` | основной игровой путь, кампании, новые экраны, чат |
-| легаси | `ui/` | старые сцены, RTS, взаимодействия, совместимость |
 | арена | `game_engine.py` | автономная дуэль и HUD |
 | редактор | `automata/` | графовый редактор автоматов |
 
@@ -477,15 +464,14 @@ venv/bin/python -m pytest -q tests/test_docs_sync.py
 5. Если экран должен получать HUD времени, выставьте `show_time_hud`;
    если нет — `hide_time_hud`/`show_time_hud = False`.
 
-Легаси-экран устроен похоже, но через `ui.scene.Scene` и
-`ui.scene.SceneManager`; см. [`history/UI.md`](history/UI.md).
+Экран редактора автоматов использует `automata.kit.scene.Scene` и
+`SceneManager`; см. [`AUTOMATA.md`](AUTOMATA.md).
 
 Тесты:
 
 ```bash
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
   venv/bin/python -m pytest -q tests/test_gui_smoke.py
-venv/bin/python -m pytest -q tests/test_ui.py
 ```
 
 ### 5.4. «Хочу менять кампанию автоматов»
@@ -557,7 +543,7 @@ venv/bin/python -m pytest -q tests/test_gui_smoke.py
 3. Если поведение должно быть data-driven, сначала добавьте поле/схему в
    JSON и загрузчик, затем код.
 4. Обновите профильный документ; для арены — `ALGORITHMS.md`, для
-   легаси-констант `simulation.py` — `history/MODEL.md` (это ловит
+   констант `warfare_support.py` — `history/MODEL.md` (это ловит
    `test_docs_sync.py`).
 5. Прогоните `pytest -q` и `git diff --check`.
 
@@ -594,10 +580,9 @@ venv/bin/python -m agents.train --episodes 2000 --seed 0 \
 ### 5.7. «Хочу разобраться с сохранениями»
 
 * `view/support/save_system.py` — слоты кампании, `SAVE_VERSION`, миграции.
-* `ui/save.py` — настройки и слоты легаси-арены.
 * `saves/` — рабочий каталог (не коммитится).
-* `tests/test_save_system.py`, `tests/test_ui.py` — версии, битый JSON,
-  запись/чтение, загрузка из паузы.
+* `tests/test_save_system.py` — версии, битый JSON, запись/чтение,
+  загрузка из паузы.
 
 При изменении формы снимка добавьте миграцию и тест со старым файлом.
 Полное состояние арены не сериализуется: партия детерминирована по seed и
@@ -613,7 +598,7 @@ venv/bin/python -m agents.train --episodes 2000 --seed 0 \
 * Headless-запуск без окна:
 
   ```bash
-  SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python -m ui --scene menu
+  SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python main.py
   ```
 
 * Чекпойнты без окна: `venv/bin/python main.py --list-checkpoints`.
@@ -753,7 +738,7 @@ git diff --check
 
 ```bash
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
-  venv/bin/python -m pytest -q tests/test_gui_smoke.py tests/test_ui.py
+  venv/bin/python -m pytest -q tests/test_gui_smoke.py tests/test_view.py
 ```
 
 Для контента:
@@ -779,10 +764,10 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 
 | Область | Файлы | Что проверяют |
 |---|---|---|
-| Канон `simulation.py` | `test_canon.py`, `test_checks.py`, `test_math_model.py` | воспроизводимость, инварианты, скрипты-проверки |
+| Ядро warfare и архивный канон | `test_canon.py`, `test_checks.py`, `test_math_model.py`, `test_advanced.py` | воспроизводимость, инварианты, скрипты-проверки |
 | Ядро 4-2-1 и арена | `test_core41.py`, `test_clock.py`, `test_health.py`, `test_sickness.py`, `test_environment.py` | энергия/сила/здоровье, болезнь, раны, часы, среда |
 | Войсковые автоматы | `test_warfare.py`, `test_lore_characters.py` | персонажи, потребности, черты, отделения, мораль |
-| Границы архитектуры | `test_architecture_boundaries.py` | в `campaign/` нет верхнеуровневых импортов `warfare`/`simulation`; `campaign.automata` не грузит `warfare` |
+| Границы архитектуры | `test_architecture_boundaries.py` | в `campaign/` нет верхнеуровневых импортов `warfare`/`warfare_support`; `campaign.automata` не грузит `warfare` |
 | Дневной мир | `test_world.py`, `test_campaign_env.py`, `test_campaign_planner.py`, `test_campaign_clock.py`, `test_campaign_energy.py` | `WorldEngine`, `CampaignEnv`, планировщик, время |
 | Кампания автоматов | `test_automata_campaign.py`, `test_identity.py` | работы, кулдауны, исходы, органы, личность, кодекс, детерминизм, снимки |
 | Доклады и вести | `test_campaign_dispatch.py`, `test_campaign_reports_overlay.py`, `test_campaign_overlays.py` | очередь докладов, искажение, выбор игрока, память источника, слухи, перехваты и контрмеры |
@@ -810,7 +795,6 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 | D7.3 (время) | `test_d7_time.py` | `time.json`, разбор `wait`/`speed`, ожидание и фазы суток, множитель темпа, лимиты, read-only, TextGame и откат времени |
 | D7.4 (описание) | `test_d7_narrator.py` | `narrator.json`, видимость story, работы из `log` без дубля, виды событий, fallback, важность/формы/исходы, лимит и хронология, read-only, `/look` |
 | GUI `view/` | `test_gui_smoke.py`, `test_campaign.py`, `test_view_world.py`, `test_view_rts.py`, `test_view_strategy.py` | живой цикл, экраны, навигация, отрисовка |
-| GUI `ui/` | `test_ui.py`, `test_battlefield.py` | сцены, пауза, сейвы, RTS-логика |
 | Контент | `test_content_pipeline.py`, `test_story_arcs.py`, `test_docs_sync.py` | загрузка/правка/удаление JSON, ссылки |
 | Агенты | `test_train_cli.py`, `test_checkpoints.py`, `test_health.py`, `test_sickness.py` | CLI, чекпойнты, политики |
 | Инструменты | `test_automata.py`, `test_automata_ui.py`, `test_naming.py`, `test_people.py`, `test_organizations.py`, `test_systems.py`, `test_interaction.py` | редактор, имена, организации, системы, взаимодействия |
@@ -862,7 +846,7 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
   `campaign/handlers.py` → `WorkReport` → `campaign/effects.apply_report`.
   Не добавляйте `effects`/`failure` обратно в capability: эффект живёт в
   `configs/campaigns/base/handlers/*.json`.
-* `simulation.py` — легаси-baseline: не менять его поведение без
+* `warfare_support.py` — ядро warfare-baseline: не менять его поведение без
   обоснования и обновления `history/BASELINE.md`/`test_canon.py`.
 * `core41/` — целевое ядро; изменения физики арены требуют тестов и
   калибровки.
@@ -895,7 +879,6 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
   счёт, пороги и решающие эпизоды.
 - [ ] «Дуэль (арена)» открывается и возвращает в меню по `ESC`.
 - [ ] `venv/bin/python main.py --automata` открывает редактор.
-- [ ] `venv/bin/python main.py --classic` открывает легаси-меню.
 - [ ] `venv/bin/python main.py --list-checkpoints` работает без окна.
 - [ ] `venv/bin/python -m campaign.dialogue.lint` печатает
   «диалоговые данные в порядке».

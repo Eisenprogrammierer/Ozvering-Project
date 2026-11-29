@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pygame
 
-from ui import theme, widgets
-from ui.scene import Scene
+from ..kit import theme, widgets
+from ..kit.scene import Scene
 
 CONTROLS = [
     ("ЛКМ", "выбрать состояние или переход; перетащить состояние"),

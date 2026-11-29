@@ -198,12 +198,3 @@ def test_match_engine_passes_health_factors():
     )
     assert match.rl.unit.health_factor("aging") == 2.0
     assert match.ai.unit.health_factor("aging") == 2.0
-
-
-def test_battlefield_accepts_health_factors():
-    from ui.battlefield import BattlefieldModel
-
-    model = BattlefieldModel(seed=3, health_factors={"illness": 2.0})
-    assert model.player.agent.unit.health_factor("illness") == 2.0
-    assert model.enemy.agent.unit.health_factor("illness") == 2.0
-    assert model.snapshot()["player"]["health"] == 100.0

@@ -2,7 +2,7 @@
 
 > **Статус.** Чистое Python-ядро, runtime-слой и генератор JSON для редактора
 > [`automata/`](../automata). Слой не импортирует pygame и не меняет канон
-> `simulation.py`: боевой закон остаётся в `simulation.run_tick`, а runtime
+> `warfare_support.py`: боевой закон остаётся в `run_tick`, а runtime
 > организаций подключается к `WarfareSimulation` опционально. Без
 > `add_organization` поведение войны не меняется.
 
@@ -260,7 +260,7 @@ r     = 0.05 + 0.12·m_order + 0.03·m_status + 0.04·hierarchy
 ## 8. Runtime-слой
 
 `organizations/runtime.py` превращает срез в такт. `OrganizationRuntime` —
-наследник `simulation.Environment` (суперсистема с `members` и `snapshot()`), но
+наследник `warfare_support.Environment` (суперсистема с `members` и `snapshot()`), но
 его `tick()` не вызывает канонический `Environment.tick`: бой по-прежнему
 делает `WarfareSimulation`, а организация живёт после боя.
 
@@ -412,7 +412,7 @@ python3 -m compileall -q organizations automata main.py
 
 `tests/test_organization_runtime.py` проверяет runtime:
 
-* наследование `simulation.Environment` и применение эффектов к 16 каноническим
+* наследование `warfare_support.Environment` и применение эффектов к 16 каноническим
   потребностям без новых метрик;
 * детерминизм фаз и тактов;
 * односторонний выход и распад без желающих;

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import simulation as S
+import warfare_support as S
 import warfare as W
 from organizations import OrganizationRuntime
 from organizations.runtime import MODE_EFFECTS, PHASE_ORDER

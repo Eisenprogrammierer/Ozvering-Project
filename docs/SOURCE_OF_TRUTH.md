@@ -54,8 +54,8 @@
 
 | Потребность | Слой | Код · конфиги · тесты · документ |
 |---|---|---|
-| Поставить окружение и запустить | вход | `main.py`, `view/`, `ui/` · — · `test_gui_smoke.py` · [`ONBOARDING.md`](ONBOARDING.md), [`DEMO.md`](DEMO.md), [`HOWTO.md`](HOWTO.md), `README.md` |
-| Запустить конкретный режим | вход | `main.py --arena/--scene/--view/--classic/--automata` · — · `test_ui.py`, `test_view.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
+| Поставить окружение и запустить | вход | `main.py`, `view/` · — · `test_gui_smoke.py` · [`ONBOARDING.md`](ONBOARDING.md), [`DEMO.md`](DEMO.md), [`HOWTO.md`](HOWTO.md), `README.md` |
+| Запустить конкретный режим | вход | `main.py --arena/--view/--automata` · — · `test_view.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
 | Включить файловый журнал | вход | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Играть в кампанию автоматов | кампания | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
@@ -172,8 +172,7 @@
 | Потребность | Куда идти |
 |---|---|
 | Кампанийный UI `view/` | `view/app.py`, `view/screens/`, `view/ui/`; [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md); тесты `test_view.py`, `test_view_world.py` |
-| Сценный UI `ui/` | `ui/app.py`, `ui/scenes/`, `ui/battlefield.py`; [`history/UI.md`](history/UI.md); тесты `test_ui.py`, `test_battlefield.py` |
-| Экран взаимодействий | `ui/scenes/interaction.py`, `interaction/`; [`INTERACTION.md`](INTERACTION.md); `test_interaction.py` |
+| Модель взаимодействий | `interaction/` (экран был в удалённом `ui/`); [`INTERACTION.md`](INTERACTION.md); `test_interaction.py` |
 | Редактор автоматов | `automata/`; [`AUTOMATA.md`](AUTOMATA.md); `test_automata_ui.py` |
 | Ассеты и плейсхолдеры | `assets/`, `configs/view/presentation.json` (нет в поставке); `test_gui_smoke.py` |
 
@@ -215,9 +214,9 @@
 | `organizations/` | организации-суперсистемы, 16 потребностей | активный инструмент |
 | `interaction/` | доменно-нейтральные взаимодействия | активный инструмент |
 | `view/` | кампанийный UI | активный |
-| `ui/` | сценный UI и тактическое поле | активный + легаси-сцены |
-| `game_engine.py` | арена + HUD на `core41` (легаси-клиент, к удалению) | активный |
-| `simulation.py` | легаси-канон дуэлей | легаси/baseline |
+| `game_engine.py` | арена + HUD на `core41` (автономный клиент) | активный |
+| `warfare_support.py` | ядро warfare-дуэли (`Agent`/`UtilityAI`/`Environment`, `run_tick`) | активное ядро warfare |
+| `experiments/simulation.py` | архивная копия полного легаси-движка (`RLAgent`, `play_game`, `run_batch`) | архив экспериментов |
 | `warfare.py` | войсковые автоматы (фасад; персонаж — `warfare_character.py`, константы — `warfare_core.py`) | отдельный слой |
 | `observability.py`, `lod.py`, `information.py` | наблюдаемость, LOD, энтропия | текущий код |
 
@@ -258,7 +257,7 @@
 | Когнитивный фасад | `test_cognition_frame.py`, `test_cognition_backends.py`, `test_cognition_nlu.py`, `test_cognition_corpus.py`, `test_cognition_corpus_builder.py`, `test_cognition_parity.py`, `test_cognition_rive.py`, `test_cognition_macros.py`, `test_cognition_lint.py`, `test_cognition_soar.py`, `test_cognition_boundaries.py`, `test_npc_decisions.py`, `test_soar_bridge.py` |
 | Диалог | `test_dialogue.py`, `test_d1_dialogue.py`, `test_d1_5_synthesis.py`, `test_d2_state.py`, `test_d3_comparison.py`, `test_d4_social.py`, `test_d5_discourse.py`, `test_d5_discourse_paragraph.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_dialogue_fallback.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`, `test_view_dialogue_chat.py` |
 | Инструменты | `test_automata.py`, `test_automata_ui.py`, `test_naming.py`, `test_people.py`, `test_systems.py`, `test_organizations.py`, `test_organization_runtime.py`, `test_interaction.py` |
-| UI и сейвы | `test_ui.py`, `test_view.py`, `test_view_world.py`, `test_view_rts.py`, `test_view_strategy.py`, `test_battlefield.py`, `test_gui_smoke.py`, `test_save_system.py`, `test_world_text.py`, `test_logging_setup.py` |
+| UI и сейвы | `test_view.py`, `test_view_world.py`, `test_view_rts.py`, `test_view_strategy.py`, `test_gui_smoke.py`, `test_save_system.py`, `test_world_text.py`, `test_logging_setup.py` |
 | Легаси и прочее | `test_canon.py`, `test_strategy.py`, `test_warfare.py`, `test_advanced.py`, `test_breakthrough_balance.py`, `test_soak.py`, `test_checks.py`, `test_domain_audit.py` |
 
 ### 0.15. Быстрые команды
@@ -287,13 +286,15 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python -m pytest -q tests/t
 
 В репозитории одновременно существуют:
 
-- **текущий код** — `simulation.py` (легаси-канон дуэлей), `campaign/world.py`
-  (кампания с дневным ходом), `warfare.py`, UI и инструменты;
+- **текущий код** — `warfare_support.py` (ядро warfare-дуэли),
+  `campaign/world.py` (кампания с дневным ходом), `warfare.py`, UI и
+  инструменты; полный легаси-движок архивно лежит в
+  `experiments/simulation.py`;
 - **целевая модель мира** — 4-2-1, одна универсальная энергия, BDI/не-BDI,
   реальное время, бесконечная RTS;
 - **переходный период** — целевая модель описана; `core41` и `agents` уже
-  работают в активных сценах арены и тактического поля, но кампания и
-  остальной мир ещё не мигрированы.
+  работают в активной арене, но кампания и остальной мир ещё не
+  мигрированы.
 
 Текущий `WorldEngine` — **не ядро** будущего мира. Это узкий частный случай
 для должностей и организаций. Его нужно рассматривать как легаси-слой; вопрос,
@@ -554,7 +555,7 @@ rewind отсутствует.
 
 | Область | Сейчас | Цель |
 |---|---|---|
-| `simulation.py` | легаси-канон дуэлей, тики, `force`/`energy_pool`, контекстные фазы типа; активные сцены его не используют | не трогать без отдельного решения; целевой мир — 4-2-1 |
+| `warfare_support.py` | ядро warfare-дуэли: `Agent`/`UtilityAI`/`Environment`, тики, `force`/`energy_pool`, контекстные фазы типа; полный легаси-движок — архив в `experiments/simulation.py` | не трогать без отдельного решения; целевой мир — 4-2-1 |
 | `core41/` | срез 4-2-1: `Work`, `WorkReport`, `Automaton`, `DuelWorld`, `DuelEnv`, `ArenaAgent`, `ArenaMatch`, `run_duel_tick`, `SimulationClock`; одна универсальная энергия, обработчики, логистический успех, конверсии с потерями, здоровье/смерть, секундный тик и скорости | полный мир, кампанийный планировщик |
 | Кампания автоматов (работа) | `campaign/work.py` строит `WorkPlan`; `campaign/handlers.py` выбирает JSON-правило по `form`; `apply_report` применяет проекции; `trace` версии 1 | дневной мир на том же конвейере (фаза 4b), кампании автоматов и сцена P6 |
 | `campaign/actions.py` | манифест форм (`FormCatalog`), `ActionSpec`-нормализация и линтер, слияние каталогов по `id`, `entity_ref`, `build_spec_work`, выключенная по умолчанию импровизация | UI-адресация P6 |
@@ -568,28 +569,28 @@ rewind отсутствует.
 | `WorldScreen` | бесконечный день, смена должности, фоновый догон, win/lose/neutral в авторских мирах; вкладки «Персонажи/Организации/Нормы/Личность», адресация персонажа, предмета и нормы через `entity_ref`; в свободном режиме — RTS-время, `−`/`+` скорости, песочница (`test_view_world_targets.py`) | бесконечная RTS, только поражения |
 | ИИ арены | `core41.ArenaAgent`: QTable/BDI-политики, `UtilityAI` — только baseline и эксперименты | BDI/не-BDI, стоимость работы, энергия |
 | ИИ кампании | рейтинг действий, стоимость `E`/ресурсов, отношения, стратегии и коалиции в `_ai_score` | BDI/не-BDI, полная стоимость работы и энергии |
-| Энергия | активные сцены — одна универсальная через `core41.arena`; `simulation.py` — контекстные фазы типа | одна универсальная энергия во всём мире |
+| Энергия | активные сцены — одна универсальная через `core41.arena`; `warfare_support.py` — контекстные фазы типа | одна универсальная энергия во всём мире |
 | Предметы | автоматы `I/O/H/S/F/E/W` (`campaign/item_automaton.py`): `inputs`/`outputs`/`handlers`/`state`/`force`/`energy`/`work`, действие `use_item`, снимок состояния | расширение обработчиков и автономные реакции без игрока |
 | Персонажи | частично автономны | BDI-автоматы, действуют сами |
 | Старые шкалы | основные | проекции ядра |
 
-**Важно:** текущий `simulation.py` остаётся действующим каноном легаси-кода,
-а не целевой моделью мира. В нём есть трёхфазный тип энергии
-(`WATER/FIRE/EARTH`). Активные сцены (`game_engine.py` и
-`ui/battlefield.py`) уже используют `core41` с одной универсальной энергией и
-контекстными обработчиками. `core41` пока остаётся дуэльным/аренным срезом, а
-не всем миром; вопрос о переносе/удалении механизма `simulation.py` относится
-к миграции кампании и пока не закрыт.
+**Важно:** `warfare_support.py` — действующее ядро warfare-модулей, а не
+целевая модель мира. В нём есть трёхфазный тип энергии
+(`WATER/FIRE/EARTH`). Активная арена (`game_engine.py`) уже использует
+`core41` с одной универсальной энергией и контекстными обработчиками.
+`core41` пока остаётся дуэльным/аренным срезом, а не всем миром; вопрос о
+переносе/удалении механизма `warfare_support.py` относится к миграции
+кампании и пока не закрыт.
 
-**Граница кампании и легаси-боя.** Прямых импортов `warfare`/`simulation`
-в `campaign/` на верхнем уровне больше нет: `campaign.automata` и
-`campaign.preset` создают `warfare.Character` лениво, внутри функций.
-Поэтому `import campaign.automata` не загружает `warfare`. Остаётся
-транзитивная зависимость через
+**Граница кампании и warfare-ядра.** Прямых импортов `warfare`/
+`warfare_support` в `campaign/` на верхнем уровне больше нет:
+`campaign.automata` и `campaign.preset` создают `warfare.Character` лениво,
+внутри функций. Поэтому `import campaign.automata` не загружает `warfare`.
+Остаётся транзитивная зависимость через
 `organizations.runtime.OrganizationRuntime`, который наследует
-`simulation.Environment`; она зафиксирована guard-тестом
-`tests/test_architecture_boundaries.py`. Полный разрыв потребует вынести
-`Agent`/`Environment` в нейтральный модуль — это отдельная миграция.
+`warfare_support.Environment`; она зафиксирована guard-тестом
+`tests/test_architecture_boundaries.py`. `Agent`/`Environment` уже вынесены
+в нейтральный модуль `warfare_support.py`.
 
 ---
 
@@ -807,7 +808,7 @@ D7.4 (описание сцены из story/log/events).
   `dispatch_news.py`, `dispatch_reports.py`, `dispatch_resolve.py`,
   `dispatch_intercepts.py`, `dispatch_briefing.py`, `dispatch_effects.py`,
   `dispatch_queue.py` и `dispatch_support.py`. Публичный API и формат
-  снимка не менялись; полный набор 2026-11-28 — 2425 тестов, зелёный.
+  снимка не менялись; полный набор 2026-11-29 — 2359 тестов, зелёный.
 - `WorldEngine` разложен тем же способом: `campaign/world.py` — фасад
   с `__init__`, загрузчиками и `build_world`; реализация — в
   `campaign/world_core.py` (свойства, такт, день, журнал, LOD),
@@ -936,8 +937,8 @@ D7.4 (описание сцены из story/log/events).
   поддержку, но не завершают партию. `ArenaEnv` по умолчанию `with_env=True`
   (train/serve alignment); при `with_env=False` среды нет и прежняя
   калибровка сохраняется.
-- `game_engine.py` и `ui/battlefield.py` работают на `core41`; `UtilityAI` и
-  `simulation.py` оставлены baseline/легаси-канону.
+- `game_engine.py` работает на `core41`; `UtilityAI` и `warfare_support.py`
+  оставлены baseline/легаси-ядру warfare.
 - Реализован диалоговый слой `campaign/dialogue/` — read-only над BDI и
   кампанией, без LLM и статистики. Данные лежат в `configs/dialogue/`,
   Python интерпретирует. Сделаны D0 (разбор), D1 (вопросы о мире), D1.5

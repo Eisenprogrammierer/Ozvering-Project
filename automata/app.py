@@ -8,7 +8,7 @@ from pathlib import Path
 import pygame
 
 import game_engine as ge
-from ui import scene as scene_base
+from .kit import scene as scene_base
 
 from .model import Automaton
 from .storage import AutomataStore, StoreError

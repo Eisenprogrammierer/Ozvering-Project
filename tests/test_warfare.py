@@ -2,7 +2,7 @@ import json
 import random
 
 import character_traits as CT
-import simulation as S
+import warfare_support as S
 import warfare as W
 
 

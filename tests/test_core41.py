@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-import simulation as S
+import warfare_support as S
 from agents import (
     BDIPolicy,
     CHECKPOINT_VERSION,
@@ -691,14 +691,6 @@ def test_policy_agent_is_a_trainable_simulation_agent():
     agent.observe_reward(0.1)
     assert agent.policy.updates == 1
     assert isinstance(agent, S.Agent)
-
-
-def test_commander_ai_uses_core41_agent():
-    from ui.battlefield import Commander
-
-    commander = Commander("test", "enemy", ai=True)
-    assert isinstance(commander.agent, ArenaAgent)
-    assert commander.intention()[0] in ("force", "info", "REST")
 
 
 def test_core_training_smoke():

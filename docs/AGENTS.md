@@ -260,11 +260,11 @@
   делает `END_DAY` дорогим, пока есть бюджет действий;
 - `QTablePolicy` — табличный baseline;
 - `RandomPolicy` — baseline для сравнения;
-- `PolicyAgent` — совместимый мост к `simulation.Agent` для легаси-тестов и
+- `PolicyAgent` — совместимый мост к `warfare_support.Agent` для легаси-тестов и
   экспериментов; активные сцены его больше не создают;
 - `agents.train` — CLI обучения на `ArenaEnv` (легаси-срез — `--env duel`).
 
-`PolicyAgent` сохраняет API `simulation.Agent` (`force`, `energy_pool`,
+`PolicyAgent` сохраняет API `warfare_support.Agent` (`force`, `energy_pool`,
 `sense`, `form_intention`, `rest_if_starving` и т.д.), поэтому старые тесты и
 эксперименты можно запускать без переписывания. Активная арена использует
 `ArenaAgent` и одну универсальную энергию.
@@ -278,23 +278,23 @@
 
 ## 2. Что изменилось в игре
 
-Обе активные сцены работают на `core41`:
+Активные сцены (`game_engine` и RTS в `view/`) работают на `core41`:
 
 - `game_engine.MatchEngine` создаёт `ArenaMatch`; RL-сторона — `QTablePolicy`
   (Q-learning), BDI-сторона — `BDIPolicy`. `PolicyAgent`, `RLAgent` и
   типизированная энергия в игровой поток не входят;
-- `ui/battlefield.Commander` создаёт `ArenaAgent`; человек управляет своей
-  стороной, противник использует `BDIPolicy`;
-- дуэль на тактическом поле идёт через `core41.run_duel_tick`, захват — через
+- RTS-сцена `view/` создаёт `ArenaAgent`; человек управляет своей стороной,
+  противник использует `BDIPolicy`;
+- дуэль в RTS идёт через `core41.run_duel_tick`, захват — через
   `core41.check_capture`;
 - `UtilityAI` больше не создаётся в игровом потоке; он остаётся в
-  `simulation.py` как baseline для `tests/test_canon.py` и исторических
-  экспериментов.
+  `warfare_support.py` как baseline, а полный легаси-движок — в
+  `experiments/simulation.py` (его использует `tests/test_canon.py`).
 
-`simulation.check_capture` сохраняет необязательные метки победителя
+`warfare_support.check_capture` сохраняет необязательные метки победителя
 (`winner_rl`, `winner_ai`) для легаси-тестов. Активные сцены используют
-`core41.check_capture`, а `simulation.py` не импортируется из `game_engine.py`
-и `ui/battlefield.py`.
+`core41.check_capture`, а `warfare_support.py` не импортируется из
+`game_engine.py` и `view/`.
 
 Обучение в игре:
 
@@ -618,7 +618,6 @@ Held-out оценка по умолчанию идёт на фиксирован
 ```bash
 python3 main.py --checkpoint saves/bdi.json
 python3 main.py --arena --checkpoint saves/bdi.json
-python3 main.py --scene battlefield --checkpoint saves/bdi.json
 python3 main.py --health-factors aging=1.5,illness=2,care=0.8
 python3 main.py --sickness 0.5    # начальная болезнь 0..1
 python3 main.py --speed 4          # 1x/2x/4x/8x/16x
@@ -741,8 +740,8 @@ baseline. Двадцатый и двадцать первый признаки �
 
 ## 5. Ограничения и следующий шаг
 
-- `simulation.py` всё ещё использует контекстные фазы `WATER/FIRE/EARTH`;
-  это легаси-канон и baseline, но не активный игровой поток.
+- `warfare_support.py` всё ещё использует контекстные фазы `WATER/FIRE/EARTH`;
+  это ядро warfare-модулей и baseline, но не активный игровой поток.
 - `core41.arena` — дуэль/арена, а не мир. Кампания теперь использует
   `CampaignActor` с теми же `E/F/H`: `E` — дневной бюджет действий, `F` —
   `standing`, `H`/`sickness` — общие с ареной. Организационные шкалы

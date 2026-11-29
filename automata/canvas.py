@@ -5,7 +5,7 @@ import time
 
 import pygame
 
-from ui import theme
+from .kit import theme
 
 from . import ui
 from .model import AutomatonError

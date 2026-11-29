@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import random
 
-import simulation as S
+import warfare_support as S
 from warfare_core import *  # noqa: F401,F403
 
 

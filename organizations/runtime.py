@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 from typing import Mapping
 
-import simulation as S
+import warfare_support as S
 
 from .model import (
     Member,

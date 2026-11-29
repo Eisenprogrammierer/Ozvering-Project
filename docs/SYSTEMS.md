@@ -1,7 +1,7 @@
 # SYSTEMS.md — среда, драматург и события
 
 > **Статус.** Чистый Python-слой без pygame. Он не меняет канон
-> `simulation.py` / `warfare.py`, не подключается к UI автоматически и не
+> `warfare_support.py` / `warfare.py`, не подключается к UI автоматически и не
 > затрагивает редактор `automata/`. Всё поведение задаётся JSON-конфигами из
 > [`configs/systems/`](../configs/systems): `environment.json`, `events.json`,
 > `playwright.json`; имена персонажей — из `configs/naming/people.json`.
@@ -331,7 +331,7 @@ python3 -m naming --list-people
 
 ## 6. Границы
 
-* Среда не заменяет `simulation.Environment` и не является физической моделью
+* Среда не заменяет `warfare_support.Environment` и не является физической моделью
   местности. Это контентный слой взаимодействий: эффекты возвращаются, но не
   применяются к незнакомому актору.
 * Драматург не гарантирует «хорошую историю». Он формализует соблазн через
@@ -343,5 +343,5 @@ python3 -m naming --list-people
 * Все слои детерминированы по seed, но порядок вызовов `tick()`/`interact()`
   входит в состояние. Для воспроизводимого сценария seed нужно передавать
   явно.
-* Слой не импортирует pygame, `simulation` и `warfare`; проверки —
+* Слой не импортирует pygame, `warfare_support` и `warfare`; проверки —
   `tests/test_systems.py`, `tests/test_people.py`.
