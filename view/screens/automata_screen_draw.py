@@ -116,12 +116,13 @@ class AutomataDrawMixin:
             ),
             (24, 4),
         )
+        slots = self.campaign.slot_state()
         status = "время %s · скорость %s · цикл %d · слоты %d/%d" % (
             self.campaign.time_label(),
             self.campaign.speed_label(),
             self.campaign.turn,
-            self.campaign.slot_state()["used"],
-            self.campaign.action_slots,
+            slots["used"],
+            slots["slots"],
         )
         if self.campaign.outcome:
             status += " · исход: %s" % self.campaign.outcome

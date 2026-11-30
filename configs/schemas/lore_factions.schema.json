@@ -116,6 +116,10 @@
         "force": {
           "type": "number"
         },
+        "slots": {
+          "type": "integer",
+          "minimum": 0
+        },
         "organ_id": {
           "type": "string"
         },

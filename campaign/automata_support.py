@@ -192,14 +192,6 @@ def _build_subfactions(faction, organs, interactions):
 
 MODEL_DEFAULTS = default_dict("automata_model")
 MODEL_DEFAULTS.update(ORGAN_MODEL_DEFAULTS)
-_DEFAULTS_DATA = load_defaults()
-DEFAULT_ACTIONS_PER_CYCLE = int(
-    _DEFAULTS_DATA.get(
-        "actions_per_cycle",
-        _DEFAULTS_DATA.get("actions_per_turn", 3),
-    )
-)
-DEFAULT_ACTIONS_PER_TURN = DEFAULT_ACTIONS_PER_CYCLE
 DEFAULT_RUN_TURNS = int(default_section("run_turns_default"))
 EVENT_LOG_LIMIT = int(default_section("event_log_limit"))
 SNAPSHOT_TAIL = int(default_section("snapshot_tail"))
@@ -495,6 +487,10 @@ def _character_from_record(record, seed):
             pass
     character.campaign_post = record.get("post")
     character.campaign_post_id = record.get("post_id", "")
+    # Личные слоты персонажа: сколько работ он ведёт одновременно.
+    character.campaign_slots = max(
+        0, int(_number(record.get("slots"), 1))
+    )
     character.campaign_organ_id = record.get("organ_id", "")
     character.campaign_role_id = record.get("campaign_role_id", "")
     character.campaign_portrait = str(
@@ -671,6 +667,9 @@ class FactionRuntime:
                 3,
             ),
             "force": round(float(getattr(character, "force", 0.0)), 6),
+            "slots": max(
+                0, int(getattr(character, "campaign_slots", 1))
+            ),
             "energy": round(
                 float(getattr(character, "energy_pool", 0.0)), 6
             ),

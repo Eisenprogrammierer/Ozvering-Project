@@ -1,118 +1,110 @@
 {
-  "actions_left": 0,
-  "digest": "1afbde3252425c2acb9c9e81f713207cd0292278d64e88e3df8004da384de4f6",
+  "digest": "f113f9490c3894a7b2b32ee753d1d3f333439f8a9a2db273e4ea712067eec19b",
   "elapsed": 518400.0,
   "factions": {
     "amber": {
       "action_uses": {
-        "blackmail_operation": 2,
-        "bribe_official": 2,
-        "buy_silence": 2,
-        "close_channel": 1,
-        "credit_offer": 2,
-        "embargo": 1,
-        "information_broker": 3,
-        "media_narrative": 2,
-        "price_dumping": 1,
-        "trade_route": 2
+        "bribe_official": 1,
+        "buy_silence": 1,
+        "information_broker": 1
       },
       "assets": {
-        "cohesion": 0.496427,
-        "energy": 0.674314,
-        "fear": 0.174717,
-        "influence": 0.648958,
-        "legitimacy": 0.345303,
-        "morale": 0.509078,
-        "supply": 0.749459
+        "cohesion": 0.507097,
+        "energy": 0.699102,
+        "fear": 0.178694,
+        "influence": 0.677097,
+        "legitimacy": 0.342116,
+        "morale": 0.518608,
+        "supply": 0.840805
       },
       "characters": [
         {
           "alive": true,
-          "energy": 2.271993,
-          "force": 25.738004,
+          "energy": 2.240086,
+          "force": 25.753465,
           "id": "char_amber_001",
-          "morale": 71.598,
+          "morale": 71.644,
           "name": "Малика Камау",
           "post_id": "leader"
         },
         {
           "alive": true,
-          "energy": 2.145361,
-          "force": 12.718431,
+          "energy": 2.124013,
+          "force": 12.737692,
           "id": "char_amber_002",
-          "morale": 65.689,
+          "morale": 65.722,
           "name": "Райдо Вечный Знак",
           "post_id": "logistics"
         },
         {
           "alive": true,
-          "energy": 2.093168,
-          "force": 7.720841,
+          "energy": 2.075966,
+          "force": 7.740927,
           "id": "char_amber_003",
-          "morale": 66.075,
+          "morale": 66.111,
           "name": "Гульнара Табари",
           "post_id": "intelligence"
         },
         {
           "alive": true,
-          "energy": 2.065001,
-          "force": 6.697967,
+          "energy": 2.049165,
+          "force": 6.720146,
           "id": "char_amber_004",
-          "morale": 68.321,
+          "morale": 63.433,
           "name": "Гвин Круг Грибов",
           "post_id": "trade"
         },
         {
           "alive": true,
-          "energy": 2.272909,
-          "force": 4.748136,
+          "energy": 2.24408,
+          "force": 4.764358,
           "id": "char_amber_005",
-          "morale": 68.883,
+          "morale": 68.918,
           "name": "Павлос Влахос",
           "post_id": "security"
         },
         {
           "alive": true,
-          "energy": 2.19111,
-          "force": 3.741196,
+          "energy": 2.165741,
+          "force": 3.757927,
           "id": "char_amber_006",
-          "morale": 66.129,
+          "morale": 66.163,
           "name": "Элеонора Гильдия Часов",
           "post_id": "medicine"
         },
         {
           "alive": true,
-          "energy": 2.170932,
-          "force": 0.701139,
+          "energy": 2.147545,
+          "force": 0.721964,
           "id": "char_amber_007",
-          "morale": 67.57,
+          "morale": 67.606,
           "name": "Тсарион Паучий Трон",
           "post_id": "participant_7"
         },
         {
           "alive": true,
-          "energy": 2.166809,
-          "force": 0.726125,
+          "energy": 2.141747,
+          "force": 0.743977,
           "id": "char_amber_008",
-          "morale": 70.058,
+          "morale": 70.093,
           "name": "Силван Ясный Родник",
           "post_id": "participant_8"
         },
         {
           "alive": true,
-          "energy": 2.173345,
-          "force": 0.729868,
+          "energy": 2.151833,
+          "force": 0.748838,
           "id": "char_amber_009",
-          "morale": 67.706,
+          "morale": 67.742,
           "name": "Роса Альварес",
           "post_id": "participant_9"
         },
         {
           "alive": true,
-          "energy": 2.175785,
-          "force": 0.729043,
+          "energy": 2.149821,
+          "force": 0.746428,
           "id": "char_amber_010",
-          "morale": 67.065,
+          "morale": 67.1,
           "name": "Ван Шань",
           "post_id": "participant_10"
         }
@@ -120,207 +112,199 @@
       "dissolved": false,
       "organs": {
         "agents": {
-          "integrity": 0.562621,
+          "integrity": 0.632079,
           "kind": "intelligence",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "diplomacy": {
-          "integrity": 0.598583,
+          "integrity": 0.583924,
           "kind": "legitimacy",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "engineering": {
-          "integrity": 0.563852,
+          "integrity": 0.6563,
           "kind": "maintenance",
-          "status": "напряжение",
+          "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "finance": {
-          "integrity": 0.688803,
+          "integrity": 0.682717,
           "kind": "exchange",
           "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "intelligence": {
-          "integrity": 0.614634,
+          "integrity": 0.646681,
           "kind": "intelligence",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "media": {
-          "integrity": 0.637472,
+          "integrity": 0.627072,
           "kind": "information",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "port": {
-          "integrity": 0.563852,
+          "integrity": 0.6563,
           "kind": "maintenance",
-          "status": "напряжение",
+          "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "security": {
-          "integrity": 0.61368,
+          "integrity": 0.617288,
           "kind": "coercion",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "trade": {
-          "integrity": 0.592487,
+          "integrity": 0.682717,
           "kind": "exchange",
-          "status": "напряжение",
+          "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "warehouses": {
-          "integrity": 0.563852,
+          "integrity": 0.6563,
           "kind": "maintenance",
-          "status": "напряжение",
+          "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         }
       },
-      "score": 0.373589,
+      "score": 0.377823,
       "subfactions": {}
     },
     "blue": {
       "action_uses": {
-        "agent_network": 2,
-        "cyber_leak": 2,
-        "electronic_warfare": 2,
-        "information_campaign": 3,
-        "negotiation_offer": 1,
-        "parliament_debate": 1,
-        "precision_strike": 3,
-        "rights_documentation": 2,
-        "tank_raid": 1,
-        "underground_radio": 1
+        "cyber_leak": 1,
+        "precision_strike": 1
       },
       "assets": {
-        "cohesion": 0.52172,
-        "energy": 0.461899,
-        "fear": 0.127629,
-        "influence": 0.541649,
-        "legitimacy": 0.603238,
-        "morale": 0.555436,
-        "supply": 0.595648
+        "cohesion": 0.529194,
+        "energy": 0.485499,
+        "fear": 0.122924,
+        "influence": 0.631361,
+        "legitimacy": 0.601577,
+        "morale": 0.565705,
+        "supply": 0.64245
       },
       "characters": [
         {
           "alive": true,
-          "energy": 2.650376,
-          "force": 25.74994,
+          "energy": 2.634806,
+          "force": 25.763761,
           "id": "char_blue_001",
-          "morale": 96.719,
+          "morale": 96.787,
           "name": "Сюй Мэй",
           "post_id": "leader"
         },
         {
           "alive": true,
-          "energy": 2.699511,
-          "force": 12.759262,
+          "energy": 2.68669,
+          "force": 12.772283,
           "id": "char_blue_002",
-          "morale": 89.489,
+          "morale": 89.547,
           "name": "Сильфа Дикая Малина",
           "post_id": "chief_of_staff"
         },
         {
           "alive": true,
-          "energy": 2.675442,
-          "force": 7.713669,
+          "energy": 2.664115,
+          "force": 7.729493,
           "id": "char_blue_003",
-          "morale": 88.106,
+          "morale": 88.165,
           "name": "Фрида Шульц",
           "post_id": "information"
         },
         {
           "alive": true,
-          "energy": 2.441174,
-          "force": 6.719553,
+          "energy": 2.434272,
+          "force": 6.735665,
           "id": "char_blue_004",
-          "morale": 88.109,
+          "morale": 88.169,
           "name": "Ардашир Лури",
           "post_id": "diplomacy"
         },
         {
           "alive": true,
-          "energy": 2.535028,
-          "force": 4.726022,
+          "energy": 2.52488,
+          "force": 4.741683,
           "id": "char_blue_005",
-          "morale": 89.306,
+          "morale": 89.366,
           "name": "Арина Морозова",
           "post_id": "precision"
         },
         {
           "alive": true,
-          "energy": 2.971601,
-          "force": 3.846082,
+          "energy": 2.961833,
+          "force": 3.853545,
           "id": "char_blue_006",
-          "morale": 88.928,
+          "morale": 88.981,
           "name": "Афина Ставриди",
           "post_id": "rights"
         },
         {
           "alive": true,
-          "energy": 3.005444,
-          "force": 2.922745,
+          "energy": 3.005406,
+          "force": 2.928494,
           "id": "char_blue_007",
-          "morale": 87.847,
+          "morale": 87.898,
           "name": "Оуэн МакГрегор",
           "post_id": "intendant"
         },
         {
           "alive": true,
-          "energy": 2.497485,
-          "force": 1.702227,
+          "energy": 2.487738,
+          "force": 1.719003,
           "id": "char_blue_008",
-          "morale": 87.973,
+          "morale": 88.031,
           "name": "Юн Джихун",
           "post_id": "channel"
         },
         {
           "alive": true,
-          "energy": 2.808641,
-          "force": 0.770412,
+          "energy": 2.794369,
+          "force": 0.783471,
           "id": "char_blue_009",
-          "morale": 89.855,
+          "morale": 89.913,
           "name": "Гелиос Тёмная Материя",
           "post_id": "participant_9"
         },
         {
           "alive": true,
-          "energy": 2.693351,
-          "force": 0.733324,
+          "energy": 2.675574,
+          "force": 0.74983,
           "id": "char_blue_010",
-          "morale": 90.04,
+          "morale": 90.129,
           "name": "Тула Отинде",
           "post_id": "participant_10"
         },
         {
           "alive": true,
-          "energy": 3.005444,
-          "force": 0.926873,
+          "energy": 3.005406,
+          "force": 0.932065,
           "id": "char_blue_011",
-          "morale": 87.681,
+          "morale": 87.73,
           "name": "Деви Патель",
           "post_id": "participant_11"
         },
         {
           "alive": true,
-          "energy": 2.795499,
-          "force": 0.745011,
+          "energy": 2.781597,
+          "force": 0.75938,
           "id": "char_blue_012",
-          "morale": 87.382,
+          "morale": 87.439,
           "name": "Ли Сонхо",
           "post_id": "participant_12"
         }
@@ -328,84 +312,84 @@
       "dissolved": false,
       "organs": {
         "agents": {
-          "integrity": 0.456013,
+          "integrity": 0.599433,
           "kind": "intelligence",
           "status": "напряжение",
           "subfaction_id": "revisionist",
           "support": 0.0
         },
         "cyber": {
-          "integrity": 0.521306,
+          "integrity": 0.618511,
           "kind": "intelligence",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "diplomacy": {
-          "integrity": 0.546227,
+          "integrity": 0.620373,
           "kind": "maintenance",
           "status": "напряжение",
           "subfaction_id": "moderate",
           "support": 0.0
         },
         "field_corps": {
-          "integrity": 0.646028,
+          "integrity": 0.629014,
           "kind": "coercion",
           "status": "напряжение",
           "subfaction_id": "revisionist",
           "support": 0.0
         },
         "general_staff": {
-          "integrity": 0.621794,
+          "integrity": 0.625383,
           "kind": "command",
           "status": "напряжение",
           "subfaction_id": "moderate",
           "support": 0.0
         },
         "medical": {
-          "integrity": 0.569927,
+          "integrity": 0.620373,
           "kind": "maintenance",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "parliament": {
-          "integrity": 0.66073,
+          "integrity": 0.638631,
           "kind": "legitimacy",
-          "status": "в строю",
+          "status": "напряжение",
           "subfaction_id": "orthodox",
           "support": 0.0
         },
         "precision": {
-          "integrity": 0.635915,
+          "integrity": 0.59521,
           "kind": "coercion",
           "status": "напряжение",
           "subfaction_id": "revisionist",
           "support": 0.0
         },
         "propaganda": {
-          "integrity": 0.547647,
+          "integrity": 0.611375,
           "kind": "information",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "radio": {
-          "integrity": 0.546436,
+          "integrity": 0.611375,
           "kind": "information",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "rights": {
-          "integrity": 0.635339,
+          "integrity": 0.638631,
           "kind": "legitimacy",
           "status": "напряжение",
           "subfaction_id": "orthodox",
           "support": 0.0
         }
       },
-      "score": 0.498922,
+      "score": 0.502496,
       "subfactions": {
         "moderate": 0.43,
         "orthodox": 0.32,
@@ -414,116 +398,107 @@
     },
     "green": {
       "action_uses": {
-        "catacomb_archive": 1,
-        "charity_hospitals": 1,
-        "community_network": 2,
-        "convert_officer": 2,
-        "earth_ritual": 2,
-        "martyr_narrative": 2,
-        "parallel_court": 1,
-        "relic_procession": 2,
-        "scriptorium_schools": 1,
-        "sermon": 3,
-        "shelter_network": 1
+        "earth_ritual": 1,
+        "relic_procession": 1,
+        "sermon": 2
       },
       "assets": {
-        "cohesion": 0.302727,
-        "energy": 0.298211,
-        "fear": 0.371092,
-        "influence": 0.432778,
-        "is_secret": 0.559426,
-        "legitimacy": 0.204603,
-        "morale": 0.439431,
-        "supply": 0.256419
+        "cohesion": 0.308931,
+        "energy": 0.337086,
+        "fear": 0.37068,
+        "influence": 0.456018,
+        "legitimacy": 0.224712,
+        "morale": 0.462323,
+        "supply": 0.323296
       },
       "characters": [
         {
           "alive": true,
-          "energy": 2.45084,
-          "force": 25.767263,
+          "energy": 2.507437,
+          "force": 25.811099,
           "id": "char_green_001",
-          "morale": 70.766,
+          "morale": 70.838,
           "name": "Длань Рассвета",
           "post_id": "leader"
         },
         {
           "alive": true,
-          "energy": 2.701917,
-          "force": 12.873098,
+          "energy": 2.723092,
+          "force": 12.889845,
           "id": "char_green_002",
-          "morale": 68.047,
+          "morale": 68.105,
           "name": "Око Бури",
           "post_id": "voice"
         },
         {
           "alive": true,
-          "energy": 2.941827,
-          "force": 7.968334,
+          "energy": 2.932093,
+          "force": 7.976705,
           "id": "char_green_003",
-          "morale": 61.728,
+          "morale": 61.814,
           "name": "Сосуд Веры",
           "post_id": "network"
         },
         {
           "alive": true,
-          "energy": 2.71686,
-          "force": 6.873197,
+          "energy": 2.74225,
+          "force": 6.895166,
           "id": "char_green_004",
-          "morale": 64.606,
+          "morale": 64.654,
           "name": "Носитель Завета",
           "post_id": "rite"
         },
         {
           "alive": true,
-          "energy": 2.790801,
-          "force": 4.8674,
+          "energy": 2.801417,
+          "force": 4.884755,
           "id": "char_green_005",
-          "morale": 64.347,
+          "morale": 64.416,
           "name": "Дождь на Ладонях",
           "post_id": "care"
         },
         {
           "alive": true,
-          "energy": 2.950536,
-          "force": 3.995672,
+          "energy": 2.92943,
+          "force": 3.9958,
           "id": "char_green_006",
-          "morale": 68.086,
+          "morale": 68.159,
           "name": "Голос Мученика",
           "post_id": "memory"
         },
         {
           "alive": true,
-          "energy": 2.912084,
-          "force": 0.956255,
+          "energy": 2.903527,
+          "force": 0.964469,
           "id": "char_green_007",
-          "morale": 66.089,
+          "morale": 66.151,
           "name": "Молот Правды",
           "post_id": "participant_7"
         },
         {
           "alive": true,
-          "energy": 2.838616,
-          "force": 0.926125,
+          "energy": 2.839715,
+          "force": 0.939257,
           "id": "char_green_008",
-          "morale": 66.661,
+          "morale": 66.729,
           "name": "Хлеб Небес",
           "post_id": "participant_8"
         },
         {
           "alive": true,
-          "energy": 2.698351,
-          "force": 0.859435,
+          "energy": 2.720491,
+          "force": 0.878538,
           "id": "char_green_009",
-          "morale": 64.923,
+          "morale": 64.991,
           "name": "Дым над Могилой",
           "post_id": "participant_9"
         },
         {
           "alive": true,
-          "energy": 2.873212,
-          "force": 0.950878,
+          "energy": 2.867095,
+          "force": 0.960259,
           "id": "char_green_010",
-          "morale": 64.956,
+          "morale": 65.023,
           "name": "Тень Мученика",
           "post_id": "participant_10"
         }
@@ -531,118 +506,117 @@
       "dissolved": false,
       "organs": {
         "agents": {
-          "integrity": 0.526936,
+          "integrity": 0.568484,
           "kind": "intelligence",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "charity": {
-          "integrity": 0.550962,
+          "integrity": 0.589998,
           "kind": "care",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "communities": {
-          "integrity": 0.460565,
+          "integrity": 0.532003,
           "kind": "maintenance",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "knights": {
-          "integrity": 0.582774,
+          "integrity": 0.589998,
           "kind": "coercion",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "preaching": {
-          "integrity": 0.564374,
+          "integrity": 0.523118,
           "kind": "information",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "printing": {
-          "integrity": 0.503795,
+          "integrity": 0.572077,
           "kind": "information",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "rites": {
-          "integrity": 0.573308,
+          "integrity": 0.630684,
           "kind": "meaning",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "scriptorium": {
-          "integrity": 0.519119,
+          "integrity": 0.541257,
           "kind": "legitimacy",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         },
         "synedrion": {
-          "integrity": 0.494434,
+          "integrity": 0.541257,
           "kind": "legitimacy",
           "status": "напряжение",
           "subfaction_id": "",
           "support": 0.0
         }
       },
-      "score": 0.310885,
+      "score": 0.323606,
       "subfactions": {}
     },
     "red": {
       "action_uses": {},
       "assets": {
-        "cohesion": 0.60073,
-        "energy": 0.657257,
-        "fear": 0.573193,
-        "influence": 0.739203,
-        "is_compromised": 0.62197,
-        "is_disillusioned": 0.585597,
-        "legitimacy": 0.611627,
-        "morale": 0.644392,
-        "myth": 0.487584,
-        "supply": 0.768399
+        "cohesion": 0.623057,
+        "energy": 0.666991,
+        "fear": 0.573727,
+        "influence": 0.740186,
+        "is_compromised": 0.583191,
+        "legitimacy": 0.668075,
+        "morale": 0.652285,
+        "myth": 0.534497,
+        "supply": 0.782423
       },
       "characters": [
         {
           "alive": true,
-          "energy": 2.979033,
-          "force": 25.984797,
+          "energy": 2.978368,
+          "force": 25.988807,
           "id": "char_red_001",
-          "morale": 72.728,
+          "morale": 72.734,
           "name": "Григорий Иванов",
           "post_id": "leader"
         },
         {
           "alive": true,
-          "energy": 2.764113,
-          "force": 12.883171,
+          "energy": 2.768278,
+          "force": 12.886812,
           "id": "char_red_002",
-          "morale": 67.396,
+          "morale": 67.427,
           "name": "Лучия Феррари",
           "post_id": "chief_of_staff"
         },
         {
           "alive": true,
-          "energy": 2.969136,
-          "force": 7.956144,
+          "energy": 2.970057,
+          "force": 7.961127,
           "id": "char_red_003",
-          "morale": 64.548,
+          "morale": 64.585,
           "name": "Людвиг Мюллер",
           "post_id": "justice"
         },
         {
           "alive": true,
-          "energy": 2.998921,
-          "force": 6.989011,
+          "energy": 2.996776,
+          "force": 6.991648,
           "id": "char_red_004",
           "morale": 66.731,
           "name": "Марлен Фишер",
@@ -650,73 +624,73 @@
         },
         {
           "alive": true,
-          "energy": 3.005701,
-          "force": 4.990364,
+          "energy": 3.005699,
+          "force": 4.99346,
           "id": "char_red_005",
-          "morale": 65.101,
+          "morale": 65.12,
           "name": "Клаус Шнайдер",
           "post_id": "abwehr"
         },
         {
           "alive": true,
-          "energy": 2.94758,
-          "force": 3.974379,
+          "energy": 2.948117,
+          "force": 3.978562,
           "id": "char_red_006",
-          "morale": 65.952,
+          "morale": 65.968,
           "name": "Элена Руис",
           "post_id": "propaganda"
         },
         {
           "alive": true,
-          "energy": 2.87005,
-          "force": 2.922317,
+          "energy": 2.878548,
+          "force": 2.931113,
           "id": "char_red_007",
-          "morale": 64.478,
+          "morale": 64.512,
           "name": "Марлен Шнайдер",
           "post_id": "intendant"
         },
         {
           "alive": true,
-          "energy": 2.91312,
-          "force": 1.953377,
+          "energy": 2.913215,
+          "force": 1.957537,
           "id": "char_red_008",
-          "morale": 64.689,
+          "morale": 64.713,
           "name": "Этьен Руссо",
           "post_id": "cathedral"
         },
         {
           "alive": true,
-          "energy": 2.904989,
-          "force": 0.942277,
+          "energy": 2.904862,
+          "force": 0.94632,
           "id": "char_red_009",
-          "morale": 65.852,
+          "morale": 65.884,
           "name": "Клара Беккер",
           "post_id": "participant_9"
         },
         {
           "alive": true,
-          "energy": 2.958123,
+          "energy": 2.949375,
           "force": 0.965525,
           "id": "char_red_010",
-          "morale": 67.054,
+          "morale": 67.081,
           "name": "София Сотириу",
           "post_id": "participant_10"
         },
         {
           "alive": true,
-          "energy": 2.984825,
-          "force": 0.995643,
+          "energy": 2.984835,
+          "force": 0.997751,
           "id": "char_red_011",
-          "morale": 67.621,
+          "morale": 67.619,
           "name": "Лоренц Рихтер",
           "post_id": "participant_11"
         },
         {
           "alive": true,
-          "energy": 2.883407,
-          "force": 0.926051,
+          "energy": 2.892621,
+          "force": 0.93523,
           "id": "char_red_012",
-          "morale": 67.124,
+          "morale": 67.158,
           "name": "Ханна Шульц",
           "post_id": "participant_12"
         }
@@ -724,91 +698,91 @@
       "dissolved": false,
       "organs": {
         "abwehr": {
-          "integrity": 0.671335,
+          "integrity": 0.672851,
           "kind": "intelligence",
           "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "artillery": {
-          "integrity": 0.652225,
+          "integrity": 0.655153,
           "kind": "coercion",
           "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "bomber": {
-          "integrity": 0.652225,
+          "integrity": 0.655153,
           "kind": "coercion",
           "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "cathedral": {
-          "integrity": 0.373006,
+          "integrity": 0.6005,
           "kind": "legitimacy",
           "status": "напряжение",
           "subfaction_id": "orthodox",
           "support": 0.0
         },
         "cyber": {
-          "integrity": 0.671335,
+          "integrity": 0.672851,
           "kind": "intelligence",
           "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "guard": {
-          "integrity": 0.652225,
+          "integrity": 0.655153,
           "kind": "coercion",
           "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "imperial_staff": {
-          "integrity": 0.440783,
+          "integrity": 0.620044,
           "kind": "command",
           "status": "напряжение",
           "subfaction_id": "moderate",
           "support": 0.0
         },
         "justice": {
-          "integrity": 0.6359,
+          "integrity": 0.684557,
           "kind": "maintenance",
-          "status": "напряжение",
+          "status": "в строю",
           "subfaction_id": "orthodox",
           "support": 0.0
         },
         "medical": {
-          "integrity": 0.6359,
+          "integrity": 0.684557,
           "kind": "maintenance",
-          "status": "напряжение",
+          "status": "в строю",
           "subfaction_id": "revisionist",
           "support": 0.0
         },
         "panzerwaffe": {
-          "integrity": 0.652225,
+          "integrity": 0.655153,
           "kind": "coercion",
           "status": "в строю",
           "subfaction_id": "",
           "support": 0.0
         },
         "propaganda": {
-          "integrity": 0.671186,
+          "integrity": 0.672702,
           "kind": "information",
           "status": "в строю",
           "subfaction_id": "revisionist",
           "support": 0.0
         },
         "wehrmacht": {
-          "integrity": 0.652225,
+          "integrity": 0.655153,
           "kind": "coercion",
           "status": "в строю",
           "subfaction_id": "moderate",
           "support": 0.0
         }
       },
-      "score": 0.579221,
+      "score": 0.613526,
       "subfactions": {
         "moderate": 0.35,
         "orthodox": 0.4,

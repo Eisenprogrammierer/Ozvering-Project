@@ -119,6 +119,7 @@
           "title": "Император",
           "archetype": "veteran",
           "force": 26.0,
+          "slots": 2,
           "organ_id": "imperial_staff"
         },
         {
@@ -126,6 +127,7 @@
           "title": "Начальник Генерального штаба",
           "archetype": "veteran",
           "force": 13.0,
+          "slots": 2,
           "organ_id": "imperial_staff",
           "patron": "leader",
           "rival": "justice",
@@ -1064,6 +1066,7 @@
           "title": "Председатель парламента",
           "archetype": "veteran",
           "force": 26.0,
+          "slots": 2,
           "organ_id": "parliament"
         },
         {
@@ -1071,6 +1074,7 @@
           "title": "Начальник федерального генштаба",
           "archetype": "veteran",
           "force": 13.0,
+          "slots": 2,
           "organ_id": "general_staff",
           "patron": "leader",
           "rival": "information"
@@ -1948,6 +1952,7 @@
           "title": "Верховный жрец",
           "archetype": "chaplain",
           "force": 26.0,
+          "slots": 2,
           "organ_id": "preaching"
         },
         {
@@ -2711,6 +2716,7 @@
           "title": "Генеральный директор",
           "archetype": "scout",
           "force": 26.0,
+          "slots": 2,
           "organ_id": "trade"
         },
         {

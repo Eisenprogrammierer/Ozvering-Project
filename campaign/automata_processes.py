@@ -43,15 +43,99 @@ class AutomataProcessesMixin:
         """Подготовка и разворачивающийся эффект — для панели времени."""
         return self.active_processes(side) + self.settling_processes(side)
 
+    def _character_record(self, character_id):
+        """Найти персонажа по id среди всех фракций."""
+        key = str(character_id or "")
+        if not key:
+            return None
+        found = getattr(self, "_character_index", {}).get(key)
+        if found is not None:
+            return found
+        for faction in getattr(self, "factions", {}).values():
+            found = faction.character(key)
+            if found is not None:
+                return found
+        return None
+
+    def _character_capacity(self, character):
+        """Личная ёмкость слотов персонажа из данных."""
+        if character is None:
+            return 0
+        if bool(
+            getattr(
+                character,
+                "is_dead",
+                getattr(character, "dead", False),
+            )
+        ):
+            return 0
+        return max(
+            0,
+            int(
+                _number(
+                    getattr(character, "campaign_slots", None),
+                    self.character_slots,
+                )
+            ),
+        )
+
+    def _character_processes(self, character_id):
+        key = str(character_id or "")
+        return [
+            record
+            for record in self._active_processes()
+            if str(record.get("executor_id") or "") == key
+        ]
+
+    def character_slot_state(self, character_id):
+        """Слоты конкретного персонажа: ёмкость, занятость, процессы."""
+        character = self._character_record(character_id)
+        if character is None:
+            return None
+        capacity = self._character_capacity(character)
+        active = sorted(
+            self._character_processes(character_id),
+            key=self._process_sort_key,
+        )
+        return {
+            "character_id": str(
+                getattr(character, "campaign_id", "") or ""
+            ),
+            "character_name": str(getattr(character, "name", "") or ""),
+            "side": str(getattr(character, "side", "") or ""),
+            "slots": capacity,
+            "used": len(active),
+            "free": max(0, capacity - len(active)),
+            "processes": [dict(record) for record in active],
+        }
+
     def slot_state(self, side=None):
-        """Сколько слотов занято и свободно у стороны."""
+        """Сводка личных слотов стороны.
+
+        Общего пула у стороны больше нет: ``slots`` — сумма ёмкостей
+        персонажей, ``used`` — число активных процессов стороны. Для
+        конкретного персонажа используйте :meth:`character_slot_state`.
+        """
         side = str(side or self.player_side)
+        faction = self.faction(side)
+        characters = (
+            list(faction.characters) if faction is not None else []
+        )
+        cards = [
+            self.character_slot_state(
+                getattr(character, "campaign_id", "")
+            )
+            for character in characters
+        ]
+        cards = [card for card in cards if card is not None]
+        slots = sum(int(card["slots"]) for card in cards)
         used = len(self._active_processes(side))
         return {
             "side": side,
-            "slots": self.action_slots,
+            "slots": slots,
             "used": used,
-            "free": max(0, self.action_slots - used),
+            "free": max(0, slots - used),
+            "characters": cards,
         }
 
     @staticmethod
@@ -75,59 +159,102 @@ class AutomataProcessesMixin:
             str(record.get("id") or ""),
         )
 
-    def slot_cards(self, side=None):
-        """Карточки слотов: занят процессом или свободен.
+    def slot_cards(self, side=None, character_id=None):
+        """Карточки личных слотов: занят процессом или свободен.
 
+        Без ``character_id`` возвращаются слоты всех персонажей стороны.
         Слот занимает подготовка работы; разворачивающийся эффект живёт
         отдельно и показывается в списке процессов. Возвращаемые значения
         — только данные, без форматирования: UI решает, как их показать.
         """
         side = str(side or self.player_side)
-        active = sorted(
-            self._active_processes(side), key=self._process_sort_key
+        faction = self.faction(side)
+        characters = (
+            list(faction.characters) if faction is not None else []
         )
+        if character_id:
+            characters = [
+                character
+                for character in characters
+                if str(getattr(character, "campaign_id", ""))
+                == str(character_id)
+            ]
         cards = []
-        for index in range(self.action_slots):
-            record = active[index] if index < len(active) else None
-            if record is None:
-                cards.append(
-                    {
-                        "slot": index + 1,
-                        "side": side,
-                        "occupied": False,
-                    }
-                )
-                continue
-            duration = max(0.0, _number(record.get("duration"), 0.0))
-            remaining = max(0.0, _number(record.get("remaining"), 0.0))
-            progress = (
-                1.0
-                if duration <= 0.0
-                else max(0.0, min(1.0, 1.0 - remaining / duration))
+        for character in characters:
+            character_key = str(
+                getattr(character, "campaign_id", "") or ""
             )
+            capacity = self._character_capacity(character)
+            active = sorted(
+                self._character_processes(character_key),
+                key=self._process_sort_key,
+            )
+            for index in range(capacity):
+                record = active[index] if index < len(active) else None
+                cards.append(
+                    self._slot_card(
+                        side,
+                        character_key,
+                        str(getattr(character, "name", "") or ""),
+                        index + 1,
+                        record,
+                    )
+                )
+        # Старые процессы без исполнителя показываем как «штаб»:
+        # снимок остаётся читаемым, но личные слоты не выдумываются.
+        unassigned = [
+            record
+            for record in self._active_processes(side)
+            if not str(record.get("executor_id") or "")
+        ]
+        for index, record in enumerate(
+            sorted(unassigned, key=self._process_sort_key), 1
+        ):
             cards.append(
-                {
-                    "slot": index + 1,
-                    "side": side,
-                    "occupied": True,
-                    "id": str(record.get("id") or ""),
-                    "kind": str(record.get("kind") or "action"),
-                    "action_id": str(record.get("action_id") or ""),
-                    "label": str(
-                        record.get("label")
-                        or record.get("action_id")
-                        or "работа"
-                    ),
-                    "target_name": str(record.get("target_name") or ""),
-                    "remaining": round(remaining, 6),
-                    "duration": round(duration, 6),
-                    "finish_at": round(
-                        _number(record.get("finish_at"), 0.0), 6
-                    ),
-                    "progress": round(progress, 6),
-                }
+                self._slot_card(side, "", "штаб", index, record)
             )
         return cards
+
+    def _slot_card(
+        self, side, character_id, character_name, slot, record
+    ):
+        if record is None:
+            return {
+                "slot": slot,
+                "side": side,
+                "character_id": character_id,
+                "character_name": character_name,
+                "occupied": False,
+            }
+        duration = max(0.0, _number(record.get("duration"), 0.0))
+        remaining = max(0.0, _number(record.get("remaining"), 0.0))
+        progress = (
+            1.0
+            if duration <= 0.0
+            else max(0.0, min(1.0, 1.0 - remaining / duration))
+        )
+        return {
+            "slot": slot,
+            "side": side,
+            "character_id": character_id,
+            "character_name": character_name,
+            "occupied": True,
+            "id": str(record.get("id") or ""),
+            "kind": str(record.get("kind") or "action"),
+            "action_id": str(record.get("action_id") or ""),
+            "label": str(
+                record.get("label")
+                or record.get("action_id")
+                or "работа"
+            ),
+            "target_name": str(record.get("target_name") or ""),
+            "remaining": round(remaining, 6),
+            "duration": round(duration, 6),
+            "finish_at": round(
+                _number(record.get("finish_at"), 0.0), 6
+            ),
+            "progress": round(progress, 6),
+        }
 
     def cancel_action(self, side, process_id, reason=""):
         """Отменить активный процесс стороны с пеней.
@@ -174,7 +301,9 @@ class AutomataProcessesMixin:
             "refunded": dict(record.get("refunded") or {}),
             "forfeited": dict(record.get("forfeited") or {}),
             "slots": self.slot_state(side),
-            "actions_left": self.actions_left,
+            "executor_slots": self.character_slot_state(
+                record.get("executor_id")
+            ),
         }
 
     def _duration_unit_seconds(self):
@@ -310,13 +439,25 @@ class AutomataProcessesMixin:
         record = self._process_for_action(side, action_id)
         return dict(record) if record is not None else None
 
-    def start_action(self, side, action_id, target=None, duration=None):
-        """Начать процесс работы: слот, оплата и длительность.
+    def start_action(
+        self,
+        side,
+        action_id,
+        target=None,
+        duration=None,
+        executor_id=None,
+        prefer_player=False,
+    ):
+        """Начать процесс работы в личном слоте исполнителя.
 
         Эффект не применяется сразу. Процесс завершается в
         ``advance_time``; к этому моменту мир мог измениться, поэтому
-        предпосылки проверяются повторно. Бюджет хода не тратится:
-        ограничение — число слотов и время.
+        предпосылки проверяются повторно. Бюджета действий нет:
+        ограничение — свободный личный слот исполнителя и время.
+
+        ``executor_id`` фиксирует исполнителя (приказ подчинённому).
+        Без него выбирается лучший персонаж со свободным слотом;
+        ``prefer_player`` сначала пробует героя, затем остальных.
         """
         if self.finished:
             return {"ok": False, "reason": "кампания завершена"}
@@ -329,12 +470,6 @@ class AutomataProcessesMixin:
         if self._process_for_action(side, action_id) is not None:
             return {"ok": False, "reason": "действие уже выполняется"}
         slots = self.slot_state(actor.side)
-        if slots["free"] <= 0:
-            return {
-                "ok": False,
-                "reason": "заняты все слоты (%d)" % slots["slots"],
-                "slots": slots,
-            }
         if action_id not in self.available_actions(side):
             option = next(
                 (
@@ -353,11 +488,23 @@ class AutomataProcessesMixin:
         target_faction = self.faction(target_side)
         if target_faction is None:
             return {"ok": False, "reason": "нет цели", "slots": slots}
+        executor = self._pick_executor(
+            actor.side,
+            action,
+            executor_id=executor_id,
+            allow_player=bool(executor_id or prefer_player),
+            prefer_player=prefer_player,
+        )
+        if executor is None:
+            return {
+                "ok": False,
+                "reason": "нет свободного исполнителя",
+                "slots": slots,
+            }
         cost = self._action_cost(actor, action)
         for key, value in cost.items():
             actor.add_asset(key, -value)
         seconds = self._action_duration(action, duration)
-        executor = self._choose_executor(actor.side, action)
         self._process_seq += 1
         record = {
             "id": "process-%d" % self._process_seq,
@@ -428,7 +575,20 @@ class AutomataProcessesMixin:
             "ok": True,
             "process": dict(record),
             "slots": self.slot_state(actor.side),
-            "actions_left": self.actions_left,
+            "executor_slots": self.character_slot_state(
+                record.get("executor_id")
+            ),
+            # Сводные поля для диалогового моста и старых экранов.
+            "side": record["side"],
+            "action_id": record["action_id"],
+            "label": record["label"],
+            "target_side": record["target_side"],
+            "target_id": record["target_id"],
+            "target_name": record["target_name"],
+            "duration": record["duration"],
+            "executor_id": record["executor_id"],
+            "executor_name": record["executor_name"],
+            "started": True,
         }
 
     def _refund_process(self, record, share=1.0):
@@ -662,7 +822,6 @@ class AutomataProcessesMixin:
                     target_side,
                     target_faction,
                     charge_cost=False,
-                    spend_budget=False,
                     effect_fraction=initial,
                     executor=executor,
                 )

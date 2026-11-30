@@ -20,8 +20,6 @@ from .automata_support import (
     CampaignError,
     CampaignStats,
     DEBUG_DEFAULTS,
-    DEFAULT_ACTIONS_PER_CYCLE,
-    DEFAULT_ACTIONS_PER_TURN,
     DEFAULT_AUTOMATON_INTERACTIONS,
     DEFAULT_CHARACTER_INTERACTIONS,
     DEFAULT_OBLIGATION_KIND,
@@ -63,7 +61,6 @@ from .automata_support import (
     StateMachineError,
     SubfactionRuntime,
     WORK_TRACE_VERSION,
-    _DEFAULTS_DATA,
     _as_mapping,
     _build_geometry,
     _build_subfactions,
@@ -188,19 +185,6 @@ class AutomataCampaign(
         except (TypeError, ValueError):
             limit_value = 0
         self.cycle_limit = limit_value if limit_value > 0 else None
-        per_cycle = scenario.get("actions_per_cycle")
-        if per_cycle is None:
-            per_cycle = scenario.get("actions_per_turn")
-        self.actions_per_cycle = max(
-            1,
-            int(
-                _number(
-                    per_cycle,
-                    DEFAULT_ACTIONS_PER_CYCLE,
-                )
-            ),
-        )
-        self.actions_left = 0
         self._turn_active = False
         self.realtime = dict(REALTIME_DEFAULTS)
         realtime_source = {
@@ -248,8 +232,11 @@ class AutomataCampaign(
                 ).items()
             }
         )
-        self.action_slots = max(
-            1, int(_number(self.action_process.get("slots"), 2))
+        # Личные слоты: ёмкость каждого персонажа. Сторона общего пула
+        # больше не имеет. Пост может переопределить значение в данных.
+        self.character_slots = max(
+            1,
+            int(_number(self.action_process.get("character_slots"), 1)),
         )
         self.routine = _merged_mapping(
             ROUTINE_CONFIG_DEFAULTS, scenario.get("bdi_routine")
@@ -260,7 +247,6 @@ class AutomataCampaign(
         self.processes: List[dict] = []
         self._process_seq = 0
         self.last_process_result = None
-        self._action_progress = 0.0
         self._ai_progress = 0.0
         self._round_progress = 0.0
         self.score_streak = 0
@@ -359,8 +345,6 @@ __all__ = [
     "AutomataCampaign",
     "AutomataCampaignError",
     "CAPABILITY_SCHEMA_VERSION",
-    "DEFAULT_ACTIONS_PER_CYCLE",
-    "DEFAULT_ACTIONS_PER_TURN",
     "DEFAULT_CHARACTER_INTERACTIONS",
     "DEFAULT_RUN_TURNS",
     "EVENT_LOG_LIMIT",

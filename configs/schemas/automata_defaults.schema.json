@@ -5,15 +5,6 @@
   "description": "Файл configs/campaigns/base/automata_defaults.json. Читается campaign/preset.py, campaign/fractal.py и campaign/dispatch.py. Неизвестные ключи верхнего уровня и основных блоков запрещены.",
   "type": "object",
   "properties": {
-    "actions_per_cycle": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "actions_per_turn": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Устаревший ключ; читается, если actions_per_cycle отсутствует."
-    },
     "run_turns_default": {
       "type": "integer",
       "minimum": 1
@@ -148,7 +139,6 @@
         "threat": true,
         "titles": true,
         "tone": true,
-        "verify_cost_actions": true,
         "verify_tolerance": true
       },
       "additionalProperties": false
@@ -171,7 +161,7 @@
         "recheck_on_finish": true,
         "refund_on_cancel": true,
         "settlement": true,
-        "slots": true
+        "character_slots": true
       },
       "additionalProperties": false
     },
@@ -225,14 +215,14 @@
         "organs": true,
         "reaction_policy": true,
         "relations": true,
-        "score_floor": true
+        "score_floor": true,
+        "works_per_tick": true
       },
       "additionalProperties": false
     },
     "realtime": {
       "type": "object",
       "properties": {
-        "action_interval_seconds": true,
         "ai_interval_seconds": true,
         "game_seconds_per_real_second": true,
         "organization_interval_seconds": true,

@@ -39,10 +39,19 @@ class AutomataAIMixin:
                 self._ai_start_work(side)
 
     def _ai_start_work(self, side):
-        """Занять свободные слоты ИИ процессами, а не мгновенными работами."""
+        """Начать работы ИИ в личных слотах персонажей.
+
+        Число новых работ за тик задаёт ``ai_model.works_per_tick``:
+        персонажи имеют по слоту, но ИИ не обязан занимать их все сразу.
+        Иначе длинные эдикты и кампании заполняли бы весь штат за один
+        интервал, а игрок не находил бы свободного исполнителя.
+        """
+        model = _as_mapping(self.ai_model)
+        limit = max(1, int(_number(model.get("works_per_tick"), 1)))
         started = []
         while (
             not self.finished
+            and len(started) < limit
             and self.slot_state(side)["free"] > 0
         ):
             action_id = self.auto_action(side, exclude_active=True)
@@ -1246,7 +1255,8 @@ class AutomataAIMixin:
         ``perform_organ_interaction`` и ``perform_character_interaction``,
         а затем отдельно ``end_turn``. ``advance`` оставлен для тестов,
         экспериментов и старых вызовов. Если ``player_action`` не задан,
-        игрок, как и ИИ, автоматически тратит оставшийся бюджет действий.
+        сторона игрока автоиграет как ИИ: до ``works_per_tick`` новых работ
+        в свободных личных слотах, без бюджета действий.
         """
         if self.finished:
             return self.snapshot()
@@ -1291,21 +1301,35 @@ class AutomataAIMixin:
         if player_action:
             self.perform(self.player_side, player_action, target=target)
         else:
-            self._auto_play_side(self.player_side, self.actions_left)
+            self._auto_play_side(self.player_side)
         return self.end_turn()
 
-    def _auto_play_side(self, side, budget):
-        """Потратить бюджет действий стороны на автоматический выбор."""
-        for _ in range(max(0, int(budget))):
+    def _auto_play_side(self, side):
+        """Начать работы в свободных личных слотах стороны.
+
+        Бюджета действий больше нет, но автоигра не обязана занимать весь
+        штат за один тик: ``ai_model.works_per_tick`` ограничивает число
+        новых работ. Герой игрока при автоигре получает приоритет, если у
+        него есть свободный слот.
+        """
+        model = _as_mapping(self.ai_model)
+        limit = max(1, int(_number(model.get("works_per_tick"), 1)))
+        for _ in range(limit):
             if self.finished:
                 break
             faction = self.faction(side)
             if faction is None or faction.dissolved:
                 break
-            action_id = self.auto_action(side)
+            if self.slot_state(side)["free"] <= 0:
+                break
+            action_id = self.auto_action(side, exclude_active=True)
             if action_id is None:
                 break
-            result = self.perform(side, action_id)
+            result = self.start_action(
+                side,
+                action_id,
+                prefer_player=(str(side) == str(self.player_side)),
+            )
             if not result.get("ok"):
                 break
 
@@ -1320,11 +1344,10 @@ class AutomataAIMixin:
             faction = self.faction(side)
             if faction is None or faction.dissolved:
                 continue
-            self._auto_play_side(side, self.actions_per_cycle)
+            self._auto_play_side(side)
         self._tick_organizations()
         self._check_outcome()
         self.history.append(self._history_record())
-        self.actions_left = 0
         self._turn_active = False
         return self.snapshot()
 

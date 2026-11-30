@@ -259,20 +259,18 @@ def test_automata_screen_starts_work_process(app):
     available = campaign.available_actions(campaign.player_side)
     assert available
     before = campaign.turn
-    budget = campaign.actions_left
     assert campaign.slot_state()["used"] == 0
     screen.selected_action_id = available[0]
     screen._execute_selected()
 
     assert campaign.turn == before
-    assert campaign.actions_left == budget
     assert screen.selected_action_id is None
     active = campaign.active_processes(campaign.player_side)
     assert len(active) == 1
     process = active[0]
     assert process["action_id"] == available[0]
+    assert process["executor_id"]
     assert campaign.slot_state()["used"] == 1
-    assert campaign.slot_state()["free"] == campaign.action_slots - 1
 
     campaign.advance_time(float(process["duration"]) + 0.1)
     player_actions = [

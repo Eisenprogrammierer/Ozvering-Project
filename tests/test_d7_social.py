@@ -224,7 +224,6 @@ def test_command_performs_campaign_interaction(catalog):
     assert result.action_id == "social_command"
     assert result.result["interaction_id"] == "social_command"
     assert result.result["social"]["reaction_id"] == "accept"
-    assert campaign.actions_left == campaign.actions_per_turn - 1
     assert any(
         event.get("kind") == "character"
         and event.get("character_id") == "char_red_002"
@@ -343,7 +342,6 @@ def test_text_game_routes_social_to_action(catalog):
     assert entry.performed is True
     assert entry.action_id == "social_command"
     assert "приказ" in entry.reply.lower()
-    assert campaign.actions_left == campaign.actions_per_turn - 1
 
 
 def test_text_game_social_read_only_without_flag(catalog):

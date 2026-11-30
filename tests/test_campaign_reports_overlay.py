@@ -162,7 +162,7 @@ def test_empty_overlay_is_readable():
     app.quit()
 
 
-def test_verify_choice_shows_action_cost():
+def test_verify_choice_has_no_action_cost():
     from view.screens.campaign_reports import ReportsOverlay
 
     app, campaign = _app_with_campaign()
@@ -171,7 +171,7 @@ def test_verify_choice_shows_action_cost():
     verify = next(
         item for item in report["choices"] if item["id"] == "verify"
     )
-    assert overlay._choice_label(report, verify).endswith("· 1")
+    assert overlay._choice_label(report, verify) == "Проверить"
     app.quit()
 
 
@@ -333,7 +333,6 @@ def _intercept(campaign, delay=0.0):
             "delay_seconds": float(delay),
             "expire_seconds": 100000.0,
             "max_pending": 6,
-            "price_actions": 1,
         }
     )
     foreign = next(
@@ -361,12 +360,6 @@ def test_overlay_hides_sealed_intercept_and_opens_it(monkeypatch):
     assert not any("Решение фракции" in line for line in sealed)
     overlay.draw(pygame.Surface((1280, 720)))
 
-    spent = []
-    monkeypatch.setattr(
-        campaign,
-        "_spend_player_action",
-        lambda side: spent.append(str(side)),
-    )
     overlay.handle_event(
         pygame.event.Event(
             pygame.MOUSEBUTTONDOWN,
@@ -376,7 +369,6 @@ def test_overlay_hides_sealed_intercept_and_opens_it(monkeypatch):
     )
 
     assert item["status"] == "open"
-    assert spent == [campaign.player_side]
     assert overlay.message
     opened = overlay._intercept_lines(item)
     assert any("Решение фракции" in line for line in opened)
@@ -414,12 +406,6 @@ def test_overlay_uses_countermeasure_after_opening(monkeypatch):
     app, campaign = _app_with_campaign()
     item = _intercept(campaign)
     overlay = ReportsOverlay(app, campaign)
-    spent = []
-    monkeypatch.setattr(
-        campaign,
-        "_spend_player_action",
-        lambda side: spent.append(str(side)),
-    )
     overlay._open_intercept(item)
     assert item["status"] == "open"
 
@@ -434,7 +420,6 @@ def test_overlay_uses_countermeasure_after_opening(monkeypatch):
     )
 
     assert item["counter"] == "warn"
-    assert spent == [campaign.player_side, campaign.player_side]
     assert "предупреждён" in overlay.message
     lines = overlay._intercept_lines(item)
     assert any("предупреждён" in line for line in lines)

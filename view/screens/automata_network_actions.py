@@ -20,18 +20,22 @@ class AutomataNetworkActionsMixin:
         self.message = ""
         self.last_result = result
         if result.get("started"):
-            slots = result.get("slots") or self.campaign.slot_state(
-                self.campaign.player_side
+            slots = result.get("executor_slots") or result.get(
+                "slots"
+            ) or self.campaign.slot_state(self.campaign.player_side)
+            who = result.get("executor_name") or slots.get(
+                "character_name", ""
             )
             self.message = (
-                "%s: начато · %s · слоты %d/%d"
+                "%s%s: начато · %s · слоты %d/%d"
                 % (
+                    ("%s " % who) if who else "",
                     result.get("label", "действие"),
                     self.campaign.duration_label(
                         float(result.get("duration", 0.0))
                     ),
                     slots.get("used", 0),
-                    slots.get("slots", self.campaign.action_slots),
+                    slots.get("slots", 0),
                 )
             )
             return result

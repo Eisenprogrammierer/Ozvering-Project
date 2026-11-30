@@ -70,9 +70,6 @@ class DispatcherCore:
         self.verify_tolerance = max(
             0.0, _number(self.config.get("verify_tolerance"), 0.12)
         )
-        self.verify_cost = max(
-            0, int(_number(self.config.get("verify_cost_actions"), 1))
-        )
         rumor = _as_mapping(self.config.get("rumor"))
         self.rumor_enabled = bool(rumor.get("enabled", False))
         self.rumor_chance = _clamp(rumor.get("chance"), 0.0, 1.0)

@@ -194,13 +194,17 @@ class AppStorylineMixin:
             "enemy_companies", int(populations.get(preset.enemy_side, 0))
         )
         interp.state["automata"] = self.automata_campaign.snapshot()
+        slots = self.automata_campaign.slot_state(
+            self.automata_campaign.player_side
+        )
         logger.info(
             "Кампания автоматов запущена: %s; роль=%s; игрок=%s; "
-            "действий за интервал=%d",
+            "личные слоты=%d/%d",
             storyline.get("storyline_id", "?"),
             role.id,
             self.automata_campaign.player_side,
-            self.automata_campaign.actions_per_cycle,
+            slots["used"],
+            slots["slots"],
         )
         self._play_next_scene()
 

@@ -233,47 +233,57 @@ class ProcessesOverlay(OverlayScreen):
 
     def _draw_slot_cards(self, screen, panel, y):
         cards = self.campaign.slot_cards(self.side)
-        if not cards:
+        occupied = [card for card in cards if card.get("occupied")]
+        if not occupied:
+            free = sum(
+                1 for card in cards if not card.get("occupied")
+            )
+            screen.blit(
+                self.app.font_tiny.render(
+                    "Все личные слоты свободны: %d" % free,
+                    True,
+                    DIM,
+                ),
+                (panel.x + 20, y + 4),
+            )
             return
+        # Показываем занятые личные слоты: у каждого персонажа свой
+        # слот, поэтому карточка подписана именем исполнителя.
+        shown = occupied[:5]
         gap = 8
-        width = (panel.width - 40 - gap * (len(cards) - 1)) // len(cards)
-        for index, card in enumerate(cards):
+        width = (panel.width - 40 - gap * (len(shown) - 1)) // len(shown)
+        for index, card in enumerate(shown):
             rect = pygame.Rect(
                 panel.x + 20 + index * (width + gap), y, width, 48
             )
             pygame.draw.rect(
                 screen,
-                PANEL_ROW_ACTIVE if card.get("occupied") else PANEL_ROW,
+                PANEL_ROW_ACTIVE,
                 rect,
                 border_radius=6,
             )
             pygame.draw.rect(screen, PANEL_BORDER, rect, 1, border_radius=6)
-            title = "СЛОТ %d · %s" % (
-                card["slot"],
-                card.get("label") if card.get("occupied") else "свободен",
-            )
+            who = card.get("character_name") or "штаб"
+            title = "%s · слот %d" % (who, card["slot"])
             screen.blit(
                 self.app.font_tiny.render(
                     fit_line(self.app.font_tiny, title, width - 16),
                     True,
-                    ACCENT if card.get("occupied") else MUTED,
+                    ACCENT,
                 ),
                 (rect.x + 8, rect.y + 6),
             )
-            if card.get("occupied"):
-                detail = "осталось %s" % self.campaign.duration_label(
-                    card.get("remaining", 0.0)
-                )
-                _bar(
-                    screen,
-                    pygame.Rect(
-                        rect.x + 8, rect.bottom - 12, width - 16, 5
-                    ),
-                    card.get("progress", 0.0),
-                    ACCENT,
-                )
-            else:
-                detail = "слот свободен для работы"
+            detail = "осталось %s" % self.campaign.duration_label(
+                card.get("remaining", 0.0)
+            )
+            _bar(
+                screen,
+                pygame.Rect(
+                    rect.x + 8, rect.bottom - 12, width - 16, 5
+                ),
+                card.get("progress", 0.0),
+                ACCENT,
+            )
             screen.blit(
                 self.app.font_tiny.render(
                     fit_line(self.app.font_tiny, detail, width - 16),
@@ -281,6 +291,14 @@ class ProcessesOverlay(OverlayScreen):
                     DIM,
                 ),
                 (rect.x + 8, rect.y + 24),
+            )
+        extra = len(occupied) - len(shown)
+        if extra > 0:
+            screen.blit(
+                self.app.font_tiny.render(
+                    "+%d ещё" % extra, True, MUTED
+                ),
+                (panel.x + panel.width - 20, y + 4),
             )
 
     def draw(self, screen):

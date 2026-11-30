@@ -684,35 +684,56 @@ def test_composite_distribution_reaches_the_weakened_organ():
     )
 
 
-def test_action_budget_allows_several_actions_then_requires_end_turn():
+def test_personal_slots_allow_several_actions_per_character():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
-    assert campaign.actions_per_turn == 3
-    assert campaign.actions_left == 0
+    faction = campaign.faction(campaign.player_side)
+    executor = next(
+        character
+        for character in faction.characters
+        if int(getattr(character, "campaign_slots", 0)) >= 2
+    )
+    executor_id = executor.campaign_id
     available = campaign.available_actions(campaign.player_side)
-    performed = []
-    for action_id in available[:3]:
-        result = campaign.perform(campaign.player_side, action_id)
+    started = []
+    for action_id in available[:2]:
+        result = campaign.start_action(
+            campaign.player_side,
+            action_id,
+            duration=10,
+            executor_id=executor_id,
+        )
         assert result["ok"], result.get("reason")
-        performed.append(action_id)
-    assert campaign.turn == 1
-    assert campaign.actions_left == 0
-    assert len(performed) == 3
-    blocked = campaign.perform(
-        campaign.player_side, available[3]
+        started.append(action_id)
+    state = campaign.character_slot_state(executor_id)
+    assert state["used"] == 2
+    assert state["free"] == 0
+    blocked = campaign.start_action(
+        campaign.player_side,
+        available[2],
+        duration=10,
+        executor_id=executor_id,
     )
     assert blocked["ok"] is False
-    assert "бюджет" in blocked["reason"].lower()
-    campaign.end_turn()
-    assert campaign.turn == 1
-    assert campaign.actions_left == 0
-    campaign.begin_turn()
-    assert campaign.turn == 2
-    assert campaign.actions_left == 3
+    assert "нет свободного исполнителя" in blocked["reason"]
+    # Другой персонаж не зависит от занятости первого.
+    other = next(
+        character
+        for character in faction.characters
+        if character.campaign_id != executor_id
+        and int(getattr(character, "campaign_slots", 0)) > 0
+    )
+    free = campaign.start_action(
+        campaign.player_side,
+        available[2],
+        duration=10,
+        executor_id=other.campaign_id,
+    )
+    assert free["ok"] is True
 
 
-def test_character_interaction_changes_selected_character_and_spends_budget():
+def test_character_interaction_changes_selected_character_in_slot():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
@@ -747,12 +768,18 @@ def test_character_interaction_changes_selected_character_and_spends_budget():
     )
 
 
-def test_interactions_use_two_slots_without_action_budget():
+def test_interactions_use_personal_slots_without_action_budget():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
     campaign.begin_turn()
-    campaign.actions_left = 0
+    faction = campaign.faction(campaign.player_side)
+    # Оставляем ровно один свободный личный слот: у стороны общего
+    # пула нет, поэтому вторая команда должна упереться в занятость.
+    for character in faction.characters:
+        character.campaign_slots = 0
+    executor = campaign.avatar_character() or faction.characters[0]
+    executor.campaign_slots = 1
     candidates = []
     for option in campaign.character_options(campaign.player_side):
         if option.get("is_player"):
@@ -765,80 +792,66 @@ def test_interactions_use_two_slots_without_action_budget():
             for item in available
         ):
             candidates.append(option["id"])
-        if len(candidates) == 3:
+        if len(candidates) == 2:
             break
-    assert len(candidates) == 3, "нужны три персонажа для проверки слотов"
-    for character_id in candidates[:2]:
-        result = campaign.perform_character_interaction(
-            campaign.player_side, character_id, "promote"
-        )
-        assert result["ok"] is True
-        assert result["started"] is True
-    assert campaign.slot_state(campaign.player_side)["used"] == 2
+    assert len(candidates) == 2, "нужны два персонажа для проверки слотов"
+    result = campaign.perform_character_interaction(
+        campaign.player_side, candidates[0], "promote"
+    )
+    assert result["ok"] is True
+    assert result["started"] is True
+    assert result["executor_id"] == executor.campaign_id
     blocked = campaign.perform_character_interaction(
-        campaign.player_side, candidates[2], "promote"
+        campaign.player_side, candidates[1], "promote"
     )
     assert blocked["ok"] is False
-    assert "слот" in blocked["reason"].lower()
+    assert "нет свободного исполнителя" in blocked["reason"]
     campaign.advance_time(result["duration"] + 1)
     assert campaign.slot_state(campaign.player_side)["used"] == 0
     assert campaign.last_character_result["ok"] is True
 
 
-def test_advance_without_explicit_action_autoplays_player_budget():
+def test_advance_without_explicit_action_autoplays_free_slots():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
     campaign.advance()
     assert campaign.turn == 1
-    player_actions = [
+    player_processes = [
         item
-        for item in campaign.log
-        if item.get("turn") == 1
-        and item.get("actor_side") == campaign.player_side
+        for item in campaign.active_processes(campaign.player_side)
+        if item.get("executor_id")
     ]
-    assert player_actions, "advance() без работы должен играть за игрока"
-    assert campaign.actions_left == 0
+    assert player_processes, "advance() без работы должен играть за игрока"
+    assert campaign.slot_state(campaign.player_side)["used"] > 0
 
 
-def test_realtime_advances_clock_and_regenerates_actions():
+def test_realtime_advances_clock_without_action_regeneration():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
     assert campaign.elapsed == 0.0
     assert campaign.speed == 1
     campaign.begin_turn()
-    campaign.actions_left = 0
     campaign.advance_time(0)
     assert campaign.elapsed == 0.0
     campaign.advance_time(-5)
     assert campaign.elapsed == 0.0
-    campaign.advance_time(campaign.action_interval_seconds)
-    assert campaign.elapsed == pytest.approx(
-        campaign.action_interval_seconds
-    )
-    assert campaign.actions_left == 1
-    campaign.advance_time(
-        campaign.turn_seconds - campaign.action_interval_seconds
-    )
-    assert campaign.elapsed == pytest.approx(campaign.turn_seconds)
-    assert campaign.actions_left == campaign.actions_per_turn
+    campaign.advance_time(campaign.cycle_seconds)
+    assert campaign.elapsed == pytest.approx(campaign.cycle_seconds)
     assert campaign.turn >= 1
+    assert not hasattr(campaign, "actions_left")
 
 
 def test_cycle_terms_are_canonical_with_legacy_aliases():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
-    assert campaign.actions_per_cycle == campaign.actions_per_turn == 3
     assert campaign.cycle_seconds == campaign.turn_seconds
-    assert campaign.snapshot()["actions_per_cycle"] == 3
     assert "cycle_seconds" in campaign.snapshot()["realtime"]
 
     campaign.realtime = {"turn_seconds": 1234.0}
     assert campaign.cycle_seconds == pytest.approx(1234.0)
-    campaign.actions_per_turn = 5
-    assert campaign.actions_per_cycle == 5
     campaign.max_turns = 9
     assert campaign.cycle_limit == 9
 
@@ -848,9 +861,7 @@ def test_legacy_snapshot_terms_migrate_to_cycle_names():
         _preset("empire_campaign", seed=11), seed=11
     )
     snapshot = campaign.snapshot()
-    snapshot.pop("actions_per_cycle", None)
     snapshot.pop("cycle_limit", None)
-    snapshot["actions_per_turn"] = 4
     snapshot["max_turns"] = 12
 
     clone = AutomataCampaign(
@@ -858,26 +869,20 @@ def test_legacy_snapshot_terms_migrate_to_cycle_names():
     )
     clone.load_snapshot(snapshot)
 
-    assert clone.actions_per_cycle == 4
     assert clone.cycle_limit == 12
-    assert clone.actions_per_turn == 4
     assert clone.max_turns == 12
 
 
-def test_full_action_budget_takes_more_than_two_minutes():
+def test_action_budget_fields_are_gone_from_snapshot():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
-    refill = (
-        campaign.action_interval_seconds * campaign.actions_per_turn
-    )
-    assert refill > 120.0
-    campaign.begin_turn()
-    campaign.actions_left = 0
-    campaign.advance_time(120.0)
-    assert campaign.actions_left < campaign.actions_per_turn
-    campaign.advance_time(refill - 120.0)
-    assert campaign.actions_left == campaign.actions_per_turn
+    snapshot = campaign.snapshot()
+    assert "actions_left" not in snapshot
+    assert "actions_per_cycle" not in snapshot
+    assert "actions_per_turn" not in snapshot
+    assert "action_slots" not in snapshot
+    assert int(snapshot["character_slots"]) >= 1
 
 
 def test_speed_can_be_increased_and_cancelled_but_not_slowed_below_one():
@@ -942,9 +947,7 @@ def test_realtime_and_interactions_come_from_config():
     defaults = default_dict("realtime")
     assert campaign.cycle_seconds == float(defaults["cycle_seconds"])
     assert campaign.turn_seconds == campaign.cycle_seconds
-    assert campaign.action_interval_seconds == float(
-        defaults["action_interval_seconds"]
-    )
+    assert "action_interval_seconds" not in defaults
     assert campaign.ai_interval_seconds == float(
         defaults["ai_interval_seconds"]
     )

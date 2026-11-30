@@ -108,7 +108,6 @@ def _project(snapshot):
         "digest": hashlib.sha256(_canonical(snapshot)).hexdigest(),
         "turn": int(snapshot.get("turn", 0)),
         "elapsed": round(float(snapshot.get("elapsed", 0.0)), 6),
-        "actions_left": int(snapshot.get("actions_left", 0)),
         "outcome": snapshot.get("outcome"),
         "finished": bool(snapshot.get("finished")),
         "factions": factions,

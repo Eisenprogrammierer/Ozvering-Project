@@ -83,7 +83,9 @@ def test_action_performed_with_allow_actions(catalog, campaign):
     assert entry.kind == "action"
     assert entry.performed is True
     assert entry.action_id == "show_of_force"
-    assert campaign.actions_left == campaign.actions_per_turn - 1
+    processes = campaign.active_processes("red")
+    assert len(processes) == 1
+    assert processes[0]["action_id"] == "show_of_force"
 
 
 def test_undo_restores_campaign_and_history(catalog, campaign):

@@ -43,8 +43,9 @@ def _process(campaign, process_id):
     )
 
 
-def test_config_declares_two_slots_and_scaling():
-    assert int(ACTION_PROCESS_DEFAULTS["slots"]) == 2
+def test_config_declares_personal_slots_and_scaling():
+    assert int(ACTION_PROCESS_DEFAULTS["character_slots"]) == 1
+    assert "slots" not in ACTION_PROCESS_DEFAULTS
     assert float(ACTION_PROCESS_DEFAULTS["duration_scale"]) > 0
     assert bool(ACTION_PROCESS_DEFAULTS["recheck_on_finish"]) is True
 
@@ -73,22 +74,49 @@ def test_start_action_defers_effect_until_finish(campaign):
     assert campaign.log[-1]["action_id"] == action_id
 
 
-def test_two_slots_limit_concurrent_work(campaign):
+def test_personal_slots_limit_concurrent_work(campaign):
     available = campaign.available_actions(SIDE)
-    assert len(available) >= 2
-    first = campaign.start_action(SIDE, available[0], duration=10)
-    second = campaign.start_action(SIDE, available[1], duration=10)
+    assert len(available) >= 3
+    faction = campaign.faction(SIDE)
+    executor = next(
+        character
+        for character in faction.characters
+        if int(getattr(character, "campaign_slots", 0)) >= 2
+    )
+    executor_id = executor.campaign_id
+    first = campaign.start_action(
+        SIDE, available[0], duration=10, executor_id=executor_id
+    )
+    second = campaign.start_action(
+        SIDE, available[1], duration=10, executor_id=executor_id
+    )
     assert first["ok"] is True and second["ok"] is True
-    assert campaign.slot_state(SIDE) == {
-        "side": SIDE,
-        "slots": 2,
-        "used": 2,
-        "free": 0,
-    }
+    state = campaign.character_slot_state(executor_id)
+    assert state["slots"] == executor.campaign_slots
+    assert state["used"] == 2
+    assert state["free"] == 0
+    assert campaign.slot_state(SIDE)["used"] == 2
 
-    blocked = campaign.start_action(SIDE, available[2], duration=10)
+    blocked = campaign.start_action(
+        SIDE, available[2], duration=10, executor_id=executor_id
+    )
     assert blocked["ok"] is False
-    assert "слот" in blocked["reason"]
+    assert "нет свободного исполнителя" in blocked["reason"]
+
+    # У стороны нет общего пула: другой персонаж всё ещё может начать
+    # работу, хотя у первого исполнителя слоты заняты.
+    other = next(
+        character
+        for character in faction.characters
+        if character.campaign_id != executor_id
+        and int(getattr(character, "campaign_slots", 0)) > 0
+    )
+    free = campaign.start_action(
+        SIDE, available[2], duration=10,
+        executor_id=other.campaign_id,
+    )
+    assert free["ok"] is True
+    assert campaign.slot_state(SIDE)["used"] == 3
 
 
 def test_same_action_cannot_run_twice(campaign):
@@ -99,24 +127,37 @@ def test_same_action_cannot_run_twice(campaign):
     assert "уже выполняется" in duplicate["reason"]
 
 
-def test_scenario_can_override_slots_and_duration(preset):
+def test_scenario_can_override_character_slots_and_duration(preset):
     data = copy.deepcopy(preset.as_dict())
+    for record in data["characters"]:
+        record.pop("slots", None)
     data["scenario"]["action_process"] = {
-        "slots": 1,
+        "character_slots": 1,
         "duration_scale": 2.0,
     }
     campaign = AutomataCampaign(data, seed=11)
-    assert campaign.action_slots == 1
+    assert campaign.character_slots == 1
+    faction = campaign.faction(SIDE)
+    assert all(
+        character.campaign_slots == 1
+        for character in faction.characters
+    )
     action_id = campaign.available_actions(SIDE)[0]
     action = _action(campaign, action_id)
     action.pop("duration", None)
     action["template"] = dict(action.get("template") or {}, duration=3.0)
     assert campaign._action_duration(action) == pytest.approx(6.0)
     available = campaign.available_actions(SIDE)
-    first = campaign.start_action(SIDE, available[0], duration=1)
+    executor_id = faction.characters[0].campaign_id
+    first = campaign.start_action(
+        SIDE, available[0], duration=1, executor_id=executor_id
+    )
     assert first["ok"] is True
-    second = campaign.start_action(SIDE, available[1], duration=1)
+    second = campaign.start_action(
+        SIDE, available[1], duration=1, executor_id=executor_id
+    )
     assert second["ok"] is False
+    assert "нет свободного исполнителя" in second["reason"]
 
 
 def test_duration_comes_from_action_template_and_scale(campaign):
@@ -259,20 +300,24 @@ def test_slot_cards_describe_occupancy_and_progress(campaign):
     started = campaign.start_action(SIDE, action_id, duration=10)
     assert started["ok"] is True
 
-    cards = campaign.slot_cards(SIDE)
-    assert len(cards) == campaign.action_slots
-    assert cards[0]["occupied"] is True
-    assert cards[0]["id"] == started["process"]["id"]
-    assert cards[0]["progress"] == pytest.approx(0.0)
-    assert cards[1]["occupied"] is False
+    executor_id = started["process"]["executor_id"]
+    cards = campaign.slot_cards(SIDE, executor_id)
+    assert len(cards) == campaign.character_slot_state(
+        executor_id
+    )["slots"]
+    occupied = next(card for card in cards if card["occupied"])
+    assert occupied["id"] == started["process"]["id"]
+    assert occupied["character_id"] == executor_id
+    assert occupied["progress"] == pytest.approx(0.0)
 
     campaign.advance_time(5.0)
-    cards = campaign.slot_cards(SIDE)
-    assert cards[0]["progress"] == pytest.approx(0.5)
-    assert cards[0]["remaining"] == pytest.approx(5.0)
+    cards = campaign.slot_cards(SIDE, executor_id)
+    occupied = next(card for card in cards if card["occupied"])
+    assert occupied["progress"] == pytest.approx(0.5)
+    assert occupied["remaining"] == pytest.approx(5.0)
 
     campaign.advance_time(6.0)
-    cards = campaign.slot_cards(SIDE)
+    cards = campaign.slot_cards(SIDE, executor_id)
     assert all(not card["occupied"] for card in cards)
 
 
@@ -365,7 +410,7 @@ def test_advance_time_moves_world_without_end_turn(campaign):
         for side, faction in campaign.factions.items()
     )
     # Часы активированы, но цикл не переключался вручную.
-    assert campaign.actions_left >= 0
+    assert campaign.slot_state(campaign.player_side)["slots"] > 0
 
 
 def test_lore_actions_live_for_hours_and_days(campaign):

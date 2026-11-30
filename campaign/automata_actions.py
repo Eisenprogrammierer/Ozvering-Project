@@ -35,24 +35,6 @@ from .automata_support import (
 
 class AutomataActionsMixin(AutomataInteractionsMixin):
 
-    def _player_action_gate(self, side):
-        """Проверить бюджет перед действием игрока."""
-        if str(side) != self.player_side:
-            return None
-        if self.finished:
-            return "кампания завершена"
-        self.ensure_clock()
-        if self.actions_left <= 0:
-            return (
-                "бюджет действий исчерпан: действия восстанавливаются "
-                "со временем (до %d за интервал)" % self.actions_per_cycle
-            )
-        return None
-
-    def _spend_player_action(self, side):
-        if str(side) == self.player_side and self.actions_left > 0:
-            self.actions_left -= 1
-
     def _cooldown_left(self, faction, action, turn=None):
         """Сколько ходов ещё нельзя повторять работу.
 
@@ -405,20 +387,19 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             )
         return {"target": target, "essence": essence}
 
-    def perform(self, side, action_id, target=None):
-        """Выполнить работу стороны.
+    def perform(self, side, action_id, target=None, executor_id=None):
+        """Выполнить работу стороны сразу (legacy-путь).
 
-        Работа строится из capability (``build_work``), проходит через
-        ``handlers.receive`` и применяется как ``WorkReport.projections``
-        через ``apply_report``. Провал — это ветка ``failure`` в правиле
-        обработчика, а не отдельный словарь эффектов в capability.
+        Живые экраны и диалоговые приказы используют ``start_action``:
+        работа занимает личный слот исполнителя и идёт во времени. Этот
+        метод оставлен для старых вызовов, тестов и эмуляции. Он тоже
+        выбирает исполнителя и проверяет его свободный слот, но эффект
+        применяется сразу, поэтому слот не удерживается.
         """
+        self._activate_clock()
         actor = self.faction(side)
         if actor is None or actor.dissolved:
             return {"ok": False, "reason": "фракция недоступна"}
-        gate = self._player_action_gate(side)
-        if gate:
-            return {"ok": False, "reason": gate}
         action = actor.action(action_id)
         if action is None:
             return {"ok": False, "reason": "действие не найдено"}
@@ -439,6 +420,19 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
         target_faction = self.faction(target_side)
         if target_faction is None:
             return {"ok": False, "reason": "нет цели"}
+        executor = self._pick_executor(
+            actor.side,
+            action,
+            executor_id=executor_id,
+            allow_player=True,
+            prefer_player=True,
+        )
+        if executor is None:
+            return {
+                "ok": False,
+                "reason": "нет свободного исполнителя",
+                "slots": self.slot_state(actor.side),
+            }
         return self._resolve_action(
             actor,
             action,
@@ -446,7 +440,7 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             target_side,
             target_faction,
             charge_cost=True,
-            spend_budget=True,
+            executor=executor,
         )
 
     def _resolve_action(
@@ -457,7 +451,6 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
         target_side,
         target_faction,
         charge_cost=True,
-        spend_budget=False,
         effect_fraction=1.0,
         executor=None,
     ):
@@ -667,12 +660,9 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
         if cooldown > 0:
             actor.cooldowns[str(action_id)] = self.turn
         actor.action_uses[str(action_id)] = used_before + 1
-        if spend_budget:
-            self._spend_player_action(actor.side)
         result = {
             "ok": True,
             "turn": self.turn,
-            "actions_left": self.actions_left,
             "actor_side": actor.side,
             "actor_id": actor.id,
             "actor_name": actor.name,

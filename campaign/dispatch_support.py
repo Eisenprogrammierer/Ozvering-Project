@@ -239,7 +239,6 @@ COUNTER_DEFAULTS = [
             "фракции-источника: мораль лидера заметно растёт, "
             "отношение к источнику падает."
         ),
-        "price_actions": 1,
         "belief": {
             "predicate": "sees_as_threat",
             "target": "origin_faction",
@@ -260,7 +259,6 @@ COUNTER_DEFAULTS = [
             "своему источнику: доверие и расположение к нему падают, "
             "а слух о подлоге расходится по его окружению."
         ),
-        "price_actions": 1,
         "requires_motive": True,
         "enemy_belief": {
             "predicate": "feels_betrayed_by",
@@ -284,7 +282,6 @@ INTERCEPTION_DEFAULTS = {
     "delay_seconds": 7200.0,
     "expire_seconds": 259200.0,
     "max_pending": 6,
-    "price_actions": 1,
     "title": "Перехват: {faction}",
     "open_title": "Перехват вскрыт: {faction}",
     "sealed_text": (

@@ -128,20 +128,16 @@ class AutomataSnapshotMixin:
             ),
             "turn": self.turn,
             "cycle_limit": self.cycle_limit,
-            "actions_per_cycle": self.actions_per_cycle,
             # Совместимые ключи для снимков, читаемых старым кодом.
             "max_turns": self.cycle_limit,
-            "actions_per_turn": self.actions_per_cycle,
-            "actions_left": self.actions_left,
             "turn_active": bool(self._turn_active),
             "elapsed": round(float(self.elapsed), 6),
             "speed": int(self.speed),
             "realtime": self._snapshot_realtime(),
-            "action_progress": round(float(self._action_progress), 6),
             "ai_progress": round(float(self._ai_progress), 6),
             "round_progress": round(float(self._round_progress), 6),
             "action_process": dict(self.action_process),
-            "action_slots": int(self.action_slots),
+            "character_slots": int(self.character_slots),
             "process_seq": int(self._process_seq),
             "processes": [
                 dict(record) for record in self.processes
@@ -253,6 +249,12 @@ class AutomataSnapshotMixin:
                     {
                         "id": str(
                             getattr(character, "campaign_id", "") or ""
+                        ),
+                        "slots": max(
+                            0,
+                            int(
+                                getattr(character, "campaign_slots", 1)
+                            ),
                         ),
                         "post": str(
                             getattr(character, "campaign_post", "") or ""
@@ -434,38 +436,11 @@ class AutomataSnapshotMixin:
         else:
             value = int(_number(saved_max, 0))
             self.cycle_limit = value if value > 0 else None
-        per_cycle = snapshot.get("actions_per_cycle")
-        if per_cycle is None:
-            per_cycle = snapshot.get("actions_per_turn")
-        self.actions_per_cycle = max(
-            1,
-            int(
-                _number(
-                    per_cycle,
-                    self.actions_per_cycle,
-                )
-            ),
-        )
-        self.actions_left = max(
-            0,
-            min(
-                self.actions_per_cycle,
-                int(
-                    _number(
-                        snapshot.get("actions_left"), self.actions_left
-                    )
-                ),
-            ),
-        )
         self._turn_active = bool(
             snapshot.get("turn_active", self._turn_active)
         )
         self.elapsed = max(
             0.0, _number(snapshot.get("elapsed"), self.elapsed)
-        )
-        self._action_progress = max(
-            0.0,
-            _number(snapshot.get("action_progress"), self._action_progress),
         )
         self._ai_progress = max(
             0.0, _number(snapshot.get("ai_progress"), self._ai_progress)
@@ -479,12 +454,15 @@ class AutomataSnapshotMixin:
             self.action_process.update(
                 {str(key): value for key, value in saved_process.items()}
             )
-        self.action_slots = max(
+        self.character_slots = max(
             1,
             int(
                 _number(
-                    snapshot.get("action_slots"),
-                    _number(self.action_process.get("slots"), 2),
+                    snapshot.get("character_slots"),
+                    _number(
+                        self.action_process.get("character_slots"),
+                        self.character_slots,
+                    ),
                 )
             ),
         )
@@ -521,6 +499,27 @@ class AutomataSnapshotMixin:
             self._process_seq = max(
                 self._process_seq, int(_number(record.get("seq"), 0))
             )
+        # Старые сейвы не знали исполнителя: активный процесс получает
+        # первого свободного персонажа стороны, чтобы личные слоты
+        # оставались согласованными. Если свободных нет — процесс
+        # остаётся «штабным» и учитывается в общем счёте.
+        pick = getattr(self, "_pick_executor", None)
+        if callable(pick):
+            for record in self.processes:
+                if record.get("status") != "active":
+                    continue
+                if str(record.get("executor_id") or ""):
+                    continue
+                executor = pick(
+                    record.get("side"), {}, allow_player=True
+                )
+                if executor is not None:
+                    record["executor_id"] = str(
+                        getattr(executor, "campaign_id", "") or ""
+                    )
+                    record["executor_name"] = str(
+                        getattr(executor, "name", "") or ""
+                    )
         saved_speed = max(1, int(_number(snapshot.get("speed"), self.speed)))
         allowed_speeds = [
             level for level in self.speed_levels if level >= saved_speed
@@ -693,6 +692,18 @@ class AutomataSnapshotMixin:
                     continue
                 # Пост и орган — состояние, а не только стартовые данные:
                 # перевод персонала обязан переживать сохранение.
+                if saved.get("slots") is not None:
+                    character.campaign_slots = max(
+                        0,
+                        int(
+                            _number(
+                                saved.get("slots"),
+                                getattr(
+                                    character, "campaign_slots", 1
+                                ),
+                            )
+                        ),
+                    )
                 if saved.get("post") is not None:
                     character.campaign_post = str(
                         saved.get("post") or ""

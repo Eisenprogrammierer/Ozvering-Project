@@ -42,8 +42,8 @@
           "legitimacy": 0.08
         }
       },
-      "score_margin": 0.045,
-      "score_bias": 0.02,
+      "score_margin": 0.015,
+      "score_bias": 0.06,
       "score_basis": "progress",
       "score_after": 48,
       "score_streak": 6,
@@ -52,8 +52,7 @@
     "upkeep": {
       "supply": 0.004,
       "energy": 0.003
-    },
-    "actions_per_cycle": 3
+    }
   },
   "environment": {
     "features": [

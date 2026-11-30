@@ -167,7 +167,6 @@ def test_tone_follows_source_bdi():
 def test_choices_do_not_touch_assets(monkeypatch):
     campaign = _campaign()
     faction = campaign.player
-    campaign.actions_left = 10
     calls = []
     monkeypatch.setattr(
         faction, "add_asset", lambda *args, **kwargs: calls.append(args)
@@ -215,7 +214,6 @@ def test_trust_changes_relations_and_belief_without_direct_assets(monkeypatch):
 
 def test_verify_separates_right_from_wrong():
     campaign = _campaign()
-    campaign.actions_left = 10
     correct = _issue(campaign)
     correct["perceived"] = correct["true_value"]
     source = campaign.dispatch._character(correct["source_id"])
@@ -228,7 +226,6 @@ def test_verify_separates_right_from_wrong():
     )
 
     wrong = _issue(campaign)
-    campaign.actions_left = 10
     wrong["perceived"] = min(
         1.0, wrong["true_value"] + campaign.dispatch.verify_tolerance + 0.2
     )
@@ -355,29 +352,21 @@ def test_audit_logs_report_issue_and_choice(tmp_path, monkeypatch):
     assert "assets_after" not in choice
 
 
-def test_verify_requires_action_budget():
+def test_verify_does_not_need_action_budget():
     campaign = _campaign()
     campaign._turn_active = True
-    campaign.actions_left = 0
     report = _issue(campaign)
 
-    blocked = campaign.resolve_report(report["id"], "verify")
-    assert blocked["ok"] is False
-    assert "проверка недоступна" in blocked["reason"]
-    assert report["status"] == "pending"
-
-    campaign.actions_left = 1
     allowed = campaign.resolve_report(report["id"], "verify")
     assert allowed["ok"] is True
-    assert allowed["cost"] == 1
-    assert campaign.actions_left == 0
+    assert allowed["cost"] == 0
+    assert report["status"] == "resolved"
 
 
 def test_rumor_is_anonymous_and_verify_yields_new_claim():
     campaign = _campaign()
     campaign.dispatch.rumor_enabled = True
     campaign.dispatch.rumor_chance = 1.0
-    campaign.actions_left = 10
 
     report = _issue(campaign)
     assert report["channel"] == "rumor"
@@ -391,7 +380,7 @@ def test_rumor_is_anonymous_and_verify_yields_new_claim():
     assert result["correct"] is None
     assert result["revealed_truth"] is False
     assert result["truth_band"] is None
-    assert result["cost"] == 1
+    assert result["cost"] == 0
     assert result["follow_up"]
 
     follow = campaign.report(result["follow_up"])
@@ -401,7 +390,6 @@ def test_rumor_is_anonymous_and_verify_yields_new_claim():
     assert follow["status"] == "pending"
     assert campaign.decision_pending(campaign.player_side) is True
 
-    campaign.actions_left = 10
     second = campaign.resolve_report(follow["id"], "verify")
     assert second["ok"] is True
     assert second["follow_up"] is None
@@ -448,7 +436,6 @@ def test_contradiction_trust_closes_both_reports():
 
 def test_contradiction_verify_resolves_both_and_costs_once():
     campaign = _campaign()
-    campaign.actions_left = 10
     _force_contradiction(campaign)
     first = _issue(campaign)
     first["band"] = "other-band"
@@ -457,8 +444,7 @@ def test_contradiction_verify_resolves_both_and_costs_once():
     result = campaign.resolve_report(second["id"], "verify")
 
     assert result["ok"] is True
-    assert result["cost"] == 1
-    assert campaign.actions_left == 9
+    assert result["cost"] == 0
     assert result["counterpart"]["correct"] in (True, False)
     assert first["status"] == "resolved"
     assert first["resolved"]["revealed_truth"] is True
@@ -729,7 +715,7 @@ def test_third_party_news_is_delayed_and_briefing_is_qualitative():
         )
 
 
-def test_ai_verify_does_not_spend_player_actions(monkeypatch):
+def test_ai_verify_has_no_cost(monkeypatch):
     campaign = _campaign()
     dispatch = campaign.dispatch
     faction = _foreign(campaign)
@@ -738,14 +724,12 @@ def test_ai_verify_does_not_spend_player_actions(monkeypatch):
     monkeypatch.setattr(
         dispatch, "_ai_choice", lambda *_args, **_kwargs: "verify"
     )
-    campaign.actions_left = 2
 
     result = dispatch.auto_resolve(report)
 
     assert result["ok"] is True
     assert result["choice"] == "verify"
     assert result["cost"] == 0
-    assert campaign.actions_left == 2
 
 
 def _intercept(campaign, delay=0.0, expire=100000.0):
@@ -758,7 +742,6 @@ def _intercept(campaign, delay=0.0, expire=100000.0):
             "delay_seconds": float(delay),
             "expire_seconds": float(expire),
             "max_pending": 6,
-            "price_actions": 1,
         }
     )
     faction = _foreign(campaign)
@@ -786,23 +769,14 @@ def test_foreign_report_is_intercepted_sealed_without_a_decision():
     assert any("перехвач" in line for line in briefing["lines"])
 
 
-def test_open_intercept_reveals_decision_and_spends_player_action(
-    monkeypatch,
-):
+def test_open_intercept_reveals_decision_without_action_budget():
     campaign = _campaign()
     _report, item = _intercept(campaign)
-    spent = []
-    monkeypatch.setattr(
-        campaign,
-        "_spend_player_action",
-        lambda side: spent.append(str(side)),
-    )
 
     result = campaign.open_intercept(item["id"])
 
     assert result["ok"] is True
-    assert result["cost"] == 1
-    assert spent == [campaign.player_side]
+    assert result["cost"] == 0
     assert item["status"] == "open"
     assert item["text"]
     assert item["choice"]
@@ -811,7 +785,7 @@ def test_open_intercept_reveals_decision_and_spends_player_action(
     assert campaign.open_intercept(item["id"])["ok"] is False
 
 
-def test_open_intercept_waits_for_delivery_and_respects_gate(monkeypatch):
+def test_open_intercept_waits_for_delivery():
     campaign = _campaign()
     _report, item = _intercept(campaign, delay=3600.0)
     campaign.elapsed = item["created"] + 10.0
@@ -821,16 +795,6 @@ def test_open_intercept_waits_for_delivery_and_respects_gate(monkeypatch):
     assert "пути" in early["reason"]
 
     campaign.elapsed = float(item["available_at"])
-    monkeypatch.setattr(
-        campaign, "_player_action_gate", lambda _side: "нет действий"
-    )
-    blocked = campaign.open_intercept(item["id"])
-    assert blocked["ok"] is False
-    assert "нет действий" in blocked["reason"]
-
-    monkeypatch.setattr(
-        campaign, "_player_action_gate", lambda _side: None
-    )
     opened = campaign.open_intercept(item["id"])
     assert opened["ok"] is True
 
@@ -1152,18 +1116,11 @@ def test_intercept_countermeasure_warns_leader_without_touching_assets(
         if asset != "morale"
     }
     morale_before = leader.morale
-    spent = []
-    monkeypatch.setattr(
-        campaign,
-        "_spend_player_action",
-        lambda side: spent.append(str(side)),
-    )
 
     result = campaign.use_intercept(item["id"], "warn")
 
     assert result["ok"] is True
-    assert result["cost"] == 1
-    assert spent == [campaign.player_side]
+    assert result["cost"] == 0
     assert item["counter"] == "warn"
     assert item["counter_label"] == "Предупредить своего лидера"
     assert "предупреждён" in result["text"]
@@ -1242,21 +1199,15 @@ def test_used_intercept_counter_survives_snapshot():
     assert restored.intercept_counters(item["id"]) == []
 
 
-def test_intercept_countermeasure_needs_action_budget(monkeypatch):
+def test_intercept_countermeasure_works_without_action_budget():
     campaign = _campaign()
     _report, item = _intercept(campaign)
     campaign.open_intercept(item["id"])
-    monkeypatch.setattr(
-        campaign,
-        "_player_action_gate",
-        lambda _side: "нет действий",
-    )
 
     result = campaign.use_intercept(item["id"], "warn")
 
-    assert result["ok"] is False
-    assert "нет действий" in result["reason"]
-    assert not item.get("counter")
+    assert result["ok"] is True
+    assert item.get("counter") == "warn"
 
 
 def _spread_config(dispatch, **overrides):
@@ -1685,7 +1636,6 @@ def _retaliation_config(dispatch, chance, warn=0.0, expose=0.0):
 def test_intercept_countermeasure_can_alert_origin_faction():
     campaign = _campaign()
     dispatch = campaign.dispatch
-    campaign.actions_left = 10
     _report, item = _intercept(campaign)
     campaign.open_intercept(item["id"])
     origin = campaign.faction(item["origin_side"])
@@ -1759,7 +1709,6 @@ def test_retaliation_chance_grows_with_origin_influence():
 def test_intercept_countermeasure_can_pass_unnoticed():
     campaign = _campaign()
     dispatch = campaign.dispatch
-    campaign.actions_left = 10
     _report, item = _intercept(campaign)
     campaign.open_intercept(item["id"])
     origin = campaign.faction(item["origin_side"])
@@ -1786,7 +1735,6 @@ def test_intercept_countermeasure_can_pass_unnoticed():
 def test_intercept_retaliation_survives_snapshot():
     campaign = _campaign()
     dispatch = campaign.dispatch
-    campaign.actions_left = 10
     _report, item = _intercept(campaign)
     campaign.open_intercept(item["id"])
     _retaliation_config(dispatch, chance=1.0, warn=1.0)

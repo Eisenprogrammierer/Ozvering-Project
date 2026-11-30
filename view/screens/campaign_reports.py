@@ -441,14 +441,7 @@ class ReportsOverlay(OverlayScreen):
 
     # --- рисование --------------------------------------------------
     def _choice_label(self, report, choice):
-        label = str(choice.get("label") or choice.get("id"))
-        try:
-            cost = int(report.get("verify_cost") or 0)
-        except (TypeError, ValueError):
-            cost = 0
-        if str(choice.get("id") or "") == "verify" and cost:
-            label = "%s · %d" % (label, cost)
-        return label
+        return str(choice.get("label") or choice.get("id"))
 
     def _draw_choice(self, screen, rect, label, enabled=True):
         pygame.draw.rect(

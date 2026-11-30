@@ -364,12 +364,13 @@ class AppScenesMixin:
                 )
                 return
         self.manager.replace_all(AutomataScreen(self, campaign))
+        slots = campaign.slot_state(campaign.player_side)
         logger.info(
-            "Кампания автоматов открыта: %s, цикл=%d, запас действий=%d/%d",
+            "Кампания автоматов открыта: %s, цикл=%d, личные слоты=%d/%d",
             campaign.preset_id,
             campaign.turn,
-            campaign.actions_left,
-            campaign.actions_per_cycle,
+            slots["used"],
+            slots["slots"],
         )
 
     def _play_gameplay(self, scene):

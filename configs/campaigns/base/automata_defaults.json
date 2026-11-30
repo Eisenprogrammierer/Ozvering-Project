@@ -1,5 +1,4 @@
 {
-  "actions_per_cycle": 3,
   "run_turns_default": 72,
   "event_log_limit": 400,
   "snapshot_tail": 80,
@@ -159,7 +158,6 @@
       }
     ],
     "verify_tolerance": 0.12,
-    "verify_cost_actions": 1,
     "effects": {
       "trust": {
         "morale": 2.0,
@@ -413,7 +411,6 @@
       "delay_seconds": 7200.0,
       "expire_seconds": 259200.0,
       "max_pending": 6,
-      "price_actions": 1,
       "title": "Перехват: {faction}",
       "open_title": "Перехват вскрыт: {faction}",
       "sealed_text": "Шифр не вскрыт: известно лишь, чья это передача.",
@@ -426,7 +423,6 @@
           "id": "warn",
           "label": "Предупредить своего лидера",
           "benefit": "Ваш лидер получит повод усилить силовые работы против фракции-источника: мораль лидера заметно растёт, отношение к источнику падает.",
-          "price_actions": 1,
           "belief": {
             "predicate": "sees_as_threat",
             "target": "origin_faction",
@@ -440,7 +436,6 @@
           "id": "expose",
           "label": "Подорвать доверие к источнику",
           "benefit": "Лидер фракции {faction} получит повод не доверять своему источнику: доверие и расположение к нему падают, а слух о подлоге расходится по его окружению.",
-          "price_actions": 1,
           "requires_motive": true,
           "enemy_belief": {
             "predicate": "feels_betrayed_by",
@@ -651,7 +646,7 @@
     ]
   },
   "action_process": {
-    "slots": 2,
+    "character_slots": 1,
     "default_duration": 86400.0,
     "duration_scale": 3600.0,
     "duration_unit": 3600.0,
@@ -1220,6 +1215,7 @@
   },
   "ai_model": {
     "score_floor": 0.01,
+    "works_per_tick": 1,
     "comeback": {
       "enabled": true,
       "threshold": 0.04,
@@ -1553,7 +1549,6 @@
   },
   "realtime": {
     "cycle_seconds": 86400.0,
-    "action_interval_seconds": 21600.0,
     "ai_interval_seconds": 43200.0,
     "organization_interval_seconds": 86400.0,
     "game_seconds_per_real_second": 1.0,

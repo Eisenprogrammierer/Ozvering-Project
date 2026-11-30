@@ -90,6 +90,19 @@ class AutomataInteractionsMixin:
             return record
         return None
 
+    def _interaction_action(self, kind, interaction, target_id):
+        """Синтетическое описание работы для выбора исполнителя."""
+        action = dict(_as_mapping(interaction))
+        if str(kind) == "organ":
+            action["organ_id"] = str(target_id or "")
+        elif str(kind) == "automaton":
+            action["organ_id"] = str(
+                interaction.get("source_organ_id")
+                or action.get("organ_id")
+                or ""
+            )
+        return action
+
     def _start_interaction_process(
         self,
         side,
@@ -100,11 +113,13 @@ class AutomataInteractionsMixin:
         description,
         target_id,
         target_name,
+        executor_id=None,
     ):
         """Занять слот взаимодействием и применить его по завершении.
 
         Влияния и команды больше не тратят отдельный запас действий:
-        единственный лимит — два слота. Стоимость списывается сразу,
+        единственный лимит — свободный личный слот исполнителя. Стоимость
+        списывается сразу,
         эффект применяется в :meth:`_finish_process`, когда процесс
         доходит до ``finish_at``. Это позволяет видеть в интерфейсе
         занятость слотов и не выполнять одно и то же действие дважды.
@@ -127,10 +142,17 @@ class AutomataInteractionsMixin:
                 "reason": "это действие уже выполняется",
             }
         slots = self.slot_state(faction.side)
-        if slots["free"] <= 0:
+        executor = self._pick_executor(
+            faction.side,
+            self._interaction_action(kind, interaction, target_id),
+            executor_id=executor_id,
+            allow_player=True,
+            prefer_player=True,
+        )
+        if executor is None:
             return {
                 "ok": False,
-                "reason": "заняты все слоты (%d)" % slots["slots"],
+                "reason": "нет свободного исполнителя",
                 "slots": slots,
             }
         cost = {
@@ -164,6 +186,12 @@ class AutomataInteractionsMixin:
             "duration": round(float(seconds), 6),
             "remaining": round(float(seconds), 6),
             "cost": cost,
+            "executor_id": str(
+                getattr(executor, "campaign_id", "") or ""
+            ),
+            "executor_name": str(
+                getattr(executor, "name", "") or ""
+            ),
             "interaction": copy.deepcopy(dict(interaction)),
             "status": "active",
         }
@@ -193,8 +221,12 @@ class AutomataInteractionsMixin:
             "duration": record["duration"],
             "cost": dict(cost),
             "process": dict(record),
+            "executor_id": record["executor_id"],
+            "executor_name": record["executor_name"],
+            "executor_slots": self.character_slot_state(
+                record["executor_id"]
+            ),
             "slots": self.slot_state(faction.side),
-            "actions_left": self.actions_left,
         }
         for key in (
             "organ_id",
@@ -271,7 +303,6 @@ class AutomataInteractionsMixin:
         result = {
             "ok": True,
             "turn": self.turn,
-            "actions_left": self.actions_left,
             "side": faction.side,
             "organ_id": organ.id,
             "organ_name": organ.name,
@@ -354,10 +385,6 @@ class AutomataInteractionsMixin:
         """
         if self.finished:
             return {"ok": False, "reason": "кампания завершена"}
-        if not defer:
-            gate = self._player_action_gate(side)
-            if gate:
-                return {"ok": False, "reason": gate}
         faction = self.faction(side)
         if faction is None or faction.dissolved:
             return {"ok": False, "reason": "фракция недоступна"}
@@ -415,8 +442,6 @@ class AutomataInteractionsMixin:
                 organ.interaction_cooldowns[
                     str(interaction.get("id"))
                 ] = self.turn
-            self._spend_player_action(side)
-            result["actions_left"] = self.actions_left
         return result
 
     def _automaton_targets(self, faction, source, relation):
@@ -585,7 +610,6 @@ class AutomataInteractionsMixin:
         result = {
             "ok": True,
             "turn": self.turn,
-            "actions_left": self.actions_left,
             "side": faction.side,
             "source_organ_id": source.id,
             "source_organ_name": source.name,
@@ -675,10 +699,6 @@ class AutomataInteractionsMixin:
         """
         if self.finished:
             return {"ok": False, "reason": "кампания завершена"}
-        if not defer:
-            gate = self._player_action_gate(side)
-            if gate:
-                return {"ok": False, "reason": gate}
         faction = self.faction(side)
         if faction is None or faction.dissolved:
             return {"ok": False, "reason": "фракция недоступна"}
@@ -750,8 +770,6 @@ class AutomataInteractionsMixin:
                 source.interaction_cooldowns[
                     str(interaction.get("id"))
                 ] = self.turn
-            self._spend_player_action(side)
-            result["actions_left"] = self.actions_left
         return result
 
     def character(self, side, character_id):
@@ -979,7 +997,6 @@ class AutomataInteractionsMixin:
         result = {
             "ok": True,
             "turn": self.turn,
-            "actions_left": self.actions_left,
             "side": faction.side,
             "character_id": str(
                 getattr(character, "campaign_id", "")
@@ -1081,10 +1098,6 @@ class AutomataInteractionsMixin:
         """
         if self.finished:
             return {"ok": False, "reason": "кампания завершена"}
-        if not defer:
-            gate = self._player_action_gate(side)
-            if gate:
-                return {"ok": False, "reason": gate}
         faction = self.faction(side)
         if faction is None or faction.dissolved:
             return {"ok": False, "reason": "фракция недоступна"}
@@ -1155,8 +1168,6 @@ class AutomataInteractionsMixin:
                 character.campaign_cooldowns[
                     str(interaction.get("id"))
                 ] = self.turn
-            self._spend_player_action(side)
-            result["actions_left"] = self.actions_left
         return result
 
     def _transfer_spec(self, faction):
@@ -1240,10 +1251,6 @@ class AutomataInteractionsMixin:
 
         if self.finished:
             return {"ok": False, "reason": "кампания завершена"}
-        if not defer:
-            gate = self._player_action_gate(side)
-            if gate:
-                return {"ok": False, "reason": gate}
         faction = self.faction(side)
         if faction is None or faction.dissolved:
             return {"ok": False, "reason": "фракция недоступна"}
@@ -1292,6 +1299,11 @@ class AutomataInteractionsMixin:
                 description=str(interaction.get("description") or ""),
                 target_id=interaction["character_id"],
                 target_name=str(getattr(character, "name", "")),
+                # Перевод выполняет сам переводимый персонаж: это его
+                # личный слот, а не слот штаба.
+                executor_id=str(
+                    getattr(character, "campaign_id", character_id)
+                ),
             )
             if result.get("ok") and cooldown > 0:
                 character.campaign_cooldowns["transfer"] = self.turn
@@ -1309,8 +1321,6 @@ class AutomataInteractionsMixin:
         if result.get("ok"):
             if cooldown > 0:
                 character.campaign_cooldowns["transfer"] = self.turn
-            self._spend_player_action(side)
-            result["actions_left"] = self.actions_left
         return result
 
     def _apply_character_transfer(self, faction, record):

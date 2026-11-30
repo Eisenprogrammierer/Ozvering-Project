@@ -173,7 +173,9 @@ def test_bridge_performs_alias(catalog, campaign):
     assert result.ok is True
     assert result.performed is True
     assert result.action_id == "show_of_force"
-    assert campaign.actions_left == campaign.actions_per_turn - 1
+    processes = campaign.active_processes("red")
+    assert len(processes) == 1
+    assert processes[0]["action_id"] == "show_of_force"
 
 
 def test_session_act_imperative(catalog, campaign):

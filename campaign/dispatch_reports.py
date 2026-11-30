@@ -542,7 +542,6 @@ class ReportMixin:
             "promise_overdue": bool(promise_overdue),
             "asks_promise": bool(asks_promise),
             "request_line": request_line,
-            "verify_cost": self.verify_cost,
             "status": "pending",
             "created": round(
                 _number(getattr(self.campaign, "elapsed", 0.0)), 6

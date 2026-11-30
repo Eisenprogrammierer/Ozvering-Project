@@ -56,7 +56,7 @@ def test_bridge_is_disabled_by_default(catalog, campaign):
     assert result.ok is False
     assert result.performed is False
     assert result.reason == "actions_disabled"
-    assert campaign.actions_left == 0
+    assert campaign.active_processes("red") == []
 
 
 def test_bridge_requires_campaign(catalog):
@@ -91,7 +91,6 @@ def test_bridge_rejects_unknown_action(catalog, campaign):
 def test_bridge_performs_order_and_passes_target(catalog, campaign):
     bridge = ActionBridge(catalog, campaign=campaign, side="red",
                           allow_actions=True)
-    before = campaign.action_budget()
     result = bridge.perform(
         Intent(
             kind="order",
@@ -102,8 +101,10 @@ def test_bridge_performs_order_and_passes_target(catalog, campaign):
     assert result.ok is True
     assert result.performed is True
     assert result.result["target_side"] == "blue"
-    assert before["active"] is False
-    assert campaign.actions_left == campaign.actions_per_turn - 1
+    processes = campaign.active_processes("red")
+    assert len(processes) == 1
+    assert processes[0]["action_id"] == "show_of_force"
+    assert processes[0]["executor_id"]
 
 
 def test_bridge_reports_cooldown_reason(catalog, campaign):

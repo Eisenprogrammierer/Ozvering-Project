@@ -48,30 +48,8 @@ class ResolveMixin:
                 and str(partner.get("status") or "") == "pending"
             ):
                 counterpart = partner
+        # Бюджета действий больше нет: проверка не тратит запас стороны.
         cost = 0
-        if choice_id == "verify" and self.verify_cost:
-            gate = getattr(
-                self.campaign, "_player_action_gate", None
-            )
-            if callable(gate):
-                reason = gate(report.get("side"))
-                if reason:
-                    return {
-                        "ok": False,
-                        "reason": "проверка недоступна: %s" % reason,
-                        "report": report,
-                    }
-            spend = getattr(
-                self.campaign, "_spend_player_action", None
-            )
-            if callable(spend):
-                spend(report.get("side"))
-            cost = (
-                self.verify_cost
-                if str(report.get("side") or "")
-                == str(getattr(self.campaign, "player_side", ""))
-                else 0
-            )
         effect_key = choice_id
         correct = None
         revealed_truth = not rumor

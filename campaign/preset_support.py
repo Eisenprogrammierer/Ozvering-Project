@@ -524,6 +524,15 @@ def _make_character(
         "organ_id": post.get("organ_id") or "",
         "role": post.get("id") or archetype,
         "force": round(_as_float(force, 1.0), 3),
+        # Личные слоты: ёмкость поста важнее общей настройки кампании.
+        "slots": max(
+            0,
+            int(
+                _as_float(
+                    post_data.get("slots", defaults.get("slots", 1)), 1.0
+                )
+            ),
+        ),
         "needs": _round_mapping(character.needs),
         "urgency": _round_mapping(character.desires),
         "divisions": divisions,

@@ -50,11 +50,13 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         self._chronicle_cache = None
         self._chronicle_key = None
         self._sync_storyline()
+        slots = campaign.slot_state(campaign.player_side)
         logger.info(
-            "Экран автоматов: фракций=%d, цикл=%d, слоты=%d, игрок=%s",
+            "Экран автоматов: фракций=%d, цикл=%d, личные слоты=%d/%d, игрок=%s",
             len(campaign.factions),
             campaign.turn,
-            campaign.action_slots,
+            slots["used"],
+            slots["slots"],
             campaign.player_side,
         )
 
@@ -69,26 +71,10 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             "automata_max_turns",
             snapshot.get("cycle_limit", snapshot.get("max_turns")),
         )
-        interp.set_variable(
-            "automata_actions_left", snapshot["actions_left"]
-        )
-        interp.set_variable(
-            "automata_actions_per_turn",
-            snapshot.get(
-                "actions_per_cycle", snapshot.get("actions_per_turn")
-            ),
-        )
-        interp.set_variable(
-            "automata_slots", snapshot.get("action_slots", 2)
-        )
-        interp.set_variable(
-            "automata_slots_used",
-            len(
-                self.campaign.active_processes(
-                    self.campaign.player_side
-                )
-            ),
-        )
+        slots = self.campaign.slot_state(self.campaign.player_side)
+        interp.set_variable("automata_slots", slots["slots"])
+        interp.set_variable("automata_slots_used", slots["used"])
+        interp.set_variable("automata_slots_free", slots["free"])
         interp.set_variable("automata_outcome", snapshot["outcome"])
         interp.set_variable("automata_elapsed", snapshot["elapsed"])
         interp.set_variable("automata_speed", snapshot["speed"])
@@ -365,7 +351,7 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             logger.info("Работа отклонена: %s (%s)", action_id, self.message)
             return
         result = self.campaign.start_action(
-            self.campaign.player_side, action_id
+            self.campaign.player_side, action_id, prefer_player=True
         )
         self._invalidate_options()
         self._sync_storyline()
@@ -454,17 +440,19 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             # Legacy-помощник сохраняет старую семантику «завершить ход»:
             # следующий цикл начинается сразу. Игровые экраны его не зовут.
             self.campaign.begin_turn()
+            slots = self.campaign.slot_state(self.campaign.player_side)
             self.message = (
-                "Цикл завершён. Цикл %d; доступно действий: %d."
-                % (self.campaign.turn, self.campaign.actions_left)
+                "Цикл завершён. Цикл %d; свободно личных слотов: %d."
+                % (self.campaign.turn, slots["free"])
             )
         else:
             self.message = "Кампания завершена."
+        slots = self.campaign.slot_state(self.campaign.player_side)
         logger.info(
-            "Цикл автоматов завершён: цикл=%d, действий=%d/%d, исход=%s",
+            "Цикл автоматов завершён: цикл=%d, личные слоты=%d/%d, исход=%s",
             self.campaign.turn,
-            self.campaign.actions_left,
-            self.campaign.actions_per_cycle,
+            slots["used"],
+            slots["slots"],
             self.campaign.outcome,
         )
         self._sync_storyline()

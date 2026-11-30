@@ -450,11 +450,96 @@ class AutomataCharactersMixin:
             bonus += sign * _number(weights.get(key), 0.0)
         return bonus
 
-    def _choose_executor(self, side, action):
+    def _avatar_for_side(self, side):
+        """Персонаж-аватар на указанной стороне, если он есть."""
+        avatar = getattr(self, "avatar", None)
+        if avatar is None:
+            return None
+        getter = getattr(self, "avatar_character", None)
+        character = getter() if callable(getter) else None
+        if character is None:
+            return None
+        if str(getattr(character, "side", "")) != str(side):
+            return None
+        return character
+
+    def _executor_ready(self, character):
+        """Жив ли персонаж и есть ли у него свободный личный слот."""
+        if character is None:
+            return False
+        if bool(
+            getattr(
+                character,
+                "is_dead",
+                getattr(character, "dead", False),
+            )
+        ):
+            return False
+        capacity = self._character_capacity(character)
+        used = len(
+            self._character_processes(
+                getattr(character, "campaign_id", "")
+            )
+        )
+        return used < capacity
+
+    def _pick_executor(
+        self,
+        side,
+        action,
+        executor_id=None,
+        allow_player=False,
+        prefer_player=False,
+    ):
+        """Выбрать конкретного исполнителя работы.
+
+        Порядок: явный ``executor_id`` → герой (если разрешён и свободен)
+        → лучший кандидат по компетентности и органу → первый свободный
+        персонаж. Без свободного слота возвращается ``None``: работа не
+        начинается, потому что общего пула у стороны больше нет.
+        """
+        faction = self.faction(side)
+        if faction is None or faction.dissolved:
+            return None
+        if executor_id:
+            character = faction.character(executor_id)
+            if character is None:
+                return None
+            if bool(getattr(character, "campaign_is_player", False)) and (
+                not allow_player
+            ):
+                return None
+            return character if self._executor_ready(character) else None
+        player = self._avatar_for_side(side)
+        if prefer_player and self._executor_ready(player):
+            return player
+        if self._agency_enabled():
+            chosen = self._choose_executor(
+                side, action, allow_player=allow_player
+            )
+            if chosen is not None:
+                return chosen
+        candidates = [
+            character
+            for character in faction.characters
+            if self._executor_ready(character)
+        ]
+        if not allow_player:
+            candidates = [
+                character
+                for character in candidates
+                if not bool(
+                    getattr(character, "campaign_is_player", False)
+                )
+            ]
+        return candidates[0] if candidates else None
+
+    def _choose_executor(self, side, action, allow_player=False):
         """Выбрать исполнителя работы по цели, компетентности и органу.
 
-        Персонаж игрока не назначается автоматически: им управляет
-        игрок. Лидер фракции может быть исполнителем, если лучше всех
+        Персонаж игрока по умолчанию не назначается автоматически: им
+        управляет игрок. Учитываются только персонажи со свободным личным
+        слотом. Лидер фракции может быть исполнителем, если лучше всех
         подходит по цели. При равенстве выигрывает стабильный порядок
         персонажей, поэтому выбор детерминирован.
         """
@@ -480,7 +565,11 @@ class AutomataCharactersMixin:
                 )
             ):
                 continue
-            if bool(getattr(character, "campaign_is_player", False)):
+            if bool(getattr(character, "campaign_is_player", False)) and (
+                not allow_player
+            ):
+                continue
+            if not self._executor_ready(character):
                 continue
             support = self._character_support(
                 character, action, faction

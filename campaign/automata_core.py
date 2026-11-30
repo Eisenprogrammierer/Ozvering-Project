@@ -397,6 +397,8 @@ class AutomataCoreMixin:
                     record,
                     self.seed + index * 1009 + len(specs) * 17,
                 )
+                if "slots" not in record:
+                    spec.campaign_slots = self.character_slots
                 specs.append(spec)
                 self._character_index[str(record.get("id"))] = spec
             organization_id = str(faction.get("organization_id") or "")
@@ -761,9 +763,6 @@ class AutomataCoreMixin:
             self._turn_active = True
             if self.turn <= 0:
                 self.turn = 1
-            self.actions_left = max(
-                self.actions_left, self.actions_per_cycle
-            )
 
     def ensure_clock(self):
         """Активировать реальное время, не сдвигая организационный цикл.
@@ -784,21 +783,9 @@ class AutomataCoreMixin:
         if self.finished or self._turn_active:
             return self.snapshot()
         self.turn += 1
-        self.actions_left = self.actions_per_cycle
         self._turn_active = True
         self.reset_npc_tick_budget()
         return self.snapshot()
-
-    def action_budget(self):
-        return {
-            "turn": self.turn,
-            "actions_per_cycle": self.actions_per_cycle,
-            # Совместимый ключ для старых экранов и сюжетных переменных.
-            "actions_per_turn": self.actions_per_cycle,
-            "actions_left": self.actions_left,
-            "active": bool(self._turn_active),
-            "finished": bool(self.finished),
-        }
 
     def _interval(self, name):
         """Положительный интервал реального времени из конфига.
@@ -830,15 +817,6 @@ class AutomataCoreMixin:
         return self.cycle_seconds
 
     @property
-    def actions_per_turn(self):
-        """Совместимый псевдоним ``actions_per_cycle``."""
-        return self.actions_per_cycle
-
-    @actions_per_turn.setter
-    def actions_per_turn(self, value):
-        self.actions_per_cycle = max(1, int(_number(value, 1)))
-
-    @property
     def max_turns(self):
         """Совместимый псевдоним ``cycle_limit``."""
         return self.cycle_limit
@@ -853,10 +831,6 @@ class AutomataCoreMixin:
         except (TypeError, ValueError):
             limit = 0
         self.cycle_limit = limit if limit > 0 else None
-
-    @property
-    def action_interval_seconds(self):
-        return self._interval("action_interval_seconds")
 
     @property
     def ai_interval_seconds(self):
@@ -991,7 +965,6 @@ class AutomataCoreMixin:
         self._activate_clock()
         scaled = seconds * float(self.speed) if scale else float(seconds)
         self.elapsed += scaled
-        self._regenerate_actions(scaled)
         if tick_ai:
             self._advance_ai(scaled)
         self._advance_rounds(scaled, tick_rounds=tick_rounds)
@@ -1058,23 +1031,6 @@ class AutomataCoreMixin:
             self._tick_organizations()
             self._check_outcome()
         return self.snapshot() if snapshot else None
-
-    def _regenerate_actions(self, seconds):
-        if self.finished:
-            return
-        if self.actions_left >= self.actions_per_cycle:
-            self._action_progress = 0.0
-            return
-        self._action_progress += seconds
-        interval = self.action_interval_seconds
-        while (
-            self._action_progress >= interval
-            and self.actions_left < self.actions_per_cycle
-        ):
-            self.actions_left += 1
-            self._action_progress -= interval
-        if self.actions_left >= self.actions_per_cycle:
-            self._action_progress = 0.0
 
     def _history_record(self):
         """Короткая запись хода для истории.

@@ -421,6 +421,19 @@ class ActionBridge:
             kwargs = {"target_ref": target_ref} if target_ref else {}
             return dict(self.engine.execute(action_id, **kwargs) or {})
         if self.campaign is not None and self.side:
+            # Приказ из диалога идёт тем же путём, что клик по работе:
+            # выбирается исполнитель со свободным личным слотом, работа
+            # становится процессом. Герой не подменяет исполнителя.
+            starter = getattr(self.campaign, "start_action", None)
+            if callable(starter):
+                return dict(
+                    starter(
+                        self.side,
+                        action_id,
+                        target=intent.target or None,
+                    )
+                    or {}
+                )
             return dict(
                 self.campaign.perform(
                     self.side,

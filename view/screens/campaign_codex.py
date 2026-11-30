@@ -4,7 +4,7 @@
 и органы-автоматы. Если кампания запущена, выбранную запись своей фракции
 можно сразу усилить: для персонажа доступны повышение, награда, поддержка
 и допрос, для органа — усиление, реформа, чистка и снабжение. Действия
-занимают один из двух слотов и не требуют перехода в сеть.
+занимают личный слот исполнителя и не требуют перехода в сеть.
 
 В блоке действий показывается ожидаемый отчёт обработчика на текущем
 снимке (``build_interaction_work`` → ``handlers.receive``), без применения.
@@ -448,18 +448,22 @@ class CampaignCodexScreen(BaseScreen):
             )
             return result
         if result.get("started"):
-            slots = result.get("slots") or self.campaign.slot_state(
-                self._player_side()
+            slots = result.get("executor_slots") or result.get(
+                "slots"
+            ) or self.campaign.slot_state(self._player_side())
+            who = result.get("executor_name") or slots.get(
+                "character_name", ""
             )
             self.action_message = (
-                "%s: начато · %s · слоты %d/%d"
+                "%s%s: начато · %s · слоты %d/%d"
                 % (
+                    ("%s " % who) if who else "",
                     result.get("label", "действие"),
                     self.campaign.duration_label(
                         float(result.get("duration", 0.0))
                     ),
                     slots.get("used", 0),
-                    slots.get("slots", self.campaign.action_slots),
+                    slots.get("slots", 0),
                 )
             )
             self._sync_storyline()

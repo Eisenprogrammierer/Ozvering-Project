@@ -187,5 +187,19 @@ class AutomataNetworkSelectionMixin:
         return True
 
     def _slots_label(self):
-        slots = self.campaign.slot_state(self.campaign.player_side)
-        return "слоты %d/%d" % (slots["used"], slots["slots"])
+        """Слоты выбранного персонажа, а не общий пул стороны."""
+        character_id = self.selected_character_id
+        state = (
+            self.campaign.character_slot_state(character_id)
+            if character_id
+            else None
+        )
+        if state is None:
+            slots = self.campaign.slot_state(self.campaign.player_side)
+            return "слоты %d/%d" % (slots["used"], slots["slots"])
+        name = state.get("character_name") or "персонаж"
+        return "слоты %s: %d/%d" % (
+            name,
+            state["used"],
+            state["slots"],
+        )

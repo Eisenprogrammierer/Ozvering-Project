@@ -72,28 +72,9 @@ class InterceptMixin:
                 "reason": "перехват устарел",
                 "intercept": item,
             }
-        price = max(
-            0, int(_number(item.get("price"), 0))
-        )
+        # Бюджета действий больше нет: вскрытие перехвата не тратит
+        # общий запас стороны и не занимает личный слот.
         cost = 0
-        if price:
-            gate = getattr(
-                self.campaign, "_player_action_gate", None
-            )
-            if callable(gate):
-                reason = gate(item.get("side"))
-                if reason:
-                    return {
-                        "ok": False,
-                        "reason": "вскрытие недоступно: %s" % reason,
-                        "intercept": item,
-                    }
-            spend = getattr(
-                self.campaign, "_spend_player_action", None
-            )
-            if callable(spend):
-                spend(item.get("side"))
-            cost = price
         item["status"] = "open"
         item["opened_at"] = round(now, 6)
         item["cost"] = cost
@@ -154,10 +135,7 @@ class InterceptMixin:
                             "asset_label": item.get("asset_label") or "",
                         },
                     ),
-                    "price": max(
-                        0,
-                        int(_number(data.get("price_actions"), 1)),
-                    ),
+                    "price": 0,
                     "available": not reason,
                     "reason": reason,
                 }
@@ -221,26 +199,7 @@ class InterceptMixin:
                 ),
                 "intercept": item,
             }
-        price = int(info.get("price") or 0)
         cost = 0
-        if price:
-            gate = getattr(
-                self.campaign, "_player_action_gate", None
-            )
-            if callable(gate):
-                reason = gate(item.get("side"))
-                if reason:
-                    return {
-                        "ok": False,
-                        "reason": "контрмера недоступна: %s" % reason,
-                        "intercept": item,
-                    }
-            spend = getattr(
-                self.campaign, "_spend_player_action", None
-            )
-            if callable(spend):
-                spend(item.get("side"))
-            cost = price
         player_faction = self.campaign.faction(item.get("side"))
         origin_faction = self.campaign.faction(item.get("origin_side"))
         player_leader = self._leader_for(player_faction)
@@ -570,12 +529,7 @@ class InterceptMixin:
                 round(now + expire, 6) if expire else 0.0
             ),
             "status": "sealed",
-            "price": max(
-                0,
-                int(
-                    _number(config.get("price_actions"), 1)
-                ),
-            ),
+            "price": 0,
             "cost": 0,
         }
 

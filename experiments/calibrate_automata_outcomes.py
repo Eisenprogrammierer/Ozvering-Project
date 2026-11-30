@@ -113,6 +113,14 @@ def _collect(
         )
         campaign._npc_policy_obj = None
         campaign._soar_policy_obj = None
+        # Режим «без политики» должен быть чистой легаси-эвристикой:
+        # оставленный Soar-выбор фракции тратит общий бюджет тика и на
+        # длинном прогоне падает по таймауту, хотя политика выключена.
+        campaign.ai_model["faction_policy"] = dict(
+            campaign.ai_model.get("faction_policy") or {},
+            enabled=False,
+        )
+        campaign._soar_faction_obj = None
     else:
         campaign.ai_model["npc_policy"] = dict(
             campaign.ai_model.get("npc_policy") or {},
@@ -150,6 +158,13 @@ def _collect(
     for turn in range(1, horizon + 1):
         if campaign.finished:
             break
+        # Работы теперь живут процессами: без прокрутки цикла они бы
+        # запускались, но никогда не завершались, и калибровка мерила бы
+        # только стартовые активы. Завершаем процессы сутками напрямую,
+        # не гоняя доклады, сюжетные события и ИИ: для исхода важны только
+        # эффекты работ и организационный такт (его делает ``advance``).
+        campaign.elapsed += campaign.cycle_seconds
+        campaign._advance_processes(campaign.cycle_seconds)
         campaign.advance()
         for side, faction in campaign.factions.items():
             history_scores[side].append(faction.score())
