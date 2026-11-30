@@ -273,6 +273,24 @@ class AutomataAIMixin:
                     organs.get("repair_weight"), 0.5
                 ) * gap
 
+        comeback = _as_mapping(model.get("comeback"))
+        if bool(comeback.get("enabled", False)):
+            gap = self._comeback_gap(side, faction)
+            threshold = _number(comeback.get("threshold"), 0.04)
+            if gap > threshold:
+                scale = min(
+                    1.0,
+                    (gap - threshold) / max(threshold, 1e-6),
+                )
+                if target is not None and target.id == faction.id:
+                    weight *= 1.0 + _number(
+                        comeback.get("self_weight"), 0.6
+                    ) * scale
+                elif target is not None:
+                    weight *= 1.0 + _number(
+                        comeback.get("attack_weight"), 0.3
+                    ) * scale
+
         if target is not None:
             chance_spec = _as_mapping(action.get("chance"))
             defense = target.asset(
@@ -301,6 +319,21 @@ class AutomataAIMixin:
                     * shift,
                 )
         return weight
+
+    def _comeback_gap(self, side, faction):
+        """Насколько сторона отстала от сильнейшего соперника по прогрессу."""
+        best = 0.0
+        found = False
+        for other_side, other in self.factions.items():
+            if str(other_side) == str(side):
+                continue
+            if getattr(other, "dissolved", False):
+                continue
+            best = max(best, other.progress())
+            found = True
+        if not found:
+            return 0.0
+        return max(0.0, best - faction.progress())
 
     def _npc_policy(self):
         """Политика W2 или ``None``, если слой выключен."""

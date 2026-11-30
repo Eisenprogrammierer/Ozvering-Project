@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Set
@@ -166,6 +167,104 @@ def _action_problems(catalog: DialogueCatalog) -> List[str]:
                 problems.append(
                     "%s.aliases: псевдоним %r не объявлен в лексиконе"
                     % (where, value)
+                )
+    return problems
+
+
+def _lore_action_ids() -> Dict[str, Set[str]]:
+    """Действия сторон из лора кампании, если файл доступен."""
+
+    root = Path(__file__).resolve().parents[2]
+    path = root / "configs" / "campaigns" / "base" / "lore_factions.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    result: Dict[str, Set[str]] = {}
+    for side, faction in (data.get("factions") or {}).items():
+        if not isinstance(faction, Mapping):
+            continue
+        result[str(side)] = {
+            str(item.get("id"))
+            for item in faction.get("actions") or ()
+            if isinstance(item, Mapping) and item.get("id")
+        }
+    return result
+
+
+def _order_map_problems(catalog: DialogueCatalog) -> List[str]:
+    """Проверить приказы ``actions.json::orders`` и их словарь.
+
+    Приказ связывает свободную фразу со стороны с работой кампании. Если
+    карта ссылается на несуществующее действие, игрок получает «приказ
+    исполнен» без эффекта — это молчаливая заглушка, поэтому проверяем
+    ссылки по лору, когда он доступен.
+    """
+
+    spec = getattr(catalog, "actions", None) or {}
+    orders = spec.get("orders")
+    words = spec.get("order_words")
+    if orders is None and words is None:
+        return []
+    problems: List[str] = []
+    if not isinstance(orders, (list, tuple)) or not orders:
+        problems.append("actions.orders: ожидался непустой список")
+        orders = ()
+    if not isinstance(words, (list, tuple)) or not words:
+        problems.append("actions.order_words: ожидался непустой список")
+        words = ()
+    seen_words: Set[str] = set()
+    for index, word in enumerate(words):
+        value = str(word or "").strip().casefold()
+        if not value:
+            problems.append("actions.order_words[%d]: пустое слово" % index)
+            continue
+        if value in seen_words:
+            problems.append(
+                "actions.order_words[%d]: повтор %r" % (index, value)
+            )
+        seen_words.add(value)
+    lore = _lore_action_ids()
+    seen_ids: Set[str] = set()
+    for index, order in enumerate(orders):
+        where = "actions.orders[%d]" % index
+        if not isinstance(order, Mapping):
+            problems.append("%s: ожидался объект" % where)
+            continue
+        order_id = str(order.get("id") or "")
+        if not order_id:
+            problems.append("%s.id: пусто" % where)
+        elif order_id in seen_ids:
+            problems.append("%s.id: повтор %r" % (where, order_id))
+        seen_ids.add(order_id)
+        phrases = order.get("phrases")
+        if not isinstance(phrases, (list, tuple)) or not phrases:
+            problems.append("%s.phrases: ожидался непустой список" % where)
+        elif any(not str(item or "").strip() for item in phrases):
+            problems.append("%s.phrases: пустая фраза" % where)
+        actions = order.get("actions")
+        if not isinstance(actions, Mapping) or not actions:
+            problems.append(
+                "%s.actions: нужна карта сторона -> действие" % where
+            )
+            continue
+        for side, action_id in actions.items():
+            side = str(side)
+            action_id = str(action_id or "")
+            if not action_id:
+                problems.append(
+                    "%s.actions.%s: пустое действие" % (where, side)
+                )
+                continue
+            if lore and side not in lore:
+                problems.append(
+                    "%s.actions.%s: неизвестная сторона" % (where, side)
+                )
+                continue
+            if lore and action_id not in lore[side]:
+                problems.append(
+                    "%s.actions.%s: действия %r нет у стороны"
+                    % (where, side, action_id)
                 )
     return problems
 

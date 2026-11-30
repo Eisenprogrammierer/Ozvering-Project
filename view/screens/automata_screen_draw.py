@@ -16,6 +16,7 @@ from view.support.metrics import (
     amount_phrase,
     chance_phrase,
     cost_phrase,
+    delta_phrase,
     effect_phrase,
     efficiency_phrase,
     metric_phrase,
@@ -534,6 +535,27 @@ class AutomataDrawMixin:
                 (RIGHT_RECT.x + 12, y),
             )
             y += 16
+            deltas = result.get("asset_deltas") or {}
+            for scope, prefix in (
+                ("self", "вы"),
+                ("target", "цель"),
+            ):
+                items = deltas.get(scope) or {}
+                if not items:
+                    continue
+                parts = [
+                    delta_phrase(ASSET_LABELS.get(key, key), 0.0, value)
+                    for key, value in items.items()
+                ]
+                line = "%s: %s" % (prefix, "; ".join(parts))
+                for wrapped in wrap_text(
+                    self.app.font_tiny, line, RIGHT_RECT.width - 24
+                )[:2]:
+                    screen.blit(
+                        self.app.font_tiny.render(wrapped, True, MUTED),
+                        (RIGHT_RECT.x + 12, y),
+                    )
+                    y += 14
             text = str(result.get("text") or "")
             for line in wrap_text(
                 self.app.font_tiny, text, RIGHT_RECT.width - 24

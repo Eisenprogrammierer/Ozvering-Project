@@ -114,6 +114,32 @@ def test_report_carries_claim_with_confidence_and_quality_band():
     )
 
 
+def test_report_context_explains_band_and_threshold():
+    campaign = _campaign()
+    report = _issue(campaign)
+    lines = report["context_lines"]
+
+    assert report["band_count"] == len(campaign.dispatch.bands)
+    assert 0 <= report["band_index"] < report["band_count"]
+    assert lines
+    text = " ".join(lines)
+    assert "полос" in text
+    assert "Прошлых докладов" in text
+
+
+def test_report_context_compares_with_previous_report():
+    campaign = _campaign()
+    dispatch = campaign.dispatch
+    dispatch.assets = ["supply"]
+    first = _issue(campaign)
+    first["band_index"] = 1
+    second = _issue(campaign)
+
+    assert second["asset"] == first["asset"]
+    text = " ".join(second["context_lines"])
+    assert "С прошлого доклада" in text
+
+
 def test_tone_follows_source_bdi():
     campaign = _campaign()
     dispatch = campaign.dispatch

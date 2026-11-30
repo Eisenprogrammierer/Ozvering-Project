@@ -428,6 +428,16 @@ class DialogueChatScreen(BaseScreen):
         for item in actions.get("actions") or ():
             if str(item.get("id")) == action_id:
                 return str(item.get("label") or action_id)
+        campaign = getattr(self, "campaign", None)
+        side = str(getattr(self, "side", "") or "")
+        if campaign is not None and side:
+            try:
+                options = campaign.action_options(side)
+            except (AttributeError, TypeError):
+                options = ()
+            for item in options or ():
+                if str(item.get("id")) == action_id:
+                    return str(item.get("label") or action_id)
         return action_id or "действие"
 
     # --- ввод --------------------------------------------------------

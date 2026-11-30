@@ -273,21 +273,29 @@ class DialogueSession:
         """
 
         parse = self.parser.parse_best(text)
-        if parse is None:
+        sem = parse.sem if parse is not None else None
+        if sem is None:
+            # Парсер покрывает литературные императивы. Живой игрок
+            # часто говорит «начни наступление»; такой приказ
+            # сопоставляется с данными ``actions.json::orders``.
+            sem = self.bridge.match_order(text)
+        if sem is None:
             return ActionResult(
                 ok=False, performed=False, reason="not_an_intent"
             )
         found = self.bridge.intent(
-            parse.sem, phrase=text, action_id=action_id
+            sem, phrase=text, action_id=action_id
         )
-        if found is None:
+        if found is None or found.kind not in ("order", "social"):
+            # Вопрос или утверждение — не приказ: пусть его разбирает
+            # обычный read-only ответ, а не «Не вышло: no_action».
             return ActionResult(
                 ok=False, performed=False, reason="not_an_intent"
             )
         merged = {"authority": self._authority()}
         merged.update(checks or {})
         result = self.bridge.perform(
-            found, checks=merged, sem=parse.sem
+            found, checks=merged, sem=sem
         )
         if result.performed:
             social = (result.result or {}).get("social")
@@ -454,6 +462,29 @@ class DialogueSession:
         self.state.remember(sem, answer, mentioned)
         return Turn(text, parse, answer, sem, source, self.state_snapshot())
 
+    def _order_help(self) -> str:
+        """Подсказать исполнимые приказы вместо сухого «не знаю»."""
+
+        texts = self.fallback.texts
+        campaign = getattr(self.bridge, "campaign", None)
+        side = str(getattr(self.bridge, "side", "") or "")
+        labels = []
+        if campaign is not None and side:
+            try:
+                options = campaign.action_options(side)
+            except (AttributeError, TypeError):
+                options = ()
+            for item in options or ():
+                if not item.get("enabled"):
+                    continue
+                label = str(item.get("label") or item.get("id") or "")
+                if label and label not in labels:
+                    labels.append(label)
+        if not labels:
+            return str(texts.get("order_none") or "Не понял приказ.")
+        template = str(texts.get("order_help") or "Доступно: {actions}.")
+        return template.replace("{actions}", "; ".join(labels[:8]))
+
     def _hint_answer(self, text: str) -> Optional[Answer]:
         """Подсказка вместо «не знаю» для естественного вопроса.
 
@@ -539,6 +570,12 @@ class DialogueSession:
                 self.state.push_turn(None, hint)
                 return Turn(
                     text, parse, hint, None, source, self.state_snapshot()
+                )
+            if self.bridge.looks_like_order(text):
+                answer = Answer("unknown", self._order_help(), "order")
+                self.state.push_turn(None, answer)
+                return Turn(
+                    text, parse, answer, None, source, self.state_snapshot()
                 )
             message = (
                 self.persona.parse_unknown

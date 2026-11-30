@@ -138,6 +138,9 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         after = rules.get("score_after")
         if after:
             parts.append("проверка после %d циклов" % int(after))
+        streak = rules.get("score_streak")
+        if streak:
+            parts.append("держать %d циклов" % int(streak))
         defeat = (rules.get("defeat") or {}).get(
             self.campaign.player_side
         ) or {}

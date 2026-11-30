@@ -129,6 +129,7 @@
         "choices": true,
         "confidence": true,
         "confidence_labels": true,
+        "context": true,
         "contradiction": true,
         "distortion": true,
         "effects": true,
@@ -214,6 +215,7 @@
       "properties": {
         "beliefs": true,
         "character_agency": true,
+        "comeback": true,
         "defense": true,
         "doctrine": true,
         "faction_policy": true,

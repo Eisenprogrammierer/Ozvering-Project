@@ -43,6 +43,7 @@ from .lint_mid import (
     _disclosure_problems,
     _goal_problems,
     _marker_problems,
+    _order_map_problems,
     _verb_path_problems,
 )
 
@@ -1176,6 +1177,7 @@ def lint_catalog(catalog: DialogueCatalog) -> List[str]:
     problems.extend(_paraphrase_problems(catalog))
     problems.extend(_goal_problems(catalog))
     problems.extend(_action_problems(catalog))
+    problems.extend(_order_map_problems(catalog))
     problems.extend(_marker_problems(catalog))
     problems.extend(_verb_path_problems(catalog))
     problems.extend(_answer_kind_problems(catalog))

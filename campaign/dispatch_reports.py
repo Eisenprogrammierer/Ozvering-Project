@@ -521,6 +521,11 @@ class ReportMixin:
             "text": text,
             "band": reported_band["id"],
             "band_label": reported_band["label"],
+            "band_index": int(reported_band.get("index", 0)),
+            "band_count": len(self.bands),
+            "context_lines": self._context_lines(
+                faction, asset, reported_band, label
+            ),
             "true_band": true_band["id"],
             "true_band_label": true_band["label"],
             "perceived": round(perceived, 6),
@@ -546,6 +551,93 @@ class ReportMixin:
             "choices": [dict(item) for item in self.choices],
             "resolved": None,
         }
+
+    @staticmethod
+    def _distance_key(distance):
+        """Склонение запаса до порога: 1 полоса, 2 полосы, 5 полос."""
+        if distance < 0:
+            return "below"
+        if distance == 0:
+            return "zero"
+        if distance == 1:
+            return "one"
+        if distance < 5:
+            return "few"
+        return "many"
+
+    @staticmethod
+    def _steps_key(steps):
+        if steps <= 1:
+            return "one"
+        if steps < 5:
+            return "few"
+        return "many"
+
+    def _previous_report(self, side, asset):
+        """Последний доклад по тому же активу, который уже видел игрок."""
+        for report in reversed(self.reports):
+            if str(report.get("side") or "") != str(side):
+                continue
+            if str(report.get("asset") or "") != str(asset):
+                continue
+            if report.get("band_index") is None:
+                continue
+            return report
+        return None
+
+    def _context_lines(self, faction, asset, reported_band, label):
+        """Пояснить доклад, не раскрывая истину в обход проверки.
+
+        Место на шкале и порог считаются по *доложенной* полосе. Игрок
+        видит ориентир и цену ошибки, но правда всё ещё требует доверия,
+        проверки или собственных наблюдений.
+        """
+        if not self.context_enabled:
+            return []
+        cfg = _as_mapping(self.context_config)
+        count = max(1, len(self.bands))
+        index = int(reported_band.get("index", 0))
+        values = {
+            "asset": str(asset),
+            "asset_label": str(label),
+            "band": str(reported_band.get("label") or ""),
+            "index": index + 1,
+            "count": count,
+        }
+        lines = [_render(cfg.get("band") or "", values)]
+        rules = _as_mapping(getattr(self.campaign, "outcome_rules", {}))
+        defeat = _as_mapping(_as_mapping(rules.get("defeat")).get(
+            str(faction.side)
+        ))
+        threshold = defeat.get(str(asset))
+        if threshold is None:
+            lines.append(str(cfg.get("threshold_none") or ""))
+        else:
+            threshold_band = self._band(_number(threshold))
+            distance = index - int(threshold_band.get("index", 0))
+            values["threshold_band"] = threshold_band.get("label") or ""
+            values["distance"] = _render(
+                _as_mapping(cfg.get("distance")).get(
+                    self._distance_key(distance)
+                ) or "",
+                {"count": max(0, distance)},
+            )
+            lines.append(_render(cfg.get("threshold") or "", values))
+        previous = self._previous_report(faction.side, asset)
+        trend = _as_mapping(cfg.get("trend"))
+        if previous is None:
+            lines.append(str(trend.get("none") or ""))
+        else:
+            delta = index - int(previous.get("band_index", index))
+            key = "flat" if delta == 0 else ("up" if delta > 0 else "down")
+            values["steps"] = _render(
+                _as_mapping(cfg.get("steps")).get(
+                    self._steps_key(abs(delta))
+                ) or "",
+                {"count": abs(delta)},
+            )
+            lines.append(_render(trend.get(key) or "", values))
+        return [line for line in lines if line]
 
     def _template(self, tone):
         pool = _as_list(self.templates.get(tone))

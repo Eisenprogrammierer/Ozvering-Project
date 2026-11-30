@@ -8,6 +8,7 @@ from typing import Dict, List
 from .dispatch_support import (
     AI_DEFAULTS,
     BRIEFING_DEFAULTS,
+    CONTEXT_DEFAULTS,
     DISTORTION_DEFAULTS,
     INTERCEPTION_DEFAULTS,
     MEMORY_DEFAULTS,
@@ -152,6 +153,12 @@ class DispatcherCore:
         )
         self.briefing_config = _merged(
             BRIEFING_DEFAULTS, self.config.get("briefing")
+        )
+        self.context_config = _merged(
+            CONTEXT_DEFAULTS, self.config.get("context")
+        )
+        self.context_enabled = bool(
+            self.context_config.get("enabled", True)
         )
         self.threat_config = _merged(
             THREAT_DEFAULTS, self.config.get("threat")

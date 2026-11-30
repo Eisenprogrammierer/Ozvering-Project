@@ -23,8 +23,64 @@ from ..actions import (
     improvised_work,
     parse_entity_ref,
 )
+from .morphology import tokenize
 from .planner import GoalPlan, GoalPlanner, Intent, intent_from_sem
 from .social import SocialDecision, social_bindings
+
+
+_ORDER_STOP = frozenset(
+    {
+        "на",
+        "в",
+        "во",
+        "и",
+        "с",
+        "со",
+        "по",
+        "к",
+        "ко",
+        "о",
+        "об",
+        "от",
+        "до",
+        "за",
+        "из",
+        "для",
+        "не",
+        "что",
+        "как",
+        "это",
+        "же",
+        "ли",
+        "бы",
+        "то",
+        "при",
+        "над",
+        "под",
+        "без",
+        "через",
+    }
+)
+
+
+def _order_tokens(text: str) -> list:
+    """Токены приказа без служебных слов."""
+
+    return [
+        token
+        for token in tokenize(str(text or ""))
+        if token not in _ORDER_STOP and len(token) > 1
+    ]
+
+
+def _token_match(left: str, right: str) -> bool:
+    """Совпадение с учётом окончаний: наступление/наступления."""
+
+    if left == right:
+        return True
+    if len(left) < 4 or len(right) < 4:
+        return False
+    return left.startswith(right) or right.startswith(left)
 
 
 @dataclass(frozen=True)
@@ -118,6 +174,78 @@ class ActionBridge:
             if requested in aliases:
                 return canonical
         return requested
+
+    def looks_like_order(self, text: str) -> bool:
+        """Похожа ли фраза на приказ, даже если её не разобрал парсер."""
+
+        tokens = _order_tokens(text)
+        if not tokens:
+            return False
+        spec = getattr(self.catalog, "actions", None) or {}
+        words = [
+            str(item) for item in (spec.get("order_words") or ())
+        ]
+        return any(
+            _token_match(token, word)
+            for token in tokens
+            for word in words
+        )
+
+    def match_order(self, text: str) -> Optional[Mapping[str, Any]]:
+        """Сопоставить свободный приказ с работой стороны по данным.
+
+        Словарь приказов лежит в ``actions.json::orders``: у каждой
+        группы есть фразы и карта ``side -> action id``. Это позволяет
+        игроку говорить «начни наступление», а не только точной
+        формулировкой парсера, и не зашивает работы в код.
+        """
+
+        if self.campaign is None or not self.side:
+            return None
+        spec = getattr(self.catalog, "actions", None) or {}
+        groups = [
+            item
+            for item in (spec.get("orders") or ())
+            if isinstance(item, Mapping)
+        ]
+        if not groups:
+            return None
+        tokens = _order_tokens(text)
+        if not tokens:
+            return None
+        if "?" in str(text or "") and not self.looks_like_order(text):
+            return None
+        best = None
+        best_score = 0
+        for group in groups:
+            for phrase in group.get("phrases") or ():
+                phrase_tokens = _order_tokens(phrase)
+                if not phrase_tokens:
+                    continue
+                hits = sum(
+                    1
+                    for word in phrase_tokens
+                    if any(_token_match(token, word) for token in tokens)
+                )
+                if not hits:
+                    continue
+                if len(phrase_tokens) <= 2 and hits < len(phrase_tokens):
+                    continue
+                if hits / float(len(phrase_tokens)) < 0.6:
+                    continue
+                score = hits * 10 + len(phrase_tokens)
+                if score > best_score:
+                    best_score = score
+                    best = group
+        if best is None:
+            return None
+        mapping = best.get("actions")
+        if not isinstance(mapping, Mapping):
+            return None
+        action_id = str(mapping.get(self.side) or "")
+        if not action_id:
+            return None
+        return {"kind": "order", "action": action_id}
 
     def plan(
         self,

@@ -106,7 +106,14 @@ def _collect(
         campaign.model["effect_scale"] = float(effect_scale)
     if asset_relax is not None:
         campaign.model["asset_relax"] = float(asset_relax)
-    if npc_policy != "off":
+    if npc_policy == "off":
+        campaign.ai_model["npc_policy"] = dict(
+            campaign.ai_model.get("npc_policy") or {},
+            enabled=False,
+        )
+        campaign._npc_policy_obj = None
+        campaign._soar_policy_obj = None
+    else:
         campaign.ai_model["npc_policy"] = dict(
             campaign.ai_model.get("npc_policy") or {},
             enabled=True,

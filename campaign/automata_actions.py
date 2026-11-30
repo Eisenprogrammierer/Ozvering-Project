@@ -600,6 +600,16 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             scale=effect_scale * fraction,
             source="work",
         )
+        asset_deltas = {"self": {}, "target": {}}
+        for item in applied.get("assets") or ():
+            scope = str(item.get("scope") or "")
+            key = str(item.get("key") or "")
+            if scope not in asset_deltas or not key:
+                continue
+            asset_deltas[scope][key] = (
+                asset_deltas[scope].get(key, 0.0)
+                + _number(item.get("delta"))
+            )
         intention = (
             self._action_intention(action, actor, target_faction)
             if success
@@ -716,6 +726,14 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             "target_after": {
                 key: round(_clamp(value), 6)
                 for key, value in target_faction.assets.items()
+            },
+            "asset_deltas": {
+                scope: {
+                    key: round(value, 6)
+                    for key, value in values.items()
+                    if abs(value) > 1e-9
+                }
+                for scope, values in asset_deltas.items()
             },
             "text": str(action.get("text") or ""),
         }

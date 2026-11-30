@@ -610,6 +610,31 @@
         }
       }
     },
+    "context": {
+      "enabled": true,
+      "header": "ЧТО ЭТО ЗНАЧИТ",
+      "band": "{asset_label}: «{band}», {index} из {count} полос.",
+      "threshold": "Порог провала — «{threshold_band}»: {distance}.",
+      "threshold_none": "Для этого актива порог провала не задан.",
+      "distance": {
+        "below": "уже ниже порога — актив в опасности",
+        "zero": "у самого порога",
+        "one": "запас 1 полоса",
+        "few": "запас {count} полосы",
+        "many": "запас {count} полос"
+      },
+      "trend": {
+        "up": "С прошлого доклада выше на {steps}.",
+        "down": "С прошлого доклада ниже на {steps}.",
+        "flat": "С прошлого доклада без изменений.",
+        "none": "Прошлых докладов по активу нет — сравнить не с чем."
+      },
+      "steps": {
+        "one": "одну полосу",
+        "few": "{count} полосы",
+        "many": "{count} полос"
+      }
+    },
     "confidence_labels": [
       {
         "min": 0.75,
@@ -1195,6 +1220,12 @@
   },
   "ai_model": {
     "score_floor": 0.01,
+    "comeback": {
+      "enabled": true,
+      "threshold": 0.04,
+      "self_weight": 0.6,
+      "attack_weight": 0.3
+    },
     "npc_policy": {
       "enabled": true,
       "backends": {},

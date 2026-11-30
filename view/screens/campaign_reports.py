@@ -143,6 +143,26 @@ class ReportsOverlay(OverlayScreen):
             lines.extend(
                 wrap_text(self.app.font_small, value, self._text_width(rect))
             )
+        context = [
+            str(line)
+            for line in (report.get("context_lines") or ())
+            if str(line).strip()
+        ]
+        if context:
+            header = "ЧТО ЭТО ЗНАЧИТ"
+            dispatch = getattr(self.campaign, "dispatch", None)
+            config = getattr(dispatch, "context_config", None) or {}
+            header = str(config.get("header") or header)
+            lines.append("")
+            lines.append(header)
+            for line in context:
+                lines.extend(
+                    wrap_text(
+                        self.app.font_small,
+                        line,
+                        self._text_width(rect),
+                    )
+                )
         counter_line = str(report.get("counter_line") or "")
         if counter_line:
             lines.append("")
@@ -663,10 +683,15 @@ class ReportsOverlay(OverlayScreen):
                 item.get("channel_label") or "доклад",
                 item.get("confidence_label") or "неизвестна",
             )
-        return "канал: %s · уверенность: %s" % (
+        meta = "канал: %s · уверенность: %s" % (
             item.get("channel_label") or "доклад",
             item.get("confidence_label") or "неизвестна",
         )
+        index = item.get("band_index")
+        count = item.get("band_count")
+        if index is not None and count:
+            meta += " · полоса %d/%d" % (int(index) + 1, int(count))
+        return meta
 
     def _note_label(self, item):
         if self._is_intercept(item):
