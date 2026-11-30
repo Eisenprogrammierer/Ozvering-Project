@@ -25,7 +25,7 @@ def _campaign():
     from campaign.automata import AutomataCampaign
 
     campaign = AutomataCampaign(_preset(), seed=11)
-    campaign.begin_turn()
+    campaign.ensure_clock()
     return campaign
 
 

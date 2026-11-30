@@ -157,12 +157,12 @@ def test_subfaction_machine_ticks_and_snapshot_roundtrip():
     campaign = AutomataCampaign(preset)
     machine = campaign.subfaction_machines["red"]["orthodox"]
     assert machine.state == "loyal"
-    campaign.end_turn()
+    campaign.advance_simulation(campaign.cycle_seconds)
     assert machine.state == "sidelined"
     campaign.faction("red").subfaction("orthodox").assets[
         "influence"
     ] = 0.5
-    campaign.end_turn()
+    campaign.advance_simulation(campaign.cycle_seconds)
     assert machine.state == "ascendant"
 
     restored = AutomataCampaign(

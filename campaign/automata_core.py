@@ -774,19 +774,6 @@ class AutomataCoreMixin:
         self._activate_clock()
         return self.snapshot()
 
-    def begin_turn(self):
-        """Legacy: начать ход, если он ещё не начат.
-
-        Оставлен для старых сейвов, CLI и тестов. Игровые экраны
-        используют ``ensure_clock`` и не переключают цикл вручную.
-        """
-        if self.finished or self._turn_active:
-            return self.snapshot()
-        self.turn += 1
-        self._turn_active = True
-        self.reset_npc_tick_budget()
-        return self.snapshot()
-
     def _interval(self, name):
         """Положительный интервал реального времени из конфига.
 
@@ -975,8 +962,8 @@ class AutomataCoreMixin:
     def advance_time(self, dt, *, snapshot=True):
         """Продвинуть кампанию на ``dt`` игровых секунд.
 
-        Это базовый вызов для тестов и legacy-кода. Игровые экраны
-        используют ``advance_realtime``, который переводит реальные
+        Это базовый вызов для тестов, экспериментов и симуляции. Игровые
+        экраны используют ``advance_realtime``, который переводит реальные
         секунды кадра в игровые через ``realtime_scale``. Внутри обеих
         функций время идёт со скоростью ``speed`` (не меньше 1); работа,
         ИИ и организации обновляются непрерывно, без кнопки «завершить
@@ -1061,12 +1048,14 @@ class AutomataCoreMixin:
             # Эмуляция: ходы идут, но полный такт организаций будет
             # вызван отдельными «крупными» срезами.
             self.turn += steps
+            self.reset_npc_tick_budget()
             self.history.append(self._history_record())
             return
         for _ in range(steps):
             if self.finished:
                 break
             self.turn += 1
+            self.reset_npc_tick_budget()
             self._tick_organizations()
             self._check_outcome()
             self.history.append(self._history_record())

@@ -70,7 +70,7 @@ def test_codex_actions_target_own_character_and_organ():
     assert kind == "character"
     assert option["enabled"] is True
 
-    campaign.begin_turn()
+    campaign.ensure_clock()
     result = screen.apply_action(kind, owner_id, option["id"])
     assert result and result["ok"] is True
     assert result["started"] is True
@@ -123,7 +123,7 @@ def test_codex_rejects_actions_against_player_character():
         assert option["enabled"] is False
         assert option["reason"] == "нельзя применять к самому себе"
 
-    campaign.begin_turn()
+    campaign.ensure_clock()
     blocked = screen.apply_action(
         layout[0][1], layout[0][2], layout[0][3]["id"]
     )

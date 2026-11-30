@@ -1,4 +1,4 @@
-"""Применение взаимодействий, конец хода и исход сюжета."""
+"""Применение взаимодействий и исход сюжета."""
 
 from __future__ import annotations
 
@@ -240,37 +240,6 @@ class AutomataNetworkActionsMixin:
         if self.mode == "automata":
             return self.apply_automaton_interaction()
         return self.apply_interaction()
-
-    def end_turn(self):
-        """Legacy: завершить цикл и вернуть часы без остановки времени."""
-        if self.campaign.finished:
-            return None
-        self.campaign.end_turn()
-        if self.campaign.finished:
-            self.message = "Кампания завершена."
-            self._check_storyline_outcome()
-            self._sync_storyline()
-            return None
-        self.campaign.begin_turn()
-        self.last_result = None
-        self.selected_interaction_id = None
-        self.selected_automaton_interaction_id = None
-        self.selected_automaton_target_id = None
-        self.selected_character_interaction_id = None
-        self.selected_transfer_organ_id = None
-        slots = self.campaign.slot_state(self.campaign.player_side)
-        self.message = (
-            "Цикл завершён. Цикл %d; слоты %d/%d."
-            % (self.campaign.turn, slots["used"], slots["slots"])
-        )
-        self._sync_storyline()
-        logger.info(
-            "Сеть: цикл завершён, цикл %d, слоты %d/%d",
-            self.campaign.turn,
-            slots["used"],
-            slots["slots"],
-        )
-        return None
 
     def _check_storyline_outcome(self):
         interp = getattr(self.app, "storyline_interpreter", None)

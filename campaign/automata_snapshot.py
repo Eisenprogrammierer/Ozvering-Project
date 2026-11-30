@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import copy
 
+from bdi import Belief
+
 from .automata_support import (
     AI_MODEL_DEFAULTS,
     AVATAR_SCHEMA_VERSION,
@@ -745,7 +747,12 @@ class AutomataSnapshotMixin:
                             )
                     if saved.get("beliefs") is not None:
                         try:
-                            character.beliefs = list(saved["beliefs"])
+                            bdi.beliefs = [
+                                bdi.config.validate_belief(
+                                    Belief.from_data(item)
+                                )
+                                for item in saved["beliefs"]
+                            ]
                         except Exception:
                             pass
                     if saved.get("intentions") is not None:

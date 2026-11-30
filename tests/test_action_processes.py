@@ -371,11 +371,11 @@ def test_legacy_perform_stays_instant(campaign):
     assert campaign.slot_state(SIDE)["used"] == 0
 
 
-def test_advance_time_moves_world_without_end_turn(campaign):
-    """Мир идёт по физическому времени, а не по кнопке «завершить ход».
+def test_advance_time_moves_world_without_manual_turn(campaign):
+    """Мир идёт по физическому времени, а не по ручному шагу.
 
     Организационный цикл, ИИ и организации обновляются внутри
-    ``advance_time``. ``end_turn`` не вызывается, но кампания всё равно
+    ``advance_time``. Ручного завершения хода нет, но кампания всё равно
     должна сдвинуться: иначе свободный режим остаётся TBS-игрой.
     """
     campaign.ensure_clock()

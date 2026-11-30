@@ -283,7 +283,7 @@ def test_faction_budget_falls_back_to_legacy():
         "backend": "shadow",
         "tick_timeout_ms": 1,
     }
-    campaign.begin_turn()
+    campaign.ensure_clock()
     campaign._npc_tick_spent_ms = 1.0
     side = next(
         item for item in campaign.factions

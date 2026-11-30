@@ -275,11 +275,9 @@ def test_lore_actions_have_cooldowns_and_engine_enforces_them():
     assert options["imperial_edict"]["uses"] == 1
     assert options["imperial_edict"]["max_uses"] == 1
     assert "imperial_edict" not in campaign.available_actions("red")
-    campaign.end_turn()
-    campaign.begin_turn()
+    campaign.advance()
     assert "imperial_edict" not in campaign.available_actions("red")
-    campaign.end_turn()
-    campaign.begin_turn()
+    campaign.advance()
     assert "imperial_edict" not in campaign.available_actions("red")
     blocked = campaign.perform("red", "imperial_edict")
     assert blocked["ok"] is False
@@ -327,7 +325,7 @@ def test_action_requirements_block_unavailable_work():
     )
     assert options["panzer_breakthrough"]["enabled"] is False
     assert "доступно с цикла 2" in options["panzer_breakthrough"]["reason"]
-    campaign.begin_turn()
+    campaign.ensure_clock()
     assert campaign.perform("red", "enemy_of_state")["ok"]
     options = {
         item["id"]: item for item in campaign.action_options("red")
@@ -419,7 +417,7 @@ def test_score_bias_shifts_progress_outcome_boundary():
     for bias, expected in ((1.0, "win"), (-3.0, "lose")):
         outcome["score_bias"] = bias
         campaign = AutomataCampaign(preset, seed=11)
-        campaign.begin_turn()
+        campaign.ensure_clock()
         for key in campaign.player.score_assets:
             campaign.player.set_asset(key, 1.0)
             campaign.rival.set_asset(key, 0.0)
@@ -772,7 +770,7 @@ def test_interactions_use_personal_slots_without_action_budget():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
-    campaign.begin_turn()
+    campaign.ensure_clock()
     faction = campaign.faction(campaign.player_side)
     # Оставляем ровно один свободный личный слот: у стороны общего
     # пула нет, поэтому вторая команда должна упереться в занятость.
@@ -832,7 +830,7 @@ def test_realtime_advances_clock_without_action_regeneration():
     )
     assert campaign.elapsed == 0.0
     assert campaign.speed == 1
-    campaign.begin_turn()
+    campaign.ensure_clock()
     campaign.advance_time(0)
     assert campaign.elapsed == 0.0
     campaign.advance_time(-5)

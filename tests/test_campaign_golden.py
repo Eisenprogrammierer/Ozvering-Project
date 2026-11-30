@@ -135,8 +135,7 @@ def build_golden():
         seed=SEED,
     )
     for _ in range(TURNS):
-        campaign.advance_simulation(86400, snapshot=False, tick=False)
-        campaign.end_turn()
+        campaign.advance_simulation(86400, tick=True)
     return _project(campaign.snapshot())
 
 

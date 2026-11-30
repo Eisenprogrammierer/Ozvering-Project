@@ -263,7 +263,7 @@ def test_campaign_ticks_and_persists_machines():
         item.state == "forming" for item in organ_machines.values()
     )
 
-    campaign.end_turn()
+    campaign.advance_simulation(campaign.cycle_seconds)
     assert campaign.faction_machines["red"].state != "latent"
     assert campaign.faction("red").flags["faction_mobilizing"] is True
     assert all(

@@ -290,5 +290,5 @@ def test_automata_screen_starts_work_process(app):
     turn_after_work = campaign.turn
     assert turn_after_work > before
 
-    screen._end_turn()
+    campaign.advance_time(campaign.cycle_seconds)
     assert campaign.turn == turn_after_work + 1

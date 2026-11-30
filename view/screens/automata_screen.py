@@ -426,39 +426,6 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             self.campaign.time_label(),
         )
 
-    def _end_turn(self):
-        """Legacy-помощник для старых вызовов вне интерфейса."""
-        if self.campaign.finished:
-            return
-        self.campaign.end_turn()
-        self.selected_action_id = None
-        self.last_result = (
-            self.campaign.log[-1] if self.campaign.log else None
-        )
-        self._sync_storyline()
-        if not self.campaign.finished:
-            # Legacy-помощник сохраняет старую семантику «завершить ход»:
-            # следующий цикл начинается сразу. Игровые экраны его не зовут.
-            self.campaign.begin_turn()
-            slots = self.campaign.slot_state(self.campaign.player_side)
-            self.message = (
-                "Цикл завершён. Цикл %d; свободно личных слотов: %d."
-                % (self.campaign.turn, slots["free"])
-            )
-        else:
-            self.message = "Кампания завершена."
-        slots = self.campaign.slot_state(self.campaign.player_side)
-        logger.info(
-            "Цикл автоматов завершён: цикл=%d, личные слоты=%d/%d, исход=%s",
-            self.campaign.turn,
-            slots["used"],
-            slots["slots"],
-            self.campaign.outcome,
-        )
-        self._sync_storyline()
-        if self.campaign.finished:
-            self._check_storyline_outcome()
-
     def _check_storyline_outcome(self):
         interp = getattr(self.app, "storyline_interpreter", None)
         if interp is None or self.campaign.outcome is None:

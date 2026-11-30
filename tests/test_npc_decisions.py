@@ -310,11 +310,12 @@ def test_strict_soar_counts_decisions_without_agreement():
 def test_tick_budget_resets_on_new_turn():
     campaign = _campaign()
     _enable(campaign, backend="legacy", tick_timeout_ms=100)
-    campaign.end_turn()
-    assert campaign.turn == 1
-    campaign._npc_tick_spent_ms = 42.0
-    campaign.end_turn()
+    campaign.ensure_clock()
+    campaign.advance_simulation(campaign.cycle_seconds, tick=False)
     assert campaign.turn == 2
+    campaign._npc_tick_spent_ms = 42.0
+    campaign.advance_simulation(campaign.cycle_seconds, tick=False)
+    assert campaign.turn == 3
     assert campaign._npc_tick_spent_ms == 0.0
     budget = campaign.npc_tick_budget()
     assert budget["limit_ms"] == 100.0
@@ -331,7 +332,7 @@ def test_tick_budget_falls_back_to_legacy_in_shadow():
         backends={side: "shadow" for side in sides},
         tick_timeout_ms=1,
     )
-    campaign.begin_turn()
+    campaign.ensure_clock()
     campaign._npc_tick_spent_ms = 1.0
     side = sides[0]
     chosen = campaign.auto_action(side)
@@ -346,7 +347,7 @@ def test_tick_budget_falls_back_in_strict_soar():
     campaign = _campaign()
     campaign._soar_available = lambda: True
     _enable(campaign, backend="soar", tick_timeout_ms=1)
-    campaign.begin_turn()
+    campaign.ensure_clock()
     campaign._npc_tick_spent_ms = 1.0
     chosen = campaign.auto_action(_ai_sides(campaign)[0])
     assert chosen is not None

@@ -1249,18 +1249,17 @@ class AutomataAIMixin:
         organ_action=None,
         character_action=None,
     ):
-        """Совместимый helper: выполнить действие и завершить ход.
+        """Провести один организационный цикл (тесты и эксперименты).
 
-        Для нескольких действий за ход используйте ``perform``,
-        ``perform_organ_interaction`` и ``perform_character_interaction``,
-        а затем отдельно ``end_turn``. ``advance`` оставлен для тестов,
-        экспериментов и старых вызовов. Если ``player_action`` не задан,
-        сторона игрока автоиграет как ИИ: до ``works_per_tick`` новых работ
-        в свободных личных слотах, без бюджета действий.
+        Игровые экраны идут реальным временем через ``advance_time`` и не
+        завершают ход вручную. Этот helper нужен детерминированным
+        прогонам, где цикл — явный шаг: он поднимает ``turn``, выполняет
+        действие игрока (или автоигру свободных личных слотов), затем ходят
+        остальные стороны, органы и проверяется исход.
         """
         if self.finished:
             return self.snapshot()
-        self.begin_turn()
+        self._begin_cycle()
         if organ_action:
             if isinstance(organ_action, Mapping):
                 organ_id = organ_action.get("organ_id")
@@ -1302,7 +1301,32 @@ class AutomataAIMixin:
             self.perform(self.player_side, player_action, target=target)
         else:
             self._auto_play_side(self.player_side)
-        return self.end_turn()
+        return self._resolve_cycle()
+
+    def _begin_cycle(self):
+        """Открыть новый явный цикл и обнулить бюджет решений."""
+        if self.turn <= 0:
+            self.turn = 1
+        else:
+            self.turn += 1
+        self._turn_active = True
+        self.reset_npc_tick_budget()
+
+    def _resolve_cycle(self):
+        """Завершить явный цикл: ИИ остальных сторон, органы и исход."""
+        if self.finished:
+            return self.snapshot()
+        for side in list(self.factions):
+            if side == self.player_side or self.finished:
+                continue
+            faction = self.faction(side)
+            if faction is None or faction.dissolved:
+                continue
+            self._auto_play_side(side)
+        self._tick_organizations()
+        self._check_outcome()
+        self.history.append(self._history_record())
+        return self.snapshot()
 
     def _auto_play_side(self, side):
         """Начать работы в свободных личных слотах стороны.
@@ -1332,24 +1356,6 @@ class AutomataAIMixin:
             )
             if not result.get("ok"):
                 break
-
-    def end_turn(self):
-        """Завершить текущий ход: ИИ действует, органы и организации тикают."""
-        if self.finished:
-            return self.snapshot()
-        self.begin_turn()
-        for side in list(self.factions):
-            if side == self.player_side or self.finished:
-                continue
-            faction = self.faction(side)
-            if faction is None or faction.dissolved:
-                continue
-            self._auto_play_side(side)
-        self._tick_organizations()
-        self._check_outcome()
-        self.history.append(self._history_record())
-        self._turn_active = False
-        return self.snapshot()
 
     def run(self, turns=None, player_action=None, target=None):
         if turns is None:
