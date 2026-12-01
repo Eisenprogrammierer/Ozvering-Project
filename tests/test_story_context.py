@@ -50,10 +50,16 @@ def _small_catalog(conditions):
     )
 
 
+def test_story_render_context_comes_from_data(campaign):
+    story = campaign.story_config
+    assert story["render_context"][:2] == ["actor", "target"]
+    assert "organization" in story["render_context"]
+    assert story["interval_seconds"] >= 0.0
+
+
 def test_story_context_exposes_assets_organs_flags_and_roster(campaign):
     faction = campaign.faction(SIDE)
     context = campaign._story_context()
-
     assert context["assets"] == {
         str(key): pytest.approx(float(value))
         for key, value in faction.assets.items()
