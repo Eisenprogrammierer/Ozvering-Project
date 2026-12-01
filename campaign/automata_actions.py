@@ -465,13 +465,51 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
         времени через ``_advance_effects``. Legacy ``perform`` передаёт
         ``1.0`` и остаётся мгновенным.
         """
-        side = actor.side
         stats_before = None
         if self.stats.enabled and self.stats.actions:
             stats_before = {
                 "actor": self.stats.assets(actor),
                 "target": self.stats.assets(target_faction),
             }
+        roll = self._action_roll(actor, action, action_id, target_faction)
+        effect, failure = self._apply_action_effect(
+            actor,
+            action,
+            action_id,
+            target_faction,
+            roll,
+            charge_cost=charge_cost,
+            effect_fraction=effect_fraction,
+            executor=executor,
+        )
+        if failure is not None:
+            return failure
+        self._update_action_organs(
+            actor, action, action_id, target_faction, roll
+        )
+        result = self._build_action_result(
+            actor,
+            action,
+            action_id,
+            target_faction,
+            roll,
+            effect,
+            executor,
+        )
+        self._log_action(
+            actor,
+            action,
+            action_id,
+            target_faction,
+            result,
+            roll,
+            effect,
+            stats_before,
+        )
+        return result
+
+    def _action_roll(self, actor, action, action_id, target_faction):
+        """Посчитать стоимость, шанс и бросок действия."""
         cost = self._action_cost(actor, action)
         chance_spec = _as_mapping(action.get("chance"))
         attack_asset = str(
@@ -500,10 +538,7 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
         )
         form = self._action_form(action)
         relation_shift = 0.0
-        if (
-            self.relations is not None
-            and target_faction.id != actor.id
-        ):
+        if self.relations is not None and target_faction.id != actor.id:
             relation_shift = self.relations.effect(
                 target_faction.id, actor.id, form
             )
@@ -512,8 +547,8 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             + slope * (attack_value - defense_value)
             + relation_shift
         )
-        roll = self.rng.random()
-        success = roll < chance
+        roll_value = self.rng.random()
+        success = roll_value < chance
         organ_id = str(action.get("organ_id") or "")
         organ = actor.organ(organ_id) if organ_id else None
         readiness = readiness_scale(organ, self.model)
@@ -527,10 +562,47 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
         )
         decay = max(0.0, min(1.0, decay))
         repeat_scale = decay ** used_before if used_before > 0 else 1.0
+        return {
+            "cost": cost,
+            "chance_spec": chance_spec,
+            "attack_asset": attack_asset,
+            "defense_asset": defense_asset,
+            "attack_value": attack_value,
+            "defense_value": defense_value,
+            "base": base,
+            "slope": slope,
+            "form": form,
+            "relation_shift": relation_shift,
+            "chance": chance,
+            "roll": roll_value,
+            "success": success,
+            "organ_id": organ_id,
+            "organ": organ,
+            "readiness": readiness,
+            "used_before": used_before,
+            "decay": decay,
+            "repeat_scale": repeat_scale,
+        }
 
+    def _apply_action_effect(
+        self,
+        actor,
+        action,
+        action_id,
+        target_faction,
+        roll,
+        charge_cost=True,
+        effect_fraction=1.0,
+        executor=None,
+    ):
+        """Собрать работу и применить её проекции.
+
+        Возвращает пару ``(эффект, ошибка)``. Ошибка — готовый ответ
+        ``perform``, если работу нельзя собрать или обработчик упал.
+        """
         plan = build_work(action, actor, target_faction, self)
         if plan is None:
-            return {
+            return None, {
                 "ok": False,
                 "reason": "работа не собрана: нет template/amount",
             }
@@ -541,44 +613,27 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
                 actor,
                 target_faction,
                 self,
-                success=success,
+                success=roll["success"],
             )
         except Exception as exc:
             logger.warning("Обработчик работы не сработал: %s", exc)
-            return {
+            return None, {
                 "ok": False,
                 "reason": "обработчик работы: %s" % exc,
             }
         if charge_cost:
-            for key, value in cost.items():
+            for key, value in roll["cost"].items():
                 actor.add_asset(key, -_number(value))
         fraction = max(0.0, min(1.0, _number(effect_fraction, 1.0)))
-        executor_support = 0.0
-        executor_competence = 0.0
-        executor_factor = 1.0
-        if executor is not None:
-            agency = self._agency_model()
-            effect_model = _as_mapping(agency.get("executor_effect"))
-            executor_support = self._character_support(
-                executor, action, actor
-            )
-            executor_competence = self._character_competence(executor)
-            spec = 1.0 + _number(
-                effect_model.get("support_weight"), 0.2
-            ) * executor_support + _number(
-                effect_model.get("competence_weight"), 0.15
-            ) * (executor_competence - 0.5)
-            executor_factor = max(
-                _number(effect_model.get("min_factor"), 0.7),
-                min(
-                    _number(effect_model.get("max_factor"), 1.25),
-                    spec,
-                ),
-            )
+        (
+            executor_support,
+            executor_competence,
+            executor_factor,
+        ) = self._executor_factor(executor, action, actor)
         effect_scale = (
             self.model["effect_scale"]
-            * readiness
-            * repeat_scale
+            * roll["readiness"]
+            * roll["repeat_scale"]
             * executor_factor
         )
         course = actor.action_course(action)
@@ -605,7 +660,7 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             )
         intention = (
             self._action_intention(action, actor, target_faction)
-            if success
+            if roll["success"]
             else None
         )
         trace_essence = str(
@@ -625,15 +680,58 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             )
         try:
             trace = trace_from_report(
-                plan, chance, roll, success, report
+                plan, roll["chance"], roll["roll"], roll["success"], report
             ).as_dict()
         except Exception:
             trace = None
-        organ_before_integrity = (
+        return {
+            "plan": plan,
+            "report": report,
+            "fraction": fraction,
+            "executor_support": executor_support,
+            "executor_competence": executor_competence,
+            "executor_factor": executor_factor,
+            "effect_scale": effect_scale,
+            "course": course,
+            "applied": applied,
+            "asset_deltas": asset_deltas,
+            "intention": intention,
+            "trace_essence": trace_essence,
+            "trace": trace,
+        }, None
+
+    def _executor_factor(self, executor, action, actor):
+        """Вклад исполнителя в силу работы."""
+        if executor is None:
+            return 0.0, 0.0, 1.0
+        agency = self._agency_model()
+        effect_model = _as_mapping(agency.get("executor_effect"))
+        support = self._character_support(executor, action, actor)
+        competence = self._character_competence(executor)
+        spec = 1.0 + _number(
+            effect_model.get("support_weight"), 0.2
+        ) * support + _number(
+            effect_model.get("competence_weight"), 0.15
+        ) * (competence - 0.5)
+        factor = max(
+            _number(effect_model.get("min_factor"), 0.7),
+            min(
+                _number(effect_model.get("max_factor"), 1.25),
+                spec,
+            ),
+        )
+        return support, competence, factor
+
+    def _update_action_organs(
+        self, actor, action, action_id, target_faction, roll
+    ):
+        """Обновить орган, перезарядку и счётчик использований."""
+        organ = roll["organ"]
+        roll["organ_before_integrity"] = (
             organ.integrity if organ is not None else None
         )
         if organ is not None:
-            if success:
+            if roll["success"]:
                 gain = self.model["organ_action_gain"] * (
                     1.0 - organ.integrity
                 )
@@ -642,11 +740,11 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
                 loss = self.model["organ_action_loss"] * organ.integrity
                 strengthen_organ(organ, -loss)
             organ.used_turn = self.turn
-        if success and target_faction.side != actor.side:
+        if roll["success"] and target_faction.side != actor.side:
             damage_organs(
                 target_faction,
-                defense_asset,
-                self.model["organ_damage"] * readiness,
+                roll["defense_asset"],
+                self.model["organ_damage"] * roll["readiness"],
                 self.model,
             )
         cooldown = int(
@@ -659,7 +757,20 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
         )
         if cooldown > 0:
             actor.cooldowns[str(action_id)] = self.turn
-        actor.action_uses[str(action_id)] = used_before + 1
+        actor.action_uses[str(action_id)] = roll["used_before"] + 1
+
+    def _build_action_result(
+        self,
+        actor,
+        action,
+        action_id,
+        target_faction,
+        roll,
+        effect,
+        executor,
+    ):
+        """Собрать словарь результата действия."""
+        organ = roll["organ"]
         result = {
             "ok": True,
             "turn": self.turn,
@@ -671,8 +782,8 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             "target_name": target_faction.name,
             "action_id": str(action_id),
             "label": str(action.get("label") or action_id),
-            "uses": used_before + 1,
-            "repeat_scale": round(repeat_scale, 6),
+            "uses": roll["used_before"] + 1,
+            "repeat_scale": round(roll["repeat_scale"], 6),
             "organ_id": str(action.get("organ_id") or ""),
             "organ": str(action.get("organ") or ""),
             "organ_integrity": round(
@@ -681,33 +792,35 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             "organ_status": (
                 organ.status() if organ is not None else "нет органа"
             ),
-            "organ_readiness": round(readiness, 6),
-            "form": str(plan.form),
-            "attack_asset": attack_asset,
-            "attack_value": round(attack_value, 6),
-            "defense_asset": defense_asset,
-            "defense_value": round(defense_value, 6),
-            "chance": round(chance, 6),
-            "relation_shift": round(relation_shift, 6),
-            "roll": round(roll, 6),
-            "success": bool(success),
-            "effect_scale": round(effect_scale, 6),
-            "effect_fraction": round(fraction, 6),
-            "course": dict(course),
+            "organ_readiness": round(roll["readiness"], 6),
+            "form": str(effect["plan"].form),
+            "attack_asset": roll["attack_asset"],
+            "attack_value": round(roll["attack_value"], 6),
+            "defense_asset": roll["defense_asset"],
+            "defense_value": round(roll["defense_value"], 6),
+            "chance": round(roll["chance"], 6),
+            "relation_shift": round(roll["relation_shift"], 6),
+            "roll": round(roll["roll"], 6),
+            "success": bool(roll["success"]),
+            "effect_scale": round(effect["effect_scale"], 6),
+            "effect_fraction": round(effect["fraction"], 6),
+            "course": dict(effect["course"]),
             "executor_id": str(
                 getattr(executor, "campaign_id", "") or ""
             ),
             "executor_name": str(
                 getattr(executor, "name", "") or ""
             ),
-            "executor_support": round(executor_support, 6),
-            "executor_competence": round(executor_competence, 6),
-            "executor_factor": round(executor_factor, 6),
-            "intention": dict(intention or {}),
-            "trace": trace,
+            "executor_support": round(effect["executor_support"], 6),
+            "executor_competence": round(
+                effect["executor_competence"], 6
+            ),
+            "executor_factor": round(effect["executor_factor"], 6),
+            "intention": dict(effect["intention"] or {}),
+            "trace": effect["trace"],
             "cost": {
                 key: round(_number(value), 6)
-                for key, value in cost.items()
+                for key, value in roll["cost"].items()
             },
             "self_after": {
                 key: round(_clamp(value), 6)
@@ -723,14 +836,33 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
                     for key, value in values.items()
                     if abs(value) > 1e-9
                 }
-                for scope, values in asset_deltas.items()
+                for scope, values in effect["asset_deltas"].items()
             },
             "text": str(action.get("text") or ""),
         }
-        result["report"] = report.as_dict()
+        result["report"] = effect["report"].as_dict()
+        organ_before_integrity = roll["organ_before_integrity"]
         integrity_delta = None
         if organ is not None and organ_before_integrity is not None:
             integrity_delta = organ.integrity - organ_before_integrity
+        roll["integrity_delta"] = integrity_delta
+        return result
+
+    def _log_action(
+        self,
+        actor,
+        action,
+        action_id,
+        target_faction,
+        result,
+        roll,
+        effect,
+        stats_before,
+    ):
+        """Записать нарратив, статистику и журнал действия."""
+        organ = roll["organ"]
+        applied = effect["applied"]
+        integrity_delta = roll["integrity_delta"]
         self._record_narrative(
             "action",
             actor=actor.name,
@@ -739,9 +871,9 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             target_side=target_faction.side,
             action_id=str(action_id),
             label=result["label"],
-            success=bool(success),
-            essence=trace_essence,
-            form=str(plan.form),
+            success=bool(roll["success"]),
+            essence=effect["trace_essence"],
+            form=str(effect["plan"].form),
             assets=applied.get("assets") or (),
             integrity_delta=(
                 round(integrity_delta, 6)
@@ -751,92 +883,117 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             organ_id=str(action.get("organ_id") or ""),
         )
         if stats_before is not None:
-            assets_after = {
-                "actor": self.stats.assets(actor),
-                "target": self.stats.assets(target_faction),
-            }
-            applied_log = {
-                key: value
-                for key, value in applied.items()
-                if key != "report"
-            }
-            self.stats.log(
-                "work",
-                side=actor.side,
-                actor_id=actor.id,
-                actor=actor.name,
-                target_side=target_faction.side,
-                target_id=target_faction.id,
-                target=target_faction.name,
-                action_id=str(action_id),
-                label=str(action.get("label") or action_id),
-                form=str(plan.form),
-                chance_formula={
-                    "base": round(base, 6),
-                    "slope": round(slope, 6),
-                    "attack_asset": attack_asset,
-                    "attack_value": round(attack_value, 6),
-                    "defense_asset": defense_asset,
-                    "defense_value": round(defense_value, 6),
-                    "difference": round(
-                        attack_value - defense_value, 6
-                    ),
-                    "relation_shift": round(relation_shift, 6),
-                    "logit": round(
-                        base
-                        + slope * (attack_value - defense_value)
-                        + relation_shift,
-                        6,
-                    ),
-                    "chance": round(chance, 6),
-                    "roll": round(roll, 6),
-                    "success": bool(success),
-                },
-                modifiers={
-                    "readiness": round(readiness, 6),
-                    "repeat_uses": used_before,
-                    "repeat_decay": round(decay, 6),
-                    "repeat_scale": round(repeat_scale, 6),
-                    "effect_scale": round(effect_scale, 6),
-                    "effect_fraction": round(fraction, 6),
-                    "executor_support": round(executor_support, 6),
-                    "executor_competence": round(
-                        executor_competence, 6
-                    ),
-                    "executor_factor": round(executor_factor, 6),
-                },
-                cost=result["cost"],
-                applied=applied_log,
-                trace=trace,
-                report=(
-                    report.as_dict()
-                    if self.stats.verbose_report
-                    else None
-                ),
-                assets_before=stats_before,
-                assets_after=assets_after,
-                asset_deltas={
-                    "actor": delta_map(
-                        stats_before["actor"], assets_after["actor"]
-                    ),
-                    "target": delta_map(
-                        stats_before["target"], assets_after["target"]
-                    ),
-                },
-                organ={
-                    "id": str(action.get("organ_id") or ""),
-                    "integrity": round(
-                        organ.integrity if organ is not None else 1.0,
-                        6,
-                    ),
-                    "readiness": round(readiness, 6),
-                    "status": (
-                        organ.status() if organ is not None else "нет"
-                    ),
-                },
+            self._log_action_stats(
+                actor,
+                action,
+                action_id,
+                target_faction,
+                result,
+                roll,
+                effect,
+                stats_before,
             )
         self._log_work(result)
-        return result
+
+    def _log_action_stats(
+        self,
+        actor,
+        action,
+        action_id,
+        target_faction,
+        result,
+        roll,
+        effect,
+        stats_before,
+    ):
+        """Записать подробную статистику действия, если она включена."""
+        organ = roll["organ"]
+        applied = effect["applied"]
+        assets_after = {
+            "actor": self.stats.assets(actor),
+            "target": self.stats.assets(target_faction),
+        }
+        applied_log = {
+            key: value
+            for key, value in applied.items()
+            if key != "report"
+        }
+        self.stats.log(
+            "work",
+            side=actor.side,
+            actor_id=actor.id,
+            actor=actor.name,
+            target_side=target_faction.side,
+            target_id=target_faction.id,
+            target=target_faction.name,
+            action_id=str(action_id),
+            label=str(action.get("label") or action_id),
+            form=str(effect["plan"].form),
+            chance_formula={
+                "base": round(roll["base"], 6),
+                "slope": round(roll["slope"], 6),
+                "attack_asset": roll["attack_asset"],
+                "attack_value": round(roll["attack_value"], 6),
+                "defense_asset": roll["defense_asset"],
+                "defense_value": round(roll["defense_value"], 6),
+                "difference": round(
+                    roll["attack_value"] - roll["defense_value"], 6
+                ),
+                "relation_shift": round(roll["relation_shift"], 6),
+                "logit": round(
+                    roll["base"]
+                    + roll["slope"]
+                    * (roll["attack_value"] - roll["defense_value"])
+                    + roll["relation_shift"],
+                    6,
+                ),
+                "chance": round(roll["chance"], 6),
+                "roll": round(roll["roll"], 6),
+                "success": bool(roll["success"]),
+            },
+            modifiers={
+                "readiness": round(roll["readiness"], 6),
+                "repeat_uses": roll["used_before"],
+                "repeat_decay": round(roll["decay"], 6),
+                "repeat_scale": round(roll["repeat_scale"], 6),
+                "effect_scale": round(effect["effect_scale"], 6),
+                "effect_fraction": round(effect["fraction"], 6),
+                "executor_support": round(effect["executor_support"], 6),
+                "executor_competence": round(
+                    effect["executor_competence"], 6
+                ),
+                "executor_factor": round(effect["executor_factor"], 6),
+            },
+            cost=result["cost"],
+            applied=applied_log,
+            trace=effect["trace"],
+            report=(
+                effect["report"].as_dict()
+                if self.stats.verbose_report
+                else None
+            ),
+            assets_before=stats_before,
+            assets_after=assets_after,
+            asset_deltas={
+                "actor": delta_map(
+                    stats_before["actor"], assets_after["actor"]
+                ),
+                "target": delta_map(
+                    stats_before["target"], assets_after["target"]
+                ),
+            },
+            organ={
+                "id": str(action.get("organ_id") or ""),
+                "integrity": round(
+                    organ.integrity if organ is not None else 1.0,
+                    6,
+                ),
+                "readiness": round(roll["readiness"], 6),
+                "status": (
+                    organ.status() if organ is not None else "нет"
+                ),
+            },
+        )
 
     interact_organ = AutomataInteractionsMixin.perform_organ_interaction
 

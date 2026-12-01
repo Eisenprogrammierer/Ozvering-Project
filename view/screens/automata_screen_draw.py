@@ -304,7 +304,7 @@ class AutomataDrawMixin:
                 (METRICS_RECT.x + 12, METRICS_RECT.bottom - 24),
             )
 
-    def draw(self, screen):
+    def _draw_header(self, screen):
         player = self._player()
         title = self.campaign.title
         # Шапка разбита на две зоны. Слева — название, время и лидер,
@@ -379,6 +379,7 @@ class AutomataDrawMixin:
             )
         self._draw_progress_bar(screen)
 
+    def _draw_top_buttons(self, screen):
         self._draw_button(
             screen,
             self._chat_rect(),
@@ -419,9 +420,7 @@ class AutomataDrawMixin:
             enabled=not self.campaign.finished,
         )
 
-        self._draw_map(screen)
-        self._draw_metrics(screen)
-
+    def _draw_work_panel(self, screen):
         _panel(screen, MID_RECT)
         screen.blit(
             self.app.font_small.render("РАБОТЫ ВАШЕЙ ФРАКЦИИ", True, MUTED),
@@ -506,6 +505,7 @@ class AutomataDrawMixin:
                     (rect.x + 10, rect.y + 23 + line_number * 11),
                 )
 
+    def _draw_selected_work(self, screen):
         description_rect = self._description_rect()
         pygame.draw.rect(
             screen, (16, 21, 31), description_rect, border_radius=6
@@ -604,6 +604,11 @@ class AutomataDrawMixin:
                 screen, description_rect, action, preview, y_text + 4
             )
 
+    def _draw_events_panel(self, screen):
+        y = self._draw_event_status(screen)
+        self._draw_feed(screen, y)
+
+    def _draw_event_status(self, screen):
         _panel(screen, RIGHT_RECT)
         pending = self.campaign.pending_decisions(
             self.campaign.player_side
@@ -649,6 +654,11 @@ class AutomataDrawMixin:
                 )
                 y += 16
             y += 6
+        y = self._draw_last_result(screen, y)
+        y = self._draw_briefing(screen, y)
+        return y
+
+    def _draw_last_result(self, screen, y):
         if self.last_result:
             result = self.last_result
             outcome_color = GOOD if result.get("success") else BAD
@@ -708,7 +718,9 @@ class AutomataDrawMixin:
                 )
                 y += 15
             y += 8
+        return y
 
+    def _draw_briefing(self, screen, y):
         briefing = self.campaign.staff_briefing(
             self.campaign.player_side
         )
@@ -741,7 +753,9 @@ class AutomataDrawMixin:
                     )
                     y += 14
             y += 4
+        return y
 
+    def _draw_feed(self, screen, y):
         feed = self._story_feed()
         total = len(feed)
         offset = min(self.log_scroll, max(0, total - 1))
@@ -808,6 +822,7 @@ class AutomataDrawMixin:
                 y += 14
             y += 6
 
+    def _draw_bottom_panel(self, screen):
         _panel(screen, BOTTOM_RECT)
         self._draw_button(
             screen,
@@ -894,3 +909,15 @@ class AutomataDrawMixin:
                 ),
                 (BOTTOM_RECT.x + 10, BOTTOM_RECT.y + 20),
             )
+
+    def draw(self, screen):
+        self._draw_header(screen)
+        self._draw_top_buttons(screen)
+
+        self._draw_map(screen)
+        self._draw_metrics(screen)
+
+        self._draw_work_panel(screen)
+        self._draw_selected_work(screen)
+        self._draw_events_panel(screen)
+        self._draw_bottom_panel(screen)

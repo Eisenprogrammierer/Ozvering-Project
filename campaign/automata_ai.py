@@ -80,142 +80,195 @@ class AutomataAIMixin:
             leader = self._leader(side)
         if faction is None:
             return weight
+        context = self._ai_context(side, action, leader, faction, model)
+        for factor in (
+            self._ai_need_factor(context),
+            self._ai_intention_factor(context),
+            self._ai_agency_factor(context),
+            self._ai_doctrine_factor(context),
+            self._ai_belief_factor(context),
+            self._ai_organ_factor(context),
+            self._ai_comeback_factor(context),
+            self._ai_target_factor(context),
+        ):
+            weight *= factor
+        return weight
 
+    def _ai_context(self, side, action, leader, faction, model):
+        """Собрать общие данные для множителей веса работы."""
         essences = self._action_essences(action)
-        form = self._action_form(action)
         target = self.faction(self._target_side(side, action))
-        target_id = _text(getattr(target, "id", ""))
-        faction_id = _text(getattr(faction, "id", ""))
         need = ""
         for essence in essences:
             need = self._action_need(essence, leader)
             if need:
                 break
+        return {
+            "side": side,
+            "action": action,
+            "model": model,
+            "faction": faction,
+            "leader": leader,
+            "essences": essences,
+            "form": self._action_form(action),
+            "target": target,
+            "target_id": _text(getattr(target, "id", "")),
+            "faction_id": _text(getattr(faction, "id", "")),
+            "need": need,
+        }
 
-        if leader is not None and need:
-            needs = _as_mapping(model.get("needs"))
+    def _ai_need_factor(self, context):
+        """Множитель потребности лидера и её приоритета во фракции."""
+        leader = context["leader"]
+        need = context["need"]
+        if leader is None or not need:
+            return 1.0
+        model = _as_mapping(context["model"].get("needs"))
+        current = _clamp(
+            _as_mapping(getattr(leader, "needs", {})).get(need)
+        )
+        factor = 1.0 + _number(model.get("weight"), 1.4) * current
+        priorities = {
+            str(item)
+            for item in (
+                context["faction"].record.get("priority_needs") or ()
+            )
+            if str(item)
+        }
+        if need in priorities:
+            factor *= (
+                1.0
+                + _number(model.get("priority_weight"), 0.6)
+                * current
+            )
+        return factor
+
+    def _ai_intention_factor(self, context):
+        """Множитель текущего намерения BDI лидера."""
+        leader = context["leader"]
+        if leader is None:
+            return 1.0
+        bdi = getattr(leader, "bdi", None)
+        intention = bdi.latest_intention() if bdi is not None else None
+        if intention is None:
+            return 1.0
+        model = _as_mapping(context["model"].get("intention"))
+        essences = context["essences"]
+        need = context["need"]
+        factor = 1.0
+        if intention.essence in essences:
+            factor *= 1.0 + _number(
+                model.get("essence_weight"), 0.6
+            )
+        focus = self._action_need(intention.essence, leader)
+        if focus and need == focus:
             current = _clamp(
-                _as_mapping(getattr(leader, "needs", {})).get(need)
+                _as_mapping(getattr(leader, "needs", {})).get(focus)
             )
-            weight *= 1.0 + _number(needs.get("weight"), 1.4) * current
-            priorities = {
-                str(item)
-                for item in (
-                    faction.record.get("priority_needs") or ()
-                )
-                if str(item)
-            }
-            if need in priorities:
-                weight *= (
-                    1.0
-                    + _number(needs.get("priority_weight"), 0.6)
-                    * current
-                )
-
-        intention = None
-        if leader is not None:
-            bdi = getattr(leader, "bdi", None)
-            if bdi is not None:
-                intention = bdi.latest_intention()
-        if intention is not None:
-            intent = _as_mapping(model.get("intention"))
-            if intention.essence in essences:
-                weight *= 1.0 + _number(
-                    intent.get("essence_weight"), 0.6
-                )
-            focus = self._action_need(intention.essence, leader)
-            if focus and need == focus:
-                current = _clamp(
-                    _as_mapping(getattr(leader, "needs", {})).get(focus)
-                )
-                weight *= (
-                    1.0
-                    + _number(intent.get("focus_weight"), 0.4)
-                    * current
-                )
-            if target_id and _same_id(intention.target, target_id):
-                weight *= 1.0 + _number(
-                    intent.get("target_weight"), 0.35
-                )
-            if (
-                essences
-                and _text(intention.essence)
-                and _text(intention.essence) not in essences
-            ):
-                weight *= max(
-                    0.05,
-                    1.0
-                    - _number(intent.get("mismatch_penalty"), 0.15),
-                )
-
-        # Автономия персонажей: не только лидер, но и остальные люди
-        # фракции вносят вклад в выбор работы своей целью, намерением,
-        # потребностью, доверием и обидой. Веса — данные
-        # ``ai_model.character_agency``.
-        agency = _as_mapping(model.get("character_agency"))
-        if bool(agency.get("enabled", False)):
-            limit = max(
-                1, int(_number(agency.get("max_characters"), 6))
+            factor *= (
+                1.0
+                + _number(model.get("focus_weight"), 0.4)
+                * current
             )
-            support = 0.0
-            sabotage = 0.0
-            for member in list(faction.characters)[:limit]:
-                if member is leader:
-                    continue
-                value = self._character_support(
-                    member, action, faction
-                )
-                if value >= 0.0:
-                    support += value
-                else:
-                    sabotage += -value
-            if support > 0.0:
-                weight *= 1.0 + support
-            if sabotage > 0.0:
-                floor = _clamp(
-                    _number(agency.get("sabotage_floor"), 0.35)
-                )
-                weight *= max(
-                    floor,
-                    1.0
-                    - _number(agency.get("sabotage_weight"), 0.35)
-                    * sabotage,
-                )
-
-        doctrine = _as_mapping(faction.record.get("doctrine"))
-        doctrine_model = _as_mapping(model.get("doctrine"))
-        form_weights = _as_mapping(doctrine.get("forms"))
-        essence_weights = _as_mapping(doctrine.get("essences"))
-        if form and form in form_weights:
-            weight *= max(
+        target_id = context["target_id"]
+        if target_id and _same_id(intention.target, target_id):
+            factor *= 1.0 + _number(
+                model.get("target_weight"), 0.35
+            )
+        if (
+            essences
+            and _text(intention.essence)
+            and _text(intention.essence) not in essences
+        ):
+            factor *= max(
                 0.05,
                 1.0
-                + _number(doctrine_model.get("form_weight"), 1.0)
+                - _number(model.get("mismatch_penalty"), 0.15),
+            )
+        return factor
+
+    def _ai_agency_factor(self, context):
+        """Множитель автономии остальных персонажей фракции."""
+        model = _as_mapping(context["model"].get("character_agency"))
+        if not bool(model.get("enabled", False)):
+            return 1.0
+        faction = context["faction"]
+        leader = context["leader"]
+        action = context["action"]
+        limit = max(1, int(_number(model.get("max_characters"), 6)))
+        support = 0.0
+        sabotage = 0.0
+        for member in list(faction.characters)[:limit]:
+            if member is leader:
+                continue
+            value = self._character_support(member, action, faction)
+            if value >= 0.0:
+                support += value
+            else:
+                sabotage += -value
+        factor = 1.0
+        if support > 0.0:
+            factor *= 1.0 + support
+        if sabotage > 0.0:
+            floor = _clamp(
+                _number(model.get("sabotage_floor"), 0.35)
+            )
+            factor *= max(
+                floor,
+                1.0
+                - _number(model.get("sabotage_weight"), 0.35)
+                * sabotage,
+            )
+        return factor
+
+    def _ai_doctrine_factor(self, context):
+        """Множитель доктрины фракции по форме и сущностям работы."""
+        model = _as_mapping(context["model"].get("doctrine"))
+        doctrine = _as_mapping(context["faction"].record.get("doctrine"))
+        form_weights = _as_mapping(doctrine.get("forms"))
+        essence_weights = _as_mapping(doctrine.get("essences"))
+        factor = 1.0
+        form = context["form"]
+        if form and form in form_weights:
+            factor *= max(
+                0.05,
+                1.0
+                + _number(model.get("form_weight"), 1.0)
                 * _number(form_weights.get(form), 0.0),
             )
         doctrine_essence = None
-        for essence in essences:
+        for essence in context["essences"]:
             if essence not in essence_weights:
                 continue
             value = _number(essence_weights.get(essence), 0.0)
             if doctrine_essence is None or value > doctrine_essence:
                 doctrine_essence = value
         if doctrine_essence is not None:
-            weight *= max(
+            factor *= max(
                 0.05,
                 1.0
-                + _number(doctrine_model.get("essence_weight"), 1.0)
+                + _number(model.get("essence_weight"), 1.0)
                 * doctrine_essence,
             )
+        return factor
 
+    def _ai_belief_factor(self, context):
+        """Множитель правил убеждений BDI лидера."""
+        leader = context["leader"]
         beliefs = (
             getattr(getattr(leader, "bdi", None), "beliefs", ())
             if leader is not None
             else ()
         )
-        for rule in (
-            _as_mapping(model.get("beliefs")).get("rules") or ()
-        ):
+        rules = _as_mapping(
+            context["model"].get("beliefs")
+        ).get("rules") or ()
+        form = context["form"]
+        essences = context["essences"]
+        target_id = context["target_id"]
+        faction_id = context["faction_id"]
+        factor = 1.0
+        for rule in rules:
             if not isinstance(rule, Mapping):
                 continue
             predicate = _text(rule.get("predicate"))
@@ -254,80 +307,95 @@ class AutomataAIMixin:
                 )
             if strength <= 0.0:
                 continue
-            weight *= max(
+            factor *= max(
                 0.05,
                 1.0 + _number(rule.get("weight"), 0.0) * strength,
             )
+        return factor
 
-        organs = _as_mapping(model.get("organs"))
-        organ_id = _text(action.get("organ_id"))
+    def _ai_organ_factor(self, context):
+        """Множитель целостности органа и нужды в ремонте."""
+        model = _as_mapping(context["model"].get("organs"))
+        faction = context["faction"]
+        organ_id = _text(context["action"].get("organ_id"))
         organ = faction.organ(organ_id) if organ_id else None
-        if organ is not None:
-            integrity = _clamp(organ.integrity)
-            weight *= max(
+        if organ is None:
+            return 1.0
+        integrity = _clamp(organ.integrity)
+        factor = max(
+            0.05,
+            1.0
+            - _number(model.get("integrity_weight"), 0.5)
+            * (1.0 - integrity),
+        )
+        threshold = _number(model.get("low_threshold"), 0.4)
+        repair = {
+            str(item)
+            for item in (model.get("repair_essences") or ())
+            if item
+        }
+        if integrity < threshold and set(context["essences"]) & repair:
+            gap = (threshold - integrity) / max(threshold, 1e-6)
+            factor *= 1.0 + _number(
+                model.get("repair_weight"), 0.5
+            ) * gap
+        return factor
+
+    def _ai_comeback_factor(self, context):
+        """Множитель догоняющей стороны."""
+        model = _as_mapping(context["model"].get("comeback"))
+        if not bool(model.get("enabled", False)):
+            return 1.0
+        faction = context["faction"]
+        gap = self._comeback_gap(context["side"], faction)
+        threshold = _number(model.get("threshold"), 0.04)
+        if gap <= threshold:
+            return 1.0
+        scale = min(1.0, (gap - threshold) / max(threshold, 1e-6))
+        target = context["target"]
+        if target is not None and target.id == faction.id:
+            return 1.0 + _number(
+                model.get("self_weight"), 0.6
+            ) * scale
+        if target is not None:
+            return 1.0 + _number(
+                model.get("attack_weight"), 0.3
+            ) * scale
+        return 1.0
+
+    def _ai_target_factor(self, context):
+        """Множитель слабости цели и отношения к ней."""
+        target = context["target"]
+        if target is None:
+            return 1.0
+        model = _as_mapping(context["model"])
+        action = context["action"]
+        faction = context["faction"]
+        chance_spec = _as_mapping(action.get("chance"))
+        defense = target.asset(
+            str(
+                chance_spec.get("defense")
+                or action.get("defense_asset")
+                or "cohesion"
+            )
+        )
+        defense_model = _as_mapping(model.get("defense"))
+        reference = _number(defense_model.get("reference"), 0.5)
+        factor = 1.0 + _number(
+            defense_model.get("weight"), 1.0
+        ) * max(0.0, reference - defense)
+        if self.relations is not None and target.id != faction.id:
+            relation_model = _as_mapping(model.get("relations"))
+            shift = self.relations.effect(
+                target.id, faction.id, context["form"]
+            )
+            factor *= max(
                 0.05,
                 1.0
-                - _number(organs.get("integrity_weight"), 0.5)
-                * (1.0 - integrity),
+                + _number(relation_model.get("weight"), 1.0)
+                * shift,
             )
-            threshold = _number(organs.get("low_threshold"), 0.4)
-            repair = {
-                str(item)
-                for item in (organs.get("repair_essences") or ())
-                if item
-            }
-            if integrity < threshold and set(essences) & repair:
-                gap = (threshold - integrity) / max(threshold, 1e-6)
-                weight *= 1.0 + _number(
-                    organs.get("repair_weight"), 0.5
-                ) * gap
-
-        comeback = _as_mapping(model.get("comeback"))
-        if bool(comeback.get("enabled", False)):
-            gap = self._comeback_gap(side, faction)
-            threshold = _number(comeback.get("threshold"), 0.04)
-            if gap > threshold:
-                scale = min(
-                    1.0,
-                    (gap - threshold) / max(threshold, 1e-6),
-                )
-                if target is not None and target.id == faction.id:
-                    weight *= 1.0 + _number(
-                        comeback.get("self_weight"), 0.6
-                    ) * scale
-                elif target is not None:
-                    weight *= 1.0 + _number(
-                        comeback.get("attack_weight"), 0.3
-                    ) * scale
-
-        if target is not None:
-            chance_spec = _as_mapping(action.get("chance"))
-            defense = target.asset(
-                str(
-                    chance_spec.get("defense")
-                    or action.get("defense_asset")
-                    or "cohesion"
-                )
-            )
-            defense_model = _as_mapping(model.get("defense"))
-            reference = _number(defense_model.get("reference"), 0.5)
-            weight *= 1.0 + _number(
-                defense_model.get("weight"), 1.0
-            ) * max(0.0, reference - defense)
-            if self.relations is not None and target.id != faction.id:
-                relation_model = _as_mapping(model.get("relations"))
-                shift = self.relations.effect(
-                    target.id, faction.id, form
-                )
-                weight *= max(
-                    0.05,
-                    1.0
-                    + _number(
-                        relation_model.get("weight"), 1.0
-                    )
-                    * shift,
-                )
-        return weight
+        return factor
 
     def _comeback_gap(self, side, faction):
         """Насколько сторона отстала от сильнейшего соперника по прогрессу."""

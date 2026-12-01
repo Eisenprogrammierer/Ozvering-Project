@@ -238,7 +238,7 @@ class InterceptMixin:
                         dict(relation),
                         1.0,
                     )
-                except Exception:
+                except (AttributeError, KeyError, TypeError, ValueError):
                     pass
         now = _number(getattr(self.campaign, "elapsed", 0.0))
         label = str(option.get("label") or counter_id)
@@ -304,7 +304,7 @@ class InterceptMixin:
                 _number(data.get("value"), 1.0),
                 _number(data.get("confidence"), 0.8),
             )
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             return None
 
     def _retaliation_chance(self, item, counter_id):
@@ -365,7 +365,7 @@ class InterceptMixin:
                     _number(belief.get("value"), 0.7),
                     _number(belief.get("confidence"), 0.75),
                 )
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 pass
         relation = _as_mapping(cfg.get("relation"))
         relations = getattr(self.campaign, "relations", None)
@@ -377,7 +377,7 @@ class InterceptMixin:
                     dict(relation),
                     1.0,
                 )
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 pass
         texts = _as_mapping(cfg.get("texts"))
         text = _render(
@@ -545,10 +545,7 @@ class InterceptMixin:
         )
         if faction is None:
             return 0.5
-        try:
-            return _clamp(faction.asset("influence"))
-        except Exception:
-            return 0.5
+        return _clamp(faction.asset("influence"))
 
     def _expire_intercepts(self):
         now = _number(getattr(self.campaign, "elapsed", 0.0))

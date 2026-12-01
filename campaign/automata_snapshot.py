@@ -388,11 +388,7 @@ class AutomataSnapshotMixin:
                     )
         return data
 
-    def load_snapshot(self, snapshot):
-        snapshot = _as_mapping(snapshot)
-        if not snapshot:
-            return
-        snapshot = migrate_snapshot(snapshot)
+    def _load_snapshot_header(self, snapshot):
         self.capability_schema = max(
             1,
             int(
@@ -453,6 +449,8 @@ class AutomataSnapshotMixin:
             0.0,
             _number(snapshot.get("round_progress"), self._round_progress),
         )
+
+    def _load_snapshot_processes(self, snapshot):
         saved_process = _as_mapping(snapshot.get("action_process"))
         if saved_process:
             self.action_process.update(
@@ -524,6 +522,8 @@ class AutomataSnapshotMixin:
                     record["executor_name"] = str(
                         getattr(executor, "name", "") or ""
                     )
+
+    def _load_snapshot_state(self, snapshot):
         saved_speed = max(1, int(_number(snapshot.get("speed"), self.speed)))
         allowed_speeds = [
             level for level in self.speed_levels if level >= saved_speed
@@ -567,295 +567,323 @@ class AutomataSnapshotMixin:
                 logger.warning(
                     "Состояние ГСЧ кампании автоматов не восстановлено"
                 )
+
+    def _load_snapshot_factions(self, snapshot):
         for side, state in _as_mapping(snapshot.get("factions")).items():
             faction = self.faction(side)
             if faction is None:
                 continue
-            saved_context = _as_mapping(state.get("context"))
-            if saved_context:
-                faction.context = {
-                    str(key): _clamp(
-                        value, CONTEXT_MIN, CONTEXT_MAX
-                    )
-                    for key, value in saved_context.items()
-                }
-            else:
-                # Старый сейв: раньше активы были независимыми. Для
-                # совместимости подбираем контекст под сохранённые
-                # значения, но не создаём отдельный кошелёк.
-                for key in asset_keys(faction):
-                    faction.context.setdefault(str(key), 0.5)
-                for key, value in _as_mapping(
-                    state.get("raw_assets") or state.get("assets")
-                ).items():
-                    faction.set_asset(key, value)
-            faction.baseline_context = {
+            self._restore_faction(faction, state)
+
+    def _restore_faction(self, faction, state):
+        self._restore_faction_basics(faction, state)
+        self._restore_faction_organs(faction, state)
+        self._restore_faction_characters(faction, state)
+        if faction.organization is not None:
+            faction.organization.load_state_dict(
+                _as_mapping(state.get("organization_state"))
+            )
+
+    def _restore_faction_basics(self, faction, state):
+        saved_context = _as_mapping(state.get("context"))
+        if saved_context:
+            faction.context = {
                 str(key): _clamp(
                     value, CONTEXT_MIN, CONTEXT_MAX
                 )
-                for key, value in _as_mapping(
-                    state.get("baseline_context")
-                ).items()
-            } or dict(faction.context)
-            faction.baseline_assets = {
+                for key, value in saved_context.items()
+            }
+        else:
+            # Старый сейв: раньше активы были независимыми. Для
+            # совместимости подбираем контекст под сохранённые
+            # значения, но не создаём отдельный кошелёк.
+            for key in asset_keys(faction):
+                faction.context.setdefault(str(key), 0.5)
+            for key, value in _as_mapping(
+                state.get("raw_assets") or state.get("assets")
+            ).items():
+                faction.set_asset(key, value)
+        faction.baseline_context = {
+            str(key): _clamp(
+                value, CONTEXT_MIN, CONTEXT_MAX
+            )
+            for key, value in _as_mapping(
+                state.get("baseline_context")
+            ).items()
+        } or dict(faction.context)
+        faction.baseline_assets = {
+            str(key): _clamp(value)
+            for key, value in _as_mapping(
+                state.get("baseline_assets")
+            ).items()
+        }
+        faction.flags = dict(_as_mapping(state.get("flags")))
+        for saved_sub in state.get("subfactions") or ():
+            if not isinstance(saved_sub, Mapping):
+                continue
+            sub = faction.subfaction(saved_sub.get("id"))
+            if sub is None:
+                continue
+            sub.share = _clamp(
+                saved_sub.get("share", sub.share)
+            )
+            sub.assets = {
                 str(key): _clamp(value)
                 for key, value in _as_mapping(
-                    state.get("baseline_assets")
+                    saved_sub.get("assets")
                 ).items()
             }
-            faction.flags = dict(_as_mapping(state.get("flags")))
-            for saved_sub in state.get("subfactions") or ():
-                if not isinstance(saved_sub, Mapping):
-                    continue
-                sub = faction.subfaction(saved_sub.get("id"))
-                if sub is None:
-                    continue
-                sub.share = _clamp(
-                    saved_sub.get("share", sub.share)
-                )
-                sub.assets = {
-                    str(key): _clamp(value)
-                    for key, value in _as_mapping(
-                        saved_sub.get("assets")
-                    ).items()
-                }
-            faction.cooldowns = {
-                str(key): int(_number(value))
-                for key, value in _as_mapping(state.get("cooldowns")).items()
-            }
-            faction.action_uses = {
-                str(key): max(0, int(_number(value)))
-                for key, value in _as_mapping(
-                    state.get("action_uses")
-                ).items()
-            }
-            faction.dissolved = bool(state.get("dissolved", False))
-            faction.low_streaks = {
-                str(key): int(_number(value))
-                for key, value in _as_mapping(
-                    state.get("low_streaks")
-                ).items()
-            }
-            faction.organization_snapshot = dict(
-                _as_mapping(state.get("organization"))
+        faction.cooldowns = {
+            str(key): int(_number(value))
+            for key, value in _as_mapping(state.get("cooldowns")).items()
+        }
+        faction.action_uses = {
+            str(key): max(0, int(_number(value)))
+            for key, value in _as_mapping(
+                state.get("action_uses")
+            ).items()
+        }
+        faction.dissolved = bool(state.get("dissolved", False))
+        faction.low_streaks = {
+            str(key): int(_number(value))
+            for key, value in _as_mapping(
+                state.get("low_streaks")
+            ).items()
+        }
+        faction.organization_snapshot = dict(
+            _as_mapping(state.get("organization"))
+        )
+        faction.order_cooldowns = {
+            str(key): int(_number(value))
+            for key, value in _as_mapping(
+                state.get("order_cooldowns")
+            ).items()
+        }
+        faction.last_order_turn = max(
+            0, int(_number(state.get("last_order_turn"), 0))
+        )
+        faction.last_order = dict(
+            _as_mapping(state.get("last_order"))
+        )
+
+    def _restore_faction_organs(self, faction, state):
+        saved_organs = {
+            str(item.get("id")): item
+            for item in (state.get("organ_state") or ())
+            if isinstance(item, Mapping) and item.get("id")
+        }
+        for organ in faction.organs:
+            saved = saved_organs.get(str(organ.id))
+            if not saved:
+                continue
+            organ.integrity = _clamp(
+                _number(saved.get("integrity"), organ.integrity)
             )
-            faction.order_cooldowns = {
+            organ.support = _clamp(
+                _number(saved.get("support"), organ.support),
+                0.0,
+                0.5,
+            )
+            for key, value in _as_mapping(
+                saved.get("scales")
+            ).items():
+                organ.scales[str(key)] = _clamp(
+                    _number(value, organ.scales.get(str(key), 0.0))
+                )
+            organ.interaction_cooldowns = {
                 str(key): int(_number(value))
                 for key, value in _as_mapping(
-                    state.get("order_cooldowns")
+                    saved.get("interaction_cooldowns")
                 ).items()
             }
-            faction.last_order_turn = max(
-                0, int(_number(state.get("last_order_turn"), 0))
+            organ.used_turn = int(
+                _number(saved.get("used_turn"), organ.used_turn)
             )
-            faction.last_order = dict(
-                _as_mapping(state.get("last_order"))
+
+    def _restore_faction_characters(self, faction, state):
+        saved_characters = {
+            str(item.get("id")): item
+            for item in (state.get("character_state") or ())
+            if isinstance(item, Mapping) and item.get("id")
+        }
+        for character in faction.characters:
+            saved = saved_characters.get(
+                str(getattr(character, "campaign_id", ""))
             )
-            saved_organs = {
-                str(item.get("id")): item
-                for item in (state.get("organ_state") or ())
-                if isinstance(item, Mapping) and item.get("id")
-            }
-            for organ in faction.organs:
-                saved = saved_organs.get(str(organ.id))
-                if not saved:
-                    continue
-                organ.integrity = _clamp(
-                    _number(saved.get("integrity"), organ.integrity)
-                )
-                organ.support = _clamp(
-                    _number(saved.get("support"), organ.support),
-                    0.0,
-                    0.5,
-                )
-                for key, value in _as_mapping(
-                    saved.get("scales")
-                ).items():
-                    organ.scales[str(key)] = _clamp(
-                        _number(value, organ.scales.get(str(key), 0.0))
-                    )
-                organ.interaction_cooldowns = {
-                    str(key): int(_number(value))
-                    for key, value in _as_mapping(
-                        saved.get("interaction_cooldowns")
-                    ).items()
-                }
-                organ.used_turn = int(
-                    _number(saved.get("used_turn"), organ.used_turn)
-                )
-            saved_characters = {
-                str(item.get("id")): item
-                for item in (state.get("character_state") or ())
-                if isinstance(item, Mapping) and item.get("id")
-            }
-            for character in faction.characters:
-                saved = saved_characters.get(
-                    str(getattr(character, "campaign_id", ""))
-                )
-                if not saved:
-                    continue
-                # Пост и орган — состояние, а не только стартовые данные:
-                # перевод персонала обязан переживать сохранение.
-                if saved.get("slots") is not None:
-                    character.campaign_slots = max(
-                        0,
-                        int(
-                            _number(
-                                saved.get("slots"),
-                                getattr(
-                                    character, "campaign_slots", 1
-                                ),
-                            )
+            if not saved:
+                continue
+            self._restore_character(character, saved)
+
+    def _restore_character(self, character, saved):
+        self._restore_character_posting(character, saved)
+        self._restore_character_bdi(character, saved)
+        self._restore_character_state(character, saved)
+
+    def _restore_character_posting(self, character, saved):
+        # Пост и орган — состояние, а не только стартовые данные:
+        # перевод персонала обязан переживать сохранение.
+        if saved.get("slots") is not None:
+            character.campaign_slots = max(
+                0,
+                int(
+                    _number(
+                        saved.get("slots"),
+                        getattr(
+                            character, "campaign_slots", 1
                         ),
                     )
-                if saved.get("post") is not None:
-                    character.campaign_post = str(
-                        saved.get("post") or ""
+                ),
+            )
+        if saved.get("post") is not None:
+            character.campaign_post = str(
+                saved.get("post") or ""
+            )
+        if "post_id" in saved:
+            character.campaign_post_id = str(
+                saved.get("post_id") or ""
+            )
+        if saved.get("organ_id") is not None:
+            character.campaign_organ_id = str(
+                saved.get("organ_id") or ""
+            )
+        for key, value in _as_mapping(saved.get("needs")).items():
+            if key in character.needs:
+                character.needs[key] = _clamp(value)
+        values = getattr(character.personality, "values", {})
+        for key, value in _as_mapping(
+            saved.get("personality")
+        ).items():
+            if key in values:
+                values[key] = _clamp(value)
+        divisions = _as_mapping(saved.get("divisions"))
+        if (
+            divisions
+            and getattr(character, "divisions", None) is not None
+        ):
+            try:
+                character.divisions.update(divisions)
+            except Exception:
+                pass
+
+    def _restore_character_bdi(self, character, saved):
+        bdi = getattr(character, "bdi", None)
+        if bdi is not None:
+            for key, value in _as_mapping(
+                saved.get("conditions")
+            ).items():
+                if key in bdi.conditions:
+                    bdi.conditions[key] = max(
+                        0.0, _number(value, bdi.conditions[key])
                     )
-                if "post_id" in saved:
-                    character.campaign_post_id = str(
-                        saved.get("post_id") or ""
-                    )
-                if saved.get("organ_id") is not None:
-                    character.campaign_organ_id = str(
-                        saved.get("organ_id") or ""
-                    )
-                for key, value in _as_mapping(saved.get("needs")).items():
-                    if key in character.needs:
-                        character.needs[key] = _clamp(value)
-                values = getattr(character.personality, "values", {})
-                for key, value in _as_mapping(
-                    saved.get("personality")
-                ).items():
-                    if key in values:
-                        values[key] = _clamp(value)
-                divisions = _as_mapping(saved.get("divisions"))
-                if (
-                    divisions
-                    and getattr(character, "divisions", None) is not None
-                ):
-                    try:
-                        character.divisions.update(divisions)
-                    except Exception:
-                        pass
-                bdi = getattr(character, "bdi", None)
-                if bdi is not None:
-                    for key, value in _as_mapping(
-                        saved.get("conditions")
-                    ).items():
-                        if key in bdi.conditions:
-                            bdi.conditions[key] = max(
-                                0.0, _number(value, bdi.conditions[key])
-                            )
-                    if saved.get("beliefs") is not None:
-                        try:
-                            bdi.beliefs = [
-                                bdi.config.validate_belief(
-                                    Belief.from_data(item)
-                                )
-                                for item in saved["beliefs"]
-                            ]
-                        except Exception:
-                            pass
-                    if saved.get("intentions") is not None:
-                        try:
-                            character.intentions = list(
-                                saved["intentions"]
-                            )
-                        except Exception:
-                            pass
-                if saved.get("force") is not None:
-                    character.force = max(
-                        0.0, _number(saved.get("force"), character.force)
-                    )
-                if saved.get("energy") is not None:
-                    character.energy_pool = max(
-                        0.0,
-                        _number(
-                            saved.get("energy"), character.energy_pool
-                        ),
-                    )
-                if saved.get("dead") is not None:
-                    character.dead = bool(saved.get("dead"))
-                rng_state = saved.get("rng_state")
-                if rng_state and getattr(character, "rng", None) is not None:
-                    try:
-                        character.rng.setstate(_nested_tuple(rng_state))
-                    except (TypeError, ValueError):
-                        pass
-                character.morale = max(
-                    0.0,
-                    min(
-                        100.0,
-                        _number(
-                            saved.get("morale"), character.morale
-                        ),
-                    ),
-                )
-                character.campaign_cooldowns = {
-                    str(key): int(_number(value))
-                    for key, value in _as_mapping(
-                        saved.get("cooldowns")
-                    ).items()
-                }
-                if isinstance(saved.get("goal"), Mapping):
-                    character.campaign_goal = dict(saved["goal"])
-                if isinstance(saved.get("agency"), Mapping):
-                    character.campaign_agency = dict(saved["agency"])
-                if isinstance(
-                    saved.get("personal_relations"), Mapping
-                ):
-                    character.campaign_personal_relations = {
-                        str(role): str(target)
-                        for role, target in saved[
-                            "personal_relations"
-                        ].items()
-                        if str(role).strip() and str(target).strip()
-                    }
-                if "mind" in saved:
-                    character.mind = str(
-                        saved.get("mind") or "steady"
-                    )
-                if "last_mind" in saved:
-                    character._last_mind = str(
-                        saved.get("last_mind") or "steady"
-                    )
-                if "panicked" in saved:
-                    character.panicked = bool(saved.get("panicked"))
-                if "fanatical" in saved:
-                    character.fanatical = bool(saved.get("fanatical"))
-                if "panic_timer" in saved:
-                    character.panic_timer = max(
-                        0, int(_number(saved.get("panic_timer"), 0))
-                    )
-                if "fanatic_timer" in saved:
-                    character.fanatic_timer = max(
-                        0, int(_number(saved.get("fanatic_timer"), 0))
-                    )
-                if "panic_cooldown" in saved:
-                    character.panic_cooldown = max(
-                        0, int(_number(saved.get("panic_cooldown"), 0))
-                    )
-                if "fanatic_cooldown" in saved:
-                    character.fanatic_cooldown = max(
-                        0, int(_number(saved.get("fanatic_cooldown"), 0))
-                    )
-                if "under_fire" in saved:
-                    character.under_fire = max(
-                        0.0, _number(saved.get("under_fire"), 0.0)
-                    )
-                if "casualties" in saved:
-                    character.casualties = max(
-                        0, int(_number(saved.get("casualties"), 0))
-                    )
+            if saved.get("beliefs") is not None:
                 try:
-                    character.desires = character.weighted_urgency()
+                    bdi.beliefs = [
+                        bdi.config.validate_belief(
+                            Belief.from_data(item)
+                        )
+                        for item in saved["beliefs"]
+                    ]
                 except Exception:
                     pass
-            if faction.organization is not None:
-                faction.organization.load_state_dict(
-                    _as_mapping(state.get("organization_state"))
-                )
+            if saved.get("intentions") is not None:
+                try:
+                    character.intentions = list(
+                        saved["intentions"]
+                    )
+                except Exception:
+                    pass
+
+    def _restore_character_state(self, character, saved):
+        if saved.get("force") is not None:
+            character.force = max(
+                0.0, _number(saved.get("force"), character.force)
+            )
+        if saved.get("energy") is not None:
+            character.energy_pool = max(
+                0.0,
+                _number(
+                    saved.get("energy"), character.energy_pool
+                ),
+            )
+        if saved.get("dead") is not None:
+            character.dead = bool(saved.get("dead"))
+        rng_state = saved.get("rng_state")
+        if rng_state and getattr(character, "rng", None) is not None:
+            try:
+                character.rng.setstate(_nested_tuple(rng_state))
+            except (TypeError, ValueError):
+                pass
+        character.morale = max(
+            0.0,
+            min(
+                100.0,
+                _number(
+                    saved.get("morale"), character.morale
+                ),
+            ),
+        )
+        character.campaign_cooldowns = {
+            str(key): int(_number(value))
+            for key, value in _as_mapping(
+                saved.get("cooldowns")
+            ).items()
+        }
+        if isinstance(saved.get("goal"), Mapping):
+            character.campaign_goal = dict(saved["goal"])
+        if isinstance(saved.get("agency"), Mapping):
+            character.campaign_agency = dict(saved["agency"])
+        if isinstance(
+            saved.get("personal_relations"), Mapping
+        ):
+            character.campaign_personal_relations = {
+                str(role): str(target)
+                for role, target in saved[
+                    "personal_relations"
+                ].items()
+                if str(role).strip() and str(target).strip()
+            }
+        if "mind" in saved:
+            character.mind = str(
+                saved.get("mind") or "steady"
+            )
+        if "last_mind" in saved:
+            character._last_mind = str(
+                saved.get("last_mind") or "steady"
+            )
+        if "panicked" in saved:
+            character.panicked = bool(saved.get("panicked"))
+        if "fanatical" in saved:
+            character.fanatical = bool(saved.get("fanatical"))
+        if "panic_timer" in saved:
+            character.panic_timer = max(
+                0, int(_number(saved.get("panic_timer"), 0))
+            )
+        if "fanatic_timer" in saved:
+            character.fanatic_timer = max(
+                0, int(_number(saved.get("fanatic_timer"), 0))
+            )
+        if "panic_cooldown" in saved:
+            character.panic_cooldown = max(
+                0, int(_number(saved.get("panic_cooldown"), 0))
+            )
+        if "fanatic_cooldown" in saved:
+            character.fanatic_cooldown = max(
+                0, int(_number(saved.get("fanatic_cooldown"), 0))
+            )
+        if "under_fire" in saved:
+            character.under_fire = max(
+                0.0, _number(saved.get("under_fire"), 0.0)
+            )
+        if "casualties" in saved:
+            character.casualties = max(
+                0, int(_number(saved.get("casualties"), 0))
+            )
+        try:
+            character.desires = character.weighted_urgency()
+        except Exception:
+            pass
+
+    def _load_snapshot_logs(self, snapshot):
         self.events = list(snapshot.get("events") or [])
         self.story_events = list(snapshot.get("story_events") or [])
         self.narrative = list(snapshot.get("narrative") or [])
@@ -888,12 +916,26 @@ class AutomataSnapshotMixin:
             )
             self.refresh_intel()
             self._seed_intel()
+
+    def _load_snapshot_finalize(self):
         for faction in self.factions.values():
             faction.relations = self.relations
             self._init_character_agency(faction)
         if self.outcome:
             self.finished = True
         self._sync_avatar_state()
+
+    def load_snapshot(self, snapshot):
+        snapshot = _as_mapping(snapshot)
+        if not snapshot:
+            return
+        snapshot = migrate_snapshot(snapshot)
+        self._load_snapshot_header(snapshot)
+        self._load_snapshot_processes(snapshot)
+        self._load_snapshot_state(snapshot)
+        self._load_snapshot_factions(snapshot)
+        self._load_snapshot_logs(snapshot)
+        self._load_snapshot_finalize()
 
     def audit(self):
         anomalies = []

@@ -71,10 +71,10 @@
 ## 4. Архитектура (следующие шаги)
 
 - [ ] **Технический долг: разобрать по карте.** Порядок и критерии —
-  в [`TECH_DEBT_MAP.md`](TECH_DEBT_MAP.md). Первые шаги: разбить
-  `automata_screen_draw.draw`, убрать широкие `except` из
-  `dispatch_resolve.py`, вычистить мёртвые импорты
-  `campaign/automata.py`.
+  в [`TECH_DEBT_MAP.md`](TECH_DEBT_MAP.md). Следующие шаги: разбить
+  `world_snapshot.load_snapshot`, сузить широкие `except` вне границ
+  снимка и UI, затем взяться за `train.main`, `build_knowledge` и
+  `preset._generate`.
 - [ ] Следующие крупные модули вне экранов: `game_engine.py` (`GameApp`,
   легаси-арена) и `view/support/world.py` (`CampaignEngine`,
   `CampaignState`); это не «божественные объекты» одного класса, но
