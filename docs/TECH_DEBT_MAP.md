@@ -27,16 +27,16 @@ PY
 
 | Показатель | Значение |
 |---|---|
-| Python-файлов в репозитории | 539 |
+| Python-файлов в области замера | 282 |
 | Строк Python (весь репозиторий) | ~194 000 |
-| Широких `except Exception`/`BaseException`/`except:` | 189 |
+| Широких `except Exception`/`BaseException`/`except:` | 181 |
 | Из них в `game_engine.py` | 23 |
 | `TODO`/`FIXME`/`XXX`/`HACK` в коде | 1 |
 | Функция `automata_screen_draw.draw` | 590 строк |
-| Функция `automata_snapshot.load_snapshot` | 487 строк |
+| Функция `automata_snapshot.load_snapshot` | 506 строк |
 | Функция `automata_actions._resolve_action` | 394 строки |
 | Функция `automata_ai._ai_action_weight` | 265 строк |
-| Неиспользуемых импортов в `campaign/automata.py` | 91 (часть — реэкспорт) |
+| Неиспользуемых импортов в `campaign/automata.py` | 90 (почти все — реэкспорт) |
 
 ## 3. Категории долга
 
@@ -68,9 +68,11 @@ PY
 
 ### 3.2. Фасад `campaign/automata.py`
 
-`automata.py` — 360 строк, из них импортный блок тянет почти всё
-ядро. 91 имя не используется внутри модуля. Часть — намеренный
-реэкспорт для старых импортов, часть — мёртвый импорт.
+`automata.py` — 387 строк, из них импортный блок тянет почти всё
+ядро. 90 имён не используется внутри модуля. Почти все — намеренный
+реэкспорт, но фактических внешних потребителей всего четыре:
+`AutomataCampaign`, `AutomataCampaignError`, `ACTION_PROCESS_DEFAULTS`,
+`PHYSICAL_SECONDS_PER_REAL_SECOND`. Остальные реэкспорты можно удалять.
 
 **Риск.** Нельзя удалять вслепую: тесты и внешние модули могут
 импортировать символы из `campaign.automata`. Сначала нужен список
@@ -78,26 +80,23 @@ PY
 
 **Шаги.**
 
-1. Собрать, какие имена импортируются из `campaign.automata` в
-   `tests/`, `view/`, `campaign/`.
-2. Оставить только реально используемые реэкспорты, остальные
-   удалить.
-3. Повторить для `campaign/dispatch.py` — это фасад из восьми
+1. Оставить четыре реально используемых реэкспорта, остальные имена
+   убрать из импортного блока.
+2. Повторить для `campaign/dispatch.py` — это фасад из восьми
    миксинов; проверить, не импортирует ли кто-то миксин напрямую.
-4. Критерий: `python -m compileall` и полный pytest без ошибок.
+3. Критерий: `python -m compileall` и полный pytest без ошибок.
 
 ### 3.3. Широкие `except`
 
-189 обработчиков ловят всё. Худшие точки:
+181 обработчик ловит всё. `campaign/dispatch_resolve.py` уже вычищен
+(0 широких `except`); оставшиеся худшие точки:
 
 | Файл | Широких `except` |
 |---|---|
 | `game_engine.py` | 23 |
-| `campaign/dispatch_resolve.py` | 7 |
 | `view/screens/dialogue_chat.py` | 7 |
 | `campaign/cognition/rive_runtime.py` | 6 |
 | `campaign/dispatch_intercepts.py` | 5 |
-| `campaign/automata_support.py` | 5 |
 | `view/app_support.py` | 5 |
 
 Не все они плохи: слой снимка и UI обязаны не падать на битых данных.
@@ -105,7 +104,8 @@ PY
 
 **Шаги.**
 
-1. Начать с `dispatch_resolve.py`: заменить `except Exception` на
+1. Продолжить с `view/screens/dialogue_chat.py` и
+   `campaign/dispatch_intercepts.py`: заменить `except Exception` на
    конкретные (`ValueError`, `KeyError`, `AttributeError`) там, где
    ошибка означает «нет данных», а не «сломан инвариант».
 2. Оставить широкий `except` только на границе загрузки снимка и
@@ -117,7 +117,7 @@ PY
 | Функция | Строк | Что делает |
 |---|---|---|
 | `view/screens/automata_screen_draw.draw` | 590 | Шапка, сводка, лента и кнопки одним методом; карта и сведения уже вынесены. |
-| `campaign/automata_snapshot.load_snapshot` | 487 | Восстановление всех сущностей. |
+| `campaign/automata_snapshot.load_snapshot` | 506 | Восстановление всех сущностей. |
 | `campaign/automata_actions._resolve_action` | 394 | Разбор и применение действия. |
 | `campaign/automata_ai._ai_action_weight` | 265 | Вес действия по всем факторам. |
 
@@ -198,7 +198,6 @@ PY
 |---|---|---|
 | P1 | Ручная правка `events.json` по аудиту | Игрок видит несвязанные места и повторяющиеся кризисы. |
 | P1 | Разбить `automata_screen_draw.draw` | Самая большая функция, чистый UI-риск. |
-| P1 | Убрать широкие `except` из `dispatch_resolve.py` | Ошибки выбора игрока исчезают молча. |
 | P2 | Фасад `automata.py`: удалить мёртвые импорты | Ускоряет чтение и снижает связность. |
 | P2 | `load_snapshot` по секциям | Риск при добавлении поля снимка. |
 | P2 | `_resolve_action` и `_ai_action_weight` | Сложно менять поведение без регрессий. |
