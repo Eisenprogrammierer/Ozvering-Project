@@ -84,7 +84,7 @@
 | `configs/campaigns/*.json` | шаблоны пресетов | `campaign.preset.load_template()` | новый шаблон | фракции/сценарий | файл |
 | `configs/campaigns/forms.json` | манифест 19 форм работы: `payload_kinds`, `target_kinds`, `default_handler`, теги | `campaign.actions.FormCatalog.load()` | форма в `forms` + обработчик `base/handlers/<id>.json` | адресаты/обработчик | форма (проверить обработчик и действия) |
 | `configs/campaigns/base/lore_factions.json` | общие фракции, органы, работы, взаимодействия и геометрия лорных кампаний | `load_template()` по полю `factions_path` | фракция в `factions`, орган в `organs`, работа в `actions`, взаимодействие в `organ_interactions`, геометрия в `geometry.<side>` | цели, активы, титулы, органы, работы, взаимодействия, длины/углы | фракция/орган/работа/взаимодействие/геометрия (проверить `organ_id`, `links` и узлы геометрии) |
-| `configs/campaigns/base/automata_defaults.json` | базовые данные кампании автоматов | `campaign.defaults.load_defaults()` | секция в JSON | модель, интервалы реального времени, скорости, взаимодействия, потребности, бюджет, слоты и длительности процессов | секция (ядро читает без хардкода) |
+| `configs/campaigns/base/automata_defaults.json` | базовые данные кампании автоматов | `campaign.defaults.load_defaults()` | секция в JSON | модель, интервалы реального времени, скорости, взаимодействия, потребности, личные слоты и длительности процессов | секция (ядро читает без хардкода) |
 | `configs/campaigns/base/chronicle_phrases.json` | языковые шаблоны хроники: открытия по значимости, шаблоны решения и причины | `campaign.chronicle.load_phrases()` | новый шаблон в списке | `openings`/`decision_patterns`/`cause_patterns` | шаблон (проверить `python -m campaign.content_lint`: категории и плейсхолдеры) |
 | `configs/content/payload_kinds.json` | data-driven реестр видов `payload`: обязательные/default/числовые поля, подпись и шаблон описания | `core41.payload.load_payload_kinds()` (по умолчанию при импорте; env `OZVERING_PAYLOAD_KINDS`) | новый вид в `kinds` | `required`/`defaults`/`numeric`/`describe_defaults` | вид (проверить `python -m campaign.content_lint`) |
 | `configs/content/*.json` | именованный UI-контент | `view.support.content.Content` | новый `*.json` доступен через `get(name)` | содержимое файла | файл |
@@ -460,7 +460,8 @@ custom = content.get("my_new_file", {})
 `reform`, `purge`, `resupply` (набор можно менять данными). Взаимодействие
 стоит активов, имеет перезарядку, меняет целостность органа и через
 `organ_spread` — его фракцию; выполняется через
-`AutomataCampaign.advance(organ_action=...)` или экран «Сеть».
+`AutomataCampaign.perform_organ_interaction(...)` (а в детерминированных
+прогонах — через `advance(organ_action=...)`) или экран «Сеть».
 
 Активы фракции (`legitimacy`, `cohesion`, `supply`, `fear`, `morale`,
 `influence`, `energy`) больше не хранятся отдельно: это производные
@@ -537,8 +538,9 @@ custom = content.get("my_new_file", {})
 фиксирует `tests/test_campaign_golden.py`.
 
 Действия кампании идут процессами. Блок
-`automata_defaults.json::action_process` задаёт `slots` (сколько дел
-одновременно), `duration_scale` (игровые секунды на единицу
+`automata_defaults.json::action_process` задаёт `character_slots` (сколько
+дел одновременно ведёт один исполнитель; пост может переопределить),
+`duration_scale` (игровые секунды на единицу
 `template.duration`), `default_duration`, `min_duration`, повторную
 проверку при завершении и возврат цены при срыве. Работа может задать
 `duration` напрямую; сценарий кампании — переопределить блок

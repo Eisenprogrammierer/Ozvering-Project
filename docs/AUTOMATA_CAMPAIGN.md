@@ -941,8 +941,10 @@ campaign.advance(organ_action={"organ_id": "imperial_staff",
 ```
 
 `perform_organ_interaction()` занимает личный слот инициатора и не
-завершает цикл; `advance()` — совместимый helper для старых вызовов
-(«действие + завершение хода»), экраны его не используют.
+завершает цикл; `advance()` — детерминированный драйвер для тестов и
+экспериментов: поднимает организационный цикл, автоиграет свободные личные
+слоты, тикает стороны и органы, проверяет исход. Игровые экраны идут
+реальным временем через `advance_time()` и `advance()` не вызывают.
 
 Изменение органа распространяется на фракцию через `organ_spread` как
 контекстный импульс, а не как запись в отдельный кошелёк. Снимок сохраняет
@@ -1093,8 +1095,8 @@ campaign.issue_order("blue", "reassure", character_id="char_blue_003")
 ```json
 "outcome": {
   "score_basis": "progress",
-  "score_margin": 0.005,
-  "score_bias": 0.110,
+  "score_margin": 0.010,
+  "score_bias": 0.120,
   "score_after": 48,
   "score_streak": 6,
   "score_window": 16
