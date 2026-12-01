@@ -306,7 +306,7 @@ class ResolveMixin:
                 due_day=turn + due_days,
                 note=note,
             )
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             return None
         if not isinstance(obligation, Mapping):
             return None
@@ -516,7 +516,7 @@ class ResolveMixin:
             for pair in ((leader_id, other), (other, leader_id)):
                 try:
                     axes = relations.axes_for(*pair)
-                except Exception:
+                except (AttributeError, KeyError, TypeError, ValueError):
                     continue
                 best = max(
                     best,
@@ -861,19 +861,19 @@ class ResolveMixin:
             source.needs["fear"] = _clamp(
                 _number(source.needs.get("fear"), 0.0) + 0.01
             )
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             pass
         morale = _number(getattr(source, "morale", 0.0))
         try:
             source.morale = max(0.0, min(100.0, morale - 1.5))
-        except Exception:
+        except (AttributeError, TypeError, ValueError):
             pass
         leader_key = self._leader_key(faction, leader)
         try:
             source.believe(
                 leader_key, "feels_betrayed_by", str(faction.id)
             )
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             pass
         relations = getattr(self.campaign, "relations", None)
         if relations is not None:
@@ -884,7 +884,7 @@ class ResolveMixin:
                     {"trust": -0.03, "affinity": -0.02},
                     1.0,
                 )
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 pass
         changes = {
             "promise_overdue": True,
@@ -904,7 +904,7 @@ class ResolveMixin:
                     _number(belief.get("confidence"), 0.8),
                 )
                 changes["belief"] = predicate
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 pass
         self._log("promise_overdue", **changes)
 

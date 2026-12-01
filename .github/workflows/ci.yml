@@ -36,6 +36,7 @@ jobs:
         run: |
           python -m campaign.dialogue.lint
           python -m campaign.content_lint
+          python -m campaign.narrative_audit --strict
 
       - name: Линтеры когнитивного слоя
         # Артефакты RiveScript и Soar генерируются из configs/ и обязаны

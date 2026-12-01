@@ -611,6 +611,11 @@ force += force_recovery * service * (max_force - force) * share_of_day
 механики докладов, обещаний, слухов, перехватов и ответных контрмер
 закрыты.
 
+Ручная правка текстов событий, докладов и ленты идёт по карте
+[`NARRATIVE_CONTENT_MAP.md`](NARRATIVE_CONTENT_MAP.md). Состояние
+контента показывает `python -m campaign.narrative_audit`; технический
+долг — в [`TECH_DEBT_MAP.md`](TECH_DEBT_MAP.md).
+
 ## 7. Проверки
 
 - выбор источника по теме и полу;

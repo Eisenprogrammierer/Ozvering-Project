@@ -623,27 +623,39 @@ class AutomataReportsMixin:
         # а не каждый кадр: ``advance`` нужен лишь для хода времени.
         self.story_engine.advance(seconds)
         self._story_progress += max(0.0, float(seconds))
-        interval = max(4.0, self.organization_interval_seconds * 0.5)
+        story = _as_mapping(getattr(self, "story_config", {}))
+        configured = max(0.0, _number(story.get("interval_seconds"), 0.0))
+        interval = (
+            configured
+            if configured > 0.0
+            else max(4.0, self.organization_interval_seconds * 0.5)
+        )
+        side_setting = str(story.get("side") or "player")
+        side = (
+            self.player_side
+            if side_setting in ("", "player")
+            else side_setting
+        )
+        if self.faction(side) is None:
+            side = self.player_side
+        render_keys = tuple(
+            str(key)
+            for key in (story.get("render_context") or ())
+            if str(key)
+        )
         spawned = []
         context = None
         render_context = None
         while self._story_progress >= interval:
             self._story_progress -= interval
             if context is None:
-                context = self._story_context()
+                context = self._story_context(side)
                 # Условия читают структуры (активы, органы, ростер), а
-                # тексту нужны только имена. Разделяем, чтобы словари не
-                # попадали в подстановки и в контекст события.
+                # тексту нужны только имена. Список полей задаётся
+                # ``story.render_context`` в данных кампании.
                 render_context = {
                     key: context[key]
-                    for key in (
-                        "actor",
-                        "target",
-                        "rival",
-                        "fallen",
-                        "organization",
-                        "rival_organization",
-                    )
+                    for key in render_keys
                     if context.get(key)
                 }
             instance = self.story_engine.trigger(

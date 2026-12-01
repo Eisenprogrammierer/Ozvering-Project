@@ -17,6 +17,9 @@
       "type": "integer",
       "minimum": 0
     },
+    "story": {
+      "$ref": "#/$defs/story"
+    },
     "debug": {
       "$ref": "#/$defs/debug"
     },
@@ -94,6 +97,25 @@
     }
   },
   "$defs": {
+    "story": {
+      "type": "object",
+      "properties": {
+        "interval_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "side": {
+          "type": "string"
+        },
+        "render_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "debug": {
       "type": "object",
       "properties": {

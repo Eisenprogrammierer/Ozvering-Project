@@ -59,6 +59,7 @@ from .automata_support import (
     StateMachine,
     StateMachineCatalog,
     StateMachineError,
+    STORY_DEFAULTS,
     SubfactionRuntime,
     WORK_TRACE_VERSION,
     _as_mapping,
@@ -243,6 +244,9 @@ class AutomataCampaign(
         )
         self.ai_model = _merged_mapping(
             AI_MODEL_DEFAULTS, scenario.get("ai_model")
+        )
+        self.story_config = _merged_mapping(
+            STORY_DEFAULTS, scenario.get("story")
         )
         self.processes: List[dict] = []
         self._process_seq = 0

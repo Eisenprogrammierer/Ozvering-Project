@@ -92,6 +92,28 @@ def _tags(value):
     return tuple(str(item).strip() for item in value if str(item).strip())
 
 
+def _cooldown_seconds(data):
+    """Кулдаун события в секундах.
+
+    Старое поле ``cooldown`` трактуется как секунды. Явные
+    ``cooldown_seconds`` и ``cooldown_days`` избавляют контент от догадок
+    о единицах: сутки — 86400 секунд.
+    """
+    if not isinstance(data, Mapping):
+        return 0.0
+    if "cooldown_days" in data:
+        return max(
+            0.0,
+            as_float(data.get("cooldown_days"), 0.0),
+        ) * 86400.0
+    if "cooldown_seconds" in data:
+        return max(
+            0.0,
+            as_float(data.get("cooldown_seconds"), 0.0),
+        )
+    return max(0.0, as_float(data.get("cooldown", 0.0), 0.0))
+
+
 @dataclass(frozen=True)
 class EventCondition:
     """Одно условие события; все условия списка объединяются через ``AND``.
@@ -567,6 +589,7 @@ class EventTemplate:
             for number, item in enumerate(raw_conditions)
         )
         probability = data.get("probability", data.get("chance", 1.0))
+        cooldown = _cooldown_seconds(data)
         return cls(
             id=event_id,
             category=category,
@@ -581,7 +604,7 @@ class EventTemplate:
             visibility=EventVisibility.from_data(data.get("visibility")),
             speed=max(0.0, as_float(data.get("speed", 0.0), 0.0)),
             duration=max(0.0, as_float(data.get("duration", 0.0), 0.0)),
-            cooldown=max(0.0, as_float(data.get("cooldown", 0.0), 0.0)),
+            cooldown=cooldown,
             effects=dict(data.get("effects") or {}),
         )
 
@@ -973,10 +996,7 @@ class EventEngine:
         )
         if event.cooldown > 0.0:
             self._cooldowns[event.id] = self.time + event.cooldown
-        if event.speed <= 0.0:
-            self.active.append(instance)
-        else:
-            self.active.append(instance)
+        self.active.append(instance)
         self.history.append(instance)
         return instance
 

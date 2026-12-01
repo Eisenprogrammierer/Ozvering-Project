@@ -199,6 +199,7 @@ PHYSICAL_SECONDS_PER_REAL_SECOND = 1.0
 REALTIME_DEFAULTS = default_dict("realtime")
 ACTION_PROCESS_DEFAULTS = default_dict("action_process")
 AI_MODEL_DEFAULTS = default_dict("ai_model")
+STORY_DEFAULTS = default_dict("story")
 try:
     DEBUG_DEFAULTS = default_dict("debug")
 except Exception:  # pragma: no cover - совместимость со старым конфигом
@@ -742,7 +743,8 @@ class FactionRuntime:
                         getattr(character, "campaign_agency", {})
                     ).get("trust", 0.5)),
                     6,
-                ),                "grievance": round(
+                ),
+                "grievance": round(
                     _clamp(_as_mapping(
                         getattr(character, "campaign_agency", {})
                     ).get("grievance", 0.0)),

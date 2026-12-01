@@ -2,6 +2,18 @@
   "run_turns_default": 72,
   "event_log_limit": 400,
   "snapshot_tail": 80,
+  "story": {
+    "interval_seconds": 0.0,
+    "side": "player",
+    "render_context": [
+      "actor",
+      "target",
+      "rival",
+      "fallen",
+      "organization",
+      "rival_organization"
+    ]
+  },
   "debug": {
     "stats": true,
     "stats_path": "campaign_stats.log",

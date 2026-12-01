@@ -137,6 +137,8 @@
 
 - `tests/test_story_context.py` — пол, жизнь и выбор персонажей.
 - `tests/test_events_runtime.py` — новые условия событий.
+- `tests/test_narrative_audit.py` — случайные слоты, события без
+  условий, единицы кулдауна и неизвестные слоты докладов.
 - `tests/test_campaign_reports_overlay.py` — прокрутка ленты и подсказка
   контрмеры.
 - `tests/test_automata_campaign.py`, `tests/test_organ_hierarchy.py` —
