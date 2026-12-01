@@ -86,6 +86,18 @@ class ReportsOverlay(OverlayScreen):
     def _now(self):
         return float(getattr(self.campaign, "elapsed", 0.0) or 0.0)
 
+    def _mark_read(self, item):
+        """Доклад считается прочитанным, когда показан игроку.
+
+        Метрика обновляется именно здесь, а не в момент выпуска
+        доклада симуляцией. Перехваты открываются отдельно.
+        """
+        if item is None or self._is_intercept(item):
+            return
+        mark = getattr(self.campaign, "mark_report_read", None)
+        if callable(mark):
+            mark(item.get("id"))
+
     # --- геометрия --------------------------------------------------
     def _body_rect(self):
         panel = self.panel.rect
@@ -468,6 +480,7 @@ class ReportsOverlay(OverlayScreen):
         self.draw_base(screen, "ДОКЛАДЫ")
         panel = self.panel.rect
         item, queue = self._current()
+        self._mark_read(item)
 
         if item is None:
             screen.blit(

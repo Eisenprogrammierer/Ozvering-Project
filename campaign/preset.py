@@ -467,6 +467,7 @@ class CampaignPresetGenerator:
             events=events,
             playwright=playwright,
             scenario=scenario,
+            world_map=dict(template.get("map") or {}),
         )
 
     def _generate_automata(
@@ -732,6 +733,7 @@ class CampaignPresetGenerator:
             events=events,
             playwright=playwright,
             scenario=scenario,
+            world_map=dict(template.get("map") or {}),
         )
 
     def _generate_strategy(
@@ -969,6 +971,7 @@ class CampaignPresetGenerator:
             events=events,
             playwright=playwright,
             scenario=scenario,
+            world_map=dict(template.get("map") or {}),
         )
 
     def _build_environment(self, seed):

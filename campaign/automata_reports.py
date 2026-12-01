@@ -315,6 +315,60 @@ class AutomataReportsMixin:
         """Доклады, ожидающие решения игрока."""
         return self.dispatch.pending(side)
 
+    def refresh_intel(self):
+        """Открыть карту по уже видимым новостям, без живых активов."""
+        if getattr(self, "intel", None) is None:
+            return False
+        return self.intel.refresh(self)
+
+    def _seed_intel(self):
+        """Записать стартовое знание игрока о собственной фракции.
+
+        Это единственная точка, где метрика берётся из живого состояния:
+        начало игры. Дальше значения меняет только прочитанный доклад.
+        """
+        intel = getattr(self, "intel", None)
+        faction = self.faction(self.player_side)
+        if intel is None or faction is None:
+            return 0
+        dispatch = getattr(self, "dispatch", None)
+        assets = list(getattr(dispatch, "assets", ()) or ())
+        labels = dict(getattr(dispatch, "asset_labels", {}) or {})
+        if not assets:
+            assets = list(faction.derived_assets())
+        values = {asset: faction.asset(asset) for asset in assets if asset}
+        band_for = getattr(dispatch, "_band", None)
+        if not callable(band_for):
+            def band_for(value):
+                return {}
+        return intel.seed_metrics(
+            faction.side,
+            values,
+            band_for,
+            labels=labels,
+            elapsed=float(self.elapsed),
+            turn=int(self.turn),
+        )
+
+    def mark_report_read(self, report_id):
+        """Зафиксировать прочтение доклада.
+
+        Только после этого обновляется метрика, и только тот актив,
+        о котором сообщил источник. Повторное чтение ничего не меняет.
+        """
+        report = self.report(report_id)
+        if report is None or report.get("read"):
+            return False
+        if str(report.get("side") or "") != str(self.player_side):
+            return False
+        report["read"] = True
+        report["read_at"] = round(float(self.elapsed), 6)
+        if getattr(self, "intel", None) is not None:
+            self.intel.observe_report(
+                report, elapsed=float(self.elapsed)
+            )
+        return True
+
     def pending_decisions(self, side=None):
         """События, которые нельзя игнорировать во время эмуляции.
 
@@ -351,8 +405,10 @@ class AutomataReportsMixin:
         """Принять решение по докладу.
 
         Последствия живут в BDI, отношениях, потребностях и морали
-        источника. Прямых записей в активы фракции нет.
+        источника. Прямых записей в активы фракции нет. Метрика игрока
+        обновляется только прочитанным докладом, а не решением.
         """
+        self.mark_report_read(report_id)
         return self.dispatch.resolve(report_id, choice)
 
     def interceptions(self, side=None):
@@ -369,7 +425,24 @@ class AutomataReportsMixin:
 
     def open_intercept(self, intercept_id):
         """Вскрыть перехваченное донесение за действие игрока."""
-        return self.dispatch.open_intercept(intercept_id)
+        result = self.dispatch.open_intercept(intercept_id)
+        if result.get("ok") and getattr(self, "intel", None) is not None:
+            item = result.get("intercept") or {}
+            self.intel.observe_report(
+                {
+                    "id": item.get("id"),
+                    "side": item.get("origin_side"),
+                    "asset": item.get("asset"),
+                    "asset_label": item.get("asset_label"),
+                    "band": item.get("band"),
+                    "band_label": item.get("band_label"),
+                    "confidence": item.get("confidence"),
+                    "source_name": item.get("source_name"),
+                    "turn": self.turn,
+                },
+                elapsed=float(self.elapsed),
+            )
+        return result
 
     def intercept_counters(self, intercept_id):
         """Контрмеры, доступные по вскрытому перехвату."""

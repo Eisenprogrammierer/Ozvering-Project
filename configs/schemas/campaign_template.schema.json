@@ -28,6 +28,9 @@
     "factions": {
       "type": "object"
     },
+    "map": {
+      "type": "object"
+    },
     "default_seed": {
       "type": "integer"
     },

@@ -1,30 +1,16 @@
 from __future__ import annotations
 
-import time
-
 import pygame
 
-from campaign.faction_state import derived_assets
-from ..ui.screen_manager import BaseScreen
-from ..ui.text_layout import fit_line, wrap_text
 from view.support.log_journal import get_logger
-from view.support.metrics import (
-    amount_phrase,
-    chance_phrase,
-    cost_phrase,
-    effect_phrase,
-    efficiency_phrase,
-    metric_phrase,
-    progress_phrase,
-    relation_phrase,
-    share_phrase,
-)
+from view.support.metrics import effect_phrase
 
 logger = get_logger("view.automata")
 
 WIDTH, HEIGHT = 1280, 720
 TOP_H = 104
-LEFT_RECT = pygame.Rect(24, TOP_H, 344, 520)
+MAP_RECT = pygame.Rect(24, TOP_H, 344, 286)
+METRICS_RECT = pygame.Rect(24, TOP_H + 294, 344, 226)
 MID_RECT = pygame.Rect(388, TOP_H, 420, 520)
 RIGHT_RECT = pygame.Rect(828, TOP_H, 428, 520)
 BOTTOM_RECT = pygame.Rect(24, 646, 1232, 54)
@@ -32,7 +18,6 @@ CHAT_RECT = pygame.Rect(1136, 14, 120, 40)
 ACTION_ROW_H = 52
 DESCRIPTION_H = 184
 OPTIONS_TTL = 0.35
-FACTION_TTL = 0.50
 PANEL_BG = (18, 23, 33, 238)
 PANEL_BORDER = (58, 70, 92)
 TEXT = (225, 230, 238)
@@ -59,24 +44,6 @@ except Exception:  # pragma: no cover - UI не должен падать без
     pass
 
 
-def _relation_line(campaign, faction):
-    rival = campaign.faction(campaign.rival_of(faction.side))
-    if rival is None or rival.id == faction.id:
-        return ""
-    view = campaign.relation_view(faction.id, rival.id)
-    labels = view.get("labels") or {}
-    parts = []
-    for axis, value in (view.get("outgoing") or {}).items():
-        if abs(float(value)) < 0.01:
-            continue
-        parts.append(
-            relation_phrase(labels.get(axis, axis), float(value))
-        )
-    if not parts:
-        return "с %s: нейтрально" % rival.name
-    return "с %s: %s" % (rival.name, " · ".join(parts[:2]))
-
-
 def _panel(surface, rect):
     shape = pygame.Surface(rect.size, pygame.SRCALPHA)
     shape.fill(PANEL_BG)
@@ -90,17 +57,6 @@ def _asset_labels(faction):
         (getattr(faction, "record", {}) or {}).get("asset_labels") or {}
     )
     return labels
-
-
-def _asset_line(assets, keys=None, labels=None):
-    labels = labels or ASSET_LABELS
-    items = []
-    for key, value in assets.items():
-        if keys is not None and key not in keys:
-            continue
-        label = labels.get(key, key)
-        items.append(metric_phrase(label, float(value)))
-    return " · ".join(items)
 
 
 def _target_name(campaign, action):
@@ -200,7 +156,8 @@ def _preview_report(campaign, action):
 __all__ = [
     'logger',
     'TOP_H',
-    'LEFT_RECT',
+    'MAP_RECT',
+    'METRICS_RECT',
     'MID_RECT',
     'RIGHT_RECT',
     'BOTTOM_RECT',
@@ -208,7 +165,6 @@ __all__ = [
     'ACTION_ROW_H',
     'DESCRIPTION_H',
     'OPTIONS_TTL',
-    'FACTION_TTL',
     'PANEL_BG',
     'PANEL_BORDER',
     'TEXT',
@@ -219,10 +175,8 @@ __all__ = [
     'BAD',
     'WARN',
     'ASSET_LABELS',
-    '_relation_line',
     '_panel',
     '_asset_labels',
-    '_asset_line',
     '_target_name',
     '_effect_to_text',
     '_projection_text',

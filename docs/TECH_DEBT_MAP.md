@@ -32,7 +32,7 @@ PY
 | Широких `except Exception`/`BaseException`/`except:` | 189 |
 | Из них в `game_engine.py` | 23 |
 | `TODO`/`FIXME`/`XXX`/`HACK` в коде | 1 |
-| Функция `automata_screen_draw.draw` | 651 строка |
+| Функция `automata_screen_draw.draw` | 590 строк |
 | Функция `automata_snapshot.load_snapshot` | 487 строк |
 | Функция `automata_actions._resolve_action` | 394 строки |
 | Функция `automata_ai._ai_action_weight` | 265 строк |
@@ -116,7 +116,7 @@ PY
 
 | Функция | Строк | Что делает |
 |---|---|---|
-| `view/screens/automata_screen_draw.draw` | 651 | Вся правая панель и лента одним методом. |
+| `view/screens/automata_screen_draw.draw` | 590 | Шапка, сводка, лента и кнопки одним методом; карта и сведения уже вынесены. |
 | `campaign/automata_snapshot.load_snapshot` | 487 | Восстановление всех сущностей. |
 | `campaign/automata_actions._resolve_action` | 394 | Разбор и применение действия. |
 | `campaign/automata_ai._ai_action_weight` | 265 | Вес действия по всем факторам. |

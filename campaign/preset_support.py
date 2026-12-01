@@ -240,6 +240,7 @@ def load_template(path=None):
             if isinstance(item, Mapping) and item.get("id")
         ]
         shared_geometry = base.get("geometry") or {}
+        shared_map = base.get("map") or {}
         merged.update(dict(data.get("factions") or {}))
         if shared_geometry:
             for side, cfg in merged.items():
@@ -259,6 +260,8 @@ def load_template(path=None):
                         shared_automaton_interactions,
                     )
         data["factions"] = merged
+        if shared_map:
+            data.setdefault("map", shared_map)
         data.setdefault("factions_source", str(base_path))
     return data
 

@@ -957,6 +957,7 @@ class AutomataCoreMixin:
         self._advance_rounds(scaled, tick_rounds=tick_rounds)
         self._advance_story_events(scaled)
         self.dispatch.tick(scaled)
+        self.refresh_intel()
         self._advance_processes(scaled)
 
     def advance_time(self, dt, *, snapshot=True):

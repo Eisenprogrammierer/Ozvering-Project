@@ -122,6 +122,49 @@ def _build_geometry(faction_id, faction, organs):
         ) from error
 
 
+def _faction_records(data):
+    """Записи фракций из пресета: список или карта по сторонам."""
+    raw = data.get("factions") or ()
+    records = []
+    if isinstance(raw, Mapping):
+        for key, cfg in raw.items():
+            record = dict(_as_mapping(cfg))
+            record.setdefault("side", str(key))
+            records.append(record)
+        return records
+    for item in raw:
+        if isinstance(item, Mapping):
+            records.append(dict(item))
+    return records
+
+
+def _build_world_map(data):
+    """Построить граф мира фракций без координат.
+
+    Блок ``map`` в ``lore_factions.json`` задаёт узлы-фракции и рёбра с
+    длинами. Если блока нет, топология берётся из ``rival_side``, а
+    длины считаются единичными: карта остаётся графом, не плоскостью.
+    """
+    records = _faction_records(data)
+    nodes = [
+        str(record.get("side") or record.get("id") or "")
+        for record in records
+    ]
+    nodes = [node for node in nodes if node]
+    record = _as_mapping(data.get("map"))
+    if record:
+        return MetricGraph.from_record(
+            record, nodes=nodes, source="declared"
+        )
+    links = {}
+    for item in records:
+        side = str(item.get("side") or item.get("id") or "")
+        rival = _text(item.get("rival_side"))
+        if side and rival and rival in nodes:
+            links[side] = [rival]
+    return MetricGraph.from_links(nodes, links, source="derived")
+
+
 def _subfaction_organ(organs, organ_id):
     for organ in organs:
         if str(organ.id) == str(organ_id):

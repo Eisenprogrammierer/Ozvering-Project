@@ -4485,5 +4485,20 @@
         "essence": "transfer"
       }
     }
-  ]
+  ],
+  "map": {
+    "schema": 1,
+    "model": "metric_graph",
+    "dimension": 2,
+    "angle_unit": "radian",
+    "composition": "shortest_path",
+    "edges": [
+      {"from": "red", "to": "blue", "length": 2.0},
+      {"from": "red", "to": "green", "length": 3.0},
+      {"from": "red", "to": "amber", "length": 2.4},
+      {"from": "blue", "to": "green", "length": 2.8},
+      {"from": "blue", "to": "amber", "length": 1.6},
+      {"from": "green", "to": "amber", "length": 2.2}
+    ]
+  }
 }

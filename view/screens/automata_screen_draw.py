@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import math
 import time
 
 import pygame
@@ -13,16 +14,11 @@ import pygame
 from ..ui.text_layout import fit_line, wrap_text
 from view.support.log_journal import get_logger
 from view.support.metrics import (
-    amount_phrase,
     chance_phrase,
     cost_phrase,
     delta_phrase,
-    effect_phrase,
-    efficiency_phrase,
     metric_phrase,
     progress_phrase,
-    relation_phrase,
-    share_phrase,
 )
 from .automata_screen_support import *  # noqa: F401,F403
 
@@ -101,6 +97,212 @@ class AutomataDrawMixin:
         if limit is None or int(limit) <= 0:
             return unique
         return unique[-int(limit):]
+
+    def _map_layout(self):
+        """Разложить известный граф по кольцам от игрока.
+
+        Это проекция для экрана, а не данные: в кампании нет ``x/y``.
+        Кольцо — кратчайшее число рёбер от игрока, угол — порядок узла.
+        """
+        intel = getattr(self.campaign, "intel", None)
+        if intel is None:
+            return {}
+        known = list(intel.known_ids())
+        if not known:
+            return {}
+        adjacency = {node: [] for node in known}
+        for edge in intel.edges():
+            if edge.source in adjacency:
+                adjacency[edge.source].append(edge.target)
+            if edge.target in adjacency:
+                adjacency[edge.target].append(edge.source)
+        start = str(self.campaign.player_side)
+        if start not in adjacency:
+            start = known[0]
+        rings = {start: 0}
+        queue = [start]
+        while queue:
+            node = queue.pop(0)
+            for neighbor in sorted(adjacency.get(node, ())):
+                if neighbor in rings:
+                    continue
+                rings[neighbor] = rings[node] + 1
+                queue.append(neighbor)
+        outer = max(rings.values(), default=0) + 1
+        for node in known:
+            rings.setdefault(node, outer)
+        buckets = {}
+        for node, ring in rings.items():
+            buckets.setdefault(ring, []).append(node)
+        center = (MAP_RECT.centerx, MAP_RECT.y + 148)
+        positions = {}
+        for ring, nodes in sorted(buckets.items()):
+            nodes = sorted(nodes)
+            if ring == 0 and len(nodes) == 1:
+                positions[nodes[0]] = center
+                continue
+            radius = 44.0 + 46.0 * ring
+            for index, node in enumerate(nodes):
+                angle = (
+                    -math.pi / 2.0
+                    + 2.0 * math.pi * index / max(1, len(nodes))
+                    + 0.35 * ring
+                )
+                positions[node] = (
+                    int(center[0] + math.cos(angle) * radius),
+                    int(center[1] + math.sin(angle) * radius),
+                )
+        return positions
+
+    def _draw_map(self, screen):
+        _panel(screen, MAP_RECT)
+        screen.blit(
+            self.app.font_small.render("КАРТА МИРА", True, MUTED),
+            (MAP_RECT.x + 12, MAP_RECT.y + 10),
+        )
+        intel = getattr(self.campaign, "intel", None)
+        if intel is None:
+            screen.blit(
+                self.app.font_tiny.render(
+                    "Сведений о мире пока нет.", True, DIM
+                ),
+                (MAP_RECT.x + 12, MAP_RECT.y + 40),
+            )
+            return
+        positions = self._map_layout()
+        self._map_hitboxes = {}
+        for edge in intel.edges():
+            start = positions.get(edge.source)
+            end = positions.get(edge.target)
+            if start is None or end is None:
+                continue
+            pygame.draw.line(screen, PANEL_BORDER, start, end, 2)
+            midpoint = (
+                (start[0] + end[0]) // 2,
+                (start[1] + end[1]) // 2,
+            )
+            label = self.app.font_tiny.render(
+                "%.1f" % float(edge.length), True, DIM
+            )
+            screen.blit(
+                label,
+                (
+                    midpoint[0] - label.get_width() // 2,
+                    midpoint[1] - label.get_height() // 2,
+                ),
+            )
+        selected = str(self.selected_map_node or self.campaign.player_side)
+        for node_id, point in positions.items():
+            is_player = node_id == self.campaign.player_side
+            is_selected = node_id == selected
+            radius = 18 if is_selected else 15
+            color = ACCENT if is_player else TEXT
+            pygame.draw.circle(screen, (24, 30, 43), point, radius)
+            pygame.draw.circle(
+                screen, color, point, radius, 3 if is_selected else 2
+            )
+            label = intel.label(node_id)
+            text = self.app.font_tiny.render(
+                fit_line(self.app.font_tiny, label, 96), True, TEXT
+            )
+            screen.blit(
+                text,
+                (
+                    point[0] - text.get_width() // 2,
+                    point[1] + radius + 2,
+                ),
+            )
+            self._map_hitboxes[node_id] = pygame.Rect(
+                point[0] - radius,
+                point[1] - radius,
+                radius * 2,
+                radius * 2,
+            )
+        if len(positions) <= 1:
+            screen.blit(
+                self.app.font_tiny.render(
+                    "Другие фракции появятся после вестей.", True, DIM
+                ),
+                (MAP_RECT.x + 12, MAP_RECT.bottom - 54),
+            )
+        line = intel.label(selected)
+        distance = intel.distance(self.campaign.player_side, selected)
+        if selected == self.campaign.player_side:
+            line += " · ваша фракция"
+        elif distance is not None:
+            line += " · путь %.1f" % float(distance)
+        screen.blit(
+            self.app.font_tiny.render(
+                fit_line(self.app.font_tiny, line, MAP_RECT.width - 24),
+                True,
+                ACCENT if selected == self.campaign.player_side else MUTED,
+            ),
+            (MAP_RECT.x + 12, MAP_RECT.bottom - 24),
+        )
+
+    def _draw_metrics(self, screen):
+        _panel(screen, METRICS_RECT)
+        intel = getattr(self.campaign, "intel", None)
+        if intel is None:
+            screen.blit(
+                self.app.font_small.render("СВЕДЕНИЯ", True, MUTED),
+                (METRICS_RECT.x + 12, METRICS_RECT.y + 10),
+            )
+            screen.blit(
+                self.app.font_tiny.render(
+                    "Прочитайте доклад, чтобы обновить метрику.", True, DIM
+                ),
+                (METRICS_RECT.x + 12, METRICS_RECT.y + 40),
+            )
+            return
+        side = str(self.selected_map_node or self.campaign.player_side)
+        if not intel.knows(side):
+            side = str(self.campaign.player_side)
+        title = "СВЕДЕНИЯ · %s" % intel.label(side)
+        screen.blit(
+            self.app.font_small.render(
+                fit_line(self.app.font_small, title, METRICS_RECT.width - 24),
+                True,
+                MUTED,
+            ),
+            (METRICS_RECT.x + 12, METRICS_RECT.y + 10),
+        )
+        dispatch = getattr(self.campaign, "dispatch", None)
+        assets = list(getattr(dispatch, "assets", ()) or ())
+        labels = dict(getattr(dispatch, "asset_labels", {}) or {})
+        labels.update(_asset_labels(self.campaign.faction(side)))
+        known = intel.metrics_for(side)
+        for asset in known:
+            if asset not in assets:
+                assets.append(asset)
+        y = METRICS_RECT.y + 38
+        for asset in assets[:7]:
+            label = labels.get(asset, asset)
+            item = known.get(asset)
+            if item is None:
+                text = "%s — нет донесений" % label
+                color = DIM
+            else:
+                text = "%s — «%s»" % (label, item.band)
+                color = TEXT
+            screen.blit(
+                self.app.font_tiny.render(
+                    fit_line(
+                        self.app.font_tiny, text, METRICS_RECT.width - 24
+                    ),
+                    True,
+                    color,
+                ),
+                (METRICS_RECT.x + 12, y),
+            )
+            y += 22
+        if not known:
+            screen.blit(
+                self.app.font_tiny.render(
+                    "Прочитайте доклад, чтобы обновить метрику.", True, DIM
+                ),
+                (METRICS_RECT.x + 12, METRICS_RECT.bottom - 24),
+            )
 
     def draw(self, screen):
         player = self._player()
@@ -217,69 +419,8 @@ class AutomataDrawMixin:
             enabled=not self.campaign.finished,
         )
 
-        _panel(screen, LEFT_RECT)
-        screen.blit(
-            self.app.font_small.render("ФРАКЦИИ-АВТОМАТЫ", True, MUTED),
-            (LEFT_RECT.x + 12, LEFT_RECT.y + 12),
-        )
-        for rect, faction in self._faction_rows():
-            is_player = faction.side == self.campaign.player_side
-            border = ACCENT if is_player else PANEL_BORDER
-            pygame.draw.rect(screen, (24, 30, 43), rect, border_radius=6)
-            pygame.draw.rect(screen, border, rect, 2, border_radius=6)
-            label = faction.name
-            if is_player:
-                label += " · вы"
-            summary = self._faction_summary(faction)
-            screen.blit(
-                self.app.font_small.render(
-                    fit_line(
-                        self.app.font_small, label, rect.width - 20
-                    ),
-                    True,
-                    TEXT,
-                ),
-                (rect.x + 10, rect.y + 8),
-            )
-            lines = wrap_text(
-                self.app.font_tiny,
-                summary["assets"],
-                rect.width - 20,
-            )
-            y = rect.y + 32
-            for line in lines[:2]:
-                screen.blit(
-                    self.app.font_tiny.render(line, True, MUTED),
-                    (rect.x + 10, y),
-                )
-                y += 18
-            relation = summary["relation"]
-            if relation:
-                screen.blit(
-                    self.app.font_tiny.render(
-                        fit_line(
-                            self.app.font_tiny,
-                            relation,
-                            rect.width - 20,
-                        ),
-                        True,
-                        DIM,
-                    ),
-                    (rect.x + 10, rect.y + 68),
-                )
-            if summary["support"]:
-                screen.blit(
-                    self.app.font_tiny.render(
-                        fit_line(
-                            self.app.font_tiny,
-                            summary["support"],
-                            rect.width - 20,
-                        ),
-                        True,
-                        DIM,
-                    ),
-                    (rect.x + 10, rect.bottom - 22),
-                )
+        self._draw_map(screen)
+        self._draw_metrics(screen)
 
         _panel(screen, MID_RECT)
         screen.blit(

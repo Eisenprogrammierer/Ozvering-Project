@@ -57,6 +57,9 @@ class NewsMixin:
         if not types:
             return None
         start = int(self._news_index) % len(types)
+        player_side = str(
+            getattr(self.campaign, "player_side", "") or ""
+        )
         for offset in range(len(types)):
             position = (start + offset) % len(types)
             key, block = types[position]
@@ -64,6 +67,9 @@ class NewsMixin:
             if chance <= 0.0 or self.news_rng.random() >= chance:
                 continue
             builder = getattr(self, "_news_%s" % key, None)
+            # Тема вести по умолчанию — своя фракция; слух улиц может
+            # назвать соседа, и тогда карта откроет именно его.
+            self._news_subject_side = player_side
             text = builder(block) if callable(builder) else None
             if not text:
                 continue
@@ -141,6 +147,9 @@ class NewsMixin:
         if not factions:
             return ""
         faction = self.news_rng.choice(factions)
+        self._news_subject_side = str(
+            getattr(faction, "side", "") or ""
+        )
         leader = self._leader_for(faction)
         texts = _as_mapping(block.get("texts"))
         predicate = ""
@@ -245,6 +254,9 @@ class NewsMixin:
             "effects": {},
             "turn": self.campaign.turn,
             "side": player_side,
+            "subject_side": str(
+                getattr(self, "_news_subject_side", "") or player_side
+            ),
             "faction_id": str(getattr(faction, "id", "") or ""),
             "source_id": "",
             "source_name": title,

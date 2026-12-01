@@ -64,6 +64,7 @@ class CampaignPreset:
     events: Dict = field(default_factory=dict)
     playwright: Dict = field(default_factory=dict)
     scenario: Dict = field(default_factory=dict)
+    world_map: Dict = field(default_factory=dict)
     player_identity: Dict = field(default_factory=dict)
     template_id: str = ""
     description: str = ""
@@ -94,6 +95,7 @@ class CampaignPreset:
         self.events = dict(self.events or {})
         self.playwright = dict(self.playwright or {})
         self.scenario = dict(self.scenario or {})
+        self.world_map = dict(self.world_map or {})
         self.player_identity = dict(self.player_identity or {})
         self._character_index = {
             item.get("id"): item for item in self.characters if item.get("id")
@@ -450,6 +452,7 @@ class CampaignPreset:
             "events": self.events,
             "playwright": self.playwright,
             "scenario": self.scenario,
+            "map": self.world_map,
         }
 
     to_dict = as_dict
@@ -494,6 +497,7 @@ class CampaignPreset:
             events=data.get("events") or {},
             playwright=data.get("playwright") or {},
             scenario=data.get("scenario") or {},
+            world_map=data.get("map") or {},
             player_identity=data.get("player_identity") or {},
         )
 

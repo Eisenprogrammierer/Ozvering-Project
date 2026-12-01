@@ -35,6 +35,7 @@ from .automata_support import (
     stamp_snapshot,
     validate_organ_network,
 )
+from .intel import IntelBook
 
 
 class AutomataSnapshotMixin:
@@ -171,6 +172,7 @@ class AutomataSnapshotMixin:
             "relations": self.relations.snapshot(),
             "vacancies": self.vacancy_board(),
             "dispatch": self.dispatch.snapshot(),
+            "intel": self.intel.as_dict(),
         }
 
     def save_snapshot(self):
@@ -867,6 +869,25 @@ class AutomataSnapshotMixin:
             _relation_model(self.data)
         ).load(snapshot.get("relations") or {})
         self.dispatch.load(snapshot.get("dispatch") or {})
+        saved_intel = snapshot.get("intel")
+        if saved_intel:
+            self.intel = IntelBook.from_dict(
+                saved_intel,
+                graph=self.world_map,
+                labels=self.map_labels,
+                aliases=self.map_aliases,
+            )
+        else:
+            # Старый снимок: карта начинается с известного игрока и
+            # догоняет уже видимые новости.
+            self.intel = IntelBook(
+                self.player_side,
+                graph=self.world_map,
+                labels=self.map_labels,
+                aliases=self.map_aliases,
+            )
+            self.refresh_intel()
+            self._seed_intel()
         for faction in self.factions.values():
             faction.relations = self.relations
             self._init_character_agency(faction)

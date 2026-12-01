@@ -21,6 +21,9 @@
     "geometry": {
       "type": "object"
     },
+    "map": {
+      "type": "object"
+    },
     "character_interactions": {
       "type": "array",
       "items": {

@@ -65,6 +65,8 @@ from .automata_support import (
     _as_mapping,
     _build_geometry,
     _build_subfactions,
+    _build_world_map,
+    _faction_records,
     _character_alive,
     _character_from_record,
     _clamp,
@@ -140,6 +142,7 @@ from .automata_characters import AutomataCharactersMixin
 from .automata_orders import AutomataOrdersMixin
 from .automata_reports import AutomataReportsMixin
 from .automata_snapshot import AutomataSnapshotMixin
+from .intel import IntelBook
 
 
 class AutomataCampaign(
@@ -315,6 +318,28 @@ class AutomataCampaign(
         self.dispatch = ReportDispatcher(self, _dispatch_config(data))
         self.order_model = _order_model(data)
         self.last_order_result = None
+        self.world_map = _build_world_map(data)
+        world_records = _faction_records(data)
+        self.map_labels = {
+            str(record.get("side") or record.get("id")): _text(
+                record.get("name"),
+                str(record.get("side") or record.get("id")),
+            )
+            for record in world_records
+        }
+        self.map_aliases = {
+            str(record.get("id")): str(
+                record.get("side") or record.get("id")
+            )
+            for record in world_records
+            if record.get("id")
+        }
+        self.intel = IntelBook(
+            self.player_side,
+            graph=self.world_map,
+            labels=self.map_labels,
+            aliases=self.map_aliases,
+        )
         self._build_factions(data)
         for faction in self.factions.values():
             self._init_character_agency(faction)
@@ -323,6 +348,8 @@ class AutomataCampaign(
         self._build_machines()
         if snapshot:
             self.load_snapshot(snapshot)
+        else:
+            self._seed_intel()
         self.stats.log(
             "campaign_start",
             preset_id=self.preset_id,

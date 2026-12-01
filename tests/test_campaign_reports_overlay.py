@@ -544,3 +544,53 @@ def test_countermeasures_explain_target_and_benefit():
     assert any("мораль" in line for line in lines)
     overlay.draw(pygame.Surface((1280, 720)))
     app.quit()
+
+
+def test_report_updates_metrics_only_when_overlay_shows_it():
+    from view.screens.campaign_reports import ReportsOverlay
+
+    app, campaign = _app_with_campaign()
+    report = campaign.dispatch.issue()
+    assert report is not None
+    side = report["side"]
+    asset = report["asset"]
+    campaign.intel.metrics[side].pop(asset, None)
+    assert campaign.intel.metric(side, asset) is None
+
+    overlay = ReportsOverlay(app, campaign)
+    assert campaign.intel.metric(side, asset) is None
+    overlay.draw(pygame.Surface((1280, 720)))
+    knowledge = campaign.intel.metric(side, asset)
+    assert knowledge is not None
+    assert knowledge.report_id == report["id"]
+    assert knowledge.band == report["band_label"]
+    app.quit()
+
+
+def test_map_opens_by_news_and_click_selects_node():
+    from view.screens.automata_screen import AutomataScreen
+
+    app, campaign = _app_with_campaign()
+    campaign.intel.observe_news(
+        {
+            "id": "news-map",
+            "category": "news",
+            "subject_side": "blue",
+            "release_at": 0.0,
+            "visible": True,
+        },
+        elapsed=0.0,
+    )
+    screen = AutomataScreen(app, campaign)
+    screen.draw(pygame.Surface((1280, 720)))
+    assert set(screen._map_hitboxes) == {"red", "blue"}
+    point = screen._map_hitboxes["blue"].center
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN, pos=point, button=1
+        )
+    )
+    assert screen.selected_map_node == "blue"
+    screen.draw(pygame.Surface((1280, 720)))
+    assert campaign.intel.distance("red", "blue") == 2.0
+    app.quit()

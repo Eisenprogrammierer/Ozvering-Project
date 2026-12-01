@@ -10,20 +10,12 @@ import time
 
 import pygame
 
-from campaign.faction_state import derived_assets
 from ..ui.screen_manager import BaseScreen
 from ..ui.text_layout import fit_line, wrap_text
 from view.support.log_journal import get_logger
 from view.support.metrics import (
     amount_phrase,
-    chance_phrase,
-    cost_phrase,
-    effect_phrase,
     efficiency_phrase,
-    metric_phrase,
-    progress_phrase,
-    relation_phrase,
-    share_phrase,
 )
 from .automata_screen_draw import AutomataDrawMixin
 from .automata_screen_support import *  # noqa: F401,F403
@@ -41,18 +33,19 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         self.selected_action_id = None
         self.action_scroll = 0
         self.log_scroll = 0
+        self.selected_map_node = campaign.player_side
+        self._map_hitboxes = {}
         self.message = ""
         self.last_result = None
         self._options_cache = None
         self._options_cache_at = 0.0
-        self._faction_cache = {}
-        self._faction_cache_at = 0.0
         self._chronicle_cache = None
         self._chronicle_key = None
         self._sync_storyline()
         slots = campaign.slot_state(campaign.player_side)
         logger.info(
-            "Экран автоматов: фракций=%d, цикл=%d, личные слоты=%d/%d, игрок=%s",
+            "Экран автоматов: фракций=%d, цикл=%d, "
+            "личные слоты=%d/%d, игрок=%s",
             len(campaign.factions),
             campaign.turn,
             slots["used"],
@@ -102,7 +95,6 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             or self.campaign.finished
         ):
             self._invalidate_options()
-            self._faction_cache.clear()
             self._sync_storyline()
         if self.campaign.finished:
             self._check_storyline_outcome()
@@ -226,59 +218,6 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         self._options_cache_at = now
         return options
 
-    def _faction_summary(self, faction):
-        """Словесная карточка фракции с кешем на полсекунды."""
-        now = time.monotonic()
-        cached = self._faction_cache.get(faction.side)
-        if (
-            cached is not None
-            and now - self._faction_cache_at < FACTION_TTL
-        ):
-            return cached
-        assets = derived_assets(faction)
-        support = ""
-        if faction.organization_snapshot:
-            support = "поддержка: %s" % share_phrase(
-                float(
-                    faction.organization_snapshot.get(
-                        "willing_share", 0.0
-                    )
-                )
-            )
-        subfactions = self._subfaction_line(faction)
-        if subfactions:
-            support = (
-                "%s · %s" % (support, subfactions)
-                if support
-                else subfactions
-            )
-        summary = {
-            "assets": _asset_line(
-                assets, labels=_asset_labels(faction)
-            ),
-            "relation": _relation_line(self.campaign, faction),
-            "support": support,
-        }
-        self._faction_cache[faction.side] = summary
-        self._faction_cache_at = now
-        return summary
-
-    def _subfaction_line(self, faction):
-        """Доминирующие внутренние фракции — из данных, без имён в коде."""
-
-        items = []
-        for sub in getattr(faction, "subfactions", ()) or ():
-            share = float(getattr(sub, "share", 0.0) or 0.0)
-            if share < 0.05:
-                continue
-            items.append((share, str(getattr(sub, "label", "") or sub.id)))
-        items.sort(reverse=True)
-        return " · ".join(
-            "%s %d%%" % (label, round(share * 100.0))
-            for share, label in items[:2]
-            if label
-        )
-
     def _visible_actions(self):
         return max(
             1,
@@ -321,17 +260,11 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             DESCRIPTION_H,
         )
 
-    def _faction_rows(self):
-        rows = []
-        for index, faction in enumerate(self.campaign.factions.values()):
-            rect = pygame.Rect(
-                LEFT_RECT.x + 10,
-                LEFT_RECT.y + 48 + index * 112,
-                LEFT_RECT.width - 20,
-                104,
-            )
-            rows.append((rect, faction))
-        return rows
+    def _map_node_at(self, pos):
+        for node_id, rect in self._map_hitboxes.items():
+            if rect.collidepoint(pos):
+                return node_id
+        return None
 
     def _execute_selected(self):
         if self.selected_action_id is None:
@@ -498,6 +431,11 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             return
         if self.campaign.finished and self._finish_rect().collidepoint(pos):
             self._accept_outcome()
+            return
+        node_id = self._map_node_at(pos)
+        if node_id is not None:
+            self.selected_map_node = node_id
+            self.message = ""
             return
         for rect, option in self._action_rows():
             if rect.collidepoint(pos):
