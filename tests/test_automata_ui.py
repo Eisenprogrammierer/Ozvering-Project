@@ -16,9 +16,9 @@ def app(tmp_path_factory):
     root = tmp_path_factory.mktemp("automata_store")
     instance = AutomataApp(store=AutomataStore(root))
     yield instance
-    import game_engine as ge
+    import pygame
 
-    ge.quit_pygame()
+    pygame.quit()
 
 
 @pytest.fixture(autouse=True)

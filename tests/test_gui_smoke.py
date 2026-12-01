@@ -207,15 +207,15 @@ def test_quick_campaign_screen_lifecycle(app):
 
 
 def test_main_menu_has_quick_paths(app):
-    """Единый путь запуска (B2): в главном меню есть «Быстрая кампания»
-    и «Дуэль (арена)», оба колбэка живут на App."""
+    """В главном меню остаётся быстрый запуск мира без ручной арены."""
     menu = app.manager.current
     texts = [b.text for b in menu.buttons]
-    assert "Быстрая кампания" in texts and "Дуэль (арена)" in texts
-    assert callable(app.quick_campaign) and callable(app.open_arena)
+    assert "Быстрая кампания" in texts
+    assert "Дуэль (арена)" not in texts
+    assert callable(app.quick_campaign)
 
 
-def test_turn_log_overlay_draws_without_duel_engine(app):
+def test_turn_log_overlay_draws_without_legacy_engine(app):
     """В свободной кампании ``app.engine`` равен None.
 
     Открытие лога не должно падать: события берутся из кампании

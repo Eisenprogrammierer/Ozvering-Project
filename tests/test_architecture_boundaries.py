@@ -68,7 +68,7 @@ ACTIVE_FILES = (
     "warfare_character.py",
 )
 MAX_MODULE_LINES = 1500
-LEGACY_MODULES = ("ui", "simulation", "game_engine")
+LEGACY_MODULES = ("ui", "simulation")
 
 
 def _active_modules():

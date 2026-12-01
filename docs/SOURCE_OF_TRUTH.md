@@ -55,12 +55,12 @@
 | Потребность | Слой | Код · конфиги · тесты · документ |
 |---|---|---|
 | Поставить окружение и запустить | вход | `main.py`, `view/` · — · `test_gui_smoke.py` · [`ONBOARDING.md`](ONBOARDING.md), [`DEMO.md`](DEMO.md), [`HOWTO.md`](HOWTO.md), `README.md` |
-| Запустить конкретный режим | вход | `main.py --arena/--view/--automata` · — · `test_view.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
+| Запустить конкретный режим | вход | `main.py --view/--automata` · — · `test_view.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
 | Включить файловый журнал | вход | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Играть в кампанию автоматов | кампания | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
 | Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/free_life*.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/world.py` (`profile_from_identity`), `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
-| Играть на арене | арена | `game_engine.py`, `core41/arena.py` · `configs/content/` · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
+| Библиотечная дуэль (арена) | арена | `core41/arena.py` · `configs/content/` · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Говорить с агентом в чате | диалог | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md) |
 
 `-m` принимает имя модуля через точку, а не путь. `python3 -m campaign`
@@ -68,7 +68,7 @@
 ядра. Записи `python3 -m campaign/world` и `python3 -m core41/arena`
 синтаксически неверны; `campaign/world.py` и `core41/arena.py` — библиотеки,
 поэтому `python3 -m campaign.world`/`-m core41.arena` только печатают
-подсказку. Игра — `python3 main.py --view` или `python3 main.py --arena`.
+подсказку. Игра — `python3 main.py --view`.
 
 ### 0.3. Изменить бой, здоровье и арену
 
@@ -215,7 +215,6 @@
 | `organizations/` | организации-суперсистемы, 16 потребностей | активный инструмент |
 | `interaction/` | доменно-нейтральные взаимодействия | активный инструмент |
 | `view/` | кампанийный UI | активный |
-| `game_engine.py` | арена + HUD на `core41` (автономный клиент) | активный |
 | `warfare_support.py` | ядро warfare-дуэли (`Agent`/`UtilityAI`/`Environment`, `run_tick`) | активное ядро warfare |
 | `experiments/simulation.py` | архивная копия полного легаси-движка (`RLAgent`, `play_game`, `run_batch`) | архив экспериментов |
 | `warfare.py` | войсковые автоматы (фасад; персонаж — `warfare_character.py`, константы — `warfare_core.py`) | отдельный слой |
@@ -269,7 +268,6 @@ venv/bin/python -m pycodestyle                     # стиль
 venv/bin/python -m agents.train --episodes 500 --seed 0
 venv/bin/python -m campaign.dialogue.lint         # проверка диалоговых данных
 python3 main.py                                    # клиент view/
-python3 main.py --arena                            # арена
 python3 main.py --automata                         # редактор автоматов
 python3 main.py --log                              # файловый журнал (перезапись)
 python3 main.py --log-file /tmp/game.log           # свой путь журнала
@@ -577,8 +575,8 @@ rewind отсутствует.
 
 **Важно:** `warfare_support.py` — действующее ядро warfare-модулей, а не
 целевая модель мира. В нём есть трёхфазный тип энергии
-(`WATER/FIRE/EARTH`). Активная арена (`game_engine.py`) уже использует
-`core41` с одной универсальной энергией и контекстными обработчиками.
+(`WATER/FIRE/EARTH`). Библиотечная арена (`core41`) уже использует одну
+универсальную энергию и контекстные обработчики.
 `core41` пока остаётся дуэльным/аренным срезом, а не всем миром; вопрос о
 переносе/удалении механизма `warfare_support.py` относится к миграции
 кампании и пока не закрыт.
@@ -694,7 +692,7 @@ rewind отсутствует.
 | Документ | Роль | Статус |
 |---|---|---|
 | [`history/STRATEGY.md`](history/STRATEGY.md) | гражданская гранд-стратегия «Хартия Агоры» | легаси-поток |
-| [`history/GAME_ENGINE_CHANGES.md`](history/GAME_ENGINE_CHANGES.md) | хронология правок `game_engine.py` на 2026-10-17 | исторический |
+| [`history/GAME_ENGINE_CHANGES.md`](history/GAME_ENGINE_CHANGES.md) | хронология правок game_engine.py на 2026-10-17 | исторический |
 | [`history/RELEASE_READINESS.md`](history/RELEASE_READINESS.md) | оценка масштаба работ до релиза | исторический срез 2026-11-01 |
 | [`history/WORLD_MODEL_REVIEW.md`](history/WORLD_MODEL_REVIEW.md) | критика движка и эксперименты | обзор, не канон |
 | [`history/FIX_HYPOTHESIS.md`](history/FIX_HYPOTHESIS.md) | проверка гипотезы H-A | исторический |
@@ -809,7 +807,7 @@ D7.4 (описание сцены из story/log/events).
   `dispatch_news.py`, `dispatch_reports.py`, `dispatch_resolve.py`,
   `dispatch_intercepts.py`, `dispatch_briefing.py`, `dispatch_effects.py`,
   `dispatch_queue.py` и `dispatch_support.py`. Публичный API и формат
-  снимка не менялись; полный набор 2026-12-01 — 2422 теста, зелёный.
+  снимка не менялись; полный набор 2026-12-01 — 2434 теста, зелёный.
 - `WorldEngine` разложен тем же способом: `campaign/world.py` — фасад
   с `__init__`, загрузчиками и `build_world`; реализация — в
   `campaign/world_core.py` (свойства, такт, день, журнал, LOD),
@@ -879,9 +877,9 @@ D7.4 (описание сцены из story/log/events).
   `TREAT_ENERGY_FRACTION` и `CONTAGION_*` входят в `CALIBRATABLE`.
   Острая болезнь снижает успех работы через `work_effectiveness`, не меняя
   навык и расход `E`. `health`/`sickness` — состояние персонажа:
-  `condition_state()`/`load_condition()` переносят его, `GameApp.progress()`
-  сохраняет текущие значения, а `GameScene` восстанавливает их после
-  перемотки. В кампании персонаж — `CampaignActor` на том же ядре: `E` —
+  `condition_state()`/`load_condition()` переносят его между партиями;
+  клиентских сейвов арены больше нет. В кампании персонаж — `CampaignActor`
+  на том же ядре: `E` —
   дневной бюджет действий (`CAMPAIGN_ENERGY_MAX / actions_per_day` на
   действие), `F` — `standing`, `H`/`sickness` — общие с ареной;
   `actions_left` остаётся проекцией `E`. Есть дневной срез болезни, смерти
@@ -935,7 +933,7 @@ D7.4 (описание сцены из story/log/events).
   `--best-every`/`--best-eval-episodes`, а `--eval-campaign-baselines`
   добавляет warmed baseline-строки в кампанийную held-out матрицу.
 - Реализован актор среды `ArenaEnvironment`: при `with_env=True`
-  `ArenaMatch`/`MatchEngine`/`BattlefieldModel` получают реальный `env`,
+  `ArenaMatch`/`BattlefieldModel` получают реальный `env`,
   который по расписанию добавляет истощение/передышку, средовой источник
   болезни (`ENV_ILLNESS_INTERVAL`/`ENV_SICKNESS`) и острые раны
   (`ENV_WOUND_INTERVAL`/`ENV_WOUND_DAMAGE`), учитывает сезонность
@@ -947,8 +945,8 @@ D7.4 (описание сцены из story/log/events).
   поддержку, но не завершают партию. `ArenaEnv` по умолчанию `with_env=True`
   (train/serve alignment); при `with_env=False` среды нет и прежняя
   калибровка сохраняется.
-- `game_engine.py` работает на `core41`; `UtilityAI` и `warfare_support.py`
-  оставлены baseline/легаси-ядру warfare.
+- Клиент арены удалён; `core41` остаётся библиотекой дуэли, а `UtilityAI` и
+  `warfare_support.py` — baseline/легаси-ядро warfare.
 - Реализован диалоговый слой `campaign/dialogue/` — read-only над BDI и
   кампанией, без LLM и статистики. Данные лежат в `configs/dialogue/`,
   Python интерпретирует. Сделаны D0 (разбор), D1 (вопросы о мире), D1.5

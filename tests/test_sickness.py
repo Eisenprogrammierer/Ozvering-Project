@@ -158,16 +158,6 @@ def test_arena_match_accepts_sickness():
     assert match.ai.sickness == 0.2
 
 
-def test_match_engine_passes_sickness():
-    pytest.importorskip("pygame")
-    import game_engine as ge
-
-    match = ge.MatchEngine(seed=1, steps=4, sickness=0.5)
-    assert match.rl.sickness == 0.5
-    assert match.ai.sickness == 0.5
-    assert match.sickness == 0.5
-
-
 def test_sickness_reduces_work_effectiveness_without_side_effects():
     unit = Automaton(id="worker", skills={"force": 0.6}, energy=100.0)
     assert unit.work_effectiveness() == pytest.approx(1.0)

@@ -9,12 +9,10 @@ from __future__ import annotations
 from .app_support import (
     BASE_DIR,
     BG_COLOR,
-    BaseScreen,
     FONT_PATH,
     FPS,
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
-    _ArenaHostScreen,
     _AutomataSaveState,
     _WorldSaveState,
     _find_first_valid_ttf,

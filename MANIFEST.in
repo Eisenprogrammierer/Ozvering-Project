@@ -8,8 +8,6 @@ include requirements-dev.txt
 include pytest.ini
 include pyproject.toml
 include main.py
-include game_engine.py
-include simulation.py
 include warfare.py
 include information.py
 include lod.py
@@ -23,7 +21,6 @@ recursive-include interaction *.py
 recursive-include naming *.py
 recursive-include organizations *.py
 recursive-include systems *.py
-recursive-include ui *.py
 recursive-include view *.py
 
 recursive-include assets *

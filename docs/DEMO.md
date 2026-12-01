@@ -21,7 +21,6 @@ venv/bin/python main.py
 | `venv/bin/python main.py` | главное меню `view/` (режим по умолчанию) |
 | `venv/bin/python main.py --campaign` | то же, явный флаг |
 | `venv/bin/python main.py --automata` | редактор автоматов |
-| `venv/bin/python main.py --arena` | дуэль-арена |
 | `venv/bin/python main.py --list-checkpoints` | список чекпойнтов без окна |
 | `venv/bin/python -m campaign.dialogue.lint` | проверка диалоговых данных |
 | `venv/bin/python -m campaign.content_lint` | проверка контента |
@@ -41,7 +40,6 @@ venv/bin/python main.py
 | Дневной мир и действие | `tests/test_view_world.py`, `tests/test_world*.py` | действие исполняется, день двигается |
 | Кампания автоматов | `tests/test_automata_campaign.py`, `tests/test_gui_smoke.py` | ходы, процессы, хроника |
 | Чат «СВЯЗЬ» | `tests/test_view_dialogue_chat.py` | ответ агента, тон вычисляется |
-| Арена | `main.py --arena`, `tests/test_gui_smoke.py` | открывается и возвращает в меню |
 | Редактор автоматов | `main.py --automata` | открывается, цикл работает |
 | Сохранения и настройки | `tests/test_save_system.py`, `tests/test_view_settings.py` | сейв/загрузка, настройки переживают перезапуск |
 | Headless-смоук | `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python -m pytest -q tests/test_gui_smoke.py` | зелёный |
@@ -64,7 +62,7 @@ venv/bin/python main.py
   современным сюжетам и собирается только по запросу;
 - легаси-клиент `ui/` удалён: его UI-кит переехал в `automata/kit/`,
   а полный легаси-движок дуэлей архивно лежит в `experiments/simulation.py`;
-  `--arena` работает на `game_engine.py` (ядро `core41`).
+  отдельного клиента арены больше нет, дуэль осталась библиотекой `core41`.
 
 ## 4. Что доделать после демо
 
@@ -90,8 +88,7 @@ venv/bin/python main.py
 - поддерживать миграции схемы сейва при будущих изменениях (сейчас
   покрыт путь 1→4);
 - Windows/macOS-сборка и CI-артефакт;
-- разрезать оставшиеся крупные модули (`game_engine.py`,
-  `view/support/world.py`) и разорвать
+- разрезать оставшийся крупный модуль `view/support/world.py` и разорвать
   `campaign → organizations.runtime → warfare_support`.
 
 ### 4.4. ИИ (P1, отдельным треком)

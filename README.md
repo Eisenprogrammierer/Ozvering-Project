@@ -175,7 +175,6 @@ python3 -m organizations         # ГЕНЕРАТОР: аналитически�
 python3 -m organizations --runtime  # runtime-демо организации в warfare
 python3 -m campaign              # РОЛИ/ПРЕСЕТЫ: каталог ролей и тестовая кампания
 python3 -m campaign --generate --seed 7  # пресет в указанный --out путь
-python3 main.py --arena          # только АРЕНА: автономный game_engine (HUD)
 python3 main.py --log            # файловый журнал (перезапись при запуске)
 python3 main.py --log-file /tmp/game.log  # свой путь журнала
 python3 main.py --list-checkpoints   # чекпойнты без открытия окна
@@ -184,20 +183,18 @@ pytest -q                        # весь тестовый набор (см. �
 ```
 
 **Единая точка запуска — `main.py`** (по умолчанию современный клиент `view/`;
-`--automata` — редактор автоматов, `--arena` — арена; `--fullscreen`/`-f`,
-`--checkpoint`, `--checkpoints-dir`, `--log`/`--log-file` — дополнительные
-флаги). Отдельные точки входа тоже сохранены:
-`python3 -m view` (кампания), `python3 -m automata` (редактор) и
-`python3 game_engine.py` (арена).
+`--automata` — редактор автоматов; `--fullscreen`/`-f`, `--checkpoint`,
+`--checkpoints-dir`, `--log`/`--log-file` — дополнительные флаги).
+Отдельные точки входа тоже сохранены: `python3 -m view` (кампания) и
+`python3 -m automata` (редактор).
 
 `-m` принимает имя модуля через точку, а не путь. Записи
 `python3 -m campaign/world` и `python3 -m core41/arena` синтаксически
 неверны (Python ищет модуль с именем `campaign/world`). `campaign/world.py`
 и `core41/arena.py` — библиотечные модули: `python3 -m campaign.world` и
 `python3 -m core41.arena` печатают подсказку, а не запускают игру.
-Играть: `python3 main.py --view` (дневный мир) и
-`python3 main.py --arena` (арена); краткая справка и демо ядра —
-`python3 -m core41` и `python3 -m core41 --demo`.
+Играть: `python3 main.py --view` (дневный мир); краткая справка и демо
+ядра — `python3 -m core41` и `python3 -m core41 --demo`.
 Кампанийный UI использует `warfare.py` только в легаси-сценариях; если
 такой сценарий добавлен, подробности — [`docs/CAMPAIGN_UI.md`](docs/CAMPAIGN_UI.md).
 Новая игра начинается с выбора роли: в поставке пять ролей — четыре лидера
@@ -317,7 +314,7 @@ python3 experiments/exp_warfare.py               # войсковые автом
 # Графический слой (экраны и наблюдение за партией)
 
 Современная игровая оболочка — **кампанийный клиент** [`view/`](view):
-меню, выбор роли, мир, RTS-карта, сохранения и арена. Единая точка запуска —
+меню, выбор роли, мир, RTS-карта и сохранения. Единая точка запуска —
 `python3 main.py`. Отдельного легаси-клиента `ui/` больше нет: его UI-кит
 переехал в `automata/kit/`, а сцены меню/нарратива заменены `view/`.
 Требуется `pygame-ce` (рекомендуется — корректные шрифты и кириллица):
@@ -326,23 +323,12 @@ python3 experiments/exp_warfare.py               # войсковые автом
 pip install -e ".[dev]"       # или: pip install -r requirements-dev.txt
 python3 main.py               # современный клиент view (старт — меню)
 python3 main.py --fullscreen  # полноэкранный режим
-python3 main.py --arena       # арена отдельно (то же, что game_engine.py)
 python3 main.py --list-checkpoints            # чекпойнты без окна
 python3 main.py --checkpoint saves/bdi.json   # загрузить BDI-политику в активные сцены
-python3 main.py --health-factors aging=1.5,illness=2  # множители здоровья
-python3 main.py --sickness 0.5                      # начальная болезнь 0..1
-python3 main.py --speed 4                           # 1x/2x/4x/8x/16x
 python3 main.py --log                               # журнал в operation_ozverin.log
-python3 main.py --no-auto-pause                     # без авто-паузы
 ```
 
 Сборка дистрибутива описана в [`packaging/README.md`](packaging/README.md).
-
-`game_engine.py` — слой «основное игровое поле» (арена + HUD дуэли
-`core41.ArenaAgent`: QTable-политика против BDI, одна универсальная энергия,
-формы `force`/`info`, ручной режим управления RL-агентом); запускается
-автономно (`python3 game_engine.py` или `python3 main.py --arena`). Выход
-из арены: клавиши `ESC`/`Q` **или клик по кнопке `QUIT` в HUD** (мышью — всегда).
 
 Пошаговое стратегическое поле (RTS) живёт в кампанийном клиенте `view/`
 (изометрическая сетка, выбор юнита, приказы движения/давления, контакт,
@@ -356,12 +342,12 @@ python3 main.py --no-auto-pause                     # без авто-паузы
 обучаемые политики. В дуэльном срезе `core41` здоровье — отдельное состояние
 `S` (`H=100`): отдых
 `+0.78/тик` восстанавливает его, голод `-0.20/тик` и переполнение урона с
-коэффициентом `0.25` после `F=0` уменьшают; смерть наступает при `H<=0`. Множители
-`aging/illness/stress/care` задаются через `--health-factors`. Болезнь —
-процесс `sickness ∈ [0,1]`: без отдыха прогрессирует и наносит урон, отдых и
-`treat()` снижают её, начальное значение — `--sickness`
-(или раздельно `--sickness-rl`/`--sickness-ai`). Лечение — шестое
-действие `TREAT` (`CORE_ACTIONS` из шести): политики видят болезнь в
+коэффициентом `0.25` после `F=0` уменьшают; смерть наступает при `H<=0`.
+Множители `aging/illness/stress/care` задаются в обучении через
+`agents.train --health-factors`. Болезнь — процесс `sickness ∈ [0,1]`: без
+отдыха прогрессирует и наносит урон, отдых и `treat()` снижают её, начальное
+значение — `--sickness` (или раздельно `--sickness-rl`/`--sickness-ai`).
+Лечение — шестое действие `TREAT` (`CORE_ACTIONS` из шести): политики видят болезнь в
 `Observation`, а `TREAT` предлагается только при `sickness > 0`. Успешный
 `force`-контакт может передать болезнь асимметрично. `SICKNESS_*`,
 `TREAT_ENERGY_FRACTION` и `CONTAGION_*` калибруются через `--set`; `illness`
@@ -424,10 +410,10 @@ Held-out кампании — одна строка «политика прот�
 Время в арене идёт секундным тиком через
 `core41.SimulationClock`: скорости `pause/1x/2x/4x/8x/16x`, авто-пауза при
 критическом здоровье, критической болезни и завершении партии, ограниченный
-догон после сворачивания окна (`--no-auto-pause` отключает автопаузу). `PolicyAgent`
+догон после сворачивания окна. `PolicyAgent`
 остаётся легаси-мостом для старых тестов и
 экспериментов. `agents.load_policy(path)` определяет формат чекпойнта;
-`--checkpoint` загружает политику в арену и поле боя. Без явного флага игра
+`--checkpoint` загружает политику в активные сцены (автопилот кампании). Без явного флага игра
 сама находит готовый чекпойнт (`agents/checkpoints.py`: каталог
 `checkpoints/`, порядок `best.json` → `latest.json` → свежий `*.json`;
 отключение — `--no-auto-checkpoint`, просмотр — `--list-checkpoints`).

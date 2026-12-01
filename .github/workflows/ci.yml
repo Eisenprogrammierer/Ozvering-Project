@@ -27,7 +27,7 @@ jobs:
         run: pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Компиляция (все пакеты, точка входа, эксперименты)
-        run: python -m compileall -q simulation.py warfare.py game_engine.py main.py bdi.py character_traits.py information.py lod.py observability.py core41 agents campaign naming systems organizations interaction automata ui view experiments
+        run: python -m compileall -q warfare.py main.py bdi.py character_traits.py information.py lod.py observability.py core41 agents campaign naming systems organizations interaction automata view experiments
 
       - name: Стиль (pycodestyle)
         run: python -m pycodestyle

@@ -96,19 +96,6 @@ def test_load_policy_rejects_unknown_kind(tmp_path):
         load_policy(str(path))
 
 
-def test_match_engine_loads_bdi_checkpoint(tmp_path):
-    pytest.importorskip("pygame")
-    import game_engine as ge
-
-    path = tmp_path / "bdi.json"
-    source = _save_bdi(path)
-
-    match = ge.MatchEngine(seed=2, steps=4, checkpoint=str(path))
-
-    assert isinstance(match.ai.policy, BDIPolicy)
-    assert match.ai.policy.weights == source.weights
-
-
 def _write_policy(path, kind="bdi", version=None, mtime=None):
     import os
 
@@ -223,26 +210,6 @@ def test_list_checkpoints_reports_kind_and_order(tmp_path):
     assert all(row["size"] > 0 for row in rows)
 
 
-def test_game_engine_lists_checkpoints_without_opening_window(
-    tmp_path, monkeypatch, capsys
-):
-    pytest.importorskip("pygame")
-    import sys
-
-    import game_engine as ge
-
-    _write_policy(tmp_path / "best.json", "bdi")
-    monkeypatch.setattr(
-        sys, "argv", ["game_engine.py", "--checkpoints-dir", str(tmp_path),
-                      "--list-checkpoints"]
-    )
-
-    assert ge.main() == 0
-    out = capsys.readouterr().out
-    assert "bdi" in out
-    assert str(tmp_path / "best.json") in out
-
-
 def test_view_main_lists_checkpoints_without_creating_app(
     tmp_path, capsys
 ):
@@ -264,8 +231,7 @@ def test_entry_point_lists_checkpoints_regardless_of_client(
 ):
     """P0: `--list-checkpoints` работает до выбора клиента.
 
-    Раньше без `--arena`/`--view` флаг уходил в `ui.app` и открывал игру.
-    Теперь список печатается централизованно, а клиент не импортируется.
+    Список печатается централизованно, а клиент не импортируется.
     """
     import sys
 
@@ -285,9 +251,8 @@ def test_entry_point_lists_checkpoints_regardless_of_client(
 def test_duel_mlp_checkpoint_is_autodiscoverable(tmp_path):
     """A9: каталог чекпойнтов игры должен находить `duel-mlp` (v5).
 
-    До A9 `KNOWN_KINDS` не включал `duel-mlp`, и автопоиск
-    (`find_checkpoint` в `game_engine`) молча отвергал production-файл —
-    игра всегда падала на BDI.
+    До A9 `KNOWN_KINDS` не включал `duel-mlp`, и автопоиск молча
+    отвергал production-файл.
     """
     from agents.checkpoints import find_checkpoint, is_loadable
     from agents.policies import DuelMLPPolicy

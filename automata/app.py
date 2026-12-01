@@ -7,13 +7,13 @@ from pathlib import Path
 
 import pygame
 
-import game_engine as ge
+from . import runtime
 from .kit import scene as scene_base
 
 from .model import Automaton
 from .storage import AutomataStore, StoreError
 
-FPS = getattr(ge, "FPS", 60)
+FPS = getattr(runtime, "FPS", 60)
 SAVE_DIR = Path(__file__).resolve().parents[1] / "saves" / "automata"
 SETTINGS_PATH = SAVE_DIR / "settings.json"
 
@@ -21,7 +21,7 @@ SETTINGS_PATH = SAVE_DIR / "settings.json"
 class AutomataApp:
 
     def __init__(self, fullscreen=None, store=None):
-        ge.init_pygame_minimal()
+        runtime.init_pygame_minimal()
         self.settings = self._load_settings()
         self.fullscreen = bool(
             self.settings.get("fullscreen", False)
@@ -31,24 +31,24 @@ class AutomataApp:
         self.store = store or AutomataStore()
         self._create_window()
         self.clock = pygame.time.Clock()
-        self.fonts = ge.FontSet()
-        self.fonts.setup(ge._probe_font())
+        self.fonts = runtime.FontSet()
+        self.fonts.setup(runtime._probe_font())
         self.cyrillic_ok = self.fonts.cyrillic_ok
         self.running = True
         self.manager = scene_base.SceneManager(self)
         self._register()
         self.manager.go("library")
-        ge.LOG.info(
+        runtime.LOG.info(
             "automata.App: редактор запущен, кириллица=%s" % self.cyrillic_ok
         )
 
     def _create_window(self):
-        w, h = ge.compute_window_size()
+        w, h = runtime.compute_window_size()
         flags = pygame.FULLSCREEN if self.fullscreen else pygame.RESIZABLE
         self.screen = pygame.display.set_mode((w, h), flags)
         pygame.display.set_caption("Редактор автоматов — Ozvering-Project")
-        ge.SCREEN_W, ge.SCREEN_H = w, h
-        ge.LOG.info(
+        runtime.SCREEN_W, runtime.SCREEN_H = w, h
+        runtime.LOG.info(
             "automata.App: окно %sx%s (fullscreen=%s)"
             % (w, h, self.fullscreen)
         )
@@ -81,7 +81,7 @@ class AutomataApp:
                 handle.write("\n")
             os.replace(tmp, SETTINGS_PATH)
         except OSError as exc:
-            ge.LOG.warn(
+            runtime.LOG.warn(
                 "automata.App: не удалось сохранить настройки: %s" % exc
             )
 
@@ -131,7 +131,7 @@ class AutomataApp:
         try:
             automaton = self.store.load(slug)
         except StoreError as exc:
-            ge.LOG.warn("automata.App: %s" % exc)
+            runtime.LOG.warn("automata.App: %s" % exc)
             self.go("library", message=str(exc))
             return False
         self.go(
@@ -178,13 +178,13 @@ class AutomataApp:
             self.screen = pygame.display.set_mode(
                 (int(event.w), int(event.h)), pygame.RESIZABLE
             )
-            ge.SCREEN_W, ge.SCREEN_H = self.size
+            runtime.SCREEN_W, runtime.SCREEN_H = self.size
             self.manager.resize(*self.size)
             return True
         return False
 
     def run(self):
-        ge.LOG.info("automata.App: главный цикл запущен (fps=%s)" % FPS)
+        runtime.LOG.info("automata.App: главный цикл запущен (fps=%s)" % FPS)
         while self.running:
             dt = self.clock.tick(FPS) / 1000.0
             for event in pygame.event.get():
@@ -193,7 +193,7 @@ class AutomataApp:
                 try:
                     self.manager.handle_event(event)
                 except Exception as exc:
-                    ge.LOG.exc(
+                    runtime.LOG.exc(
                         "automata.scene.handle_event",
                         exc,
                         key="automata-events",
@@ -201,14 +201,18 @@ class AutomataApp:
             try:
                 self.manager.update(dt)
             except Exception as exc:
-                ge.LOG.exc("automata.scene.update", exc, key="automata-update")
+                runtime.LOG.exc(
+                    "automata.scene.update", exc, key="automata-update"
+                )
             try:
                 self.manager.draw(self.screen)
             except Exception as exc:
-                ge.LOG.exc("automata.scene.draw", exc, key="automata-draw")
+                runtime.LOG.exc(
+                    "automata.scene.draw", exc, key="automata-draw"
+                )
             pygame.display.flip()
-        ge.quit_pygame()
-        ge.LOG.info("automata.App: завершение, rc=0")
+        runtime.quit_pygame()
+        runtime.LOG.info("automata.App: завершение, rc=0")
         return 0
 
 

@@ -37,13 +37,6 @@ def test_calibrated_health_constants():
     assert critical_to_full == pytest.approx(75.0 / 0.78)
 
 
-def test_critical_health_is_shared_by_engine_and_core():
-    pytest.importorskip("pygame")
-    import game_engine as ge
-
-    assert ge.CRITICAL_HEALTH == HEALTH_CRITICAL
-
-
 def test_health_is_separate_from_force_and_energy():
     agent = ArenaAgent("unit", force=40, energy=30, health=70)
     assert agent.health == 70
@@ -176,25 +169,3 @@ def test_capture_does_not_touch_health():
     )
     assert winner == "RL"
     assert ai.health == 100
-
-
-def test_health_factors_cli_parser():
-    pytest.importorskip("pygame")
-    import game_engine as ge
-
-    assert ge.parse_health_factors("aging=2, illness=1.5,bad") == {
-        "aging": 2.0,
-        "illness": 1.5,
-    }
-    assert ge.parse_health_factors("") == {}
-
-
-def test_match_engine_passes_health_factors():
-    pytest.importorskip("pygame")
-    import game_engine as ge
-
-    match = ge.MatchEngine(
-        seed=1, steps=4, health_factors={"aging": 2.0}
-    )
-    assert match.rl.unit.health_factor("aging") == 2.0
-    assert match.ai.unit.health_factor("aging") == 2.0

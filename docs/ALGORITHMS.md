@@ -194,8 +194,8 @@ step(action, opponent_action=None) ->
 
 ### 3.4. Живая игра и обучение различаются
 
-- В игре `MatchEngine` создаёт `ArenaMatch(auto_learn=True)`: обе политики
-  обновляются внутри такта.
+- В живой RTS-сцене `ArenaMatch` создаётся с `auto_learn=True`: обе
+  политики обновляются внутри такта.
 - `ArenaMatch.learn()` передаёт действие противника через
   `Transition.info["opponent_action"]`, поэтому `DuelMLP.opponent_model`
   обновляется и в живой игре, и в обучении.

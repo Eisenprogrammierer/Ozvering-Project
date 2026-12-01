@@ -935,8 +935,8 @@ p       = P_BASE / (1 + e^(−logit))
 
 Это **не** активный игровой поток арены: `warfare_support.py` —
 нейтральное ядро warfare-модулей, а полный легаси-движок с `RLAgent`
-архивно лежит в `experiments/simulation.py`. Активные сцены
-(`game_engine.py`, `view/`) используют `core41`.
+архивно лежит в `experiments/simulation.py`. Активная сцена `view/`
+использует `core41`; отдельного клиента арены больше нет.
 
 ---
 

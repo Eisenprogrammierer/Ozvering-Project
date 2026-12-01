@@ -76,7 +76,6 @@ def main(argv=None):
     if args.demo:
         return _demo(args.seed, args.steps)
     print("core41 — библиотека ядра, а не точка входа.")
-    print("Запуск арены: python3 main.py --arena")
     print("Кампания:     python3 main.py --view")
     print("Демо ядра:    python3 -m core41 --demo")
     print("Импорт:       from core41 import ArenaMatch,")

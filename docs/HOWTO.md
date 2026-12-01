@@ -27,24 +27,20 @@ pip install -r requirements-dev.txt   # pytest, pycodestyle
 
 ```bash
 python3 main.py                  # кампания (современный клиент)
-python3 main.py --arena          # только арена
 python3 main.py --automata       # редактор автоматов
 python3 main.py --fullscreen     # полноэкранный режим
 ```
 
 Полезные флаги: `--checkpoint PATH` (загрузить политику),
-`--list-checkpoints` (показать найденные чекпойнты без окна),
-`--speed 1|2|4|8|16` и `--no-auto-pause` (арена), `--sickness 0..1`
-(начальная болезнь), `--health-factors aging=1.5,illness=2`
-(множители здоровья).
+`--list-checkpoints` (показать найденные чекпойнты без окна).
 
 `-m` принимает имя модуля через точку, а не путь. Команды
 `python3 -m campaign/world` и `python3 -m core41/arena` завершаются ошибкой
 `No module named ...`: слэш — разделитель каталогов, а не пакетов.
 `campaign/world.py` и `core41/arena.py` — библиотеки, поэтому корректные
 `python3 -m campaign.world` и `python3 -m core41.arena` печатают подсказку.
-Запуск: `python3 main.py --view` (мир) и `python3 main.py --arena` (арена);
-справка и демо ядра — `python3 -m core41` и `python3 -m core41 --demo`.
+Запуск: `python3 main.py --view` (мир); справка и демо ядра —
+`python3 -m core41` и `python3 -m core41 --demo`.
 
 ### 1.2. Первые шаги в кампании
 
@@ -91,10 +87,9 @@ python3 main.py --fullscreen     # полноэкранный режим
   версии загружается как есть с предупреждением в
   логе, поэтому откат сборки не уничтожает сейв.
 
-### 1.4. Арена и чекпойнты
+### 1.4. Чекпойнты
 
-Арена запускается отдельно (`python3 main.py --arena`) или из кампанийного
-клиента. Политики загружаются из `checkpoints/` автоматически: сначала
+Политики загружаются из `checkpoints/` автоматически: сначала
 `best.json`, затем `latest.json`, затем самый свежий `*.json`. Явный
 `--checkpoint` важнее автопоиска, `--no-auto-checkpoint` отключает его.
 
@@ -117,7 +112,7 @@ python3 main.py --list-checkpoints
 venv/bin/python -m agents.train --episodes 500 --seed 0
 ```
 
-По умолчанию используется `ArenaEnv` — та же среда, что активная арена
+По умолчанию используется `ArenaEnv` — та же среда, что библиотечная арена
 (`force`/`info`, `TREAT`, захват). Горизонт арены — 2000 шагов. Для раннего
 дуэльного среза:
 

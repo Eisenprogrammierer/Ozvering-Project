@@ -4,12 +4,11 @@
   (без флага) / --view  сюжетная кампания «Операция Озверин» (`view/`,
                          современный клиент — режим по умолчанию);
   --campaign            то же, что `--view`;
-  --arena / --engine    дуэль напрямую (`game_engine`);
   --automata / --editor редактор автоматов.
 
-Прочие флаги (--checkpoint PATH, --fullscreen/-f, --speed, --sickness,
---health-factors, --no-auto-checkpoint, --checkpoints-dir,
---list-checkpoints) пробрасываются выбранному приложению.
+Прочие флаги (--checkpoint PATH, --fullscreen/-f,
+--no-auto-checkpoint, --checkpoints-dir, --list-checkpoints)
+пробрасываются выбранному приложению.
 
 Журнал пишется только по флагу ``--log`` (свой путь — ``--log-file``).
 Каждый запуск перезаписывает файл, размер ограничен.
@@ -22,11 +21,9 @@ import sys
 
 
 USAGE = (
-    "usage: main.py [--view|--campaign] [--arena|--engine] "
-    "[--automata|--editor]\n"
+    "usage: main.py [--view|--campaign] [--automata|--editor]\n"
     "               [--checkpoint PATH] [--checkpoints-dir DIR]\n"
-    "               [--list-checkpoints] [--fullscreen|-f] [--speed S]\n"
-    "               [--sickness X] [--health-factors ...] [--log]\n"
+    "               [--list-checkpoints] [--fullscreen|-f] [--log]\n"
     "               [--log-file PATH] [--help|-h]\n"
     "\n"
     "  (без флага)  кампания (view/), режим по умолчанию\n"
@@ -108,7 +105,6 @@ def main(argv=None):
 
     configure_logging(enabled=log_enabled, path=log_path or None)
     automata = ("--automata" in argv) or ("--editor" in argv)
-    arena = ("--arena" in argv) or ("--engine" in argv)
     argv = [
         a
         for a in argv
@@ -118,15 +114,9 @@ def main(argv=None):
             "--editor",
             "--view",
             "--campaign",
-            "--arena",
-            "--engine",
         )
     ]
     sys.argv = [sys.argv[0]] + argv
-    if arena:
-        import game_engine
-
-        return game_engine.main()
     if automata:
         from automata.app import main as automata_main
 

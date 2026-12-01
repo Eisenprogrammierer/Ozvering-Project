@@ -157,9 +157,7 @@
   отдыхом и `TREAT`);
 - `health`/`sickness` — состояние персонажа: `condition_state()`/
   `load_condition()` переносят его между партиями, `reset_state()` остаётся
-  жёстким сбросом. `GameApp.progress()` сохраняет текущие `health_*`/
-  `sickness_*`, `GameScene` восстанавливает их после перемотки тика; старые
-  сейвы используют начальное `sickness`;
+  жёстким сбросом; клиентских сейвов арены больше нет;
 - кампанийный `WorldEngine` получил дневной срез §2.3.4: у героя и персонажей
   есть `health/sickness/alive`, `end_day()` прогрессирует болезнь, смерть
   героя наступает при `force <= 0` и завершает кампанию, смерть персонажа
@@ -170,8 +168,8 @@
   поражение. Условия сохраняются в `to_dict()`/`load_snapshot()`;
   `WorldScreen` показывает `H` и болезнь, панель поля боя — бар болезни.
 
-Начальная болезнь задаётся через `--sickness 0..1`
-(или раздельно `--sickness-rl`/`--sickness-ai`), `MatchEngine(sickness=...)`,
+Начальная болезнь задаётся через `--sickness 0..1` в обучении
+(или раздельно `--sickness-rl`/`--sickness-ai`), аргументами
 `ArenaMatch(sickness_rl=..., sickness_ai=...)` или
 `BattlefieldModel(sickness=...)`.
 
@@ -195,7 +193,7 @@
 
 ### 1.3. A9: одновременный бой, туман и разведка
 
-Активная арена (`ArenaMatch`, `ArenaEnv`, `run_duel_tick`) разрешает такт
+Библиотечная арена (`ArenaMatch`, `ArenaEnv`, `run_duel_tick`) разрешает такт
 одновременно:
 
 - оба действия выбираются и оплачиваются по снимку начала такта;
@@ -240,11 +238,9 @@
   здоровье `H <= 25` (`HEALTH_CRITICAL` в `core41/model.py`);
 - догон ограничен `MAX_CATCHUP_TICKS = 64`, лишние тики отбрасываются и
   считаются в `dropped_ticks` — окно не «зависает» после сворачивания;
-- при потере фокуса `GameApp.run` пропускает отрисовку, но продолжает
-  `update`, то есть симуляция идёт в фоне.
 
-Активная арена (`GameApp`) использует этот клок: `--speed 1|2|4|8|16`,
-`--no-auto-pause`. Кампания использует гибрид: дневная граница плюс
+Библиотечная арена (`core41`) работает на этом клоке; отдельного клиента
+с флагами скорости и авто-паузы больше нет. Кампания использует гибрид: дневная граница плюс
 внутридневные слоты (`WorldEngine.tick()`), очередь намерений
 (`campaign/planner.py`) и фон/оффлайн-догон (`campaign/clock.py`); срез 2
 (A4, 2026-10-31) добавил приоритеты, отмену по условию и осмысленную
@@ -278,13 +274,9 @@
 
 ## 2. Что изменилось в игре
 
-Активные сцены (`game_engine` и RTS в `view/`) работают на `core41`:
+Активная RTS-сцена `view/` работает на `core41`: `ArenaAgent` ведёт сторону
+игрока, противник использует `BDIPolicy`.
 
-- `game_engine.MatchEngine` создаёт `ArenaMatch`; RL-сторона — `QTablePolicy`
-  (Q-learning), BDI-сторона — `BDIPolicy`. `PolicyAgent`, `RLAgent` и
-  типизированная энергия в игровой поток не входят;
-- RTS-сцена `view/` создаёт `ArenaAgent`; человек управляет своей стороной,
-  противник использует `BDIPolicy`;
 - дуэль в RTS идёт через `core41.run_duel_tick`, захват — через
   `core41.check_capture`;
 - `UtilityAI` больше не создаётся в игровом потоке; он остаётся в
@@ -292,9 +284,8 @@
   `experiments/simulation.py` (его использует `tests/test_canon.py`).
 
 `warfare_support.check_capture` сохраняет необязательные метки победителя
-(`winner_rl`, `winner_ai`) для легаси-тестов. Активные сцены используют
-`core41.check_capture`, а `warfare_support.py` не импортируется из
-`game_engine.py` и `view/`.
+(`winner_rl`, `winner_ai`) для легаси-тестов. Активная сцена использует
+`core41.check_capture`, а `warfare_support.py` не импортируется из `view/`.
 
 Обучение в игре:
 
@@ -322,7 +313,7 @@
 venv/bin/python -m agents.train --episodes 500 --seed 0
 ```
 
-По умолчанию обучение идёт в `ArenaEnv` — той же среде, что активная арена
+По умолчанию обучение идёт в `ArenaEnv` — той же среде, что библиотечная арена
 (`force`/`info`, `TREAT`, захват). Горизонт арены по умолчанию — 2000 шагов:
 на 160 шагах захват (20 тактов доминирования) почти не успевает случиться, и
 self-play выглядит как 100% ничьих. Ранний `force`-срез доступен явно:
@@ -617,11 +608,6 @@ Held-out оценка по умолчанию идёт на фиксирован
 
 ```bash
 python3 main.py --checkpoint saves/bdi.json
-python3 main.py --arena --checkpoint saves/bdi.json
-python3 main.py --health-factors aging=1.5,illness=2,care=0.8
-python3 main.py --sickness 0.5    # начальная болезнь 0..1
-python3 main.py --speed 4          # 1x/2x/4x/8x/16x
-python3 main.py --no-auto-pause    # отключить авто-паузу
 ```
 
 Production-автопоиск (P2, `agents/checkpoints.py`): если `--checkpoint` не
@@ -638,7 +624,6 @@ JSON-объектом известного вида (`bdi`/`qtable`/`mlp`/`duel-
 
 ```bash
 python3 main.py --list-checkpoints
-python3 main.py --arena --list-checkpoints --checkpoints-dir saves/
 python3 main.py --no-auto-checkpoint            # игнорировать checkpoints/
 ```
 
@@ -773,8 +758,7 @@ baseline. Двадцатый и двадцать первый признаки �
 - Актор среды `ArenaEnvironment` есть в новом runtime: при `with_env=True`
   он по расписанию добавляет истощение/передышку (`ENV_EVENT_INTERVAL`/
   `ENV_RELIEF_INTERVAL`), учитывает сезонность и асимметрию, а
-  `ArenaMatch`, `MatchEngine` и `BattlefieldModel` выставляют `env`
-  реальным объектом. `ArenaEnv` по умолчанию `with_env=True`
+  `ArenaMatch` и `BattlefieldModel` выставляют `env` реальным объектом. `ArenaEnv` по умолчанию `with_env=True`
   (train/serve alignment), `--no-with-env` — контрольное плечо. У среды есть
   собственная экономика и цель: `goal`/`collapse` — события фона, которые
   меняют `work_bonus` и поддержку, но **не** завершают партию; дуэль идёт до

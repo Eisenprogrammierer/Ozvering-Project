@@ -1051,24 +1051,6 @@ def test_arena_capture_is_a_projection_not_typed_energy():
     assert rl.force >= 100
 
 
-def test_active_arena_match_engine_uses_core41_runtime():
-    pytest.importorskip("pygame")
-    import game_engine as ge
-
-    match = ge.MatchEngine(seed=2, steps=8)
-    assert isinstance(match.rl, ArenaAgent)
-    assert isinstance(match.ai, ArenaAgent)
-    assert match.env is not None
-    assert match.env is match.core.env
-    for _ in range(8):
-        match.step_tick()
-    assert match.step == 8
-    assert match.finished
-    assert len(match.rl_hist) == 8
-    assert match.rl.defense in ("force", "info", "REST")
-    assert ge.ACTIONS == CORE_ACTIONS
-
-
 def test_randomize_draw_is_deterministic_and_in_range():
     import random
 

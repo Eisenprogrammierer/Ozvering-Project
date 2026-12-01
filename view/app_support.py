@@ -1,5 +1,5 @@
-"""Общие примитивы приложения: логгер, шрифты, адаптеры
-сохранений и хост арены.
+"""Общие примитивы приложения: логгер, шрифты и адаптеры
+сохранений.
 
 Выделены из ``view.app``, чтобы миксины приложения не
 образовывали циклический импорт с фасадом."""
@@ -18,44 +18,6 @@ SCREEN_HEIGHT = 720
 FPS = 60
 BG_COLOR = (15, 15, 25)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-
-from .ui.screen_manager import BaseScreen
-
-
-class _ArenaHostScreen(BaseScreen):
-    """Хост дуэль-арены внутри менеджера экранов (ось B2).
-
-    Оборачивает готовый `game_engine.GameApp` (создан с `screen=` нашего
-    окна и `on_escape=self.app.manager.pop`) и проксирует ему кадры:
-    события → `handle_events`, время → `update(dt)`, отрисовка → `draw()`.
-    Собственного ввода не имеет; ESC обрабатывает сам движок.
-    """
-
-    escape_action = "none"
-    hide_time_hud = True
-
-    def __init__(self, app, arena):
-        super().__init__(app)
-        self.arena = arena
-
-    def handle_event(self, event):
-        try:
-            self.arena.handle_events([event])
-        except Exception as exc:
-            logger.warning("Арена: ошибка события %s: %s", event.type, exc)
-
-    def update(self, dt):
-        try:
-            self.arena.update(dt)
-        except Exception as exc:
-            logger.warning("Арена: ошибка update: %s", exc)
-
-    def draw(self, screen):
-        try:
-            self.arena.draw(screen)
-        except Exception as exc:
-            logger.warning("Арена: ошибка draw: %s", exc)
 
 
 class _AutomataSaveState:

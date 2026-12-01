@@ -44,7 +44,6 @@ venv/bin/python -m agents.train --episodes 2000 --seed 0 \
 
 ```bash
 python3 main.py --list-checkpoints            # что найдено
-python3 main.py --arena --list-checkpoints    # то же для арены
 python3 main.py --no-auto-checkpoint          # игнорировать этот каталог
 ```
 

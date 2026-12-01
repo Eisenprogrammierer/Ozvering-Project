@@ -32,29 +32,23 @@ class MainMenuScreen(BaseScreen):
             ),
             Button(
                 (500, 386, 280, 50),
-                "Дуэль (арена)",
-                app.font_body,
-                app.open_arena,
-            ),
-            Button(
-                (500, 443, 280, 50),
                 "Сохранения",
                 app.font_body,
                 app.open_saves,
             ),
             Button(
-                (500, 500, 280, 50),
+                (500, 443, 280, 50),
                 "Как играть",
                 app.font_body,
                 app.open_how_to_play,
             ),
             Button(
-                (500, 557, 280, 50),
+                (500, 500, 280, 50),
                 "Настройки",
                 app.font_body,
                 app.open_settings,
             ),
-            Button((500, 614, 280, 50), "Выход", app.font_body, app.quit),
+            Button((500, 557, 280, 50), "Выход", app.font_body, app.quit),
         ]
         logger.info(
             "Главное меню инициализировано: сохранений=%s",

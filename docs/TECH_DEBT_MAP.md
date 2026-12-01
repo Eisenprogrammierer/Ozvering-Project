@@ -20,19 +20,17 @@ PY
 ```
 
 Границы замера: `campaign/`, `core41/`, `view/`, `systems/`, `agents/`,
-`game_engine.py`, `warfare.py`, `main.py`; `venv/` и `__pycache__/`
-исключены.
+`warfare.py`, `main.py`; `venv/` и `__pycache__/` исключены.
 
 ## 2. Сводка
 
 | Показатель | Значение |
 |---|---|
-| Python-файлов в области замера | 282 |
-| Строк Python (весь репозиторий) | ~194 000 |
-| Широких `except Exception`/`BaseException`/`except:` | 176 |
-| Из них в `game_engine.py` | 23 |
+| Python-файлов в области замера | 281 |
+| Строк Python (весь репозиторий) | ~193 600 |
+| Широких `except Exception`/`BaseException`/`except:` | 149 |
 | `TODO`/`FIXME`/`XXX`/`HACK` в коде | 1 |
-| Функций от 180 строк в области замера | 12 |
+| Функций от 180 строк в области замера | 28 |
 
 ## 3. Категории долга
 
@@ -64,13 +62,12 @@ PY
 
 ### 3.2. Широкие `except`
 
-176 обработчиков ловит всё. `campaign/dispatch_resolve.py` и
+149 обработчиков ловит всё. `campaign/dispatch_resolve.py` и
 `campaign/dispatch_intercepts.py` уже вычищены (по 0 широких
 `except`); оставшиеся худшие точки:
 
 | Файл | Широких `except` |
 |---|---|
-| `game_engine.py` | 23 |
 | `view/screens/dialogue_chat.py` | 7 |
 | `campaign/cognition/rive_runtime.py` | 6 |
 | `view/app_support.py` | 5 |
@@ -87,9 +84,7 @@ PY
 2. В `view/screens/dialogue_chat.py` и `view/app_support.py` оставить
    широкий `except` только на границе отрисовки/загрузки, с
    `logger.exception`.
-3. В `game_engine.py` заменять по одному обработчику, начиная с тех,
-   что скрывают ошибки выбора игрока.
-4. Критерий: число широких `except` падает, тесты не меняются.
+3. Критерий: число широких `except` падает, тесты не меняются.
 
 ### 3.3. Оставшиеся крупные функции
 
@@ -108,7 +103,6 @@ PY
 | `campaign/world.py:__init__` | 290 | Инициализация мира. |
 | `campaign/content_lint.py:check_faction` | 281 | Проверка фракции. |
 | `campaign/geometry.py:from_record` | 268 | Разбор геометрии. |
-| `game_engine.py:__init__` | 267 | Легаси-арена. |
 | `campaign/preset.py:_generate_automata` | 265 | Автоматы пресета. |
 | `campaign/world_snapshot.py:load_snapshot` | 260 | Снимок мира. |
 
@@ -126,8 +120,8 @@ PY
 ### 3.4. Смешение view и логики
 
 `view/support/world.py` (1125 строк) держит `CampaignEngine` и
-`CampaignState`. `game_engine.py` (2433 строки) — легаси-арена. Это
-известный долг: экранный слой знает о состоянии больше, чем должен.
+`CampaignState`. Это известный долг: экранный слой знает о состоянии
+больше, чем должен.
 
 **Шаги.**
 
@@ -191,7 +185,7 @@ PY
 | P2 | Оставшиеся крупные функции (`train.main`, `build_knowledge`, `preset._generate`) | Сложно менять поведение без регрессий. |
 | P3 | Типы для `story_events`/`reports` | Меньше рантайм-ошибок. |
 | P3 | Перенос значений по умолчанию в JSON | Один источник правды. |
-| P3 | `view/support/world.py` и `game_engine.py` | Большой, но не блокирующий рефакторинг. |
+| P3 | `view/support/world.py` | Большой, но не блокирующий рефакторинг. |
 
 ## 5. Что не трогать
 

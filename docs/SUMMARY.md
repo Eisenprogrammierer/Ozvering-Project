@@ -47,7 +47,6 @@
 
 ```bash
 python3 main.py              # клиент view/
-python3 main.py --arena      # арена
 python3 main.py --automata   # редактор автоматов
 python3 main.py --log        # файловый журнал (перезапись при запуске)
 venv/bin/python -m pytest -q  # тесты

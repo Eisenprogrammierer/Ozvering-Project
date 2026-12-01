@@ -46,8 +46,6 @@ ozvering = "main:main"
 # Корневые модули игры и канона не входят ни в один пакет.
 py-modules = [
     "main",
-    "game_engine",
-    "simulation",
     "warfare",
     "information",
     "lod",
@@ -65,7 +63,6 @@ include = [
     "naming*",
     "organizations*",
     "systems*",
-    "ui*",
     "view*",
 ]
 exclude = [

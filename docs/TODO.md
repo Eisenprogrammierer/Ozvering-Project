@@ -75,10 +75,9 @@
   `world_snapshot.load_snapshot`, сузить широкие `except` вне границ
   снимка и UI, затем взяться за `train.main`, `build_knowledge` и
   `preset._generate`.
-- [ ] Следующие крупные модули вне экранов: `game_engine.py` (`GameApp`,
-  легаси-арена) и `view/support/world.py` (`CampaignEngine`,
-  `CampaignState`); это не «божественные объекты» одного класса, но
-  кандидаты на такие же швы.
+- [ ] Следующий крупный модуль вне экранов: `view/support/world.py`
+  (`CampaignEngine`, `CampaignState`); это не «божественный объект» одного
+  класса, но кандидат на такие же швы.
 - [ ] Перенести логи и сейвы из дерева репозитория в пользовательский
   data-dir (XDG), оставив флаг для локальной отладки.
 
