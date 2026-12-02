@@ -137,7 +137,7 @@ red 17/13, blue 0/16, green 0/15, amber 0/17
 | P3 | `act` выполняет только `order`/`social`; вопрос уходит в обычный ответ | `campaign/dialogue/engine.py` |
 | P2 | Неизвестный приказ получает список доступных приказов, а не «не знаю» | `configs/dialogue/fallback.json`, `campaign/dialogue/engine.py` |
 | P4 | У всех 65 работ появилось `description`, согласованное с обработчиками эффектов | `configs/campaigns/base/lore_factions.json` |
-| P5 | Доклад показывает место полосы (`N из M`), порог провала, запас и тренд по прошлому докладу | `campaign/dispatch_*`, `configs/campaigns/base/automata_defaults.json`, `view/screens/campaign_reports.py` |
+| P5 | Доклад показывает только доложенную полосу и уверенность; место полосы, порог провала, запас и тренд не раскрываются | `campaign/dispatch_*`, `configs/campaigns/base/automata_defaults.json`, `view/screens/campaign_reports.py` |
 | P5 | Результат работы показывает качественные дельты своих активов и цели | `campaign/automata_actions.py`, `view/screens/automata_screen_draw.py` |
 | — | Исход кампании не наступает на 26-м цикле: `score_after` поднят до 48, `score_streak` до 6, `score_window` до 16 | `configs/campaigns/*_campaign.json` |
 | — | Отстающая сторона чаще выбирает самоподдержку и атаку, а не пассивно проигрывает | `campaign/automata_ai.py`, `configs/campaigns/base/automata_defaults.json` |

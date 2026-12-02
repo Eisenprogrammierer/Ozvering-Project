@@ -142,7 +142,6 @@
         "choices": true,
         "confidence": true,
         "confidence_labels": true,
-        "context": true,
         "contradiction": true,
         "distortion": true,
         "effects": true,

@@ -66,33 +66,6 @@ PROMISE_DEFAULTS = {
 }
 
 
-CONTEXT_DEFAULTS = {
-    "enabled": True,
-    "header": "ЧТО ЭТО ЗНАЧИТ",
-    "band": "{asset_label}: «{band}», {index} из {count} полос.",
-    "threshold": "Порог провала — «{threshold_band}»: {distance}.",
-    "threshold_none": "Для этого актива порог провала не задан.",
-    "distance": {
-        "below": "уже ниже порога — актив в опасности",
-        "zero": "у самого порога",
-        "one": "запас 1 полоса",
-        "few": "запас {count} полосы",
-        "many": "запас {count} полос",
-    },
-    "trend": {
-        "up": "С прошлого доклада выше на {steps}.",
-        "down": "С прошлого доклада ниже на {steps}.",
-        "flat": "С прошлого доклада без изменений.",
-        "none": "Прошлых докладов по активу нет — сравнить не с чем.",
-    },
-    "steps": {
-        "one": "одну полосу",
-        "few": "{count} полосы",
-        "many": "{count} полос",
-    },
-}
-
-
 BRIEFING_DEFAULTS = {
     "enabled": True,
     "trend_days": 30.0,

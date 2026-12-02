@@ -155,26 +155,6 @@ class ReportsOverlay(OverlayScreen):
             lines.extend(
                 wrap_text(self.app.font_small, value, self._text_width(rect))
             )
-        context = [
-            str(line)
-            for line in (report.get("context_lines") or ())
-            if str(line).strip()
-        ]
-        if context:
-            header = "ЧТО ЭТО ЗНАЧИТ"
-            dispatch = getattr(self.campaign, "dispatch", None)
-            config = getattr(dispatch, "context_config", None) or {}
-            header = str(config.get("header") or header)
-            lines.append("")
-            lines.append(header)
-            for line in context:
-                lines.extend(
-                    wrap_text(
-                        self.app.font_small,
-                        line,
-                        self._text_width(rect),
-                    )
-                )
         counter_line = str(report.get("counter_line") or "")
         if counter_line:
             lines.append("")
