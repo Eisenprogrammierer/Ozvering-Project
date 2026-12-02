@@ -239,7 +239,50 @@
           "ai_priority": 1.4,
           "template": {
             "form": "information",
-            "duration": 72.0
+            "duration": 4.0,
+            "procedures": [
+              {
+                "id": "hearing",
+                "label": "Слушание",
+                "hours": 12.0
+              },
+              {
+                "id": "seals",
+                "label": "Печати",
+                "hours": 12.0
+              },
+              {
+                "id": "publication",
+                "label": "Публикация",
+                "hours": 12.0
+              }
+            ],
+            "routes": {
+              "standard": {
+                "label": "Полные процедуры",
+                "procedures": "all"
+              },
+              "shortcut": {
+                "label": "В обход процедур",
+                "procedures": "all",
+                "skip": [
+                  "hearing",
+                  "seals"
+                ],
+                "duration_factor": 0.55,
+                "consequences": {
+                  "self": {
+                    "assets": {
+                      "legitimacy": -0.05,
+                      "cohesion": -0.03
+                    },
+                    "needs": {
+                      "anxiety": 0.04
+                    }
+                  }
+                }
+              }
+            }
           },
           "hints": {
             "essence": "legitimize",
@@ -4307,6 +4350,91 @@
       },
       "hints": {
         "essence": "reward"
+      }
+    },
+    {
+      "id": "feed",
+      "label": "Накормить",
+      "description": "Пайок закрывает голод и жажду; снабжение фракции расходуется.",
+      "cost": {
+        "supply": 0.02
+      },
+      "cooldown": 1,
+      "allow_self": true,
+      "needs": {
+        "hunger": -0.22,
+        "thirst": -0.18
+      },
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.01,
+          "affinity": 0.02
+        }
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 2.0
+      },
+      "hints": {
+        "essence": "maintain"
+      }
+    },
+    {
+      "id": "rest",
+      "label": "Дать отдых",
+      "description": "Отдых снимает усталость и тревогу.",
+      "cost": {
+        "energy": 0.01
+      },
+      "cooldown": 2,
+      "allow_self": true,
+      "needs": {
+        "fatigue": -0.25,
+        "anxiety": -0.06
+      },
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.01,
+          "affinity": 0.01
+        }
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 4.0
+      },
+      "hints": {
+        "essence": "rest"
+      }
+    },
+    {
+      "id": "treat",
+      "label": "Позаботиться",
+      "description": "Уход закрывает потребность в здоровье и снижает усталость; нужен запас снабжения.",
+      "cost": {
+        "supply": 0.03,
+        "influence": 0.02
+      },
+      "cooldown": 3,
+      "allow_self": true,
+      "needs": {
+        "health": -0.25,
+        "fatigue": -0.05
+      },
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.03,
+          "affinity": 0.03
+        }
+      },
+      "template": {
+        "amount": 0.03,
+        "duration": 6.0
+      },
+      "hints": {
+        "essence": "repair"
       }
     },
     {

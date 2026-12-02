@@ -646,6 +646,45 @@ class AutomataDrawMixin:
                     (description_rect.x + 10, y_text),
                 )
                 y_text += 14
+            routes = selected_option.get("routes") or []
+            if routes:
+                for route in routes[:2]:
+                    marker = (
+                        "›"
+                        if str(route.get("id"))
+                        == str(self.selected_route_id)
+                        else " "
+                    )
+                    text = "%s %s: %s" % (
+                        marker,
+                        route.get("label") or route.get("id"),
+                        route.get("duration_label") or "",
+                    )
+                    skipped = route.get("skipped") or []
+                    if skipped:
+                        text += " · пропущено %d" % len(skipped)
+                    screen.blit(
+                        self.app.font_tiny.render(
+                            fit_line(
+                                self.app.font_tiny,
+                                text,
+                                description_rect.width - 20,
+                            ),
+                            True,
+                            GOOD
+                            if marker == "›"
+                            else DIM,
+                        ),
+                        (description_rect.x + 10, y_text),
+                    )
+                    y_text += 12
+                screen.blit(
+                    self.app.font_tiny.render(
+                        "R — сменить маршрут", True, DIM
+                    ),
+                    (description_rect.x + 10, y_text),
+                )
+                y_text += 12
             preview = None
             try:
                 preview = _preview_report(self.campaign, action)
@@ -686,9 +725,19 @@ class AutomataDrawMixin:
                     (RIGHT_RECT.x + 12, y),
                 )
                 y += 16
+            need = str(first.get("kind") or "") == "need"
+            hint = (
+                "Накормите или дайте отдых в сети либо проигнорируйте."
+                if need
+                else "Откройте «ДОКЛАДЫ» и примите решение."
+            )
             screen.blit(
                 self.app.font_tiny.render(
-                    "Откройте «ДОКЛАДЫ» и примите решение.",
+                    fit_line(
+                        self.app.font_tiny,
+                        hint,
+                        RIGHT_RECT.width - 24,
+                    ),
                     True,
                     WARN,
                 ),

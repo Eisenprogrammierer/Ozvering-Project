@@ -104,7 +104,7 @@
 | Сеть органов и взаимодействия | кампания | `campaign/fractal.py` · поле `links` в `configs/campaigns/base/lore_factions.json` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) §3.2 |
 | Производные активы фракции | кампания | `campaign/faction_state.py` · `faction_state` в `configs/campaigns/base/automata_defaults.json` · `test_automata_campaign.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §3 |
 | Знания игрока: карта и метрики | кампания | `campaign/intel.py`, `campaign/automata_support.py` (`_build_world_map`), `campaign/automata_reports.py` (`refresh_intel`, `mark_report_read`) · блок `map` в `configs/campaigns/base/lore_factions.json` · `test_intel.py`, `test_campaign_reports_overlay.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) §2, [`AUTOMATA_GEOMETRY.md`](AUTOMATA_GEOMETRY.md) §6.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) |
-| BDI персонажей | кампания | `bdi.py`, `warfare.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py` · `configs/characters/bdi.json`, `bdi_routine` в мире · `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1 |
+| BDI персонажей, полосы, здоровье | кампания | `bdi.py`, `warfare.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py` · `configs/characters/bdi.json` (`bands`, `neglect_health`, `death`), `bdi_routine` в мире · `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) |
 | Политика NPC поверх BDI | кампания | `campaign/npc_policy.py` (`NeedPolicy` — запасное решение, `LEGACY_ROLE = "decision-fallback"`), `campaign/automata_ai.py` (`npc_outcome_report`), `campaign/npc_decisions.py` (`NpcDecisionMonitor`, `job_diversity`) · `ai_model.npc_policy` (`backend`, `backends`, `timeout_ms`, `tick_timeout_ms`) в `configs/campaigns/base/automata_defaults.json` · `test_npc_policy.py`, `test_npc_decisions.py` · — |
 | 16 потребностей и 15 делений | кампания | `organizations/needs.py`, `campaign/divisions.py`, `character_traits.py` · `configs/characters/bdi.json`, `configs/characters/divisions.json`, `configs/characters/traits.json` · `test_organizations.py`, `test_divisions.py`, `test_people.py` · [`ORGANIZATIONS.md`](ORGANIZATIONS.md), [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1–§2 |
 | События и их условия | кампания | `systems/events.py` · `configs/systems/events.json` · `test_events_runtime.py`, `test_automata_campaign.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §4 |
@@ -387,7 +387,7 @@ loss  = amount * (1 - efficiency(context))
 | Ускорение | автоматически прерывается на критических событиях |
 | Фон | первый срез: ограниченный фоновый догон при неактивном окне и оффлайн-догон после загрузки (`saved_at`, `MAX_CATCHUP_DAYS`) |
 | Победа | объективной победы нет; условие «дожил до 31 дня» убрано |
-| Поражение | смерть персонажа при `force <= 0` (здоровье/болезнь — состояния BDI); распад организации |
+| Поражение | в кампании — смерть персонажа при `health <= 0`; пренебрежение потребностями ускоряет распад здоровья; распад организации |
 | Распад организации | первый срез: `power`/`cohesion <= 0.05` в течение 2 дней подряд (полный ноль — сразу) |
 | Увольнение | смена роли: другая должность в той же структуре или выбор роли вне службы; не поражение |
 | Старые шкалы | проекции ядра, не независимые ресурсы |
@@ -468,8 +468,9 @@ RTS-мира. Персонажи дневного мира (`campaign/character.
 
 Остаются только поражения:
 
-- смерть персонажа при `force <= 0`; пренебрежение здоровьем и болезнь —
-  условия BDI, которые ведут к падению силы;
+- смерть персонажа при `health <= 0`; пренебрежение потребностями
+  ускоряет распад здоровья, а `force = 0` означает потерю влияния, но не
+  смерть;
 - распад организации.
 
 Для старта распад организации считается потерей силы: `power` или
@@ -533,6 +534,8 @@ rewind отсутствует.
 | Урон | `health_damage = overflow · 0.25 · множители` | §3.1 |
 | Болезнь | `sickness += 0.004·decay` без отдыха, `H −= 1.5·sickness` | §3.3 |
 | Рана | `H −= 0.60·wound`, заживает отдыхом и `TREAT` | §3.4 |
+| Пренебрежение | `health −= per_day·severity·dt·(critical ? multiplier : 1)`, `severity = (value−threshold)/(1−threshold)` | `configs/characters/bdi.json`, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) §3 |
+| Длительность процесса | `(base + Σ procedures)·route·executor·supply·urgency` | [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) §6 |
 | Захват | `dom ≥ 36` при `E ≥ 1.5·E_opp` и `F > F_opp` | §4.2 |
 | Награда арены | потери сторон + цена `E` + терминальный `±1` | §5 |
 | Дрейф организации | `d_cohesion/d_power` от легитимности и казны | §6.2 |

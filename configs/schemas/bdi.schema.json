@@ -27,13 +27,54 @@
       "type": "object",
       "properties": {
         "metric": {
-          "const": "force"
+          "const": "health"
         },
         "at_or_below": {
           "type": "number"
         },
         "note": {
           "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bands": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "threshold_ratio": {
+            "type": "number"
+          },
+          "threshold_margin": {
+            "type": "number"
+          },
+          "threshold_floor": {
+            "type": "number"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "neglect_health": {
+      "type": "object",
+      "properties": {
+        "per_day": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "critical_multiplier": {
+          "type": "number",
+          "minimum": 1
         }
       },
       "additionalProperties": false

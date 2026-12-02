@@ -367,8 +367,8 @@ class WorldDayMixin:
                     )
                 )
             if self.player_health <= 0.0:
-                # Истощение и болезнь доводят силу до нуля; фиксируем смерть
-                # через единую метрику F, а не через порог здоровья.
+                # Здоровье — единственная метрика смерти. Сила могла
+                # упасть до нуля раньше и означала лишь потерю влияния.
                 self.player_alive = False
                 self.outcome = "lose"
                 self.finished = True
@@ -406,7 +406,7 @@ class WorldDayMixin:
                     {
                         "day": self.day,
                         "kind": "death",
-                        "text": "%s умер(ла) от болезни."
+                        "text": "%s умер(ла) от болезни и истощения."
                         % character["name"],
                     }
                 )

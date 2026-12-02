@@ -78,8 +78,8 @@ class WorldCoreMixin:
     def player_alive(self, value):
         self._player_dead = not bool(value)
         if not value:
-            # Смерть — это обнуление силы. Здоровье остаётся состоянием,
-            # но не отдельным порогом смерти.
+            # Смерть — это конец здоровья. Сила обнуляется как потеря
+            # влияния, но сама по себе не является порогом смерти.
             self.player.force = 0.0
             self.player.health = 0.0
             resources = getattr(self, "player_resources", None)

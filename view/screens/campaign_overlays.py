@@ -208,6 +208,12 @@ class ProcessesOverlay(OverlayScreen):
                 self.campaign.duration_label(remaining),
                 self.campaign.duration_label(duration),
             )
+            route_label = str(record.get("route_label") or "")
+            skipped = list(record.get("skipped_procedures") or ())
+            if route_label:
+                detail += " · %s" % route_label
+            if skipped:
+                detail += " · пропущено %d" % len(skipped)
             color = ACCENT
         else:
             effect = dict(record.get("effect") or {})
@@ -432,17 +438,40 @@ class TimeEmulationOverlay(OverlayScreen):
         self.interrupted = False
         self.message = ""
 
+    def _pending_decisions(self):
+        return list(
+            self.campaign.pending_decisions(self.campaign.player_side)
+        )
+
+    def _need_decisions(self):
+        return [
+            item
+            for item in self._pending_decisions()
+            if str(item.get("kind") or "") == "need"
+        ]
+
+    def _report_decisions(self):
+        return [
+            item
+            for item in self._pending_decisions()
+            if str(item.get("kind") or "") != "need"
+        ]
+
     def _decision_message(self):
         """Короткая причина остановки: кто именно требует решения."""
-        decisions = self.campaign.pending_decisions(
-            self.campaign.player_side
-        )
+        decisions = self._pending_decisions()
         first = decisions[0] if decisions else {}
         who = (
             first.get("source_name")
             or first.get("title")
             or "событие"
         )
+        if str(first.get("kind") or "") == "need":
+            return (
+                "Эмуляция прервана: %s — %s. Накормите или дайте "
+                "отдых в сети либо нажмите «ИГНОРИРОВАТЬ»."
+                % (who, first.get("title") or "критическая потребность")
+            )
         return (
             "Эмуляция прервана: %s требует решения. "
             "Откройте «ДОКЛАДЫ» и ответьте источнику." % who
@@ -455,6 +484,23 @@ class TimeEmulationOverlay(OverlayScreen):
         self.paused = self.remaining > 1e-9
         self.interrupted = True
         self.message = self._decision_message()
+
+    def _ignore_need(self):
+        """Отпустить критическую потребность на grace-период."""
+        decisions = self._need_decisions()
+        if not decisions:
+            return
+        first = decisions[0]
+        self.campaign.ignore_need_decision(first.get("id"))
+        # «Игнорировать» — это решение, а не пауза: если шаг ещё не
+        # закончился, моделирование продолжается с того же места.
+        self.active = self.remaining > 1e-9
+        self.paused = False
+        self.interrupted = False
+        self.message = (
+            "Нужда «%s» оставлена без помощи. Эмуляция продолжается."
+            % (first.get("title") or "критическая потребность")
+        )
 
     def _open_reports(self):
         """Открыть окно решений поверх приостановленной эмуляции."""
@@ -534,7 +580,10 @@ class TimeEmulationOverlay(OverlayScreen):
             self.campaign.decision_pending(self.campaign.player_side)
             and self.reports_rect.collidepoint(pos)
         ):
-            self._open_reports()
+            if self._need_decisions() and not self._report_decisions():
+                self._ignore_need()
+            else:
+                self._open_reports()
             return
         if self.start_rect.collidepoint(pos):
             if self.active:
@@ -720,6 +769,9 @@ class TimeEmulationOverlay(OverlayScreen):
         )
         screen.blit(text, text.get_rect(center=self.start_rect.center))
         if self.campaign.decision_pending(self.campaign.player_side):
+            needs_only = bool(self._need_decisions()) and not bool(
+                self._report_decisions()
+            )
             pygame.draw.rect(
                 screen, (142, 96, 54), self.reports_rect, border_radius=7
             )
@@ -731,7 +783,9 @@ class TimeEmulationOverlay(OverlayScreen):
                 border_radius=7,
             )
             text = self.app.font_small.render(
-                "К ДОКЛАДАМ", True, TEXT
+                "ИГНОРИРОВАТЬ" if needs_only else "К ДОКЛАДАМ",
+                True,
+                TEXT,
             )
             screen.blit(
                 text, text.get_rect(center=self.reports_rect.center)

@@ -118,14 +118,22 @@ def test_codex_rejects_actions_against_player_character():
     screen.select(player_index)
     layout = screen._action_layout()
     assert layout
+    care = {"feed", "rest", "treat"}
     for _rect, kind, _owner_id, option, _preview in layout:
         assert kind == "character"
+        if option["id"] in care:
+            continue
         assert option["enabled"] is False
         assert option["reason"] == "нельзя применять к самому себе"
 
+    blocked_option = next(
+        item for item in layout if item[3]["id"] not in care
+    )
     campaign.ensure_clock()
     blocked = screen.apply_action(
-        layout[0][1], layout[0][2], layout[0][3]["id"]
+        blocked_option[1],
+        blocked_option[2],
+        blocked_option[3]["id"],
     )
     assert blocked is None or blocked.get("ok") is False
     screen.draw(surface)

@@ -4,9 +4,42 @@
   "history": 8,
   "strict_predicates": false,
   "death": {
-    "metric": "force",
+    "metric": "health",
     "at_or_below": 0.0,
-    "note": "Персонаж умирает, когда кончается сила. Здоровье, раны и болезнь — состояния BDI, а не отдельные метрики автомата."
+    "note": "Персонаж умирает, когда заканчивается здоровье. Сила, раны и болезнь — состояния BDI и автомата, но не отдельный порог смерти."
+  },
+  "bands": {
+    "calm": {
+      "threshold_ratio": 0.55,
+      "icon": "calm",
+      "label": "в норме"
+    },
+    "strained": {
+      "threshold_ratio": 0.85,
+      "icon": "strained",
+      "label": "напряжено"
+    },
+    "urgent": {
+      "threshold_margin": 0.1,
+      "threshold_floor": 0.88,
+      "icon": "urgent",
+      "label": "остро"
+    },
+    "critical": {
+      "icon": "critical",
+      "label": "критично"
+    }
+  },
+  "neglect_health": {
+    "per_day": {
+      "hunger": 0.9,
+      "thirst": 1.2,
+      "fatigue": 0.35,
+      "health": 0.5,
+      "fear": 0.15,
+      "anxiety": 0.15
+    },
+    "critical_multiplier": 2.0
   },
   "needs": {
     "hunger": {

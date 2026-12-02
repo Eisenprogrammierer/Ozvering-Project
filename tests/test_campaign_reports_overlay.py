@@ -253,6 +253,118 @@ def test_emulation_stops_when_decision_appears():
     app.quit()
 
 
+def test_emulation_stops_on_critical_need_and_can_ignore():
+    from view.screens.campaign_overlays import TimeEmulationOverlay
+
+    app, campaign = _app_with_campaign()
+    player = campaign.avatar_character()
+    assert player is not None
+    player.needs["hunger"] = 1.0
+    decisions = campaign.critical_need_decisions(campaign.player_side)
+    assert [item["kind"] for item in decisions] == ["need"]
+
+    overlay = TimeEmulationOverlay(app, campaign)
+    overlay.start()
+    assert overlay.active is False
+    assert overlay.interrupted is True
+    assert "ИГНОРИРОВАТЬ" in overlay.message
+
+    overlay.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN,
+            pos=overlay.reports_rect.center,
+            button=1,
+        )
+    )
+    assert campaign.critical_need_decisions(campaign.player_side) == []
+    overlay.start()
+    assert overlay.active is True
+    app.quit()
+
+
+def test_ignored_need_waits_for_grace_before_stopping_again():
+    app, campaign = _app_with_campaign()
+    player = campaign.avatar_character()
+    player.needs["hunger"] = 1.0
+    decision = campaign.critical_need_decisions(campaign.player_side)[0]
+    campaign.ignore_need_decision(decision["id"], hours=12)
+    assert campaign.critical_need_decisions(campaign.player_side) == []
+
+    start = float(campaign.elapsed)
+    campaign.elapsed = start + 12 * 3600.0 + 1.0
+    again = campaign.critical_need_decisions(campaign.player_side)
+    assert [item["id"] for item in again] == [decision["id"]]
+    app.quit()
+
+
+def test_need_grace_and_hold_survive_snapshot():
+    from campaign.automata import AutomataCampaign
+
+    app, campaign = _app_with_campaign()
+    player = campaign.avatar_character()
+    player.needs["hunger"] = 1.0
+    decision = campaign.critical_need_decisions(campaign.player_side)[0]
+    campaign.ignore_need_decision(decision["id"], hours=12)
+    restored = AutomataCampaign(
+        _preset(), snapshot=campaign.save_snapshot()
+    )
+    assert restored.critical_need_decisions(restored.player_side) == []
+    restored.elapsed += 12 * 3600.0 + 1.0
+    assert [
+        item["id"]
+        for item in restored.critical_need_decisions(restored.player_side)
+    ] == [decision["id"]]
+    app.quit()
+
+
+def test_critical_need_closes_only_after_hysteresis_deadband():
+    app, campaign = _app_with_campaign()
+    player = campaign.avatar_character()
+    config = player.bdi.config
+    critical_at = config.band_for("hunger", 1.0)["critical_at"]
+    hysteresis = float(campaign.needs_emulation.get("hysteresis", 0.08))
+    player.needs["hunger"] = 1.0
+    assert campaign.critical_need_decisions(campaign.player_side)
+
+    player.needs["hunger"] = critical_at - hysteresis / 2.0
+    assert campaign.critical_need_decisions(campaign.player_side)
+
+    player.needs["hunger"] = critical_at - hysteresis - 0.01
+    assert campaign.critical_need_decisions(campaign.player_side) == []
+    app.quit()
+
+
+def test_only_player_leader_or_flagged_pause_emulation():
+    app, campaign = _app_with_campaign()
+    faction = campaign.faction(campaign.player_side)
+    player = campaign.avatar_character()
+    others = [
+        item
+        for item in faction.characters
+        if item.campaign_id != player.campaign_id
+        and not getattr(item, "campaign_leader", False)
+    ]
+    assert others
+    for character in others:
+        for key in character.needs:
+            character.needs[key] = 0.0
+    others[0].needs["hunger"] = 1.0
+    assert campaign.critical_need_decisions(campaign.player_side) == []
+
+    leader = next(
+        item
+        for item in faction.characters
+        if getattr(item, "campaign_leader", False)
+    )
+    leader.needs["hunger"] = 1.0
+    decisions = campaign.critical_need_decisions(campaign.player_side)
+    assert any(
+        item["character_id"] == leader.campaign_id
+        for item in decisions
+    )
+    app.quit()
+
+
 def test_emulation_refuses_to_start_with_pending_decision():
     from view.screens.campaign_overlays import TimeEmulationOverlay
 

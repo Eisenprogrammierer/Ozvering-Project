@@ -135,6 +135,17 @@ class AutomataSnapshotMixin:
             "max_turns": self.cycle_limit,
             "turn_active": bool(self._turn_active),
             "elapsed": round(float(self.elapsed), 6),
+            # Гистерезис критических нужд: после «Игнорировать» время
+            # эмуляции не останавливается снова до указанного момента.
+            "need_grace": {
+                str(key): round(float(value), 6)
+                for key, value in sorted(
+                    (getattr(self, "need_grace", {}) or {}).items()
+                )
+            },
+            "need_hold": sorted(
+                str(key) for key in (getattr(self, "need_hold", ()) or ())
+            ),
             "speed": int(self.speed),
             "realtime": self._snapshot_realtime(),
             "ai_progress": round(float(self._ai_progress), 6),
@@ -570,6 +581,17 @@ class AutomataSnapshotMixin:
             if isinstance(saved_recent, list)
             else []
         )
+        saved_grace = _as_mapping(snapshot.get("need_grace"))
+        self.need_grace = {
+            str(key): _number(value, 0.0)
+            for key, value in saved_grace.items()
+        }
+        saved_hold = snapshot.get("need_hold")
+        self.need_hold = {
+            str(item)
+            for item in (saved_hold if isinstance(saved_hold, list) else ())
+            if isinstance(item, str)
+        }
         self.outcome = snapshot.get("outcome")
         self.finished = bool(snapshot.get("finished", False))
         try:

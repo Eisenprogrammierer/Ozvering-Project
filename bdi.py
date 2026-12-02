@@ -12,8 +12,8 @@
   ``satisfaction``;
 * убеждение — триплет ``(субъект, предикат, объект)``;
 * намерение — дуплет ``(объект намерения, суть намерения)``;
-* смерть персонажа наступает при ``force <= 0``, а не по отдельной
-  шкале здоровья.
+* смерть персонажа наступает при ``health <= 0``; пренебрежение
+  потребностями ускоряет распад здоровья.
 
 Здоровье, раны и болезнь — не метрики автомата, а состояния BDI. Они
 живут в :class:`BDIState.conditions` и влияют на силу/энергию.
@@ -21,6 +21,7 @@
 
 from __future__ import annotations
 
+from bdi_defaults import DEFAULT_BANDS, neglect_health_spec
 from dataclasses import dataclass, field
 from functools import lru_cache
 import json
@@ -270,8 +271,23 @@ class BDIConfig:
         self.history = max(1, int(_number(data.get("history"), 8)))
         self.strict_predicates = bool(data.get("strict_predicates", False))
         self.death = dict(data.get("death") or {})
-        if self.death.get("metric", "force") != "force":
-            raise BDIError("смерть BDI пока считается только по force")
+        if self.death.get("metric", "health") != "health":
+            raise BDIError("смерть BDI считается только по health")
+        self.bands = {}
+        for key, value in _as_mapping(data.get("bands")).items():
+            key = str(key)
+            value = _as_mapping(value)
+            if not key:
+                raise BDIError("полоса потребности требует имя")
+            self.bands[key] = dict(value)
+        if not self.bands:
+            self.bands = {
+                key: dict(value)
+                for key, value in DEFAULT_BANDS.items()
+            }
+        self.neglect_health = neglect_health_spec(
+            data.get("neglect_health")
+        )
 
         raw_needs = data.get("needs")
         if not isinstance(raw_needs, Mapping) or not raw_needs:
@@ -312,6 +328,14 @@ class BDIConfig:
                 "BDI должен содержать ровно 16 канонических желаний; "
                 "нет: %s; лишние: %s" % (missing, extra)
             )
+        for key in _as_mapping(
+            _as_mapping(self.neglect_health).get("per_day")
+        ):
+            if str(key) not in self.needs:
+                raise BDIError(
+                    "neglect_health.per_day: неизвестная потребность %s"
+                    % key
+                )
 
         self.conditions: Dict[str, ConditionDefinition] = {}
         for key, value in _as_mapping(data.get("conditions")).items():
@@ -411,6 +435,59 @@ class BDIConfig:
 
     def need(self, key):
         return self.needs.get(str(key))
+
+    def band_for(self, key, value):
+        """Качественная полоса потребности для интерфейса.
+
+        Числовая шкала остаётся источником истины; полоса только
+        показывает, насколько нужда близка к личному порогу. Границы
+        задаются в ``bdi.json::bands`` и считаются от ``threshold``
+        конкретной потребности, поэтому голод и страх не сравниваются
+        по абсолютному числу.
+        """
+
+        definition = self.need(key)
+        if definition is None:
+            raise BDIError("неизвестная потребность %r" % (key,))
+        value = _clamp(value)
+        calm = _as_mapping(self.bands.get("calm"))
+        strained = _as_mapping(self.bands.get("strained"))
+        urgent = _as_mapping(self.bands.get("urgent"))
+        critical = _as_mapping(self.bands.get("critical"))
+        calm_until = definition.threshold * _clamp(
+            calm.get("threshold_ratio"), 0.0, 2.0
+        )
+        strained_until = definition.threshold * _clamp(
+            strained.get("threshold_ratio"), 0.0, 2.0
+        )
+        if strained_until < calm_until:
+            strained_until = calm_until
+        critical_at = max(
+            definition.threshold
+            + max(0.0, _number(urgent.get("threshold_margin"), 0.10)),
+            _clamp(urgent.get("threshold_floor"), 0.0, 1.0),
+        )
+        critical_at = _clamp(critical_at)
+        if value < calm_until:
+            spec = calm
+            band = "calm"
+        elif value < strained_until:
+            spec = strained
+            band = "strained"
+        elif value < critical_at:
+            spec = urgent
+            band = "urgent"
+        else:
+            spec = critical
+            band = "critical"
+        return {
+            "key": band,
+            "label": _text(spec.get("label"), band),
+            "icon": _text(spec.get("icon"), band),
+            "value": round(value, 6),
+            "threshold": round(definition.threshold, 6),
+            "critical_at": round(critical_at, 6),
+        }
 
     def predicate(self, key):
         return self.predicates.get(str(key))
@@ -768,6 +845,36 @@ class BDIState:
             force += definition.force_drain * severity
             energy += definition.energy_drain * severity
         return {"force": force, "energy": energy}
+
+    def neglect_health_per_day(self):
+        """Урон здоровью за сутки от запущенных потребностей.
+
+        Пока нужда ниже личного порога, она не вредит здоровью. Выше
+        порога тяжесть растёт линейно до ``1.0``, а критическая полоса
+        умножает вклад. Это не второй таймер: урон считается из тех же
+        чисел, что двигают силу и энергию.
+        """
+
+        spec = _as_mapping(self.config.neglect_health)
+        per_day = _as_mapping(spec.get("per_day"))
+        multiplier = max(
+            1.0, _number(spec.get("critical_multiplier"), 1.0)
+        )
+        total = 0.0
+        for key, rate in per_day.items():
+            definition = self.config.need(str(key))
+            if definition is None:
+                continue
+            value = _clamp(self.needs.get(str(key), 0.0))
+            if value < definition.threshold:
+                continue
+            severity = (value - definition.threshold) / max(
+                1e-9, 1.0 - definition.threshold
+            )
+            if self.config.band_for(str(key), value)["key"] == "critical":
+                severity *= multiplier
+            total += max(0.0, _number(rate)) * severity
+        return total
 
     def condition_work_factor(self):
         """Множитель работы от болезней и ран."""

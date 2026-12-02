@@ -32,7 +32,10 @@ from .automata_network_support import (
     draw_portrait,
     effect_phrase,
     fit_line,
+    icon_surface,
     metric_phrase,
+    need_icon_name,
+    need_phrase,
     organ_degrees,
     organ_links,
     pygame,
@@ -401,13 +404,9 @@ class AutomataNetworkDrawMixin:
         )
         needs = sorted(
             snapshot.get("needs", {}).items(),
-            key=lambda item: item[1],
+            key=lambda item: float(item[1]),
             reverse=True,
         )[:3]
-        needs_text = "потребности: " + " · ".join(
-            metric_phrase(NEED_LABELS.get(key, key), value)
-            for key, value in needs
-        )
         traits = sorted(
             snapshot.get("personality", {}).items(),
             key=lambda item: item[1],
@@ -419,19 +418,28 @@ class AutomataNetworkDrawMixin:
         )
         right_x = DETAIL_RECT.x + 300
         right_width = DETAIL_RECT.right - 100 - right_x
-        for line_number, line in enumerate(
-            wrap_text(self.app.font_tiny, needs_text, right_width)[:2]
-        ):
+        y = DETAIL_RECT.y + 10
+        for key, value in needs:
+            icon = icon_surface(need_icon_name(key, value), (14, 14))
+            screen.blit(icon, (right_x, y))
             screen.blit(
-                self.app.font_tiny.render(line, True, MUTED),
-                (right_x, DETAIL_RECT.y + 12 + line_number * 13),
+                self.app.font_tiny.render(
+                    fit_line(
+                        self.app.font_tiny,
+                        need_phrase(key, value),
+                        right_width - 20,
+                    ),
+                    True,
+                    MUTED,
+                ),
+                (right_x + 20, y - 1),
             )
-        for line_number, line in enumerate(
-            wrap_text(self.app.font_tiny, traits_text, right_width)[:2]
-        ):
+            y += 18
+        y += 2
+        for line in wrap_text(self.app.font_tiny, traits_text, right_width)[:1]:
             screen.blit(
                 self.app.font_tiny.render(line, True, DIM),
-                (right_x, DETAIL_RECT.y + 44 + line_number * 13),
+                (right_x, y),
             )
         goal = dict(snapshot.get("goal") or {})
         agency = dict(snapshot.get("agency") or {})
@@ -804,6 +812,21 @@ class AutomataNetworkDrawMixin:
                     (SIDE_RECT.x + 14, y),
                 )
                 y += 13
+            effects = selected.get("needs") or {}
+            if effects:
+                effect_text = " · ".join(
+                    effect_phrase(NEED_LABELS.get(key, key), value)
+                    for key, value in effects.items()
+                )
+                for line in wrap_text(
+                    self.app.font_tiny,
+                    effect_text,
+                    SIDE_RECT.width - 28,
+                )[:1]:
+                    screen.blit(
+                        self.app.font_tiny.render(line, True, GOOD),
+                        (SIDE_RECT.x + 14, y),
+                    )
 
     def _draw_bottom(self, screen):
         _panel(screen, BOTTOM_RECT)

@@ -73,6 +73,31 @@ def _draw_glyph(surface, name, color, rect):
             (cx + w // 5, cy - h // 8),
             3,
         )
+    elif kind == "needs":
+        # Полоса потребности меняет саму иконку, а не только подпись:
+        # спокойная — контур, острая — заполненный центр, критическая —
+        # ещё и крест. Имя ``needs/<key>/<band>`` остаётся ключом кэша.
+        radius = max(3, min(w, h) // 5)
+        pygame.draw.circle(surface, color, (cx, cy), radius, 2)
+        parts = str(name).split("/")
+        band = parts[2] if len(parts) > 2 else ""
+        if band in ("urgent", "critical"):
+            pygame.draw.circle(surface, color, (cx, cy), max(2, radius - 3))
+        if band == "critical":
+            pygame.draw.line(
+                surface,
+                color,
+                (cx - radius, cy - radius),
+                (cx + radius, cy + radius),
+                2,
+            )
+            pygame.draw.line(
+                surface,
+                color,
+                (cx + radius, cy - radius),
+                (cx - radius, cy + radius),
+                2,
+            )
     else:
         for index in range(3):
             offset = index * max(6, h // 18)

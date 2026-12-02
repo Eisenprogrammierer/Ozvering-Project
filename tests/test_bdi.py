@@ -37,7 +37,7 @@ def _state(config, **needs):
 def test_bdi_config_has_exactly_sixteen_canonical_needs(config):
     assert tuple(config.needs) == bdi.NEEDS
     assert len(config.needs) == 16
-    assert config.death["metric"] == "force"
+    assert config.death["metric"] == "health"
     assert config.predicates
     assert config.essences
 
@@ -54,9 +54,9 @@ def test_bdi_rejects_extra_or_missing_needs():
         bdi.BDIConfig(raw)
 
 
-def test_death_metric_must_be_force():
+def test_death_metric_must_be_health():
     raw = json.loads(bdi.default_bdi_path().read_text(encoding="utf-8"))
-    raw["death"]["metric"] = "health"
+    raw["death"]["metric"] = "force"
     with pytest.raises(bdi.BDIError):
         bdi.BDIConfig(raw)
 
@@ -245,6 +245,62 @@ def test_weighted_desires_use_needs_and_trait_coefficients(
     high = state.weighted_desires(trait_model)
     assert high["knowledge"] > low["knowledge"]
     assert high["hunger"] == pytest.approx(low["hunger"])
+
+
+def test_band_for_uses_personal_threshold(config):
+    calm = config.band_for("hunger", 0.0)
+    assert calm["key"] == "calm"
+    # Граница считается от порога голода, а не от абсолютного числа.
+    just_below = config.need("hunger").threshold * 0.55 - 1e-6
+    assert config.band_for("hunger", just_below)["key"] == "calm"
+    just_above = config.need("hunger").threshold * 0.55 + 1e-6
+    assert config.band_for("hunger", just_above)["key"] == "strained"
+
+    critical = config.band_for("hunger", 1.0)
+    assert critical["key"] == "critical"
+    assert critical["icon"] == "critical"
+    assert critical["threshold"] == pytest.approx(
+        config.need("hunger").threshold
+    )
+    assert critical["critical_at"] <= 1.0
+
+
+def test_band_for_respects_need_specific_thresholds(config):
+    # У страха и голода разные пороги, поэтому одинаковое число может
+    # попасть в разные полосы.
+    assert config.need("fear").threshold != config.need("hunger").threshold
+    value = config.need("fear").threshold * 0.85 + 0.01
+    bands = {
+        config.band_for(key, value)["key"] for key in ("fear", "hunger")
+    }
+    assert len(bands) == 2
+
+
+def test_band_for_rejects_unknown_need(config):
+    with pytest.raises(bdi.BDIError):
+        config.band_for("unknown", 0.5)
+
+
+def test_band_for_clamps_value(config):
+    assert config.band_for("hunger", -1.0)["key"] == "calm"
+    assert config.band_for("hunger", 2.0)["key"] == "critical"
+
+
+def test_neglect_health_only_damages_above_threshold(config):
+    calm = _state(config, hunger=0.1, thirst=0.1)
+    hungry = _state(config, hunger=1.0, thirst=1.0)
+    assert calm.neglect_health_per_day() == 0.0
+    assert hungry.neglect_health_per_day() > 1.0
+    # Критическая полоса усиливает вклад, а не просто включает его.
+    at_threshold = _state(config, hunger=config.need("hunger").threshold)
+    assert at_threshold.neglect_health_per_day() == 0.0
+
+
+def test_neglect_health_rejects_unknown_need():
+    raw = json.loads(bdi.default_bdi_path().read_text(encoding="utf-8"))
+    raw["neglect_health"]["per_day"]["unknown"] = 1.0
+    with pytest.raises(bdi.BDIError):
+        bdi.BDIConfig(raw)
 
 
 def test_neglect_pressure_only_grows_after_threshold(config):

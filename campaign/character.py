@@ -82,8 +82,19 @@ class CampaignCharacter(dict):
         return self.bdi.needs
 
     @property
+    def health(self):
+        """Запас жизни: словарь — проекция для мира и сейвов, автомат — ядро."""
+        return _clamp(self.get("health", self.unit.health), 0.0, HEALTH_MAX)
+
+    @health.setter
+    def health(self, value):
+        value = _clamp(value, 0.0, HEALTH_MAX)
+        self.unit.health = value
+        self["health"] = value
+
+    @property
     def is_dead(self):
-        return not bool(self.get("alive", True)) or self.unit.force <= 0.0
+        return not bool(self.get("alive", True)) or self.health <= 0.0
 
     def load_needs(self, values):
         """Восстановить потребности из снимка, сохранив контракт BDI."""
@@ -114,6 +125,11 @@ class CampaignCharacter(dict):
             if key in _NEED_TICK_KEYS
         }
         deltas = self.bdi.tick(seconds=seconds, **allowed)
+        damage = self.bdi.neglect_health_per_day() * (
+            max(0.0, float(seconds)) / DAY_SECONDS
+        )
+        if damage > 0.0:
+            self.health = max(0.0, self.health - damage)
         self._sync_bdi_conditions()
         return deltas
 

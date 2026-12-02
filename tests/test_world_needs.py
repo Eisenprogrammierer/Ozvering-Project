@@ -93,6 +93,36 @@ def test_neglected_actor_needs_drain_force_and_energy():
     assert actor.energy < energy_before
 
 
+def test_neglect_damages_health_not_only_force():
+    actor = CampaignActor(health=100.0, standing=1.0)
+    actor.bdi.needs = {key: 1.0 for key in NEEDS}
+    health_before = actor.health
+    actor.tick_needs(DAY_SECONDS)
+    assert actor.health < health_before
+    # Урон не мгновенная смерть: здоровье остаётся запасом, а не шкалой.
+    assert actor.alive
+
+
+def test_actor_dies_only_when_health_runs_out():
+    actor = CampaignActor(standing=0.0)
+    assert actor.force == 0.0
+    assert actor.alive
+    actor.health = 0.0
+    assert not actor.alive
+
+
+def test_character_dies_only_when_health_runs_out():
+    character = CampaignCharacter(
+        {"id": "npc", "alive": True, "health": 100.0}
+    )
+    assert not character.is_dead
+    character.unit.force = 0.0
+    assert not character.is_dead
+    character.health = 0.0
+    assert character.is_dead
+    assert character.unit.health == pytest.approx(0.0)
+
+
 def test_character_satisfy_closes_love_and_reproduction():
     character = CampaignCharacter(
         {

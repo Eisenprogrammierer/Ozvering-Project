@@ -9,6 +9,7 @@ from .automata_support import (
     _clamp,
     _number,
     _text,
+    apply_effects,
     apply_report,
 )
 
@@ -328,21 +329,18 @@ class AutomataProcessesMixin:
             raw = raw.get("hours")
         return max(0.0, _number(raw, 0.0))
 
-    def _action_duration(self, action, duration=None):
-        """Длительность работы в игровых секундах.
+    def _base_action_duration(self, action):
+        """Базовая длительность работы без процедур и поправок маршрута.
 
-        Приоритет: явное значение вызова, поле ``duration`` работы,
-        ``template.duration`` (часы по умолчанию) с множителем из
-        ``action_process.duration_scale``. Если задан
-        ``template.duration_class`` (``hours``/``day``/``week``/…), его
-        часы умножаются на ``template.duration`` и ``duration_unit``.
-        Всё берётся из данных.
+        Приоритет: поле ``duration`` работы, ``template.duration`` (часы
+        по умолчанию) с множителем из ``action_process.duration_scale``.
+        Если задан ``template.duration_class``
+        (``hours``/``day``/``week``/…), его часы умножаются на
+        ``template.duration`` и ``duration_unit``. Всё берётся из данных.
         """
         minimum = max(
             0.0, _number(self.action_process.get("min_duration"), 1.0)
         )
-        if duration is not None:
-            return max(minimum, _number(duration, minimum))
         explicit = action.get("duration")
         if explicit is not None:
             return max(minimum, _number(explicit, minimum))
@@ -367,6 +365,210 @@ class AutomataProcessesMixin:
         if raw is None:
             raw = 1.0
         return max(minimum, _number(raw, 1.0) * max(0.0, scale))
+
+    def _route_model(self):
+        """Коэффициенты поправок длительности из данных."""
+        return _as_mapping(self.action_process.get("route_model"))
+
+    def _route_plan(
+        self,
+        action,
+        route=None,
+        executor=None,
+        actor=None,
+    ):
+        """Вычислить маршрут работы, процедуры и итоговую длительность.
+
+        Возвращает ``None``, если у работы нет ``procedures``/``routes``:
+        тогда длительность считается ровно как раньше. Маршрут выбирается
+        один раз на старте; в процессе он уже не пересчитывается.
+        """
+        template = _as_mapping(action.get("template"))
+        procedures = [
+            item
+            for item in (template.get("procedures") or ())
+            if isinstance(item, Mapping) and item.get("id")
+        ]
+        routes = _as_mapping(template.get("routes"))
+        if not procedures and not routes:
+            return None
+        model = self._route_model()
+        selected_route = str(route or "").strip()
+        if selected_route not in routes:
+            if "standard" in routes:
+                selected_route = "standard"
+            elif routes:
+                selected_route = sorted(routes)[0]
+            else:
+                selected_route = "standard"
+        spec = _as_mapping(routes.get(selected_route))
+        allowed = spec.get("procedures")
+        if isinstance(allowed, (list, tuple, set)):
+            allowed_ids = {str(item) for item in allowed}
+        else:
+            allowed_ids = {str(item.get("id")) for item in procedures}
+        skipped_ids = {
+            str(item) for item in (spec.get("skip") or ())
+        }
+        selected = []
+        skipped = []
+        for item in procedures:
+            procedure_id = str(item.get("id"))
+            entry = {
+                "id": procedure_id,
+                "label": str(item.get("label") or procedure_id),
+                "hours": max(0.0, _number(item.get("hours"), 0.0)),
+            }
+            if procedure_id in allowed_ids and procedure_id not in skipped_ids:
+                selected.append(entry)
+            else:
+                skipped.append(entry)
+        procedure_seconds = sum(
+            item["hours"] for item in selected
+        ) * self._duration_unit_seconds()
+        route_factor = max(
+            0.0,
+            _number(
+                spec.get("duration_factor"),
+                _number(model.get("route_factor"), 1.0),
+            ),
+        )
+        base = self._base_action_duration(action)
+        raw = (base + procedure_seconds) * route_factor
+        competence = (
+            self._character_competence(executor)
+            if executor is not None
+            else _number(model.get("default_competence"), 0.5)
+        )
+        competence = _clamp(competence)
+        executor_factor = 1.0 + (1.0 - competence) * max(
+            0.0, _number(model.get("executor_weight"), 0.5)
+        )
+        required_supply = max(
+            0.0,
+            _number(_as_mapping(action.get("cost")).get("supply"), 0.0),
+        )
+        supply = (
+            max(0.0, _number(actor.asset("supply"), 0.0))
+            if actor is not None
+            else required_supply
+        )
+        supply_factor = 1.0 + max(0.0, required_supply - supply) * max(
+            0.0, _number(model.get("supply_shortfall_weight"), 0.4)
+        )
+        urgency = _clamp(action.get("urgency"))
+        urgency_factor = 1.0 - urgency * max(
+            0.0, _number(model.get("urgency_weight"), 0.2)
+        )
+        minimum = max(
+            0.0, _number(self.action_process.get("min_duration"), 1.0)
+        )
+        duration = max(
+            minimum,
+            raw * executor_factor * supply_factor * urgency_factor,
+        )
+        breakdown = {
+            "base": round(base, 6),
+            "procedures": round(procedure_seconds, 6),
+            "route": selected_route,
+            "route_factor": round(route_factor, 6),
+            "executor_factor": round(executor_factor, 6),
+            "supply_factor": round(supply_factor, 6),
+            "urgency_factor": round(urgency_factor, 6),
+            "raw": round(raw, 6),
+            "duration": round(duration, 6),
+            "selected": [item["id"] for item in selected],
+            "skipped": [item["id"] for item in skipped],
+        }
+        return {
+            "route": selected_route,
+            "label": str(
+                spec.get("label")
+                or ("Полные процедуры" if selected_route == "standard" else selected_route)
+            ),
+            "selected": selected,
+            "skipped": skipped,
+            "procedure_seconds": procedure_seconds,
+            "duration_factor": route_factor,
+            "consequences": _as_mapping(spec.get("consequences")),
+            "duration": duration,
+            "breakdown": breakdown,
+        }
+
+    def _action_duration(
+        self,
+        action,
+        duration=None,
+        *,
+        route=None,
+        executor=None,
+        actor=None,
+    ):
+        """Длительность работы в игровых секундах.
+
+        Явное значение вызова остаётся главным. Иначе, если у работы есть
+        ``template.procedures``/``template.routes``, длительность
+        вычисляется из базового времени, выбранного маршрута, компетенции
+        исполнителя, запаса снабжения и срочности. Без этих полей
+        поведение не меняется.
+        """
+        minimum = max(
+            0.0, _number(self.action_process.get("min_duration"), 1.0)
+        )
+        if duration is not None:
+            return max(minimum, _number(duration, minimum))
+        plan = self._route_plan(
+            action, route=route, executor=executor, actor=actor
+        )
+        if plan is None:
+            return self._base_action_duration(action)
+        return plan["duration"]
+
+    def action_routes(self, action, *, executor=None, actor=None):
+        """Оценки маршрутов работы для интерфейса.
+
+        Пустой список, если работа не описывает процедуры: старые работы
+        не получают лишних строк в карточке.
+        """
+        template = _as_mapping(action.get("template"))
+        if not (
+            template.get("procedures") or template.get("routes")
+        ):
+            return []
+        routes = _as_mapping(template.get("routes"))
+        ids = list(routes) or ["standard"]
+        result = []
+        for route_id in ids:
+            plan = self._route_plan(
+                action,
+                route=route_id,
+                executor=executor,
+                actor=actor,
+            )
+            if plan is None:
+                continue
+            result.append(
+                {
+                    "id": plan["route"],
+                    "label": plan["label"],
+                    "duration": round(plan["duration"], 6),
+                    "duration_label": self.duration_label(
+                        plan["duration"]
+                    ),
+                    "selected": [
+                        item["id"] for item in plan["selected"]
+                    ],
+                    "skipped": [
+                        item["id"] for item in plan["skipped"]
+                    ],
+                    "procedures": len(plan["selected"]),
+                    "total_procedures": len(plan["selected"])
+                    + len(plan["skipped"]),
+                    "consequences": dict(plan["consequences"]),
+                    "breakdown": dict(plan["breakdown"]),
+                }
+            )
+        return result
 
     def _interaction_duration(self, kind, interaction, duration=None):
         """Длительность влияния или команды с учётом политики видов.
@@ -447,6 +649,7 @@ class AutomataProcessesMixin:
         duration=None,
         executor_id=None,
         prefer_player=False,
+        route=None,
     ):
         """Начать процесс работы в личном слоте исполнителя.
 
@@ -504,7 +707,21 @@ class AutomataProcessesMixin:
         cost = self._action_cost(actor, action)
         for key, value in cost.items():
             actor.add_asset(key, -value)
-        seconds = self._action_duration(action, duration)
+        route_plan = self._route_plan(
+            action, route=route, executor=executor, actor=actor
+        )
+        if duration is not None:
+            seconds = max(
+                0.0,
+                _number(
+                    duration,
+                    _number(self.action_process.get("min_duration"), 1.0),
+                ),
+            )
+        elif route_plan is not None:
+            seconds = route_plan["duration"]
+        else:
+            seconds = self._base_action_duration(action)
         self._process_seq += 1
         record = {
             "id": "process-%d" % self._process_seq,
@@ -541,6 +758,21 @@ class AutomataProcessesMixin:
             ),
             "status": "active",
         }
+        if route_plan is not None:
+            record["route"] = route_plan["route"]
+            record["route_label"] = route_plan["label"]
+            record["skipped_procedures"] = [
+                item["id"] for item in route_plan["skipped"]
+            ]
+            record["duration_breakdown"] = dict(
+                route_plan["breakdown"]
+            )
+            record["route_consequences"] = dict(
+                route_plan["consequences"]
+            )
+            record["duration_breakdown"]["duration"] = round(
+                float(seconds), 6
+            )
         decision = self._record_narrative(
             "decision",
             actor=actor.name,
@@ -589,6 +821,14 @@ class AutomataProcessesMixin:
             "executor_id": record["executor_id"],
             "executor_name": record["executor_name"],
             "started": True,
+            "route": record.get("route"),
+            "route_label": record.get("route_label"),
+            "skipped_procedures": list(
+                record.get("skipped_procedures") or ()
+            ),
+            "duration_breakdown": dict(
+                record.get("duration_breakdown") or {}
+            ),
         }
 
     def _refund_process(self, record, share=1.0):
@@ -741,6 +981,49 @@ class AutomataProcessesMixin:
             return self._apply_character_transfer(faction, record)
         return {"ok": False, "reason": "неизвестный процесс"}
 
+    def _apply_route_consequences(
+        self, record, actor, action, target_faction, result
+    ):
+        """Применить последствия обхода процедур при завершении.
+
+        Штраф не начисляется при отмене: ускорение без результата не
+        даёт выгоды, но и наказания за несостоявшийся обход нет.
+        """
+        consequences = _as_mapping(record.get("route_consequences"))
+        if not consequences:
+            return result
+        applied = apply_effects(
+            actor,
+            consequences,
+            target=target_faction,
+            source="route",
+        )
+        result["route"] = str(record.get("route") or "")
+        result["route_label"] = str(record.get("route_label") or "")
+        result["skipped_procedures"] = list(
+            record.get("skipped_procedures") or ()
+        )
+        result["route_consequences"] = applied
+        self._record_narrative(
+            "action",
+            actor=getattr(actor, "name", ""),
+            actor_side=getattr(actor, "side", ""),
+            target=getattr(target_faction, "name", ""),
+            target_side=getattr(target_faction, "side", ""),
+            action_id=str(record.get("action_id") or ""),
+            label="%s · %s" % (
+                record.get("label") or "",
+                record.get("route_label") or "",
+            ),
+            success=True,
+            essence="route",
+            form=str(
+                _as_mapping(action.get("template")).get("form") or ""
+            ),
+            assets=applied.get("assets") or (),
+        )
+        return result
+
     def _finish_process(self, record):
         """Завершить процесс, связав эффект с решением о его запуске."""
 
@@ -835,6 +1118,13 @@ class AutomataProcessesMixin:
                 )
                 if result.get("ok"):
                     record["status"] = "done"
+                    self._apply_route_consequences(
+                        record,
+                        actor,
+                        action,
+                        target_faction,
+                        result,
+                    )
                     self._start_settlement(
                         record,
                         action,

@@ -22,6 +22,7 @@ from .automata_support import (
     FactionRuntime,
     List,
     MODEL_DEFAULTS,
+    NEEDS_EMULATION_DEFAULTS,
     ObligationLedger,
     PHYSICAL_SECONDS_PER_REAL_SECOND,
     REALTIME_DEFAULTS,
@@ -157,6 +158,12 @@ class AutomataCampaign(
         self.routine = _merged_mapping(
             ROUTINE_CONFIG_DEFAULTS, scenario.get("bdi_routine")
         )
+        self.needs_emulation = _merged_mapping(
+            NEEDS_EMULATION_DEFAULTS,
+            scenario.get("needs_emulation"),
+        )
+        self.need_grace: Dict[str, float] = {}
+        self.need_hold: set = set()
         self.ai_model = _merged_mapping(
             AI_MODEL_DEFAULTS, scenario.get("ai_model")
         )

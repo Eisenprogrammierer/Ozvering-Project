@@ -53,6 +53,9 @@
     "bdi_routine": {
       "$ref": "#/$defs/bdiRoutine"
     },
+    "needs_emulation": {
+      "$ref": "#/$defs/needsEmulation"
+    },
     "automata_model": {
       "$ref": "#/$defs/automataModel"
     },
@@ -181,6 +184,7 @@
         "min_duration": true,
         "recheck_on_finish": true,
         "refund_on_cancel": true,
+        "route_model": true,
         "settlement": true,
         "character_slots": true
       },
@@ -277,6 +281,24 @@
         "target_ratio": true,
         "targets": true,
         "work_energy": true
+      },
+      "additionalProperties": false
+    },
+    "needsEmulation": {
+      "type": "object",
+      "properties": {
+        "enabled": true,
+        "pause_for_player": true,
+        "pause_for_leader": true,
+        "pause_for_flag": true,
+        "needs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hysteresis": true,
+        "grace_hours": true
       },
       "additionalProperties": false
     },

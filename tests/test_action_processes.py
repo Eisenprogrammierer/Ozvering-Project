@@ -37,6 +37,15 @@ def _action(campaign, action_id):
     return campaign.faction(SIDE).action(action_id)
 
 
+def _plain_action_id(campaign):
+    """Работа без процедур: для проверки старой числовой длительности."""
+    for action_id in campaign.available_actions(SIDE):
+        template = _action(campaign, action_id).get("template") or {}
+        if not template.get("procedures") and not template.get("routes"):
+            return action_id
+    raise AssertionError("нет работы без процедур")
+
+
 def _process(campaign, process_id):
     return next(
         item for item in campaign.processes if item["id"] == process_id
@@ -142,7 +151,7 @@ def test_scenario_can_override_character_slots_and_duration(preset):
         character.campaign_slots == 1
         for character in faction.characters
     )
-    action_id = campaign.available_actions(SIDE)[0]
+    action_id = _plain_action_id(campaign)
     action = _action(campaign, action_id)
     action.pop("duration", None)
     action["template"] = dict(action.get("template") or {}, duration=3.0)
@@ -161,7 +170,7 @@ def test_scenario_can_override_character_slots_and_duration(preset):
 
 
 def test_duration_comes_from_action_template_and_scale(campaign):
-    action_id = campaign.available_actions(SIDE)[0]
+    action_id = _plain_action_id(campaign)
     action = _action(campaign, action_id)
     action.pop("duration", None)
     action["template"] = dict(action.get("template") or {}, duration=1.0)
@@ -494,6 +503,66 @@ def test_character_snapshot_has_square_portrait(campaign):
     snapshot = faction.character_snapshot(character)
     assert snapshot["portrait"].startswith("characters/")
     assert snapshot["portrait"].endswith(snapshot["id"])
+
+
+def test_route_standard_is_longer_than_shortcut(campaign):
+    faction = campaign.faction(SIDE)
+    faction.add_asset("supply", 1.0)
+    action = _action(campaign, "imperial_edict")
+    routes = {
+        item["id"]: item for item in campaign.action_routes(action, actor=faction)
+    }
+    assert set(routes) == {"standard", "shortcut"}
+    assert routes["standard"]["procedures"] == 3
+    assert routes["shortcut"]["procedures"] == 1
+    assert routes["shortcut"]["skipped"] == ["hearing", "seals"]
+    assert routes["standard"]["duration"] > routes["shortcut"]["duration"]
+    assert routes["standard"]["breakdown"]["procedures"] > 0.0
+
+
+def test_route_without_procedures_keeps_plain_duration(campaign):
+    action = _action(campaign, "show_of_force")
+    assert campaign.action_routes(action) == []
+    assert campaign._action_duration(action) == pytest.approx(
+        24 * 3600.0
+    )
+
+
+def test_shortcut_records_breakdown_and_applies_consequences(campaign):
+    faction = campaign.faction(SIDE)
+    faction.add_asset("supply", 1.0)
+    legitimacy_before = faction.asset("legitimacy")
+    started = campaign.start_action(
+        SIDE, "imperial_edict", route="shortcut", duration=2
+    )
+    assert started["ok"] is True
+    process = started["process"]
+    assert process["route"] == "shortcut"
+    assert process["skipped_procedures"] == ["hearing", "seals"]
+    assert process["duration_breakdown"]["route"] == "shortcut"
+
+    campaign.advance_time(3)
+    finished = _process(campaign, process["id"])
+    assert finished["status"] == "done"
+    assert finished["result"]["route"] == "shortcut"
+    assert finished["result"]["skipped_procedures"] == [
+        "hearing",
+        "seals",
+    ]
+    assert faction.asset("legitimacy") < legitimacy_before
+
+
+def test_standard_route_has_no_skipped_procedures(campaign):
+    faction = campaign.faction(SIDE)
+    faction.add_asset("supply", 1.0)
+    started = campaign.start_action(
+        SIDE, "imperial_edict", route="standard", duration=2
+    )
+    assert started["ok"] is True
+    process = started["process"]
+    assert process["route"] == "standard"
+    assert process["skipped_procedures"] == []
+    assert process["route_consequences"] == {}
 
 
 def test_duration_class_expands_to_hours(campaign):

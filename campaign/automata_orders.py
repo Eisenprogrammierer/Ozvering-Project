@@ -395,6 +395,67 @@ class AutomataOrdersMixin:
         result.update(record)
         return result
 
+    def _record_need_scarcity(self, faction, supply, character):
+        """Отметить в ленте критическую нужду при нехватке пайка.
+
+        Событие не приказывает и не меняет состояние: оно объясняет,
+        почему персонаж голоден, и подсказывает игроку адресную работу.
+        Повтор в один ход для той же нужды подавляется.
+        """
+        floor = _clamp(
+            _as_mapping(self.routine).get("supply_floor", 0.25)
+        )
+        if supply >= floor:
+            return
+        bdi = getattr(character, "bdi", None)
+        config = getattr(bdi, "config", None)
+        needs = getattr(character, "needs", {}) or {}
+        if config is None:
+            return
+        character_id = str(
+            getattr(character, "campaign_id", "") or ""
+        )
+        for key in ("hunger", "thirst"):
+            if key not in needs:
+                continue
+            if config.band_for(key, needs.get(key, 0.0)).get(
+                "key"
+            ) != "critical":
+                continue
+            duplicate = any(
+                item.get("kind") == "need"
+                and str(item.get("turn")) == str(self.turn)
+                and str(item.get("side")) == str(faction.side)
+                and str(item.get("character_id")) == character_id
+                and str(item.get("need")) == key
+                for item in self.events
+            )
+            if duplicate:
+                continue
+            definition = config.need(key)
+            label = (
+                definition.label if definition is not None else key
+            )
+            self.events.append(
+                {
+                    "turn": self.turn,
+                    "kind": "need",
+                    "text": "Нехватка пайка: %s — %s"
+                    % (
+                        getattr(character, "name", "персонаж"),
+                        label,
+                    ),
+                    "side": faction.side,
+                    "actor": faction.name,
+                    "character_id": character_id,
+                    "need": str(key),
+                    "band": "critical",
+                }
+            )
+            if len(self.events) > EVENT_LOG_LIMIT:
+                self.events = self.events[-EVENT_LOG_LIMIT:]
+            break
+
     def _tick_faction_characters(self, faction, seconds):
         """Дать BDI персонажей прожить организационный интервал.
 
@@ -419,6 +480,7 @@ class AutomataOrdersMixin:
                 continue
             if not callable(getattr(character, "tick_needs", None)):
                 continue
+            self._record_need_scarcity(faction, supply, character)
             before = (
                 self.stats.character_state(character)
                 if self.stats.enabled

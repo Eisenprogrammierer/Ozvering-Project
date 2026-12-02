@@ -142,6 +142,11 @@ class CampaignActor:
             self.unit.energy = max(
                 0.0, self.unit.energy + float(deltas["energy"])
             )
+        damage = self.bdi.neglect_health_per_day() * (
+            max(0.0, float(seconds)) / DAY_SECONDS
+        )
+        if damage > 0.0:
+            self.health = max(0.0, self.health - damage)
         self._sync_bdi_conditions()
         return deltas
 
@@ -282,7 +287,7 @@ class CampaignActor:
 
     @property
     def alive(self):
-        return float(self.unit.force) > 0.0
+        return float(self.unit.health) > 0.0
 
     @property
     def standing(self):

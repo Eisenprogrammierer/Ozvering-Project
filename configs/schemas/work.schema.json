@@ -49,6 +49,11 @@
     "ai_priority": {
       "type": "number"
     },
+    "urgency": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
     "requires": {
       "$ref": "https://ozvering.local/schemas/requires.schema.json"
     },
@@ -63,6 +68,18 @@
         },
         "amount": {
           "type": "number"
+        },
+        "procedures": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ozvering.local/schemas/lore_factions.schema.json#/$defs/procedure"
+          }
+        },
+        "routes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://ozvering.local/schemas/lore_factions.schema.json#/$defs/route"
+          }
         }
       },
       "additionalProperties": false

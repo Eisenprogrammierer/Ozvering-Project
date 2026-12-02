@@ -9,6 +9,9 @@ from view.support.metrics import (
     delta_phrase,
     effect_phrase,
     metric_phrase,
+    need_band,
+    need_icon_name,
+    need_phrase,
     progress_phrase,
     relation_phrase,
     share_phrase,
@@ -63,3 +66,23 @@ def test_relation_phrase_is_signed_but_textual():
     assert relation_phrase("доверие", 0.6) == "доверие: высокое"
     assert relation_phrase("страх", -0.6) == "страх: низкий"
     assert not _has_digit(relation_phrase("доверие", 0.6))
+
+
+def test_need_phrase_uses_bands_without_numbers():
+    for value in (0.0, 0.4, 0.7, 1.0):
+        text = need_phrase("hunger", value)
+        assert text.startswith("голод: ")
+        assert not _has_digit(text)
+    assert need_phrase("hunger", 1.0) == "голод: критично"
+    assert need_phrase("thirst", 0.0) == "жажда: в норме"
+
+
+def test_need_icon_name_follows_band():
+    assert need_band("hunger", 0.0)["key"] == "calm"
+    names = {
+        need_icon_name("hunger", value)
+        for value in (0.0, 0.5, 0.75, 1.0)
+    }
+    assert len(names) >= 3
+    assert all(name.startswith("needs/hunger/") for name in names)
+    assert "needs/hunger/critical" in names

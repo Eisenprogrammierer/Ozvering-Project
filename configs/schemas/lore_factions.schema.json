@@ -61,6 +61,73 @@
         },
         "amount": {
           "type": "number"
+        },
+        "procedures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/procedure"
+          }
+        },
+        "routes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/route"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "procedure": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "hours": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "procedures": {
+          "oneOf": [
+            {
+              "const": "all"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "skip": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duration_factor": {
+          "type": "number",
+          "minimum": 0
+        },
+        "consequences": {
+          "$ref": "https://ozvering.local/schemas/effects.schema.json"
         }
       },
       "additionalProperties": false
@@ -180,6 +247,9 @@
         },
         "relations": {
           "type": "object"
+        },
+        "needs": {
+          "$ref": "#/$defs/numberMap"
         },
         "target": {
           "type": "string"

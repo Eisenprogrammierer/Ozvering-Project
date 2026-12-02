@@ -249,6 +249,15 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
                         for key, value in cost.items()
                     },
                     "course": dict(course),
+                    "routes": self.action_routes(
+                        action, actor=faction
+                    ),
+                    "duration": round(
+                        self._action_duration(
+                            action, actor=faction
+                        ),
+                        6,
+                    ),
                 }
             )
         return options

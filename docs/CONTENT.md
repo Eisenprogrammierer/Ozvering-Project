@@ -64,7 +64,7 @@
 | `configs/systems/environment.json` | особенности среды | `EnvironmentCatalog.load()` | элемент в `features` | состояния/действия/дрейф | элемент |
 | `configs/systems/playwright.json` | веса и шаблоны драматурга | `PlaywrightConfig.load()` | шаблон в `templates` | веса/ритм/шаблон | шаблон |
 | `configs/characters/traits.json` | черты характера и их влияние | `character_traits.load_traits()` | черта в `traits`, архетип в `archetypes` | `base`/`scale`/`center`, `need_*`, `intent_bias`, `coefficients` | черта/архетип (проверить ссылки) |
-| `configs/characters/bdi.json` | 16 желаний, состояния, предикаты убеждений, сути намерений | `bdi.load_bdi()` | желание в `needs`, предикат, суть | числа, `spillover`, `satisfaction`, `decision`, `conditions` | нельзя удалять 16 канонических желаний |
+| `configs/characters/bdi.json` | 16 желаний, полосы наблюдения, урон здоровью от пренебрежения, состояния, предикаты убеждений, сути намерений | `bdi.load_bdi()` | желание в `needs`, предикат, суть | числа, `spillover`, `satisfaction`, `decision`, `conditions`, `bands`, `neglect_health`, `death` | нельзя удалять 16 канонических желаний |
 | `configs/characters/divisions.json` | 15 ролевых делений и культурные пресеты | `campaign.divisions.load_divisions()` | значение в `dimensions.<key>.values`, пресет в `presets` | `label`/`summary`/`values` | значение/пресет (проверить ссылки) |
 | `configs/characters/identity.json` | варианты личности героя | `campaign.identity.load_identity_catalog()` | происхождение/призвание/ценность/слабость/пол в своей секции | `label`/`summary`/`text`, `needs`, `traits` | вариант (проверить, что на него не ссылаются сохранения) |
 | `configs/characters/archetypes.json` | стартовые архетипы: слой, должность, потребности, черты, разделы личности | `campaign.identity.load_archetypes_catalog()` | архетип в `archetypes` | `social_layer`/`start_offices`/`identity_sections` | архетип (проверить `traits`, `needs` и `free_start`) |
@@ -326,7 +326,11 @@ custom = content.get("my_new_file", {})
 (`need:<желание>`, `need_growth`, `force_drain`, `energy_drain`,
 `belief_weight`, `intention_weight`). Что именно каждая потребность
 значит для действия — данные `model.intent.need_intents` и
-`bdi.intention_essences`.
+`bdi.intention_essences`. Блок `bands` задаёт доли от персонального
+`threshold` для полос `calm/strained/urgent/critical` и имена иконок;
+`neglect_health` — суточный урон здоровью от неудовлетворённых нужд, а
+`death.metric` фиксирует, что смерть наступает при `health <= 0`.
+Интерфейс показывает полосы, а число `0..1` остаётся внутренней истиной.
 
 ```json
 {
@@ -543,8 +547,13 @@ custom = content.get("my_new_file", {})
 `template.duration`), `default_duration`, `min_duration`, повторную
 проверку при завершении и возврат цены при срыве. Работа может задать
 `duration` напрямую; сценарий кампании — переопределить блок
-`scenario.action_process`. Эффект применяется не при клике, а когда
-`advance_time` доведёт процесс до нуля. Мгновенный `perform` остаётся
+`scenario.action_process`. Если в `template` есть `procedures` и
+`routes`, длительность на старте складывается из базового `duration`,
+часов выбранных процедур и коэффициентов `action_process.route_model`
+(компетенция исполнителя, нехватка снабжения, срочность). `routes.shortcut`
+пропускает указанные процедуры и применяет `consequences` при завершении;
+без этих полей число считается ровно как раньше. Эффект применяется не
+при клике, а когда `advance_time` доведёт процесс до нуля. Мгновенный `perform` остаётся
 для CLI и старых вызовов. ИИ использует те же слоты: `_advance_ai`
 занимает их через `start_action`, а `auto_action` выбирает работу по
 `automata_defaults.json::ai_model`. Блок задаёт веса потребностей,

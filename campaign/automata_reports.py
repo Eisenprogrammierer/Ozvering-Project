@@ -369,11 +369,137 @@ class AutomataReportsMixin:
             )
         return True
 
+    def _critical_need_decision_id(self, character, need):
+        character_id = str(
+            getattr(character, "campaign_id", "")
+            or getattr(character, "name", "")
+            or "?"
+        )
+        return "need:%s:%s" % (character_id, str(need))
+
+    def critical_need_decisions(self, side=None):
+        """Критические потребности, которые останавливают эмуляцию.
+
+        Останавливают только те персонажи, которые действительно
+        требуют решения игрока: сам герой, лидер его фракции или явно
+        помеченный персонаж. Остальные NPC продолжают жить, терять
+        здоровье и получать события в ленте, но время не блокируют.
+        """
+        config = _as_mapping(getattr(self, "needs_emulation", {}))
+        if not bool(config.get("enabled", False)):
+            return []
+        side = str(side or getattr(self, "player_side", ""))
+        faction = self.faction(side)
+        if faction is None:
+            return []
+        keys = [str(key) for key in (config.get("needs") or ())]
+        if not keys:
+            return []
+        grace = _as_mapping(getattr(self, "need_grace", {}))
+        hold = getattr(self, "need_hold", None)
+        if not isinstance(hold, set):
+            hold = set()
+            self.need_hold = hold
+        hysteresis = max(0.0, _number(config.get("hysteresis"), 0.08))
+        now = float(getattr(self, "elapsed", 0.0) or 0.0)
+        decisions = []
+        for character in getattr(faction, "characters", ()) or ():
+            if not _character_alive(character):
+                continue
+            is_player = bool(
+                getattr(character, "campaign_is_player", False)
+            )
+            is_leader = bool(
+                getattr(character, "campaign_leader", False)
+            )
+            is_flagged = bool(getattr(character, "critical_pause", False))
+            if not (
+                (is_player and config.get("pause_for_player", True))
+                or (is_leader and config.get("pause_for_leader", True))
+                or (is_flagged and config.get("pause_for_flag", True))
+            ):
+                continue
+            bdi = getattr(character, "bdi", None)
+            bdi_config = getattr(bdi, "config", None)
+            if bdi_config is None:
+                continue
+            needs = getattr(character, "needs", {}) or {}
+            for key in keys:
+                if key not in needs:
+                    continue
+                value = float(needs.get(key, 0.0) or 0.0)
+                band = bdi_config.band_for(key, value)
+                decision_id = self._critical_need_decision_id(
+                    character, key
+                )
+                critical_at = float(band.get("critical_at") or 0.0)
+                if value >= critical_at:
+                    hold.add(decision_id)
+                elif (
+                    decision_id in hold
+                    and value < critical_at - hysteresis
+                ):
+                    # Событие закрывается только после выхода из мёртвой
+                    # зоны, иначе порог дребезжит на каждом шаге.
+                    hold.discard(decision_id)
+                if decision_id not in hold:
+                    continue
+                if now < float(grace.get(decision_id, 0.0) or 0.0):
+                    continue
+                definition = bdi_config.need(key)
+                label = (
+                    definition.label if definition is not None else str(key)
+                )
+                name = str(getattr(character, "name", "") or "персонаж")
+                decisions.append(
+                    {
+                        "id": decision_id,
+                        "kind": "need",
+                        "side": side,
+                        "source_name": name,
+                        "title": "Критическая потребность: %s" % label,
+                        "text": (
+                            "%s: %s. Эмуляция остановлена, пока нужда "
+                            "не закрыта или не проигнорирована."
+                            % (name, label)
+                        ),
+                        "need": str(key),
+                        "band": "critical",
+                        "character_id": str(
+                            getattr(character, "campaign_id", "") or ""
+                        ),
+                        "status": "pending",
+                        "requires_choice": True,
+                        "critical_at": band.get("critical_at"),
+                    }
+                )
+                break
+        decisions.sort(key=lambda item: item["id"])
+        return decisions
+
+    def ignore_need_decision(self, decision_id, hours=None):
+        """Не закрывать нужду сейчас и не останавливаться снова сразу."""
+        config = _as_mapping(getattr(self, "needs_emulation", {}))
+        grace_hours = max(
+            0.0,
+            _number(
+                hours if hours is not None else config.get("grace_hours"),
+                12.0,
+            ),
+        )
+        if not hasattr(self, "need_grace"):
+            self.need_grace = {}
+        self.need_grace[str(decision_id)] = (
+            float(getattr(self, "elapsed", 0.0) or 0.0)
+            + grace_hours * 3600.0
+        )
+        return True
+
     def pending_decisions(self, side=None):
         """События, которые нельзя игнорировать во время эмуляции.
 
-        Сейчас это доклады с выбором. Список остаётся общим, чтобы
-        будущие сюжетные события с выбором попадали в ту же проверку.
+        Это доклады с выбором, сюжетные события с выбором и критические
+        потребности тех персонажей, которым разрешено прерывать время.
         """
         decisions = list(self.dispatch.pending(side))
         seen = {
@@ -389,6 +515,10 @@ class AutomataReportsMixin:
             if str(entry.get("id") or "") in seen:
                 continue
             if side and str(entry.get("side") or "") not in ("", str(side)):
+                continue
+            decisions.append(entry)
+        for entry in self.critical_need_decisions(side):
+            if str(entry.get("id") or "") in seen:
                 continue
             decisions.append(entry)
         return decisions

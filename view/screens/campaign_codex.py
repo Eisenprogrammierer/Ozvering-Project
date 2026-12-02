@@ -17,7 +17,7 @@ import pygame
 
 import warfare as W
 
-from ..ui.placeholders import backdrop_surface
+from ..ui.placeholders import backdrop_surface, icon_surface
 from ..ui.portraits import draw_portrait
 from ..ui.screen_manager import BaseScreen
 from ..ui.text_layout import draw_fitted, fit_line, wrap_text
@@ -29,6 +29,8 @@ from view.support.metrics import (
     effect_phrase,
     efficiency_phrase,
     metric_phrase,
+    need_icon_name,
+    need_phrase,
 )
 
 logger = get_logger("view.campaign_codex")
@@ -753,13 +755,22 @@ class CampaignCodexScreen(BaseScreen):
         top_needs = sorted(
             urgency.items(), key=lambda item: float(item[1]), reverse=True
         )[:5]
-        need_text = " · ".join(
-            metric_phrase(W.NEEDS_RU.get(key, key), float(value))
-            for key, value in top_needs
-        )
-        for line in wrap_text(self.app.font_tiny, need_text, width)[:2]:
+        for key, value in top_needs:
             screen.blit(
-                self.app.font_tiny.render(line, True, TEXT), (x, y)
+                icon_surface(need_icon_name(key, value), (13, 13)),
+                (x, y + 1),
+            )
+            screen.blit(
+                self.app.font_tiny.render(
+                    fit_line(
+                        self.app.font_tiny,
+                        need_phrase(key, value),
+                        width - 20,
+                    ),
+                    True,
+                    TEXT,
+                ),
+                (x + 20, y),
             )
             y += 16
 

@@ -29,7 +29,7 @@ from __future__ import annotations
 import math
 import pygame
 from campaign.fractal import organ_degrees, organ_links
-from ..ui.placeholders import backdrop_surface
+from ..ui.placeholders import backdrop_surface, icon_surface
 from ..ui.portraits import draw_portrait
 from ..ui.screen_manager import BaseScreen
 from ..ui.text_layout import fit_line, wrap_text
@@ -39,6 +39,8 @@ from view.support.metrics import (
     delta_phrase,
     effect_phrase,
     metric_phrase,
+    need_icon_name,
+    need_phrase,
     share_phrase,
 )
 

@@ -258,6 +258,18 @@ try:
     ROUTINE_CONFIG_DEFAULTS = default_dict("bdi_routine")
 except Exception:  # pragma: no cover - совместимость со старым конфигом
     ROUTINE_CONFIG_DEFAULTS = dict(ROUTINE_DEFAULTS)
+try:
+    NEEDS_EMULATION_DEFAULTS = default_dict("needs_emulation")
+except Exception:  # pragma: no cover - совместимость со старым конфигом
+    NEEDS_EMULATION_DEFAULTS = {
+        "enabled": True,
+        "pause_for_player": True,
+        "pause_for_leader": True,
+        "pause_for_flag": True,
+        "needs": ["hunger", "thirst", "fatigue", "health"],
+        "hysteresis": 0.08,
+        "grace_hours": 12.0,
+    }
 PRESET_DEFAULTS = default_dict("preset_defaults")
 ORGANIZATION_RUNTIME_DEFAULTS = dict(
     PRESET_DEFAULTS["organization_runtime"]

@@ -766,6 +766,56 @@ def test_character_interaction_changes_selected_character_in_slot():
     )
 
 
+def test_feed_work_closes_target_needs():
+    campaign = AutomataCampaign(
+        _preset("empire_campaign", seed=11), seed=11
+    )
+    faction = campaign.faction(campaign.player_side)
+    faction.add_asset("supply", 0.2)
+    options = campaign.character_options(campaign.player_side)
+    target_id = next(
+        item["id"] for item in options if not item.get("is_player")
+    )
+    character = faction.character(target_id)
+    character.needs["hunger"] = 0.9
+    character.needs["thirst"] = 0.9
+    result = campaign.perform_character_interaction(
+        campaign.player_side, target_id, "feed"
+    )
+    assert result["ok"] is True
+    assert result["started"] is True
+    campaign.advance_time(result["duration"] + 1)
+    applied = campaign.last_character_result
+    assert applied["ok"] is True
+    assert (
+        applied["needs_after"]["hunger"]
+        < applied["needs_before"]["hunger"]
+    )
+    assert (
+        applied["needs_after"]["thirst"]
+        < applied["needs_before"]["thirst"]
+    )
+
+
+def test_low_supply_records_scarcity_event():
+    campaign = AutomataCampaign(
+        _preset("empire_campaign", seed=11), seed=11
+    )
+    faction = campaign.faction(campaign.player_side)
+    faction.set_asset("supply", 0.0)
+    character = faction.characters[0]
+    character.needs["hunger"] = 1.0
+    campaign._tick_faction_characters(faction, 30)
+    event = next(
+        item
+        for item in campaign.events
+        if item.get("kind") == "need"
+        and item.get("character_id") == character.campaign_id
+    )
+    assert event["need"] == "hunger"
+    assert "Нехватка пайка" in event["text"]
+
+
 def test_interactions_use_personal_slots_without_action_budget():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
@@ -1020,7 +1070,7 @@ def test_realtime_default_still_returns_snapshot():
     assert snapshot["elapsed"] == pytest.approx(1.0)
 
 
-def test_core_rejects_self_character_interactions():
+def test_self_character_interactions_limited_to_care():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
@@ -1033,13 +1083,20 @@ def test_core_rejects_self_character_interactions():
         campaign.player_side, player["id"]
     )
     assert options
-    assert all(option["enabled"] is False for option in options)
-    assert all(
-        option["reason"] == "нельзя применять к самому себе"
-        for option in options
+    allowed = {
+        option["id"] for option in options if option["allow_self"]
+    }
+    assert allowed == {"feed", "rest", "treat"}
+    for option in options:
+        if option["id"] in allowed:
+            continue
+        assert option["enabled"] is False
+        assert option["reason"] == "нельзя применять к самому себе"
+    blocked = next(
+        option for option in options if option["id"] not in allowed
     )
     result = campaign.perform_character_interaction(
-        campaign.player_side, player["id"], options[0]["id"]
+        campaign.player_side, player["id"], blocked["id"]
     )
     assert result["ok"] is False
 

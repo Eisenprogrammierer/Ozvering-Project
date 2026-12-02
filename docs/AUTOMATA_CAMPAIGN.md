@@ -692,7 +692,29 @@ print(last["breakdowns"]["supply"]["terms"])
   "once": true,
   "requires": {"self": {"legitimacy": {"min": 0.3}}},
   "ai_priority": 1.4,
-  "template": {"form": "information", "duration": 1.0},
+  "template": {
+    "form": "information",
+    "duration": 4.0,
+    "procedures": [
+      {"id": "hearing", "label": "Слушание", "hours": 12.0},
+      {"id": "seals", "label": "Печати", "hours": 12.0},
+      {"id": "publication", "label": "Публикация", "hours": 12.0}
+    ],
+    "routes": {
+      "standard": {"procedures": "all"},
+      "shortcut": {
+        "label": "В обход процедур",
+        "skip": ["hearing", "seals"],
+        "duration_factor": 0.55,
+        "consequences": {
+          "self": {
+            "assets": {"legitimacy": -0.05, "cohesion": -0.03},
+            "needs": {"anxiety": 0.04}
+          }
+        }
+      }
+    }
+  },
   "hints": {
     "essence": "legitimize",
     "intention_essence": "legitimize",
@@ -706,6 +728,15 @@ print(last["breakdowns"]["supply"]["terms"])
   }
 }
 ```
+
+Если у шаблона есть `procedures` и `routes`, длительность фиксируется на
+старте из базового `duration`, часов выбранных процедур и коэффициентов
+`action_process.route_model` (компетенция исполнителя, нехватка
+снабжения, срочность). Маршрут `shortcut` пропускает указанные процедуры,
+ускоряет работу и применяет `consequences` при завершении; при отмене
+штраф не начисляется. В процессе сохраняются `route`,
+`skipped_procedures` и `duration_breakdown`. Без этих полей число
+`duration` считается ровно как раньше.
 
 Шанс успеха считается сигмоидой от разницы атакующего и защитного
 активов; коэффициенты берутся из блока `chance` (старые поля `base`,

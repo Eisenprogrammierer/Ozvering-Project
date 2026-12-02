@@ -30,6 +30,7 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         self.campaign = campaign
         self.campaign.ensure_clock()
         self.selected_action_id = None
+        self.selected_route_id = "standard"
         self.action_scroll = 0
         self.log_scroll = 0
         self.selected_map_node = campaign.player_side
@@ -256,6 +257,34 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             None,
         )
 
+    def _cycle_route(self):
+        """Переключить маршрут выбранной работы: полный или обход."""
+        option = self._selected_option()
+        if option is None:
+            return
+        routes = [
+            item
+            for item in (option.get("routes") or ())
+            if item.get("id")
+        ]
+        if not routes:
+            self.message = "У этой работы нет выбора маршрута."
+            return
+        ids = [str(item["id"]) for item in routes]
+        try:
+            index = ids.index(self.selected_route_id)
+        except ValueError:
+            index = 0
+        self.selected_route_id = ids[(index + 1) % len(ids)]
+        self.message = "Маршрут: %s" % next(
+            (
+                item.get("label") or item["id"]
+                for item in routes
+                if str(item["id"]) == self.selected_route_id
+            ),
+            self.selected_route_id,
+        )
+
     def _description_rect(self):
         return pygame.Rect(
             MID_RECT.x + 10,
@@ -345,8 +374,13 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             )
             logger.info("Работа отклонена: %s (%s)", action_id, self.message)
             return
+        routes = option.get("routes") or []
+        route = self.selected_route_id if routes else None
         result = self.campaign.start_action(
-            self.campaign.player_side, action_id, prefer_player=True
+            self.campaign.player_side,
+            action_id,
+            prefer_player=True,
+            route=route,
         )
         self._invalidate_options()
         self._sync_storyline()
@@ -357,13 +391,15 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         process = result.get("process") or {}
         self.selected_action_id = None
         self.last_result = result
+        route_label = str(process.get("route_label") or "")
         self.message = (
-            "Работа начата: %s · %s."
+            "Работа начата: %s · %s%s."
             % (
                 process.get("label") or action_id,
                 self.campaign.duration_label(
                     float(process.get("duration", 0.0))
                 ),
+                (" · %s" % route_label) if route_label else "",
             )
         )
         logger.info(
@@ -484,6 +520,9 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
                     min(limit, self.log_scroll + int(event.y)),
                 )
             return
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+            self._cycle_route()
+            return
         if event.type != pygame.MOUSEBUTTONDOWN or event.button != 1:
             return
         pos = event.pos
@@ -530,6 +569,7 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             if rect.collidepoint(pos):
                 if option.get("enabled"):
                     self.selected_action_id = option["id"]
+                    self.selected_route_id = "standard"
                     self.message = ""
                     logger.debug("Выбрана работа: %s", option["id"])
                 else:

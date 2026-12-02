@@ -60,6 +60,72 @@
     },
     {
       "when": {
+        "id": "feed"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 2.0
+          },
+          "needs": {
+            "hunger": -0.22,
+            "thirst": -0.18,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "maintain"
+      }
+    },
+    {
+      "when": {
+        "id": "rest"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 2.0
+          },
+          "needs": {
+            "fatigue": -0.25,
+            "anxiety": -0.06,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "rest"
+      }
+    },
+    {
+      "when": {
+        "id": "treat"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 3.0
+          },
+          "needs": {
+            "health": -0.25,
+            "fatigue": -0.05,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "repair"
+      }
+    },
+    {
+      "when": {
         "id": "reassure"
       },
       "receiver": {
