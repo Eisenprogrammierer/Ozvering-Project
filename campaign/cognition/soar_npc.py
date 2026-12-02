@@ -326,6 +326,7 @@ class SoarNpcAgent:
         needs: Mapping[str, Any],
         *,
         weights: Optional[Mapping[str, Any]] = None,
+        preferences: Optional[Mapping[str, Any]] = None,
         timeout_ms: Optional[float] = None,
     ) -> Optional[str]:
         """Выбрать работу на текущем BDI-снимке и сохранить память."""
@@ -333,7 +334,9 @@ class SoarNpcAgent:
         items = _normalise(candidates)
         if not items:
             return None
-        nodes, ranks = candidate_nodes(items, needs, weights)
+        nodes, ranks = candidate_nodes(
+            items, needs, weights, preferences
+        )
         limit = self.policy._budget(timeout_ms)
         started = time.perf_counter()
         self.last_elapsed_ms = 0.0

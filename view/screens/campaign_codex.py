@@ -17,6 +17,7 @@ import pygame
 
 import warfare as W
 
+from ..ui.placeholders import backdrop_surface
 from ..ui.portraits import draw_portrait
 from ..ui.screen_manager import BaseScreen
 from ..ui.text_layout import draw_fitted, fit_line, wrap_text
@@ -202,6 +203,8 @@ class CampaignCodexScreen(BaseScreen):
             "Назад",
             app.font_body,
             app.manager.pop,
+            backdrop="menus/codex_back",
+            backdrop_alpha=45,
         )
         self.buttons = self.tab_buttons + [self.back_button]
         logger.info(
@@ -557,6 +560,14 @@ class CampaignCodexScreen(BaseScreen):
                 button.rect,
                 border_radius=6,
             )
+            screen.blit(
+                backdrop_surface(
+                    "menus/codex_tab_%s" % button.text,
+                    button.rect.size,
+                    45,
+                ),
+                button.rect.topleft,
+            )
             pygame.draw.rect(
                 screen, (58, 70, 92), button.rect, 2, border_radius=6
             )
@@ -584,6 +595,15 @@ class CampaignCodexScreen(BaseScreen):
                 LIST_RECT.width - 12,
                 ROW_H - 2,
             )
+            if self.tab == "automata":
+                screen.blit(
+                    backdrop_surface(
+                        "automata/%s" % item.get("id", ""),
+                        rect.size,
+                        35,
+                    ),
+                    rect.topleft,
+                )
             if index == selected:
                 pygame.draw.rect(screen, (34, 48, 68), rect, border_radius=4)
                 pygame.draw.rect(
@@ -963,6 +983,14 @@ class CampaignCodexScreen(BaseScreen):
                 (46, 86, 138) if enabled else (26, 32, 44),
                 rect,
                 border_radius=5,
+            )
+            screen.blit(
+                backdrop_surface(
+                    "%s/%s" % (kind, option.get("id", "")),
+                    rect.size,
+                    35,
+                ),
+                rect.topleft,
             )
             pygame.draw.rect(
                 screen,

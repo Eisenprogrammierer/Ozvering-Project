@@ -182,6 +182,11 @@ class AutomataSnapshotMixin:
         # вернула бы legacy-бэкенд вместо soar/shadow. В ``snapshot()``
         # его нет, чтобы паритет бэкендов сравнивал только симуляцию.
         data["ai_model"] = copy.deepcopy(self.ai_model)
+        if self.rl_enabled():
+            data["rl_preference"] = self._rl_preferences().to_dict()
+            pending = getattr(self, "_rl_pending", None)
+            if pending:
+                data["rl_pending"] = copy.deepcopy(pending)
         data["capability_schema"] = int(
             getattr(
                 self, "capability_schema", CAPABILITY_SCHEMA_VERSION
@@ -423,10 +428,26 @@ class AutomataSnapshotMixin:
         # Бюджет тика не хранится в сейве: новый ход начинается с нуля.
         self._npc_tick_spent_ms = 0.0
         self._mass_npc_samples = []
-        # Эпизоды RL и последнее сравнение — метрики прогона, не состояние.
+        # Эпизоды и сравнение RL — метрики прогона, не состояние.
         self._rl_episodes = []
-        self._rl_pending = {}
+        self._rl_pending = {
+            str(key): copy.deepcopy(value)
+            for key, value in _as_mapping(
+                snapshot.get("rl_pending")
+            ).items()
+            if isinstance(value, dict)
+        }
         self._rl_comparison = None
+        # Выученные RL-предпочтения и незакрытый ход — состояние: от них
+        # зависит выбор и награда на следующем ходу.
+        self._rl_preference_table = None
+        saved_preference = _as_mapping(snapshot.get("rl_preference"))
+        if saved_preference:
+            from .cognition.soar_rl import RlPreference
+
+            self._rl_preference_table = RlPreference.from_dict(
+                saved_preference
+            )
         self.turn = int(_number(snapshot.get("turn"), self.turn))
         saved_max = snapshot.get("cycle_limit")
         if saved_max is None:

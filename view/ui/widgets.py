@@ -14,7 +14,16 @@ COLOR_PANEL = (25, 25, 40, 230)
 
 class Button:
 
-    def __init__(self, rect, text, font, callback=None, alpha=255):
+    def __init__(
+        self,
+        rect,
+        text,
+        font,
+        callback=None,
+        alpha=255,
+        backdrop=None,
+        backdrop_alpha=45,
+    ):
         self.rect = pygame.Rect(rect)
         self.text = text
         self.font = font
@@ -22,15 +31,43 @@ class Button:
         self.alpha = alpha
         self.hovered = False
         self.enabled = True
+        self.backdrop = backdrop
+        self.backdrop_alpha = backdrop_alpha
+
+    def _draw_backdrop(self, screen):
+        if not self.backdrop:
+            return False
+        from .placeholders import backdrop_surface
+
+        screen.blit(
+            backdrop_surface(
+                self.backdrop, self.rect.size, self.backdrop_alpha
+            ),
+            self.rect.topleft,
+        )
+        return True
 
     def draw(self, screen):
-        if not self.enabled:
+        has_backdrop = self._draw_backdrop(screen)
+        if has_backdrop:
+            surf = pygame.Surface(self.rect.size, pygame.SRCALPHA)
+            if not self.enabled:
+                fill = (32, 38, 50, 170)
+            elif self.hovered:
+                fill = (70, 120, 200, 120)
+            else:
+                fill = (20, 20, 30, 70)
+            surf.fill(fill)
+            screen.blit(surf, self.rect.topleft)
+        elif not self.enabled:
             color = (32, 38, 50)
         elif self.alpha >= 255:
             color = COLOR_BTN_HOVER if self.hovered else COLOR_BTN
         else:
             color = None
-        if self.enabled and self.alpha < 255:
+        if has_backdrop:
+            pass
+        elif self.enabled and self.alpha < 255:
             surf = pygame.Surface(self.rect.size, pygame.SRCALPHA)
             fill = (70, 120, 200, 160) if self.hovered else (20, 20, 30, 110)
             surf.fill(fill)

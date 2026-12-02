@@ -11,6 +11,7 @@ import time
 
 import pygame
 
+from ..ui.placeholders import icon_surface
 from ..ui.text_layout import fit_line, wrap_text
 from view.support.log_journal import get_logger
 from view.support.metrics import (
@@ -98,11 +99,21 @@ class AutomataDrawMixin:
             return unique
         return unique[-int(limit):]
 
-    def _map_layout(self):
-        """Разложить известный граф по кольцам от игрока.
+    def _map_view_rect(self):
+        """Внутренняя область карты: заголовок и подпись не перекрываются."""
+        return pygame.Rect(
+            MAP_RECT.x + 10,
+            MAP_RECT.y + 30,
+            MAP_RECT.width - 20,
+            MAP_RECT.height - 62,
+        )
 
-        Это проекция для экрана, а не данные: в кампании нет ``x/y``.
-        Кольцо — кратчайшее число рёбер от игрока, угол — порядок узла.
+    def _map_layout_local(self):
+        """Разложить известный граф по кольцам вокруг игрока.
+
+        Возвращает смещения от центра карты. Это проекция для экрана,
+        а не данные: в кампании нет ``x/y``. Кольцо — кратчайшее число
+        рёбер от игрока, угол — порядок узла.
         """
         intel = getattr(self.campaign, "intel", None)
         if intel is None:
@@ -134,14 +145,14 @@ class AutomataDrawMixin:
         buckets = {}
         for node, ring in rings.items():
             buckets.setdefault(ring, []).append(node)
-        center = (MAP_RECT.centerx, MAP_RECT.y + 148)
         positions = {}
         for ring, nodes in sorted(buckets.items()):
             nodes = sorted(nodes)
             if ring == 0 and len(nodes) == 1:
-                positions[nodes[0]] = center
+                positions[nodes[0]] = (0.0, 0.0)
                 continue
-            radius = 44.0 + 46.0 * ring
+            radius_x = 46.0 + 56.0 * ring
+            radius_y = 24.0 + 34.0 * ring
             for index, node in enumerate(nodes):
                 angle = (
                     -math.pi / 2.0
@@ -149,16 +160,50 @@ class AutomataDrawMixin:
                     + 0.35 * ring
                 )
                 positions[node] = (
-                    int(center[0] + math.cos(angle) * radius),
-                    int(center[1] + math.sin(angle) * radius),
+                    math.cos(angle) * radius_x,
+                    math.sin(angle) * radius_y,
                 )
         return positions
+
+    def _map_layout(self):
+        """Спроецировать локальную раскладку с учётом масштаба и сдвига."""
+        local = self._map_layout_local()
+        if not local:
+            return {}
+        center = self._map_view_rect().center
+        zoom = float(getattr(self, "map_zoom", 1.0) or 1.0)
+        pan = getattr(self, "map_pan", (0.0, 0.0))
+        return {
+            node: (
+                int(round(center[0] + dx * zoom + pan[0])),
+                int(round(center[1] + dy * zoom + pan[1])),
+            )
+            for node, (dx, dy) in local.items()
+        }
+
+    def _map_node_radius(self, selected=False):
+        zoom = float(getattr(self, "map_zoom", 1.0) or 1.0)
+        scale = max(0.75, min(1.45, zoom ** 0.5))
+        base = 18 if selected else 15
+        return max(10, int(round(base * scale)))
 
     def _draw_map(self, screen):
         _panel(screen, MAP_RECT)
         screen.blit(
             self.app.font_small.render("КАРТА МИРА", True, MUTED),
             (MAP_RECT.x + 12, MAP_RECT.y + 10),
+        )
+        zoom = float(getattr(self, "map_zoom", 1.0) or 1.0)
+        hint = "колесо · перетаскивание · %d%%" % int(
+            round(zoom * 100.0)
+        )
+        hint_surface = self.app.font_tiny.render(hint, True, DIM)
+        screen.blit(
+            hint_surface,
+            (
+                MAP_RECT.right - hint_surface.get_width() - 12,
+                MAP_RECT.y + 12,
+            ),
         )
         intel = getattr(self.campaign, "intel", None)
         if intel is None:
@@ -170,6 +215,9 @@ class AutomataDrawMixin:
             )
             return
         positions = self._map_layout()
+        view = self._map_view_rect()
+        old_clip = screen.get_clip()
+        screen.set_clip(view)
         self._map_hitboxes = {}
         for edge in intel.edges():
             start = positions.get(edge.source)
@@ -195,7 +243,7 @@ class AutomataDrawMixin:
         for node_id, point in positions.items():
             is_player = node_id == self.campaign.player_side
             is_selected = node_id == selected
-            radius = 18 if is_selected else 15
+            radius = self._map_node_radius(is_selected)
             color = ACCENT if is_player else TEXT
             pygame.draw.circle(screen, (24, 30, 43), point, radius)
             pygame.draw.circle(
@@ -218,6 +266,7 @@ class AutomataDrawMixin:
                 radius * 2,
                 radius * 2,
             )
+        screen.set_clip(old_clip)
         if len(positions) <= 1:
             screen.blit(
                 self.app.font_tiny.render(
@@ -285,15 +334,17 @@ class AutomataDrawMixin:
             else:
                 text = "%s — «%s»" % (label, item.band)
                 color = TEXT
+            icon = icon_surface("metrics/%s" % asset, (14, 14))
+            screen.blit(icon, (METRICS_RECT.x + 12, y + 1))
             screen.blit(
                 self.app.font_tiny.render(
                     fit_line(
-                        self.app.font_tiny, text, METRICS_RECT.width - 24
+                        self.app.font_tiny, text, METRICS_RECT.width - 44
                     ),
                     True,
                     color,
                 ),
-                (METRICS_RECT.x + 12, y),
+                (METRICS_RECT.x + 32, y),
             )
             y += 22
         if not known:

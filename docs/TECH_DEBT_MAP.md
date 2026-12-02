@@ -174,9 +174,12 @@ PY
 
 ## 5. Что не трогать
 
-- `campaign/cognition/`, `campaign/npc_policy.py`,
-  `campaign/dialogue/parser.py`, `campaign/dialogue/inference.py`,
-  `configs/soar/`, `configs/rive/` — ИИ заморожен.
+- `campaign/cognition/` и `configs/soar/` разморожены только для
+  гибрида RL+Soar: онлайн-предпочтения `RlPreference` сдвигают оценку
+  Soar. Остальные изменения ИИ — по отдельному решению.
+- `campaign/npc_policy.py`, `campaign/dialogue/parser.py`,
+  `campaign/dialogue/inference.py`, `configs/rive/` — ИИ заморожен:
+  это легаси-откат и эталон паритета.
 - `docs/history/` — историческая запись, не переписывать.
 - Событийный слой не должен получить `effects`: это граница
   «сюжет — проекция симуляции».

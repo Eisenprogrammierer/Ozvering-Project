@@ -1,10 +1,14 @@
 """RL-предпочтения Soar: обучение на эпизодах и сравнение с NeedPolicy.
 
-Модуль не принимает игровых решений сам по себе. Он обучает
-RL-шаблон Soar на записанных эпизодах ``(контекст, кандидаты, выбор,
-награда)``, строит таблицу «контекст → действие» и сравнивает её с
-выбором, который записан в эпизодах (решение ``NeedPolicy``). Только
-после прохождения порогов сравнения таблицу можно включить в игру.
+Модуль не является вторым решателем. Он учит две связанные вещи:
+
+* ``SoarRlTrainer`` — эпизодический RL-шаблон Soar на записанных
+  эпизодах ``(контекст, кандидаты, выбор, награда)`` и таблицу
+  «контекст → действие» для сравнения с записанным выбором;
+* ``RlPreference`` — лёгкую онлайн-таблицу средних наград, которая
+  отдаёт Soar относительное предпочтение действия. Soar по-прежнему
+  сам оценивает кандидатов и выбирает оператор; RL лишь сдвигает
+  оценку, пока по контексту не накопилось достаточно наблюдений.
 
 Почему эпизоды, а не живой цикл: награда в кампании — это изменение
 удовлетворённости нужд за ход, а оно известно только после хода.
@@ -13,6 +17,8 @@ Soar RL обновляет значения при остановке агент
 
 Детерминизм: порядок эпизодов фиксирован, ``srand`` выставляется от
 seed кампании и номера эпизода, проверка идёт с ``epsilon=0``.
+Онлайн-предпочтения тоже детерминированы: это инкрементальная средняя
+без случайного исследования.
 """
 
 from __future__ import annotations
@@ -40,6 +46,7 @@ from .soar_runtime import (
 )
 
 RL_VERSION = 1
+RL_PREFERENCE_VERSION = 1
 CHOSEN_PATTERN = re.compile(r"\^chosen\s+([^\s)]+)")
 DEFAULT_TRAIN_EPSILON = 0.1
 DEFAULT_TRAIN_RATIO = 0.7
@@ -123,6 +130,141 @@ def normalise_episodes(
         else:
             result.append(RlEpisode.from_dict(item))
     return result
+
+
+class RlPreference:
+    """Онлайн-таблица «контекст → действие → средняя награда».
+
+    Это не второй решатель: таблица лишь отдаёт относительное
+    предпочтение действий для Soar. Пока по контексту нет двух
+    действий с достаточным числом наблюдений, предпочтений нет и
+    Soar работает как раньше. Обновление детерминировано: средняя
+    награда считается инкрементально, без случайности.
+    """
+
+    def __init__(
+        self,
+        values: Optional[Mapping[str, Mapping[str, Any]]] = None,
+        counts: Optional[Mapping[str, Mapping[str, Any]]] = None,
+        *,
+        min_visits: int = 2,
+        blend: float = 0.5,
+        version: int = RL_PREFERENCE_VERSION,
+    ):
+        self.version = int(version)
+        if self.version != RL_PREFERENCE_VERSION:
+            raise BackendError(
+                "версия RL-предпочтений %r не поддерживается"
+                % (self.version,)
+            )
+        self.min_visits = max(1, int(min_visits))
+        self.blend = max(0.0, min(1.0, float(blend)))
+        self.values: Dict[str, Dict[str, float]] = {}
+        self.counts: Dict[str, Dict[str, int]] = {}
+        for context, actions in dict(values or {}).items():
+            context = _text(context, "context")
+            for action, value in dict(actions or {}).items():
+                action = _text(action, "action")
+                self.values.setdefault(context, {})[action] = _reward(value)
+        for context, actions in dict(counts or {}).items():
+            context = _text(context, "context")
+            for action, value in dict(actions or {}).items():
+                action = _text(action, "action")
+                try:
+                    count = max(0, int(value))
+                except (TypeError, ValueError) as exc:
+                    raise BackendError(
+                        "count должен быть целым"
+                    ) from exc
+                self.counts.setdefault(context, {})[action] = count
+
+    def observe(self, context: Any, action: Any, reward: Any) -> None:
+        """Добавить наблюдение и обновить среднюю награду действия."""
+
+        context = _text(context, "context")
+        action = _text(action, "action")
+        reward = _reward(reward)
+        actions = self.values.setdefault(context, {})
+        counts = self.counts.setdefault(context, {})
+        count = max(0, int(counts.get(action, 0))) + 1
+        previous = float(actions.get(action, 0.0))
+        actions[action] = round(previous + (reward - previous) / count, 6)
+        counts[action] = count
+
+    def preference(
+        self, context: Any, candidates: Iterable[Any]
+    ) -> Dict[str, float]:
+        """Относительные предпочтения в ``[-blend, blend]``.
+
+        Возвращаются только действия, по которым есть минимум
+        ``min_visits`` наблюдений. Если известно меньше двух действий
+        или все они равны, сравнивать нечего — предпочтений нет.
+        """
+
+        context = str(context or "")
+        names = [str(item) for item in candidates or ()]
+        known = {}
+        for action in names:
+            count = int(self.counts.get(context, {}).get(action, 0))
+            if count < self.min_visits:
+                continue
+            if action in self.values.get(context, {}):
+                known[action] = float(self.values[context][action])
+        if len(known) < 2:
+            return {}
+        baseline = sum(known.values()) / float(len(known))
+        spread = max(abs(value - baseline) for value in known.values())
+        if spread <= 1e-12:
+            return {}
+        return {
+            action: round(
+                self.blend
+                * max(-1.0, min(1.0, (value - baseline) / spread)),
+                6,
+            )
+            for action, value in known.items()
+        }
+
+    def report(self) -> Dict[str, Any]:
+        return {
+            "version": self.version,
+            "contexts": len(self.values),
+            "actions": sum(len(actions) for actions in self.values.values()),
+            "observations": sum(
+                sum(counts.values()) for counts in self.counts.values()
+            ),
+            "min_visits": self.min_visits,
+            "blend": self.blend,
+        }
+
+    def to_dict(self) -> dict:
+        return {
+            "version": self.version,
+            "min_visits": self.min_visits,
+            "blend": self.blend,
+            "values": {
+                context: dict(sorted(actions.items()))
+                for context, actions in sorted(self.values.items())
+            },
+            "counts": {
+                context: dict(sorted(actions.items()))
+                for context, actions in sorted(self.counts.items())
+            },
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "RlPreference":
+        if not isinstance(data, Mapping):
+            raise BackendError("RL-предпочтения должны быть объектом")
+        if not data:
+            return cls()
+        return cls(
+            data.get("values") or {},
+            data.get("counts") or {},
+            min_visits=int(data.get("min_visits", 2)),
+            blend=float(data.get("blend", 0.5)),
+            version=int(data.get("version", RL_PREFERENCE_VERSION)),
+        )
 
 
 class SoarRlTrainer:
@@ -648,8 +790,10 @@ if __name__ == "__main__":
 
 __all__ = [
     "DEFAULT_TRAIN_EPSILON",
+    "RL_PREFERENCE_VERSION",
     "RL_VERSION",
     "RlEpisode",
+    "RlPreference",
     "SoarRlPolicy",
     "SoarRlTrainer",
     "compare_episodes",

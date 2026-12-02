@@ -511,6 +511,45 @@ class AutomataAIMixin:
 
         return bool(self._rl_config().get("enabled", False))
 
+    def _rl_preferences(self):
+        """Онлайн-таблица RL-предпочтений поверх Soar."""
+
+        table = getattr(self, "_rl_preference_table", None)
+        if table is None:
+            from .cognition.soar_rl import RlPreference
+
+            config = self._rl_config()
+            table = RlPreference(
+                min_visits=max(
+                    1,
+                    int(
+                        _number(
+                            config.get("preference_min_visits"), 2
+                        )
+                    ),
+                ),
+                blend=max(
+                    0.0,
+                    min(
+                        1.0,
+                        _number(config.get("preference_blend"), 0.5),
+                    ),
+                ),
+            )
+            self._rl_preference_table = table
+        return table
+
+    def _rl_preferences_for(self, side, leader, candidates):
+        """Предпочтения текущего контекста; пусто, если данных мало."""
+
+        if not self.rl_enabled() or leader is None:
+            return {}
+        context = self._rl_context(
+            side, leader, self._rl_satisfaction(leader)
+        )
+        names = [str(option) for option, _need, _base in candidates]
+        return self._rl_preferences().preference(context, names)
+
     @staticmethod
     def _rl_satisfaction(leader):
         needs = _as_mapping(getattr(leader, "needs", {}))
@@ -531,7 +570,7 @@ class AutomataAIMixin:
         эпизод закрывается при следующем выборе той же стороны.
         """
 
-        if not self.rl_enabled() or chosen is None:
+        if not self.rl_enabled() or chosen is None or leader is None:
             return
         config = self._rl_config()
         limit = max(
@@ -549,15 +588,17 @@ class AutomataAIMixin:
         key = _text(side)
         previous = pending.get(key)
         if previous is not None:
+            reward = round(satisfaction - previous["satisfaction"], 6)
             episodes.append(
                 {
                     "context": previous["context"],
                     "candidates": list(previous["candidates"]),
                     "chosen": previous["chosen"],
-                    "reward": round(
-                        satisfaction - previous["satisfaction"], 6
-                    ),
+                    "reward": reward,
                 }
+            )
+            self._rl_preferences().observe(
+                previous["context"], previous["chosen"], reward
             )
             if len(episodes) > limit:
                 del episodes[: len(episodes) - limit]
@@ -578,6 +619,11 @@ class AutomataAIMixin:
         episodes = list(getattr(self, "_rl_episodes", ()) or ())
         comparison = getattr(self, "_rl_comparison", None)
         enabled = self.rl_enabled()
+        preference = (
+            self._rl_preferences().report()
+            if enabled or getattr(self, "_rl_preference_table", None)
+            else None
+        )
         return {
             "enabled": enabled,
             "episodes": len(episodes),
@@ -590,6 +636,7 @@ class AutomataAIMixin:
                 if episodes
                 else 0.0
             ),
+            "preference": preference,
             "comparison": comparison,
             "ok": bool(
                 not enabled
@@ -1097,7 +1144,13 @@ class AutomataAIMixin:
         return _number(getattr(policy, "epsilon", 0.0), 0.0) > 0.0
 
     def _soar_candidate(
-        self, policy, candidates, needs, soar, timeout_ms=None
+        self,
+        policy,
+        candidates,
+        needs,
+        soar,
+        timeout_ms=None,
+        preferences=None,
     ):
         from .cognition.soar_runtime import weights_for
 
@@ -1108,6 +1161,7 @@ class AutomataAIMixin:
             candidates,
             needs,
             weights=weights_for(policy, names),
+            preferences=preferences,
             explore=self._npc_explore(policy),
             timeout_ms=timeout_ms,
         )
@@ -1130,6 +1184,7 @@ class AutomataAIMixin:
                 candidates.append((option["id"], need, weight))
         if not candidates:
             return None
+        preferences = self._rl_preferences_for(side, leader, candidates)
         backend = self.npc_backend(side)
         if backend == "legacy":
             legacy = policy.choose(candidates, needs)
@@ -1170,6 +1225,7 @@ class AutomataAIMixin:
                         candidates,
                         needs,
                         weights=weights_for(policy, names),
+                        preferences=preferences,
                         timeout_ms=budget,
                     )
                 except (BackendError, SnapshotError, SoarError) as exc:
@@ -1190,6 +1246,7 @@ class AutomataAIMixin:
                         needs,
                         soar,
                         timeout_ms=budget,
+                        preferences=preferences,
                     )
                 except (BackendError, SoarError) as exc:
                     if backend == "soar":

@@ -8,10 +8,13 @@ JSON остаётся источником истины: формула оцен
 Формула повторяет ``NeedPolicy.score``::
 
     score = max(score_floor, base * max(factor_floor, 1 + weight * need))
+           + rl_weight * rl + rank * tie_epsilon
 
-и добавляет ``rank * tie_epsilon``. Ранг — позиция id в
-лексикографическом порядке: так Soar воспроизводит tie-break легаси
-(``max((score, option_id))``) без сравнения строк в продукции.
+Первая часть повторяет ``NeedPolicy.score``. ``rl`` — предпочтение
+RL-политики по действию (0, если данных нет), ``rl_weight`` — его вес
+в формуле. ``rank`` — позиция id в лексикографическом порядке: так
+Soar воспроизводит tie-break легаси (``max((score, option_id))``) без
+сравнения строк в продукции.
 """
 
 from __future__ import annotations
@@ -67,6 +70,7 @@ class DecisionModel:
     score_floor: float = 0.01
     factor_floor: float = 0.05
     tie_epsilon: float = 1e-12
+    rl_weight: float = 0.3
     selection_policy: str = "epsilon-greedy"
     numeric_mode: str = "sum"
     epsilon: float = 0.0
@@ -92,6 +96,8 @@ class DecisionModel:
             )
         if not 0.0 <= self.epsilon <= 1.0:
             raise SoarError("selection.epsilon вне [0, 1]")
+        if self.rl_weight < 0.0:
+            raise SoarError("formula.rl_weight должен быть >= 0")
         if self.decision_cycles < 1:
             raise SoarError("selection.decision_cycles должен быть >= 1")
 
@@ -102,6 +108,7 @@ class DecisionModel:
                 "score_floor": self.score_floor,
                 "factor_floor": self.factor_floor,
                 "tie_epsilon": self.tie_epsilon,
+                "rl_weight": self.rl_weight,
             },
             "selection": {
                 "policy": self.selection_policy,
@@ -155,6 +162,9 @@ def model_from_dict(data: Mapping[str, Any]) -> DecisionModel:
         tie_epsilon=_number(
             formula.get("tie_epsilon", 1e-12), "tie_epsilon"
         ),
+        rl_weight=_number(
+            formula.get("rl_weight", 0.3), "rl_weight"
+        ),
         selection_policy=str(selection.get("policy") or "epsilon-greedy"),
         numeric_mode=str(selection.get("numeric_mode") or "sum"),
         epsilon=_number(selection.get("epsilon", 0.0), "epsilon"),
@@ -183,10 +193,12 @@ def render_policy(model: DecisionModel) -> str:
     """Отрисовать продукции Soar для модели решения."""
 
     score = (
-        "(+ (max %s (* <b> (max %s (+ 1 (* <w> <v>))))) (* <r> %s))"
+        "(+ (max %s (* <b> (max %s (+ 1 (* <w> <v>))))) "
+        "(+ (* %s <rl>) (* <r> %s)))"
         % (
             soar_number(model.score_floor),
             soar_number(model.factor_floor),
+            soar_number(model.rl_weight),
             soar_number(model.tie_epsilon),
         )
     )
@@ -195,11 +207,11 @@ def render_policy(model: DecisionModel) -> str:
         "// Не редактировать вручную: источник — configs/soar/decision.json.",
         "%s%s" % (DIGEST_PREFIX, model.digest()),
         "",
-        "// Кандидат: option, base, weight, need, rank.",
+        "// Кандидат: option, base, weight, need, rank, rl.",
         "sp {npc*propose",
         "   (state <s> ^io.input-link <il>)",
         "   (<il> ^candidate <c>)",
-        "   (<c> ^option <oid> ^base <b> ^weight <w> ^need <v> ^rank <r>)",
+        "   (<c> ^option <oid> ^base <b> ^weight <w> ^need <v> ^rank <r> ^rl <rl>)",
         "-->",
         "   (<s> ^operator <o> + = %s)" % score,
         "   (<o> ^option <oid>)",

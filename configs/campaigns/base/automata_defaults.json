@@ -1224,13 +1224,15 @@
         "max_intentions": 8
       },
       "rl": {
-        "enabled": false,
+        "enabled": true,
         "seed": 0,
         "train_epsilon": 0.1,
         "max_episodes": 512,
         "min_episodes": 20,
         "coverage_threshold": 0.5,
-        "reward_tolerance": 0.0
+        "reward_tolerance": 0.0,
+        "preference_min_visits": 2,
+        "preference_blend": 0.5
       }
     },
     "faction_policy": {

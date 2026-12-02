@@ -89,6 +89,93 @@ def _draw_glyph(surface, name, color, rect):
         pygame.draw.circle(surface, color, (px, py), 2)
 
 
+_BACKDROP_CACHE = {}
+_ICON_CACHE = {}
+
+
+def backdrop_surface(name, size, alpha=90):
+    """Тихий процедурный фон для кнопок и карточек.
+
+    В отличие от ``make_placeholder`` не рисует название и подпись:
+    поверх такого фона остаётся читаемый текст интерфейса. Фон
+    детерминирован именем ассета, поэтому один и тот же элемент
+    выглядит одинаково между кадрами и запусками.
+    """
+    width = max(8, int(size[0]))
+    height = max(8, int(size[1]))
+    alpha = max(0, min(255, int(alpha)))
+    key = (str(name), width, height, alpha)
+    cached = _BACKDROP_CACHE.get(key)
+    if cached is not None:
+        return cached
+    top, accent, light = _palette(name)
+    surface = pygame.Surface((width, height), pygame.SRCALPHA)
+    for y in range(height):
+        blend = y / max(1, height - 1)
+        color = tuple(
+            int(top[i] * (1.0 - blend * 0.55) + accent[i] * blend * 0.55)
+            for i in range(3)
+        ) + (alpha,)
+        pygame.draw.line(surface, color, (0, y), (width, y))
+    step = max(14, min(width, height) // 4)
+    hatch = tuple(min(255, value + 22) for value in accent) + (
+        max(0, alpha // 3),
+    )
+    for offset in range(-height, width, step * 2):
+        pygame.draw.line(
+            surface,
+            hatch,
+            (max(0, offset), max(0, -offset)),
+            (min(width, offset + height), min(height, height - offset)),
+        )
+    margin = max(3, min(width, height) // 12)
+    pygame.draw.rect(
+        surface,
+        tuple(light) + (max(0, alpha // 2),),
+        (margin, margin, width - 2 * margin, height - 2 * margin),
+        1,
+        border_radius=max(2, margin),
+    )
+    # Уголок-метка: намёк на будущий реальный ассет.
+    pygame.draw.line(
+        surface,
+        tuple(light) + (min(255, alpha),),
+        (width - margin - step // 2, margin),
+        (width - margin, margin + step // 2),
+        2,
+    )
+    _BACKDROP_CACHE[key] = surface
+    return surface
+
+
+def icon_surface(name, size=(16, 16)):
+    """Маленькая процедурная иконка без текста."""
+    width = max(8, int(size[0]))
+    height = max(8, int(size[1]))
+    key = (str(name), width, height)
+    cached = _ICON_CACHE.get(key)
+    if cached is not None:
+        return cached
+    top, accent, light = _palette(name)
+    surface = pygame.Surface((width, height), pygame.SRCALPHA)
+    surface.fill(tuple(top) + (255,))
+    pygame.draw.rect(
+        surface,
+        tuple(light) + (220,),
+        (1, 1, width - 2, height - 2),
+        1,
+        border_radius=max(2, min(width, height) // 6),
+    )
+    _draw_glyph(
+        surface,
+        name,
+        tuple(light),
+        (2, 2, width - 4, height - 4),
+    )
+    _ICON_CACHE[key] = surface
+    return surface
+
+
 def make_placeholder(name, size=None, label="PLACEHOLDER"):
     width, height = size or (320, 200)
     width = max(32, int(width))

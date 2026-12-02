@@ -184,11 +184,14 @@ def candidate_nodes(
     items: Sequence[Tuple[str, str, float]],
     needs: Mapping[str, Any],
     weights: Optional[Mapping[str, Any]] = None,
+    preferences: Optional[Mapping[str, Any]] = None,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """Разложить кандидатов в JSON-узлы input-link.
 
     Возвращает ``(узлы, ранги)``. Ранг — порядок id: так tie-break
     легаси ``max((score, id))`` воспроизводится числовым предпочтением.
+    ``preferences`` — относительные RL-предпочтения действий в
+    ``[-1, 1]``; Soar добавляет их к оценке с весом формулы.
     Общая функция держит одноразовую политику и долгоживущего агента
     на одном формате входа.
     """
@@ -196,6 +199,10 @@ def candidate_nodes(
     weight_values = {
         str(key): _float(value, "weights")
         for key, value in dict(weights or {}).items()
+    }
+    preference_values = {
+        str(key): max(-1.0, min(1.0, _float(value, "preferences")))
+        for key, value in dict(preferences or {}).items()
     }
     need_values = {
         str(key): _clamp(value) for key, value in dict(needs or {}).items()
@@ -237,6 +244,11 @@ def candidate_nodes(
                         "attribute": "rank",
                         "kind": "int",
                         "value": ranks[option],
+                    },
+                    {
+                        "attribute": "rl",
+                        "kind": "double",
+                        "value": preference_values.get(option, 0.0),
                     },
                 ],
             }
@@ -321,6 +333,7 @@ class SoarNpcPolicy:
         needs: Mapping[str, Any],
         *,
         weights: Optional[Mapping[str, Any]] = None,
+        preferences: Optional[Mapping[str, Any]] = None,
         explore: Optional[bool] = None,
         timeout_ms: Optional[float] = None,
     ) -> Optional[str]:
@@ -328,6 +341,7 @@ class SoarNpcPolicy:
 
         ``timeout_ms`` ограничивает этот вызов сильнее настроенного
         бюджета: так бюджет тика передаёт решению только остаток.
+        ``preferences`` — необязательные RL-предпочтения действий.
         """
 
         if explore:
@@ -338,7 +352,9 @@ class SoarNpcPolicy:
         items = _normalise(candidates)
         if not items:
             return None
-        nodes, ranks = candidate_nodes(items, needs, weights)
+        nodes, ranks = candidate_nodes(
+            items, needs, weights, preferences
+        )
         limit = self._budget(timeout_ms)
         started = time.perf_counter()
         self.last_elapsed_ms = 0.0

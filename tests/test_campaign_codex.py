@@ -218,6 +218,30 @@ def test_continue_game_skips_legacy_military_save(tmp_path, monkeypatch):
     app.quit()
 
 
+def test_codex_and_network_render_placeholder_art():
+    from view.screens.automata_network import AutomataNetworkScreen
+    from view.screens.campaign_codex import CampaignCodexScreen
+    from view.ui.placeholders import backdrop_surface, icon_surface
+
+    app, campaign = _app_with_campaign()
+    surface = pygame.Surface((1280, 720))
+
+    first = backdrop_surface("menus/test", (80, 30), 40)
+    second = backdrop_surface("menus/test", (80, 30), 40)
+    assert first is second
+    assert first.get_size() == (80, 30)
+    icon = icon_surface("metrics/legitimacy", (14, 14))
+    assert icon.get_size() == (14, 14)
+
+    codex = CampaignCodexScreen(app)
+    codex.set_tab("automata")
+    codex.draw(surface)
+
+    network = AutomataNetworkScreen(app, campaign)
+    network.draw(surface)
+    app.quit()
+
+
 def test_load_game_rejects_legacy_military_save_without_opening_rts(
     tmp_path, monkeypatch
 ):

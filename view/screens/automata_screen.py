@@ -34,6 +34,11 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         self.log_scroll = 0
         self.selected_map_node = campaign.player_side
         self._map_hitboxes = {}
+        self.map_zoom = 1.0
+        self.map_pan = [0.0, 0.0]
+        self._map_dragging = False
+        self._map_drag_origin = None
+        self._map_drag_pan = (0.0, 0.0)
         self.message = ""
         self.last_result = None
         self._options_cache = None
@@ -265,6 +270,64 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
                 return node_id
         return None
 
+    def _clamp_map_pan(self):
+        """Не дать графу уехать за пределы карты при сдвиге и масштабе."""
+        local = self._map_layout_local()
+        if not local:
+            self.map_pan[:] = [0.0, 0.0]
+            return
+        view = self._map_view_rect()
+        center = view.center
+        zoom = float(self.map_zoom)
+        xs = [point[0] for point in local.values()]
+        ys = [point[1] for point in local.values()]
+        margin = 24
+
+        def axis(values, start, size, pan, center_value):
+            low_value = min(values)
+            high_value = max(values)
+            span = (high_value - low_value) * zoom
+            if span + 2 * margin >= size:
+                # Граф больше окна: не показывать пустоту за его краем.
+                low = start + size - margin - center_value - high_value * zoom
+                high = start + margin - center_value - low_value * zoom
+            else:
+                # Граф меньше окна: держать его целиком внутри.
+                low = start + margin - center_value - low_value * zoom
+                high = start + size - margin - center_value - high_value * zoom
+            return max(low, min(high, pan))
+
+        self.map_pan[0] = axis(
+            xs, view.left, view.width, self.map_pan[0], center[0]
+        )
+        self.map_pan[1] = axis(
+            ys, view.top, view.height, self.map_pan[1], center[1]
+        )
+
+    def _zoom_map(self, direction, anchor=None):
+        """Изменить масштаб карты, сохраняя точку под курсором."""
+        view = self._map_view_rect()
+        anchor = anchor or view.center
+        old = float(self.map_zoom)
+        new = max(
+            MAP_MIN_ZOOM,
+            min(MAP_MAX_ZOOM, old * (MAP_ZOOM_STEP ** direction)),
+        )
+        if abs(new - old) < 1e-6:
+            return
+        center = view.center
+        local_x = (anchor[0] - center[0] - self.map_pan[0]) / old
+        local_y = (anchor[1] - center[1] - self.map_pan[1]) / old
+        self.map_zoom = new
+        self.map_pan[0] = anchor[0] - center[0] - local_x * new
+        self.map_pan[1] = anchor[1] - center[1] - local_y * new
+        self._clamp_map_pan()
+
+    def _reset_map_view(self):
+        self.map_zoom = 1.0
+        self.map_pan = [0.0, 0.0]
+        self._map_dragging = False
+
     def _execute_selected(self):
         if self.selected_action_id is None:
             self.message = "Сначала выберите работу."
@@ -377,9 +440,32 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         logger.info("Принят исход кампании автоматов: %s", outcome)
 
     def handle_event(self, event):
+        if event.type == pygame.MOUSEMOTION and self._map_dragging:
+            buttons = getattr(event, "buttons", (1, 0, 0))
+            if buttons and not buttons[0]:
+                self._map_dragging = False
+            else:
+                origin = self._map_drag_origin or event.pos
+                self.map_pan[0] = (
+                    self._map_drag_pan[0] + event.pos[0] - origin[0]
+                )
+                self.map_pan[1] = (
+                    self._map_drag_pan[1] + event.pos[1] - origin[1]
+                )
+                self._clamp_map_pan()
+            return
+        if (
+            event.type == pygame.MOUSEBUTTONUP
+            and event.button == 1
+            and self._map_dragging
+        ):
+            self._map_dragging = False
+            return
         if event.type == pygame.MOUSEWHEEL:
             pos = pygame.mouse.get_pos()
-            if MID_RECT.collidepoint(pos):
+            if MAP_RECT.collidepoint(pos):
+                self._zoom_map(event.y, pos)
+            elif MID_RECT.collidepoint(pos):
                 total = len(self._options())
                 self.action_scroll = max(
                     0,
@@ -431,10 +517,14 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         if self.campaign.finished and self._finish_rect().collidepoint(pos):
             self._accept_outcome()
             return
-        node_id = self._map_node_at(pos)
-        if node_id is not None:
-            self.selected_map_node = node_id
-            self.message = ""
+        if self._map_view_rect().collidepoint(pos):
+            self._map_dragging = True
+            self._map_drag_origin = pos
+            self._map_drag_pan = (self.map_pan[0], self.map_pan[1])
+            node_id = self._map_node_at(pos)
+            if node_id is not None:
+                self.selected_map_node = node_id
+                self.message = ""
             return
         for rect, option in self._action_rows():
             if rect.collidepoint(pos):

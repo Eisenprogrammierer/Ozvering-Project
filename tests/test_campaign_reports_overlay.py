@@ -567,6 +567,62 @@ def test_report_updates_metrics_only_when_overlay_shows_it():
     app.quit()
 
 
+def test_map_zooms_and_pans_with_mouse(monkeypatch):
+    from view.screens.automata_screen import AutomataScreen
+
+    app, campaign = _app_with_campaign()
+    campaign.intel.observe_news(
+        {
+            "id": "news-map-zoom",
+            "category": "news",
+            "subject_side": "blue",
+            "release_at": 0.0,
+            "visible": True,
+        },
+        elapsed=0.0,
+    )
+    screen = AutomataScreen(app, campaign)
+    surface = pygame.Surface((1280, 720))
+    screen.draw(surface)
+    center = screen._map_view_rect().center
+    before = screen._map_layout()["blue"]
+    monkeypatch.setattr(pygame.mouse, "get_pos", lambda: center)
+    screen.handle_event(pygame.event.Event(pygame.MOUSEWHEEL, x=0, y=1))
+    assert screen.map_zoom > 1.0
+    assert screen._map_layout()["blue"] != before
+
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN, pos=center, button=1
+        )
+    )
+    assert screen._map_dragging is True
+    pan_before_drag = list(screen.map_pan)
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEMOTION,
+            pos=(center[0] + 32, center[1] + 12),
+            rel=(32, 12),
+            buttons=(1, 0, 0),
+        )
+    )
+    assert screen.map_pan != pan_before_drag
+    assert screen.map_pan != [0.0, 0.0]
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONUP,
+            pos=(center[0] + 32, center[1] + 12),
+            button=1,
+        )
+    )
+    assert screen._map_dragging is False
+    screen.draw(surface)
+    screen._reset_map_view()
+    assert screen.map_zoom == 1.0
+    assert screen.map_pan == [0.0, 0.0]
+    app.quit()
+
+
 def test_map_opens_by_news_and_click_selects_node():
     from view.screens.automata_screen import AutomataScreen
 

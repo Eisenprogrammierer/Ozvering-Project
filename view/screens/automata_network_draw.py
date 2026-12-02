@@ -28,6 +28,7 @@ from .automata_network_support import (
     _integrity_word,
     _money,
     _panel,
+    backdrop_surface,
     draw_portrait,
     effect_phrase,
     fit_line,
@@ -109,6 +110,14 @@ class AutomataNetworkDrawMixin:
         pygame.draw.rect(
             screen, (34, 48, 68), self._faction_rect, border_radius=8
         )
+        screen.blit(
+            backdrop_surface(
+                "organizations/%s" % getattr(faction, "id", "faction"),
+                self._faction_rect.size,
+                40,
+            ),
+            self._faction_rect.topleft,
+        )
         pygame.draw.rect(
             screen, ACCENT, self._faction_rect, 2, border_radius=8
         )
@@ -155,6 +164,12 @@ class AutomataNetworkDrawMixin:
                 (27, 38, 54) if on_path else (22, 28, 40)
             )
             pygame.draw.rect(screen, fill, rect, border_radius=6)
+            screen.blit(
+                backdrop_surface(
+                    "organizations/%s" % organ.id, rect.size, 42
+                ),
+                rect.topleft,
+            )
             if is_target or is_transfer_target:
                 border_color = GOOD
                 border_width = 3
@@ -454,6 +469,12 @@ class AutomataNetworkDrawMixin:
                 rect,
                 border_radius=6,
             )
+            screen.blit(
+                backdrop_surface(
+                    "menus/network_tab_%s" % mode, rect.size, 40
+                ),
+                rect.topleft,
+            )
             pygame.draw.rect(
                 screen,
                 ACCENT if selected else PANEL_BORDER,
@@ -647,6 +668,14 @@ class AutomataNetworkDrawMixin:
                 rect,
                 border_radius=6,
             )
+            screen.blit(
+                backdrop_surface(
+                    "interactions/%s" % option.get("id", ""),
+                    rect.size,
+                    35,
+                ),
+                rect.topleft,
+            )
             pygame.draw.rect(
                 screen,
                 ACCENT if selected else PANEL_BORDER,
@@ -806,6 +835,12 @@ class AutomataNetworkDrawMixin:
             self._speed_up_rect,
             border_radius=7,
         )
+        screen.blit(
+            backdrop_surface(
+                "menus/network_speed_up", self._speed_up_rect.size, 40
+            ),
+            self._speed_up_rect.topleft,
+        )
         pygame.draw.rect(
             screen, PANEL_BORDER, self._speed_up_rect, 2, border_radius=7
         )
@@ -822,6 +857,12 @@ class AutomataNetworkDrawMixin:
             (46, 86, 138) if can_slow else (40, 44, 56),
             self._slow_down_rect,
             border_radius=7,
+        )
+        screen.blit(
+            backdrop_surface(
+                "menus/network_slow_down", self._slow_down_rect.size, 40
+            ),
+            self._slow_down_rect.topleft,
         )
         pygame.draw.rect(
             screen,
@@ -844,6 +885,12 @@ class AutomataNetworkDrawMixin:
         pygame.draw.rect(
             screen, (46, 86, 138), self._back_rect, border_radius=7
         )
+        screen.blit(
+            backdrop_surface(
+                "menus/network_back", self._back_rect.size, 40
+            ),
+            self._back_rect.topleft,
+        )
         pygame.draw.rect(
             screen, PANEL_BORDER, self._back_rect, 2, border_radius=7
         )
@@ -853,6 +900,12 @@ class AutomataNetworkDrawMixin:
     def _draw_apply(self, screen):
         pygame.draw.rect(
             screen, (46, 86, 138), self._apply_rect, border_radius=7
+        )
+        screen.blit(
+            backdrop_surface(
+                "menus/network_apply", self._apply_rect.size, 40
+            ),
+            self._apply_rect.topleft,
         )
         pygame.draw.rect(
             screen, PANEL_BORDER, self._apply_rect, 2, border_radius=7
