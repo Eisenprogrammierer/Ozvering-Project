@@ -45,7 +45,6 @@ def isolated_json_content():
     import view.support.config_loader as view_config_loader
     import view.support.content as view_content
     import view.support.storyline as view_storyline
-    import view.support.time_system as view_time_system
 
     configs = FIXTURE_ROOT / "configs"
     patch = pytest.MonkeyPatch()
@@ -125,7 +124,6 @@ def isolated_json_content():
         "STORYLINES_DIR",
         str(configs / "storylines"),
     )
-    patch.setattr(view_time_system, "ROOT", FIXTURE_ROOT)
 
     yield
 

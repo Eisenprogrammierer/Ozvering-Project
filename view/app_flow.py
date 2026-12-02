@@ -1,4 +1,4 @@
-"""Ходы, действия игрока, исходы и обязательные сцены."""
+"""Исходы сюжета, журнал тика и оффлайн-догон мира."""
 
 from __future__ import annotations
 
@@ -38,50 +38,11 @@ class AppFlowMixin:
         elif win:
             self.finish_storyline_outcome("win")
 
-    def advance_turn(self):
-        if not self.engine:
-            return
-        self.engine.tick()
-        st = self.engine.state
-        if 0 <= st.player_idx < st.count:
-            st.log_event(
-                st.player_idx, f"Ход {self.engine.tick_count} обработан"
-            )
-        logger.info("Выполнен тик: %d", self.engine.tick_count)
-
     def open_turn_log(self):
         from .ui.overlays import TurnLogOverlay
 
         self.manager.push(TurnLogOverlay(self))
         logger.debug("Открыт оверлей лога тика")
-
-    def execute_player_action(self, action_id, on_completed=None):
-        if self.time_system is None:
-            return
-        result = self.time_system.execute_action(action_id)
-        status = result.get("status")
-        logger.info("Действие игрока: %s, статус: %s", action_id, status)
-        if status == "interrupted":
-            interrupt = result.get("interrupt")
-            if interrupt is not None:
-                from .screens.interrupt_modal import InterruptModal
-
-                self.manager.push(InterruptModal(self, interrupt))
-        elif status == "mandatory_scene":
-            scene_id = result.get("mandatory_scene")
-            if scene_id is not None:
-                from .screens.mandatory_screen import MandatorySceneScreen
-
-                self.manager.push(MandatorySceneScreen(self, scene_id))
-        elif status == "blocked":
-            scene_id = result.get("mandatory_scene")
-            if result.get("reason") == "mandatory_scene_pending" and scene_id:
-                from .screens.mandatory_screen import MandatorySceneScreen
-
-                self.manager.push(MandatorySceneScreen(self, scene_id))
-        elif status == "completed":
-            if on_completed is not None:
-                on_completed()
 
     def process_pending_storyline_outcome(self):
         outcome = self.pending_storyline_outcome
@@ -92,26 +53,6 @@ class AppFlowMixin:
             self._show_lose_scene()
         elif outcome == "win":
             self._show_win_scene()
-
-    def process_pending_mandatory_scene(self):
-        ts = self.time_system
-        if ts is None:
-            return
-        scene_id = ts.pending_mandatory_scene
-        if scene_id is None:
-            return
-        if not self.manager.has_time_hud_screen():
-            return
-        current = self.manager.current
-        if current is None:
-            return
-        name = type(current).__name__
-        if name in ("MandatorySceneScreen", "InterruptModal"):
-            return
-        from .screens.mandatory_screen import MandatorySceneScreen
-
-        self.manager.push(MandatorySceneScreen(self, scene_id))
-        logger.info("Выведена обязательная сцена: %s", scene_id)
 
     def _apply_offline_progress(self, world_snapshot):
         """Ограниченный оффлайн-догон после загрузки (§7 №31).

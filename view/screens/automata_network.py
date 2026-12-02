@@ -72,8 +72,6 @@ class AutomataNetworkScreen(
     BaseScreen,
 ):
 
-    show_time_hud = False
-
     escape_action = "pop"
 
     def __init__(self, app, campaign):

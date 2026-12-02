@@ -6,7 +6,6 @@ logger = get_logger("view.screen_manager")
 class BaseScreen:
 
     escape_action = "pop"
-    show_time_hud = False
 
     def __init__(self, app):
         self.app = app
@@ -92,6 +91,3 @@ class ScreenManager:
     def draw(self, screen):
         for s in self.stack:
             s.draw(screen)
-
-    def has_time_hud_screen(self):
-        return any(getattr(s, "show_time_hud", False) for s in self.stack)

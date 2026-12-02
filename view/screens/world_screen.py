@@ -66,8 +66,6 @@ class WorldScreen(
     BaseScreen,
 ):
 
-    show_time_hud = False
-
     escape_action = "none"
 
     def __init__(self, app, engine, free_clock=None):

@@ -199,9 +199,7 @@ def _jsonable(value):
 
 def save_game(
     state,
-    time_system,
     slot_name,
-    scenario_path=None,
     storyline_snapshot=None,
     campaign_role=None,
     campaign_preset=None,
@@ -212,11 +210,7 @@ def save_game(
     payload = {
         "version": SAVE_VERSION,
         "updated": _now(),
-        "scenario_path": scenario_path or "scenarios/mvp.json",
         "campaign": state.to_snapshot(),
-        "time_system": (
-            time_system.get_save_snapshot() if time_system is not None else {}
-        ),
         "storyline": storyline_snapshot,
         "campaign_role": _jsonable(campaign_role),
         "campaign_preset": _jsonable(campaign_preset),

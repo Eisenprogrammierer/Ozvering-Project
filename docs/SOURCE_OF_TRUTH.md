@@ -55,7 +55,7 @@
 | Потребность | Слой | Код · конфиги · тесты · документ |
 |---|---|---|
 | Поставить окружение и запустить | вход | `main.py`, `view/` · — · `test_gui_smoke.py` · [`ONBOARDING.md`](ONBOARDING.md), [`DEMO.md`](DEMO.md), [`HOWTO.md`](HOWTO.md), `README.md` |
-| Запустить конкретный режим | вход | `main.py --view/--automata` · — · `test_view.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
+| Запустить конкретный режим | вход | `main.py --view/--automata` · — · `test_view_strategy.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
 | Включить файловый журнал | вход | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Играть в кампанию автоматов | кампания | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
@@ -172,7 +172,7 @@
 
 | Потребность | Куда идти |
 |---|---|
-| Кампанийный UI `view/` | `view/app.py`, `view/screens/`, `view/ui/`; [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md); тесты `test_view.py`, `test_view_world.py` |
+| Кампанийный UI `view/` | `view/app.py`, `view/screens/`, `view/ui/`; [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md); тесты `test_view_strategy.py`, `test_view_world.py` |
 | Модель взаимодействий | `interaction/` (экран был в удалённом `ui/`); [`INTERACTION.md`](INTERACTION.md); `test_interaction.py` |
 | Редактор автоматов | `automata/`; [`AUTOMATA.md`](AUTOMATA.md); `test_automata_ui.py` |
 | Ассеты и плейсхолдеры | `assets/`, `configs/view/presentation.json` (нет в поставке); `test_gui_smoke.py` |
@@ -257,8 +257,8 @@
 | Когнитивный фасад | `test_cognition_frame.py`, `test_cognition_backends.py`, `test_cognition_nlu.py`, `test_cognition_corpus.py`, `test_cognition_corpus_builder.py`, `test_cognition_parity.py`, `test_cognition_rive.py`, `test_cognition_macros.py`, `test_cognition_lint.py`, `test_cognition_soar.py`, `test_cognition_boundaries.py`, `test_npc_decisions.py`, `test_soar_bridge.py` |
 | Диалог | `test_dialogue.py`, `test_d1_dialogue.py`, `test_d1_5_synthesis.py`, `test_d2_state.py`, `test_d3_comparison.py`, `test_d4_social.py`, `test_d5_discourse.py`, `test_d5_discourse_paragraph.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_dialogue_fallback.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`, `test_view_dialogue_chat.py` |
 | Инструменты | `test_automata.py`, `test_automata_ui.py`, `test_naming.py`, `test_people.py`, `test_systems.py`, `test_organizations.py`, `test_organization_runtime.py`, `test_interaction.py` |
-| UI и сейвы | `test_view.py`, `test_view_world.py`, `test_view_rts.py`, `test_view_strategy.py`, `test_gui_smoke.py`, `test_save_system.py`, `test_world_text.py`, `test_logging_setup.py` |
-| Легаси и прочее | `test_canon.py`, `test_strategy.py`, `test_warfare.py`, `test_advanced.py`, `test_breakthrough_balance.py`, `test_soak.py`, `test_checks.py`, `test_domain_audit.py` |
+| UI и сейвы | `test_view_world.py`, `test_view_strategy.py`, `test_gui_smoke.py`, `test_save_system.py`, `test_world_text.py`, `test_logging_setup.py` |
+| Легаси и прочее | `test_canon.py`, `test_strategy.py`, `test_warfare.py`, `test_advanced.py`, `test_soak.py`, `test_checks.py`, `test_domain_audit.py` |
 
 ### 0.15. Быстрые команды
 
@@ -846,9 +846,7 @@ D7.4 (описание сцены из story/log/events).
   диалога), `app_saves.py` (сохранения) и `app_menu.py`; общие помощники —
   в `app_support.py`. `view/screens/world_screen.py` — фасад
   `WorldScreen` + `world_screen_{core,events,draw,detail,personality}.py`
-  и `world_screen_support.py`. `view/screens/rts_screen.py` — фасад
-  `RTSScreen` + `rts_screen_{core,commands,update,events,draw}.py` и
-  `rts_screen_support.py`. `view/screens/automata_network.py` — фасад
+  и `world_screen_support.py`. `view/screens/automata_network.py` — фасад
   `AutomataNetworkScreen` +
   `automata_network_{core,selection,actions,events,draw}.py` и
   `automata_network_support.py`. Публичные имена, атрибуты классов и

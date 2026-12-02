@@ -232,7 +232,6 @@ def test_save_payload_roundtrips_dialogue_memory(
 
     path = save_system.save_game(
         State(),
-        None,
         "slot",
         dialogue_snapshot=store.to_dict(),
     )
@@ -326,7 +325,7 @@ def test_save_payload_roundtrips_dialogue_state(
             return {"day": 4}
 
     save_system.save_game(
-        State(), None, "slot", dialogue_snapshot=payload
+        State(), "slot", dialogue_snapshot=payload
     )
     loaded = save_system.load_game("slot")
     restored = DialogueStateStore.from_dict(

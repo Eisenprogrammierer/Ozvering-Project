@@ -13,15 +13,12 @@ from .app_support import (
     FPS,
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
-    _AutomataSaveState,
-    _WorldSaveState,
     _find_first_valid_ttf,
     load_font,
     logger,
     os,
     pygame,
     sys,
-    time,
 )
 
 from .app_core import AppCoreMixin
@@ -61,7 +58,6 @@ class App(
         self.font_tiny = load_font(11)
         self.running = True
         self.active = True
-        self.scenario_path = "scenarios/mvp.json"
         self.storyline_interpreter = None
         self.pending_storyline_outcome = None
         self.strategy = None
@@ -100,34 +96,13 @@ class App(
 
         apply_music(self.settings, self.music)
         from view.support.content import Content
-        from view.support.scenario import build_world
-        from view.support.world import CampaignEngine
-        from view.support.time_system import CampaignTimeSystem
-        from campaign.errors import CampaignError
 
         self.content = Content()
-        state = None
-        if self.role_catalog is not None:
-            try:
-                state = build_world(content=self.content)
-            except (ValueError, CampaignError) as exc:
-                logger.warning("Базовый военный мир не собран: %s", exc)
-        self.state = state
-        if state is None:
-            self.engine = None
-            self.player_idx = 0
-            self.time_system = None
-        else:
-            self.engine = CampaignEngine(state)
-            self.engine.engagements = getattr(state, "engagements", [])
-            self.player_idx = state.player_idx
-            self.time_system = CampaignTimeSystem(
-                state, engine=self.engine, app=self
-            )
-            self.engine.time_system = self.time_system
-        from .ui.time_hud import TimeHUD
-
-        self.time_hud = TimeHUD(self)
+        # Военного мира и его движка больше нет: каждая кампания
+        # (автоматы, стратегия, мир) создаёт собственное состояние.
+        self.state = None
+        self.engine = None
+        self.player_idx = 0
         from .ui.screen_manager import ScreenManager
         from .screens.main_menu import MainMenuScreen
 

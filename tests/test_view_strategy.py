@@ -31,10 +31,10 @@ def test_faction_leader_flow_opens_strategy_not_rts():
     from view.screens.strategy_screen import StrategyScreen
 
     assert isinstance(app.manager.current, StrategyScreen)
-    assert app.manager.current.__class__.__name__ != "RTSScreen"
     assert app.strategy is not None
     assert app.campaign_preset.scenario["mode"] == "strategy"
-    assert app.state.count == 0
+    assert app.state is None
+    assert app.engine is None
 
 
 def test_strategy_screen_draws_three_panels_and_actions():
@@ -82,7 +82,7 @@ def test_strategy_screen_accepts_outcome_without_showing_rts():
     screen.engine.finished = True
     screen._accept_outcome()
     assert app.pending_storyline_outcome == "win"
-    assert app.manager.current.__class__.__name__ != "RTSScreen"
+    assert app.manager.current is screen
 
 
 def test_strategy_save_load_restores_strategy_screen(tmp_path, monkeypatch):

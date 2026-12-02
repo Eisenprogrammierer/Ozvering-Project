@@ -151,7 +151,7 @@ venv/bin/python main.py
 | Потребность | С чего начать | Ключевые файлы | Проверка |
 |---|---|---|---|
 | «Хочу просто поиграть» | §1.3, [`HOWTO.md`](HOWTO.md) §1 | `main.py`, `view/app.py` | `tests/test_gui_smoke.py` |
-| «Хочу запустить конкретный режим» | §1.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `main.py` | `tests/test_view.py` |
+| «Хочу запустить конкретный режим» | §1.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `main.py` | `tests/test_view_strategy.py` |
 | «Хочу понять модель мира» | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/`, `warfare_support.py`, `warfare.py` | `tests/test_core41.py`, `tests/test_warfare.py` |
 | «Хочу понять формулы» | [`FORMULAS.md`](FORMULAS.md) | `core41/model.py`, `core41/arena.py`, `campaign/` | `tests/test_math_model.py`, профильные тесты |
 | «Хочу править контент без кода» | §5.2, [`CONTENT.md`](CONTENT.md) | `configs/` | `tests/test_content_pipeline.py` |
@@ -261,8 +261,8 @@ GUI существует и играется, но это **рабочий пе�
 
 * `tests/test_gui_smoke.py` поднимает настоящий цикл `view.App.run()` под
   dummy SDL: меню, переход в кампанию, экран мира, быстрая кампания.
-* `tests/test_view_world.py`, `tests/test_view_rts.py`,
-  `tests/test_view_strategy.py`, `tests/test_campaign.py` содержат
+* `tests/test_view_world.py`, `tests/test_view_strategy.py`,
+  `tests/test_campaign.py` содержат
   headless-проверки современного клиента.
 * Полный набор 2026-12-01: **2434 теста**, зелёный (тайминг-тест
   Soar под полной нагрузкой нестабилен и проходит отдельно).
@@ -395,13 +395,11 @@ GUI существует и играется, но это **рабочий пе�
 * `view/app.py` — фасад `App` и `main`; реализация — в `app_core.py`,
   `app_storyline.py`, `app_scenes.py`, `app_flow.py`, `app_dialogue.py`,
   `app_saves.py`, `app_menu.py`, общие помощники — в `app_support.py`;
-* `view/screens/world_screen.py`, `rts_screen.py`,
-  `automata_network.py` — фасады экранов; их методы разложены по
-  `*_core.py`, `*_events.py`, `*_draw.py` и профильным модулям
-  (`world_screen_detail.py`, `world_screen_personality.py`,
-  `rts_screen_commands.py`, `rts_screen_update.py`,
-  `automata_network_selection.py`, `automata_network_actions.py`),
-  константы — в `*_support.py`.
+* `view/screens/world_screen.py`, `automata_network.py` — фасады
+  экранов; их методы разложены по `*_core.py`, `*_events.py`,
+  `*_draw.py` и профильным модулям (`world_screen_detail.py`,
+  `world_screen_personality.py`, `automata_network_selection.py`,
+  `automata_network_actions.py`), константы — в `*_support.py`.
 
 Тесты-опоры: `test_core41.py`, `test_canon.py`, `test_warfare.py`,
 `test_campaign_env.py`, `test_math_model.py`.
@@ -456,12 +454,10 @@ venv/bin/python -m pytest -q tests/test_docs_sync.py
    `update(dt)`, `on_escape()`.
 3. Зарегистрируйте переход в `view/app.py` (фасад) или в существующем
    экране. Крупные экраны собираются из миксинов: смотрите
-   `world_screen.py`/`rts_screen.py`/`automata_network.py` и их
+   `world_screen.py`/`automata_network.py` и их
    `*_core.py`/`*_draw.py`-модули.
 4. Добавьте headless-тест: конструктор, `draw` на `pygame.Surface`,
    навигация и один-два клика/события.
-5. Если экран должен получать HUD времени, выставьте `show_time_hud`;
-   если нет — `hide_time_hud`/`show_time_hud = False`.
 
 Экран редактора автоматов использует `automata.kit.scene.Scene` и
 `SceneManager`; см. [`AUTOMATA.md`](AUTOMATA.md).
@@ -738,7 +734,7 @@ git diff --check
 
 ```bash
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
-  venv/bin/python -m pytest -q tests/test_gui_smoke.py tests/test_view.py
+  venv/bin/python -m pytest -q tests/test_gui_smoke.py tests/test_view_world.py
 ```
 
 Для контента:
@@ -794,7 +790,7 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 | D7.2 (перемещение) | `test_d7_movement.py` | `movement.json`, разбор `move`, маршрут и band по геометрии игрока, read-only, `already`/unknown/no path, TextGame и откат локации |
 | D7.3 (время) | `test_d7_time.py` | `time.json`, разбор `wait`/`speed`, ожидание и фазы суток, множитель темпа, лимиты, read-only, TextGame и откат времени |
 | D7.4 (описание) | `test_d7_narrator.py` | `narrator.json`, видимость story, работы из `log` без дубля, виды событий, fallback, важность/формы/исходы, лимит и хронология, read-only, `/look` |
-| GUI `view/` | `test_gui_smoke.py`, `test_campaign.py`, `test_view_world.py`, `test_view_rts.py`, `test_view_strategy.py` | живой цикл, экраны, навигация, отрисовка |
+| GUI `view/` | `test_gui_smoke.py`, `test_campaign.py`, `test_view_world.py`, `test_view_strategy.py` | живой цикл, экраны, навигация, отрисовка |
 | Контент | `test_content_pipeline.py`, `test_story_arcs.py`, `test_docs_sync.py` | загрузка/правка/удаление JSON, ссылки |
 | Агенты | `test_train_cli.py`, `test_checkpoints.py`, `test_health.py`, `test_sickness.py` | CLI, чекпойнты, политики |
 | Инструменты | `test_automata.py`, `test_automata_ui.py`, `test_naming.py`, `test_people.py`, `test_organizations.py`, `test_systems.py`, `test_interaction.py` | редактор, имена, организации, системы, взаимодействия |

@@ -31,15 +31,21 @@ class _AutomataSaveState:
 
 
 class _WorldSaveState:
-    """Адаптер свободного режима: состояние живёт в ``storyline.state``.
+    """Адаптер мира: состояние живёт в ``storyline.state.world``.
 
-    ``WorldEngine`` не требует военной кампании, поэтому сохранение не
-    должно требовать ``CampaignState``. Контейнер кампании помечает режим,
-    а полный снимок мира лежит в ``storyline.state.world``.
+    ``WorldEngine`` не требует отдельного состояния кампании. Контейнер
+    помечает режим, а полный снимок мира лежит в ``storyline.state.world``.
     """
 
     def to_snapshot(self):
         return {"mode": "world"}
+
+
+class _StrategySaveState:
+    """Адаптер стратегии: состояние живёт в ``storyline.state.strategy``."""
+
+    def to_snapshot(self):
+        return {"mode": "strategy"}
 
 
 logger = get_logger("view.app")

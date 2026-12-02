@@ -14,9 +14,6 @@ class AppStorylineMixin:
     def _start_world_storyline(self, storyline, role):
         from campaign.world import load_world
         from view.support.storyline import StorylineInterpreter
-        from view.support.scenario import build_world
-        from view.support.world import CampaignEngine
-        from view.support.time_system import CampaignTimeSystem
 
         self.campaign_preset = None
         self.strategy = None
@@ -24,39 +21,15 @@ class AppStorylineMixin:
         self.world = None
         self.world_clock = None
         self.player_profile = None
-        self.scenario_path = storyline.get(
-            "scenario_path", "scenarios/mvp.json"
-        )
         self.pending_storyline_outcome = None
         self.dialogue_memory = None
         self.dialogue_states = None
         self.soar_snapshots = None
-        free_mode = bool(storyline.get("free_start"))
-        if free_mode:
-            # Свободный режим живёт на WorldEngine и не требует военного
-            # состояния, фракции или пресета. Это и есть P2: субъект
-            # отделён от кампании-автомата.
-            self.state = None
-            self.engine = None
-            self.player_idx = 0
-            self.time_system = None
-        else:
-            state = build_world(
-                scenario_path=self.scenario_path,
-                content=self.content,
-                seed=self._campaign_seed(storyline),
-            )
-            self.state = state
-            self.engine = CampaignEngine(state)
-            self.engine.engagements = state.engagements
-            self.player_idx = state.player_idx
-            self.time_system = CampaignTimeSystem(
-                state, engine=self.engine, app=self
-            )
-            self.engine.time_system = self.time_system
-        from .ui.time_hud import TimeHUD
-
-        self.time_hud = TimeHUD(self)
+        # Мир живёт на WorldEngine и не требует военного состояния,
+        # фракции или пресета. Субъект отделён от кампании-автомата.
+        self.state = None
+        self.engine = None
+        self.player_idx = 0
         self.storyline_interpreter = StorylineInterpreter(self, storyline)
         interp = self.storyline_interpreter
         for key, value in (role.grants or {}).items():
@@ -133,7 +106,6 @@ class AppStorylineMixin:
         self.state = None
         self.engine = None
         self.player_idx = 0
-        self.time_system = None
         self.strategy = None
         self.strategy_config = None
         self.world = None
@@ -225,9 +197,6 @@ class AppStorylineMixin:
         """
         from campaign import CampaignPresetGenerator
         from view.support.storyline import StorylineInterpreter
-        from view.support.scenario import build_world
-        from view.support.world import CampaignEngine
-        from view.support.time_system import CampaignTimeSystem
 
         role = self.selected_role or self.role_catalog.default_role()
         self.selected_role = role
@@ -278,27 +247,14 @@ class AppStorylineMixin:
             self._start_automata_storyline(storyline, role)
             return
         self.automata_campaign = None
-        self.scenario_path = storyline.get(
-            "scenario_path", "scenarios/mvp.json"
-        )
         self.pending_storyline_outcome = None
-        state = build_world(
-            scenario_path=self.scenario_path,
-            content=self.content,
-            campaign_preset=self.campaign_preset,
-            campaign_role=role,
-        )
-        self.state = state
-        self.engine = CampaignEngine(state)
-        self.engine.engagements = state.engagements
-        self.player_idx = state.player_idx
-        self.time_system = CampaignTimeSystem(
-            state, engine=self.engine, app=self
-        )
-        self.engine.time_system = self.time_system
-        from .ui.time_hud import TimeHUD
-
-        self.time_hud = TimeHUD(self)
+        self.world = None
+        self.world_config = None
+        self.world_clock = None
+        self.player_profile = None
+        self.state = None
+        self.engine = None
+        self.player_idx = 0
         self.storyline_interpreter = StorylineInterpreter(self, storyline)
         interp = self.storyline_interpreter
         for key, value in (role.grants or {}).items():
@@ -330,10 +286,6 @@ class AppStorylineMixin:
                 "player_character_name", player_character.get("name")
             )
             self._set_identity_variables(interp)
-            state.needs.commander.name = str(
-                player_character.get("name") or "Лидер фракции"
-            )
-            state.needs.commander.archetype = "faction_leader"
         interp.set_variable("player_side", self.campaign_preset.player_side)
         interp.set_variable("enemy_side", self.campaign_preset.enemy_side)
         interp.set_variable(
@@ -380,22 +332,6 @@ class AppStorylineMixin:
         interp.set_variable(
             "player_faction_goals", player_faction.get("goals") or []
         )
-        interp.state["initial_manpower"] = float(
-            sum(
-                value
-                for value, det in zip(state.initial_manpower, state.units)
-                if det.side == state.player_side
-            )
-        )
-        if 0 <= state.player_idx < state.count:
-            state.log_event(
-                state.player_idx,
-                "Роль: %s" % role.label,
-            )
-            state.log_event(
-                state.player_idx,
-                "Кампания: %s" % self.campaign_preset.title,
-            )
         logger.info(
             "Сюжет запущен: %s; роль=%s; пресет=%s",
             storyline.get("storyline_id", "?"),

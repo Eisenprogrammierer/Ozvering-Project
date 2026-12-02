@@ -76,14 +76,29 @@ class SavesMenuScreen(BaseScreen):
         self.app.open_saves()
 
     def new_save(self):
-        ts = getattr(self.app, "time_system", None)
-        if ts is None:
+        slot_name = self._slot_name()
+        if slot_name is None:
+            logger.warning("Сохранение недоступно: нет активного режима")
             return
-        slot_name = f"save_day{ts.day}_{ts.seconds_of_day:.0f}"
         logger.info("Создание нового сохранения: %s", slot_name)
         self.app.save_game(slot_name)
         self.app.manager.pop()
         self.app.open_saves()
+
+    def _slot_name(self):
+        campaign = getattr(self.app, "automata_campaign", None)
+        if campaign is not None:
+            turn = int(getattr(campaign, "turn", 0) or 0)
+            return f"automata_turn{turn}"
+        strategy = getattr(self.app, "strategy", None)
+        if strategy is not None:
+            day = int(getattr(strategy, "day", 1) or 1)
+            return f"strategy_day{day}"
+        world = getattr(self.app, "world", None)
+        if world is not None:
+            day = int(getattr(world, "day", 1) or 1)
+            return f"world_day{day}"
+        return None
 
     def handle_event(self, event):
         for b in self.buttons:

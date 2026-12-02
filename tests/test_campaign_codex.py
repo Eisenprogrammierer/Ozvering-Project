@@ -240,5 +240,5 @@ def test_load_game_rejects_legacy_military_save_without_opening_rts(
     current = type(app.manager.current).__name__
     assert app.load_game("legacy") is False
     assert type(app.manager.current).__name__ == current
-    assert type(app.manager.current).__name__ != "RTSScreen"
+    assert type(app.manager.current).__name__ == "MainMenuScreen"
     app.quit()

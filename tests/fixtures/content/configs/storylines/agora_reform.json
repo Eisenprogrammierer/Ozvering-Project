@@ -2,7 +2,6 @@
   "storyline_id": "agora_reform",
   "title": "Агора: тихая реформа",
   "description": "Арка о долгой реформе: не выиграть день, а собрать коалицию и довести изменения через сопротивление структур. Победа — устойчивое доверие к концу срока.",
-  "scenario_path": "tests/fixtures/content/scenarios/mvp.json",
   "world_path": "tests/fixtures/content/configs/worlds/agora_world.json",
   "biography_path": "tests/fixtures/content/configs/worlds/biography.json",
   "character_creation": "world_char",

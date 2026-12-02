@@ -2,7 +2,6 @@
   "storyline_id": "world_demo",
   "title": "Агора: мир в движении",
   "description": "Общий мир семи организационных сфер. Вы создаёте человека, выбираете автомат и уровень, а затем действуете как должностное лицо с ограниченными полномочиями. Каждый ход все структуры действуют по своим интересам.",
-  "scenario_path": "tests/fixtures/content/scenarios/mvp.json",
   "world_path": "tests/fixtures/content/configs/worlds/agora_world.json",
   "biography_path": "tests/fixtures/content/configs/worlds/biography.json",
   "character_creation": "world_char",

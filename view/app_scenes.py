@@ -47,10 +47,11 @@ class AppScenesMixin:
             self._play_document(scene)
         elif scene_type == "dialogue":
             self._play_dialogue(scene)
-        elif scene_type == "mandatory_scene":
-            self._play_mandatory_scene(scene)
         elif scene_type in ("rts_scene", "hq_scene"):
-            self._play_gameplay(scene)
+            logger.warning(
+                "Сцена %s относилась к удалённой легаси-RTS", scene_type
+            )
+            self._skip_scene(scene)
         elif scene_type == "strategy":
             self._play_strategy(scene)
         elif scene_type == "automata":
@@ -61,12 +62,26 @@ class AppScenesMixin:
             elif self._is_strategy_campaign():
                 self._play_strategy(scene)
             else:
-                self._play_gameplay(scene)
+                logger.warning(
+                    "Сцена gameplay без режима автоматов/стратегии: "
+                    "легаси-RTS удалена, сцена пропущена"
+                )
+                self._skip_scene(scene)
         else:
             interp = self.storyline_interpreter
             if interp is not None:
                 interp.advance()
                 self._play_next_scene()
+
+    def _skip_scene(self, scene):
+        """Пропустить сцену удалённого режима, не оставляя игрока в тупике."""
+
+        interp = self.storyline_interpreter
+        if interp is None:
+            self._return_to_menu()
+            return
+        interp.advance()
+        self._play_next_scene()
 
     def _play_character_creation(self, scene):
         interp = self.storyline_interpreter
@@ -252,15 +267,6 @@ class AppScenesMixin:
             interp.advance()
             self._play_next_scene()
 
-    def _play_mandatory_scene(self, scene):
-        scene_id = scene.get("scene_id", "")
-        if scene_id and self.time_system is not None:
-            self.time_system.pending_mandatory_scene = scene_id
-        interp = self.storyline_interpreter
-        if interp is not None:
-            interp.advance()
-            self._play_next_scene()
-
     def _is_world_campaign(self):
         interp = self.storyline_interpreter
         if interp is not None:
@@ -372,12 +378,6 @@ class AppScenesMixin:
             slots["used"],
             slots["slots"],
         )
-
-    def _play_gameplay(self, scene):
-        from .screens.rts_screen import RTSScreen
-
-        self.music.request_category("ambient")
-        self.manager.replace_all(RTSScreen(self))
 
     def _ending_slides(self, outcome):
         """Слайды финала: хроника состояния или сцена legacy-сюжета."""

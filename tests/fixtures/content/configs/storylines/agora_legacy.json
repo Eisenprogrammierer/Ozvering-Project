@@ -2,7 +2,6 @@
   "storyline_id": "agora_legacy",
   "title": "Агора: наследие",
   "description": "Арка о преемственности: удержать институт после смены ролей и передать рабочие правила дальше. Победа — доверие и живая структура к концу главы.",
-  "scenario_path": "tests/fixtures/content/scenarios/mvp.json",
   "world_path": "tests/fixtures/content/configs/worlds/agora_world.json",
   "biography_path": "tests/fixtures/content/configs/worlds/biography.json",
   "character_creation": "world_char",

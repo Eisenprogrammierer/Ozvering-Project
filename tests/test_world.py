@@ -351,12 +351,10 @@ def test_world_storyline_conditions_read_world_snapshot():
     assert check_storyline_condition(
         {"type": "world_day_at_least", "value": 1},
         None,
-        None,
         storyline_state,
     )
     assert check_storyline_condition(
         {"type": "world_standing_at_least", "value": 0.6},
-        None,
         None,
         storyline_state,
     )
@@ -368,12 +366,10 @@ def test_world_storyline_conditions_read_world_snapshot():
             "value": 0.1,
         },
         None,
-        None,
         storyline_state,
     )
     assert not check_storyline_condition(
         {"type": "world_outcome", "value": "win"},
-        None,
         None,
         storyline_state,
     )

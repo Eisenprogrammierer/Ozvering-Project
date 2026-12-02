@@ -200,7 +200,10 @@ class CharacterCreationScreen(BaseScreen):
                     "и наличие в нём секции 'placements'."
                 )
             else:
-                EffectInterpreter.apply(self.app.engine.state, effect)
+                engine = getattr(self.app, "engine", None)
+                EffectInterpreter.apply(
+                    getattr(engine, "state", None), effect
+                )
                 logger.debug(
                     "Шаг %d: применён эффект выбора", self.current_step
                 )

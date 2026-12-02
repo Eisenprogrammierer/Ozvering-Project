@@ -19,7 +19,6 @@
     "knowledge",
     "meaning"
   ],
-  "scenario_path": "scenarios/mvp.json",
   "world_path": "configs/worlds/agora_world.json",
   "biography_path": "configs/worlds/biography.json",
   "campaign_seed": 7,

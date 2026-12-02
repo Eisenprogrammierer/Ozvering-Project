@@ -23,7 +23,6 @@ from .automata_screen_support import *  # noqa: F401,F403
 
 class AutomataScreen(AutomataDrawMixin, BaseScreen):
 
-    show_time_hud = False
     escape_action = "none"
 
     def __init__(self, app, campaign):

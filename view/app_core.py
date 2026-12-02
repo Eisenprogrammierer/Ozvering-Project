@@ -14,10 +14,6 @@ from .app_support import (
 
 class AppCoreMixin:
 
-    def apply_to_player(self, channel, delta):
-        if self.engine:
-            self.engine.state.add_voltage(self.player_idx, channel, delta)
-
     def toggle_fullscreen(self):
         self.fullscreen = not self.fullscreen
         if self.fullscreen:
@@ -83,9 +79,6 @@ class AppCoreMixin:
         if key == pygame.K_ESCAPE:
             self.manager.handle_escape()
             return True
-        if key == pygame.K_t and mod & pygame.KMOD_CTRL:
-            self.advance_turn()
-            return True
         if key == pygame.K_l and mod & pygame.KMOD_CTRL:
             self.open_turn_log()
             return True
@@ -124,13 +117,8 @@ class AppCoreMixin:
             self.manager.update(dt)
             self.music.update()
             self.process_pending_storyline_outcome()
-            self.process_pending_mandatory_scene()
             self.screen.fill(BG_COLOR)
             self.manager.draw(self.screen)
-            if self.manager.has_time_hud_screen() and not getattr(
-                self.manager.current, "hide_time_hud", False
-            ):
-                self.time_hud.draw(self.screen)
             pygame.display.flip()
         pygame.quit()
         return 0

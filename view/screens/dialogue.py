@@ -45,8 +45,9 @@ class DialogueScreen(BaseScreen):
         choice = self.choices[i]
         from view.support.effects import EffectInterpreter
 
+        engine = getattr(self.app, "engine", None)
         EffectInterpreter.apply(
-            self.app.engine.state, choice.get("effect", {})
+            getattr(engine, "state", None), choice.get("effect", {})
         )
         next_id = choice.get("next")
         logger.info(
@@ -60,7 +61,6 @@ class DialogueScreen(BaseScreen):
             self.app.manager.push(DialogueScreen(self.app, next_id))
         else:
             self.app.manager.pop()
-        self.app.execute_player_action("dialogue_choice")
 
     def handle_event(self, event):
         for b in self.buttons:

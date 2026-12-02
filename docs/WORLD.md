@@ -22,7 +22,7 @@
 * `free_citizen` — основная роль новой игры, ведущая в дневной мир: роль
   без мандата и фракции. Сюжет `free_life` выбирает стартовую точку по
   `free_start` архетипа (`street_musician`, `school_student`, `artisan` и
-  др.), а игра идёт на `WorldEngine`, без военного `CampaignState`.
+  др.), а игра идёт на `WorldEngine`, без легаси-состояния RTS.
   Production-мир — `configs/worlds/agora_world.json` (44 узла,
   72 должности, 65 действий после слияния `action_catalogs`, `norms`,
   `sandbox`).

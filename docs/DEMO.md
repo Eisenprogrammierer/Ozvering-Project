@@ -88,8 +88,7 @@ venv/bin/python main.py
 - поддерживать миграции схемы сейва при будущих изменениях (сейчас
   покрыт путь 1→4);
 - Windows/macOS-сборка и CI-артефакт;
-- разрезать оставшийся крупный модуль `view/support/world.py` и разорвать
-  `campaign → organizations.runtime → warfare_support`.
+- разорвать зависимость `campaign → organizations.runtime → warfare_support`.
 
 ### 4.4. ИИ (P1, отдельным треком)
 

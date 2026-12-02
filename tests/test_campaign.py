@@ -313,73 +313,6 @@ def test_preset_roundtrip_and_storage(tmp_path, preset):
     assert data["player"]["faction_id"] == "faction_red"
 
 
-def test_build_scenario_treats_null_turns_as_default():
-    from types import SimpleNamespace
-
-    from view.support.scenario import CAMPAIGN_TURNS, build_scenario
-
-    preset = SimpleNamespace(
-        scenario={"seed": 3, "turns": None}, factions=[]
-    )
-    sim = build_scenario(preset=preset)
-    assert sim.max_turns == CAMPAIGN_TURNS
-
-
-def test_build_world_rejects_automata_before_parsing_null_turns():
-    from view.support.scenario import build_world
-
-    preset = {
-        "preset_id": "automata_probe",
-        "role_id": "faction_leader",
-        "scenario": {"mode": "automata", "turns": None, "seed": 3},
-    }
-    with pytest.raises(ValueError, match="кампания автоматов"):
-        build_world(campaign_preset=preset)
-
-
-def test_world_uses_preset_roster_and_keeps_default_balance(preset):
-    pytest.importorskip("numpy")
-    from view.support.scenario import build_world
-
-    state = build_world(campaign_preset=preset)
-    assert state.count == 48
-    assert state.player_side == "red"
-    assert state.player_faction_id == "faction_red"
-    assert state.campaign_role_id == "faction_leader"
-    assert state.campaign_preset_id == preset.preset_id
-    assert len(state.organization_runtimes) == 2
-    first_unit = preset.scenario["units"][0]
-    first_names = [
-        preset.character(char_id)["name"]
-        for char_id in first_unit["character_ids"]
-    ]
-    assert [
-        character.name for character in state.units[0].characters
-    ] == first_names
-    assert state.units[0].characters[0].campaign_role_id == "faction_leader"
-    assert state.units[0].characters[0].campaign_leader is True
-
-    default = build_world()
-    assert default.count == 48
-    assert default.organization_runtimes == []
-    assert default.campaign_role_id == ""
-
-
-def test_world_can_use_blue_faction_as_player():
-    pytest.importorskip("numpy")
-    from view.support.scenario import build_world
-
-    chosen = generate_preset(seed=7, player_faction_id="faction_blue")
-    state = build_world(campaign_preset=chosen)
-    assert state.count == 48
-    assert state.player_side == "blue"
-    assert state.player_faction_id == "faction_blue"
-    assert state.units[state.player_idx].side == "blue"
-    assert state.units[state.player_idx].characters[0].campaign_role_id == (
-        "faction_leader"
-    )
-
-
 def test_faction_leader_storyline_skips_character_creation():
     from view.support.storyline import load_storyline
 
@@ -428,58 +361,6 @@ def test_storyline_interpolates_campaign_variables():
     )
     assert resolved["text"] == "Северный союз"
     assert resolved["slides"][0]["text"] == "16"
-
-
-def test_state_snapshot_preserves_campaign_metadata(preset):
-    pytest.importorskip("numpy")
-    from view.support.scenario import build_world
-
-    state = build_world(campaign_preset=preset)
-    snapshot = state.to_snapshot()
-    assert snapshot["campaign_preset_id"] == preset.preset_id
-    assert snapshot["campaign_role_id"] == "faction_leader"
-    assert snapshot["player_faction_id"] == "faction_red"
-    assert snapshot["campaign_role"]["id"] == "faction_leader"
-
-    other = build_world()
-    other.apply_snapshot(snapshot)
-    assert other.campaign_preset_id == preset.preset_id
-    assert other.campaign_role_id == "faction_leader"
-    assert other.player_faction_id == "faction_red"
-
-
-def test_save_roundtrip_keeps_role_and_preset(tmp_path, monkeypatch, preset):
-    pytest.importorskip("numpy")
-    from view.support import save_system
-    from view.support.scenario import build_world
-    from view.support.time_system import CampaignTimeSystem
-
-    monkeypatch.setattr(save_system, "SAVES_DIR", tmp_path)
-    state = build_world(campaign_preset=preset)
-    time_system = CampaignTimeSystem(state)
-    path = save_system.save_game(
-        state,
-        time_system,
-        "role-test",
-        campaign_role=preset.role,
-        campaign_preset=preset,
-    )
-    assert Path(path).exists()
-    payload = save_system.load_game("role-test")
-    assert payload["campaign_role"]["id"] == "faction_leader"
-    assert payload["campaign_preset"]["preset_id"] == preset.preset_id
-    assert payload["campaign"]["campaign_role_id"] == "faction_leader"
-
-    restored = build_world(
-        campaign_snapshot=payload["campaign"],
-        campaign_preset=payload["campaign_preset"],
-        campaign_role=payload["campaign_role"],
-    )
-    assert restored.campaign_preset_id == preset.preset_id
-    assert restored.campaign_role_id == "faction_leader"
-    assert (
-        restored.units[0].characters[0].name == preset.player_character["name"]
-    )
 
 
 def test_cli_lists_roles_and_generates_preset(tmp_path, capsys):

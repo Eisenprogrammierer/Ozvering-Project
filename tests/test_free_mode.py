@@ -229,7 +229,6 @@ def test_free_mode_skips_military_campaign_and_binds_office():
     app = _free_app("street_musician")
     assert app.state is None
     assert app.engine is None
-    assert app.time_system is None
     assert app.selected_role.id == "free_citizen"
     assert app.world_config["id"] == "agora_world"
 
@@ -277,7 +276,6 @@ def test_free_mode_save_and_load_returns_world_screen(monkeypatch, tmp_path):
     assert loaded.selected_role.id == "free_citizen"
     assert loaded.state is None
     assert loaded.engine is None
-    assert loaded.time_system is None
     assert loaded.world.day == 2
     assert loaded.world.player_node_id == "agora_street"
     assert loaded.world.player_office_id == "street_musician"

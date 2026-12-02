@@ -39,7 +39,6 @@ TYPE_COLORS = {
 
 class StrategyScreen(BaseScreen):
 
-    show_time_hud = False
     escape_action = "none"
 
     def __init__(self, app, engine):

@@ -64,13 +64,8 @@ def _drain_cycle(app, max_frames=600):
         app.manager.update(dt)
         app.music.update()
         app.process_pending_storyline_outcome()
-        app.process_pending_mandatory_scene()
         app.screen.fill((10, 12, 16))
         app.manager.draw(app.screen)
-        if app.manager.has_time_hud_screen() and not getattr(
-            app.manager.current, "hide_time_hud", False
-        ):
-            app.time_hud.draw(app.screen)
         pygame.display.flip()
         frames += 1
     return frames
@@ -109,21 +104,6 @@ def test_plain_letters_are_not_global_hotkeys(app):
     )
     assert app.handle_global_key(ctrl) is True
     assert opened == ["log"]
-
-
-def test_turn_cycle_hotkey_requires_ctrl(app):
-    ticks = []
-    app.advance_turn = lambda: ticks.append("turn")
-    plain = pygame.event.Event(
-        pygame.KEYDOWN, key=pygame.K_t, mod=0
-    )
-    assert app.handle_global_key(plain) is False
-    assert ticks == []
-    ctrl = pygame.event.Event(
-        pygame.KEYDOWN, key=pygame.K_t, mod=pygame.KMOD_CTRL
-    )
-    assert app.handle_global_key(ctrl) is True
-    assert ticks == ["turn"]
 
 
 def test_menu_navigation_reaches_world_screen(app):

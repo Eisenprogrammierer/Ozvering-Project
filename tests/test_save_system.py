@@ -35,7 +35,7 @@ def test_save_roundtrip_writes_current_version(tmp_path, monkeypatch):
         def to_snapshot(self):
             return {"day": 3, "profile": {"name": "Тест"}}
 
-    path = save_system.save_game(State(), None, "slot")
+    path = save_system.save_game(State(), "slot")
 
     with open(path, encoding="utf-8") as handle:
         raw = json.load(handle)

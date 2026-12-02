@@ -15,33 +15,6 @@ STORYLINES_DIR = os.path.abspath(
 
 logger = get_logger("core.storyline")
 
-DEFAULT_LOSS_LIMIT_PERCENT = 45
-
-
-def loss_limit_percent(storyline, default=DEFAULT_LOSS_LIMIT_PERCENT):
-    def find(condition):
-        if not isinstance(condition, dict):
-            return None
-        if condition.get("type") == "manpower_loss_above":
-            value = condition.get("value")
-            if value is None:
-                return None
-            try:
-                return max(1, int(round(100.0 * float(value))))
-            except (TypeError, ValueError):
-                return None
-        for child in condition.get("conditions", []) or []:
-            found = find(child)
-            if found is not None:
-                return found
-        return None
-
-    for condition in (storyline or {}).get("lose_conditions", []) or []:
-        found = find(condition)
-        if found is not None:
-            return found
-    return max(1, int(round(float(default))))
-
 
 def _storyline_tags(value):
     if value is None:
@@ -140,7 +113,6 @@ def load_storyline(storyline_id, directory=None):
         "storyline_tags": list(
             _storyline_tags(main_data.get("storyline_tags"))
         ),
-        "scenario_path": main_data.get("scenario_path", "scenarios/mvp.json"),
         "campaign_template": main_data.get("campaign_template", ""),
         "strategy_path": main_data.get("strategy_path", ""),
         "world_path": main_data.get("world_path", ""),
@@ -157,104 +129,23 @@ def load_storyline(storyline_id, directory=None):
         "win_scene": main_data.get("win_scene", {}),
         "lose_scene": main_data.get("lose_scene", {}),
         "arc": main_data.get("arc", {}),
-        "adjutant_orders": main_data.get("adjutant_orders", []),
     }
 
 
-def _unit_alive(state, idx):
-    cfg = state.class_configs[state.class_ids[idx]]
-    if "condition" in cfg.segment_layout.segments:
-        if state.read_segment(idx, "condition") == 0:
-            return False
-    ch = cfg.voltage_layout.channel_index.get("U_manpower")
-    if ch is not None and state.read_voltage(idx, "U_manpower") <= 0.0:
-        return False
-    return True
-
-
-def _all_enemies_destroyed(state):
-    if state is None:
-        return False
-    player_faction = state.factions[state.player_idx]
-    for i in range(state.count):
-        cfg = state.class_configs[state.class_ids[i]]
-        if cfg.class_name != "military_unit":
-            continue
-        fac = state.factions[i]
-        if fac == player_faction or fac == "neutral":
-            continue
-        if _unit_alive(state, i):
-            return False
-    return True
-
-
-def _all_player_units_destroyed(state):
-    if state is None or state.count <= 0:
-        return False
-    player_faction = state.factions[state.player_idx]
-    for i in range(state.count):
-        cfg = state.class_configs[state.class_ids[i]]
-        if cfg.class_name != "military_unit":
-            continue
-        if state.factions[i] != player_faction:
-            continue
-        if _unit_alive(state, i):
-            return False
-    return True
-
-
-def _player_dead(state):
-    if state is None:
-        return False
-    needs_system = getattr(state, "needs", None)
-    if needs_system is None:
-        return False
-    dead = getattr(needs_system, "player_dead", None)
-    if dead is not None:
-        return bool(dead)
-    commander = getattr(needs_system, "commander", None)
-    if commander is None:
-        return False
-    return bool(getattr(commander, "is_dead", False))
-
-
-def check_storyline_condition(condition, state, time_system, storyline_state):
+def check_storyline_condition(condition, state, storyline_state):
     if not condition:
         return False
     t = condition.get("type", "")
     if t == "all_of":
         result = all(
-            check_storyline_condition(c, state, time_system, storyline_state)
+            check_storyline_condition(c, state, storyline_state)
             for c in condition.get("conditions", [])
         )
     elif t == "any_of":
         result = any(
-            check_storyline_condition(c, state, time_system, storyline_state)
+            check_storyline_condition(c, state, storyline_state)
             for c in condition.get("conditions", [])
         )
-    elif t == "day_at_least":
-        if time_system is None:
-            result = False
-        else:
-            result = time_system.day >= int(condition.get("value", 0))
-    elif t == "manpower_loss_above":
-        initial = float(storyline_state.get("initial_manpower", 0.0))
-        if initial <= 0.0:
-            result = False
-        elif hasattr(state, "division_loss_percent"):
-            threshold = 100.0 * float(condition.get("value", 0.0))
-            result = state.division_loss_percent() >= threshold
-        else:
-            idx = state.player_idx
-            current = state.read_voltage(idx, "U_manpower")
-            threshold = initial * (1.0 - float(condition.get("value", 0.0)))
-            result = current < threshold
-    elif t == "player_dead":
-        result = _player_dead(state)
-    elif t == "all_enemies_destroyed":
-        result = _all_enemies_destroyed(state)
-    elif t == "all_player_units_destroyed":
-        result = _all_player_units_destroyed(state)
     elif t.startswith("world_"):
         snapshot = storyline_state.get("world") or {}
         player = snapshot.get("player") or {}
@@ -420,7 +311,6 @@ class StorylineInterpreter:
                 check_storyline_condition(
                     condition,
                     self._state(),
-                    getattr(self.app, "time_system", None),
                     self.state,
                 )
                 for condition in conditions
@@ -507,7 +397,6 @@ class StorylineInterpreter:
             check_storyline_condition(
                 c,
                 self._state(),
-                getattr(self.app, "time_system", None),
                 self.state,
             )
             for c in conditions
@@ -523,7 +412,6 @@ class StorylineInterpreter:
             check_storyline_condition(
                 c,
                 self._state(),
-                getattr(self.app, "time_system", None),
                 self.state,
             )
             for c in conditions

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .app_support import (
     _AutomataSaveState,
+    _StrategySaveState,
     _WorldSaveState,
     logger,
     time,
@@ -36,9 +37,7 @@ class AppSavesMixin:
                 soar_snapshot = payload
         path = do_save(
             _AutomataSaveState(campaign.save_snapshot()),
-            None,
             slot_name,
-            scenario_path="automata",
             storyline_snapshot=storyline_snapshot,
             campaign_role=self.selected_role,
             campaign_preset=self.campaign_preset,
@@ -67,7 +66,6 @@ class AppSavesMixin:
         self.state = None
         self.engine = None
         self.player_idx = 0
-        self.time_system = None
         self.strategy = None
         self.strategy_config = None
         self.world = None
@@ -118,9 +116,7 @@ class AppSavesMixin:
         storyline_snapshot.setdefault("state", {})["world"] = world_payload
         path = do_save(
             _WorldSaveState(),
-            None,
             slot_name,
-            scenario_path=self.scenario_path,
             storyline_snapshot=storyline_snapshot,
             campaign_role=self.selected_role,
             campaign_preset=None,
@@ -130,56 +126,43 @@ class AppSavesMixin:
         logger.info("Сохранение мира записано: слот=%s", slot_name)
         return path
 
-    def save_game(self, slot_name):
-        campaign = getattr(self, "automata_campaign", None)
-        if campaign is not None:
-            return self._save_automata_game(slot_name, campaign)
-        if self.engine is None and self.world is not None:
-            return self._save_world_game(slot_name)
-        if self.engine is None or self.time_system is None:
-            return None
-        self.engine.state.engagements = list(self.engine.engagements)
+    def _save_strategy_game(self, slot_name):
         from view.support.save_system import save_game as do_save
 
         storyline_snapshot = None
         if self.storyline_interpreter is not None:
             storyline_snapshot = self.storyline_interpreter.get_save_snapshot()
+        if storyline_snapshot is None:
+            storyline_snapshot = {"state": {}}
         if self.strategy is not None:
-            if storyline_snapshot is None:
-                storyline_snapshot = {"state": {}}
             storyline_snapshot.setdefault("state", {})[
                 "strategy"
             ] = self.strategy.to_dict()
-        if self.world is not None:
-            if storyline_snapshot is None:
-                storyline_snapshot = {"state": {}}
-            world_payload = self.world.to_dict()
-            world_payload["saved_at"] = time.time()
-            if self.world_clock is not None:
-                world_payload["clock"] = self.world_clock.to_snapshot()
-            storyline_snapshot.setdefault("state", {})[
-                "world"
-            ] = world_payload
         path = do_save(
-            self.engine.state,
-            self.time_system,
+            _StrategySaveState(),
             slot_name,
-            scenario_path=self.scenario_path,
             storyline_snapshot=storyline_snapshot,
             campaign_role=self.selected_role,
             campaign_preset=self.campaign_preset,
             dialogue_snapshot=self._dialogue_payload(),
             soar_snapshot=self._soar_payload(),
         )
-        logger.info("Сохранение записано: слот=%s", slot_name)
+        logger.info("Сохранение стратегии записано: слот=%s", slot_name)
         return path
+
+    def save_game(self, slot_name):
+        campaign = getattr(self, "automata_campaign", None)
+        if campaign is not None:
+            return self._save_automata_game(slot_name, campaign)
+        if self.strategy is not None:
+            return self._save_strategy_game(slot_name)
+        if self.world is not None:
+            return self._save_world_game(slot_name)
+        return None
 
     def load_game(self, slot_name):
         from view.support.save_system import load_game as do_load
         from view.support.save_system import save_is_compatible
-        from view.support.scenario import build_world
-        from view.support.world import CampaignEngine
-        from view.support.time_system import CampaignTimeSystem
 
         snapshot = do_load(slot_name)
         if snapshot is None:
@@ -192,8 +175,6 @@ class AppSavesMixin:
                 slot_name,
             )
             return False
-        scenario_path = snapshot.get("scenario_path", "scenarios/mvp.json")
-        self.scenario_path = scenario_path
         self.pending_storyline_outcome = None
         dialogue_snapshot = snapshot.get("dialogue")
         if not isinstance(dialogue_snapshot, dict):
@@ -223,6 +204,9 @@ class AppSavesMixin:
         self.world_config = None
         self.world_clock = None
         self.player_profile = None
+        self.state = None
+        self.engine = None
+        self.player_idx = 0
         from campaign.preset import CampaignPreset
         from campaign.roles import RoleSpec
 
@@ -290,38 +274,6 @@ class AppSavesMixin:
                     self.storyline_interpreter.load_from_snapshot(
                         storyline_snapshot
                     )
-        if world_snapshot is not None:
-            # Свободный режим: состояние живёт в WorldEngine, а не в
-            # военной кампании. Не требуем CampaignState и пресет.
-            self.state = None
-            self.engine = None
-            self.player_idx = 0
-            self.time_system = None
-            from .ui.time_hud import TimeHUD
-
-            self.time_hud = TimeHUD(self)
-        else:
-            state = build_world(
-                scenario_path=scenario_path,
-                campaign_snapshot=snapshot.get("campaign", {}),
-                content=self.content,
-                campaign_preset=preset,
-                campaign_role=self.selected_role,
-            )
-            self.state = state
-            self.engine = CampaignEngine(state)
-            self.engine.engagements = state.engagements
-            self.player_idx = state.player_idx
-            self.time_system = CampaignTimeSystem(
-                state, engine=self.engine, app=self
-            )
-            self.time_system.load_from_snapshot(
-                snapshot.get("time_system", {})
-            )
-            self.engine.time_system = self.time_system
-            from .ui.time_hud import TimeHUD
-
-            self.time_hud = TimeHUD(self)
         if world_snapshot is not None or self._is_world_campaign():
             from campaign.world import WorldEngine, load_world
             from .screens.automaton_select import AutomatonSelectScreen
