@@ -194,11 +194,11 @@ step(action, opponent_action=None) ->
 
 ### 3.4. Живая игра и обучение различаются
 
-- В живой RTS-сцене `ArenaMatch` создаётся с `auto_learn=True`: обе
+- В библиотечной арене `ArenaMatch` создаётся с `auto_learn=True`: обе
   политики обновляются внутри такта.
 - `ArenaMatch.learn()` передаёт действие противника через
   `Transition.info["opponent_action"]`, поэтому `DuelMLP.opponent_model`
-  обновляется и в живой игре, и в обучении.
+  обновляется и в интерактивной партии, и в обучении.
 - `ArenaEnv` дополнительно передаёт `info["ai_action"]`/`rl_action`, но
   `DuelMLP` читает общий ключ `opponent_action`: он не зависит от стороны.
 - `DuelWorld`/`DuelEnv` остаются легаси-срезом: последовательное разрешение,

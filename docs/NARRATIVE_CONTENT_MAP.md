@@ -76,7 +76,7 @@ reports[] / intercepts[] / news[]
 
 | Файл | Что лежит | Кто читает |
 |---|---|---|
-| `configs/campaigns/base/automata_defaults.json` → `dispatch` | Активы, источники, полосы, тон, шаблоны, выборы, эффекты, память, обещания, брифинг, ИИ, угрозы, новости, перехваты, слухи, противоречия, контекст | `campaign/dispatch_core.py` |
+| `configs/campaigns/base/automata_defaults.json` → `dispatch` | Активы, источники, полосы, тон, шаблоны, выборы, эффекты, память, обещания, брифинг, ИИ, угрозы, новости, перехваты, слухи, противоречия | `campaign/dispatch_core.py` |
 | `configs/campaigns/base/lore_factions.json` | Посты (`posts`), органы, лидеры | `dispatch.source_by_asset`, новости |
 | `campaign/dispatch_core.py` | Разбор настроек, такт, полосы | `ReportDispatcher` |
 | `campaign/dispatch_reports.py` | Выпуск доклада, тон, уверенность, искажение, противоречие | `ReportDispatcher` |
