@@ -54,9 +54,9 @@ venv/bin/python main.py
 - музыка — 19 треков Kevin MacLeod без per-track лицензионных файлов;
 - `pip install .` не ставит `assets/`, `configs/`, `music/`; демо
   запускается из дерева репозитория или PyInstaller-сборки;
-- сейвы и настройки пишутся в `saves/` внутри дерева проекта, а не в
-  пользовательский data-dir; схема сейва `SAVE_VERSION = 4` с миграциями
-  1→2→3→4;
+- сейвы, настройки и журналы пишутся в пользовательский data-dir
+  (`OZVERING_DATA_DIR`, иначе XDG `~/.local/share/ozvering`), а не в
+  дерево проекта; схема сейва `SAVE_VERSION = 4` с миграциями 1→4;
 - легаси-клиент `ui/` удалён: его UI-кит переехал в `automata/kit/`,
   а полный легаси-движок дуэлей архивно лежит в `experiments/simulation.py`;
   отдельного клиента арены больше нет, дуэль осталась библиотекой `core41`.
@@ -81,11 +81,14 @@ venv/bin/python main.py
 
 ### 4.3. Инфраструктура (P2)
 
-- перенести логи и сейвы в XDG data-dir;
+- перенести логи, сейвы и настройки в XDG data-dir — сделано
+  (`view/support/paths.py`, `OZVERING_DATA_DIR`);
 - поддерживать миграции схемы сейва при будущих изменениях (сейчас
   покрыт путь 1→4);
 - Windows/macOS-сборка и CI-артефакт;
-- разорвать зависимость `campaign → organizations.runtime → warfare_support`.
+- зависимость `campaign → organizations.runtime → warfare_support`
+  разорвана: runtime организаций не наследует легаси-среду, а обычный
+  запуск не загружает арену.
 
 ### 4.4. ИИ (P1, отдельным треком)
 

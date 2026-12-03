@@ -322,7 +322,8 @@ python3 -m campaign --generate --seed 7 --out campaigns/test_campaign_seed7.json
 python3 -m campaign --show campaigns/test_campaign_seed7.json
 ```
 
-Роль и пресет сохраняются вместе с кампанией в `saves/campaign/*.json`.
+Роль и пресет сохраняются вместе с кампанией в пользовательском data-dir
+(`OZVERING_DATA_DIR`, иначе `~/.local/share/ozvering/saves/campaign/*.json`).
 Снимок мира хранится в `storyline_snapshot["state"]["world"]` и
 восстанавливается в `WorldScreen`; снимок легаси-стратегии — в
 `storyline_snapshot["state"]["strategy"]` и восстанавливается в
@@ -373,7 +374,7 @@ view/
   ui/                    # менеджер экранов, виджеты, ассеты, оверлеи
     text_layout.py       # перенос и автоподбор размера текста под окно
   support/
-    save_system.py       # слоты saves/campaign/*.json
+    save_system.py       # слоты <data-dir>/saves/campaign/*.json
     content.py           # JSON-контент configs/content
     storyline.py         # декларативные сюжеты и условия режимов
     effects.py           # effect → сегмент/напряжение (если есть состояние)
@@ -402,8 +403,9 @@ CampaignTimeSystem, сборочный сценарий, геометрия фр
 
 ### Сохранения
 
-Слоты лежат в `saves/campaign/` (каталог в `.gitignore`). Общая оболочка
-снимка едина, а режимное состояние лежит в своей ветке:
+Слоты лежат в `<data-dir>/saves/campaign/` (`OZVERING_DATA_DIR`, иначе
+`~/.local/share/ozvering`). Общая оболочка снимка едина, а режимное
+состояние лежит в своей ветке:
 
 ```json
 {
