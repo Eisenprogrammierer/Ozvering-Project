@@ -117,7 +117,11 @@
   `warfare_support.Environment`, а `agents` грузит `PolicyAgent` лениво;
   `core41/__init__` отдаёт среду арены лениво, `campaign.economy` больше
   не импортирует `core41.environment`; обычный запуск игры не загружает
-  `warfare_support`, арену и среду арены.
+  `warfare_support`, арену и среду арены. Остаток: automata-слой пока
+  создаёт людей через `warfare_character.Character` (лениво), поэтому
+  удаление `warfare*.py` требует сначала заменить этот контракт
+  персонажа; тесты `test_architecture_boundaries.py` уже фиксируют
+  независимость импорта `view`, кампании и экономики.
 
 ## 7. Отложено по решению владельца
 
