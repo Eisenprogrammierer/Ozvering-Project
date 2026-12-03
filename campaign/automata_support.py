@@ -334,7 +334,7 @@ def _normalize_gender(value):
 
 
 def _character_alive(character):
-    """Жив ли персонаж: ``is_dead`` уже учитывает нулевую силу."""
+    """Жив ли персонаж по выбранной метрике смерти (``health``/``force``)."""
     return not bool(
         getattr(
             character,

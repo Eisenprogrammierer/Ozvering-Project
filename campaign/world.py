@@ -238,8 +238,9 @@ def apply_storyline_overrides(config, storyline):
     merged = dict(config or {})
     story = storyline if isinstance(storyline, Mapping) else {}
     for key in STORYLINE_WORLD_KEYS:
-        if key in story:
-            merged[key] = story[key]
+        if key not in story or story[key] is None:
+            continue
+        merged[key] = story[key]
     return merged
 
 

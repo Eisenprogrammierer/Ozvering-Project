@@ -172,8 +172,8 @@ def test_story_context_prefers_alive_opposite_gender_pair(campaign):
 def test_story_context_reports_fallen_and_skips_dead_in_pair(campaign):
     faction = campaign.faction(SIDE)
     fallen = faction.characters[1]
-    original_force = fallen.force
-    fallen.force = 0.0
+    original_health = fallen.health
+    fallen.health = 0.0
     try:
         context = campaign._story_context()
         assert context["has_dead"] is True
@@ -182,7 +182,7 @@ def test_story_context_reports_fallen_and_skips_dead_in_pair(campaign):
         assert context["target"] != fallen.name
         assert context["pair_alive"] is True
     finally:
-        fallen.force = original_force
+        fallen.health = original_health
 
 
 def test_life_events_require_logical_pairs_and_real_death():

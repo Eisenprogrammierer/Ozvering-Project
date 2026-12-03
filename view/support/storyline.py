@@ -120,7 +120,12 @@ def load_storyline(storyline_id, directory=None):
         "campaign_seed": main_data.get("campaign_seed", 7),
         "identity_editor": bool(main_data.get("identity_editor", False)),
         "sandbox": bool(main_data.get("sandbox", False)),
-        "realtime": bool(main_data.get("realtime", False)),
+        # ``None`` means the storyline does not override the world's mode.
+        "realtime": (
+            bool(main_data["realtime"])
+            if "realtime" in main_data
+            else None
+        ),
         "character_creation": char_data,
         "free_start": main_data.get("free_start") or {},
         "scenes": scenes_data.get("sequence", []),

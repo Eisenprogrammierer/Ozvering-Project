@@ -1481,3 +1481,23 @@ def test_storyline_overrides_world_without_copying_content():
     assert merged["storyline"]["win"]["standing_at_least"] == 0.7
     assert "unknown" not in merged
     assert merged["nodes"] is base["nodes"]
+
+
+def test_storyline_none_does_not_override_world_fields():
+    from campaign.world import apply_storyline_overrides
+
+    base = {
+        "id": "base",
+        "realtime": True,
+        "days": 30,
+        "nodes": [{"id": "n"}],
+    }
+    merged = apply_storyline_overrides(
+        base,
+        {"realtime": None, "days": None, "nodes": [{"id": "other"}]},
+    )
+
+    assert merged["realtime"] is True
+    assert merged["days"] == 30
+    assert merged["nodes"] is base["nodes"]
+    assert base["realtime"] is True
