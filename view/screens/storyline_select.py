@@ -31,6 +31,7 @@ class StorylineSelectScreen(BaseScreen):
         self.tags = self._storyline_tags()
         self.storylines = list_storylines(tags=self.tags)
         self.empty = not self.storylines
+        self.message = ""
         self.page = 0
         self.page_size = MAX_VISIBLE_STORYLINES
         self.page_count = max(
@@ -176,7 +177,20 @@ class StorylineSelectScreen(BaseScreen):
             )
             return
         logger.info("Сюжет запущен: %s", self.selected_id)
-        self.app.start_storyline(storyline)
+        try:
+            self.app.start_storyline(storyline)
+        except Exception as exc:  # noqa: BLE001 — игра не падает в консоль
+            logger.exception(
+                "Сюжет не запущен: %s", self.selected_id
+            )
+            self.message = (
+                "Не удалось запустить сюжет: %s. Проверьте его данные "
+                "и журнал." % exc
+            )
+            if hasattr(self.app, "abort_storyline_start"):
+                self.app.abort_storyline_start()
+            return
+        self.message = ""
 
     def handle_event(self, event):
         for button in self.buttons:
@@ -293,6 +307,11 @@ class StorylineSelectScreen(BaseScreen):
                 page_label.get_rect(center=(LIST_X + LIST_W // 2, 578)),
             )
         self._draw_preview(screen)
+        if self.message:
+            note = self.app.font_tiny.render(
+                self.message, True, (230, 160, 120)
+            )
+            screen.blit(note, note.get_rect(center=(640, 676)))
         self.back_button.draw(screen)
         self.continue_button.draw(screen)
 

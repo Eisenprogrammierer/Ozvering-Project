@@ -76,6 +76,7 @@ class RoleSelectScreen(BaseScreen):
         super().__init__(app)
         self.panel = Panel((60, 60, 1160, 600))
         self.buttons = []
+        self.message = ""
         catalog = getattr(app, "role_catalog", None)
         self.all_roles = [] if catalog is None else [
             role
@@ -301,6 +302,10 @@ class RoleSelectScreen(BaseScreen):
                     role.storyline_id,
                     role.id,
                 )
+                self.message = (
+                    "Сюжет роли не найден: %s. Проверьте каталог сюжетов."
+                    % role.storyline_id
+                )
                 return
             if storyline.get("identity_editor"):
                 from .identity_editor import IdentityEditorScreen
@@ -309,7 +314,18 @@ class RoleSelectScreen(BaseScreen):
                     IdentityEditorScreen(self.app, storyline)
                 )
                 return
-            self.app.start_storyline(storyline)
+            try:
+                self.app.start_storyline(storyline)
+            except Exception as exc:  # noqa: BLE001 — игра не падает
+                logger.exception("Сюжет роли не запущен: %s", storyline)
+                self.message = (
+                    "Не удалось запустить сюжет: %s. Проверьте его данные "
+                    "и журнал." % exc
+                )
+                if hasattr(self.app, "abort_storyline_start"):
+                    self.app.abort_storyline_start()
+                return
+            self.message = ""
             return
         if role.faction_choice:
             from .faction_select import FactionSelectScreen
@@ -512,6 +528,11 @@ class RoleSelectScreen(BaseScreen):
             DIM,
         )
         screen.blit(note, note.get_rect(center=(640, 660)))
+        if self.message:
+            error = self.app.font_tiny.render(
+                self.message, True, (230, 160, 120)
+            )
+            screen.blit(error, error.get_rect(center=(640, 676)))
         self.archetype_button.text = self._archetype_label()
         self.character_button.text = self._character_label()
         self.archetype_button.draw(screen)

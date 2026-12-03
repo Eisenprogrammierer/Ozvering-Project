@@ -32,6 +32,7 @@ class FactionSelectScreen(BaseScreen):
         self.panel = Panel((60, 60, 1160, 600))
         self.role = getattr(app, "selected_role", None)
         self.storyline = None
+        self.message = ""
         if self.role is not None and self.role.storyline_id:
             self.storyline = load_storyline(self.role.storyline_id)
         seed = app._campaign_seed(self.storyline or {})
@@ -123,9 +124,25 @@ class FactionSelectScreen(BaseScreen):
                 )
             )
             return
-        self.app.start_storyline(
-            self.storyline, faction_id=self.selected_id
-        )
+        if self.storyline is None:
+            self.message = (
+                "Сюжет не найден. Вернитесь и выберите роль заново."
+            )
+            return
+        try:
+            self.app.start_storyline(
+                self.storyline, faction_id=self.selected_id
+            )
+        except Exception as exc:  # noqa: BLE001 — игра не падает
+            logger.exception("Сюжет фракции не запущен: %s", self.storyline)
+            self.message = (
+                "Не удалось запустить сюжет: %s. Проверьте его данные "
+                "и журнал." % exc
+            )
+            if hasattr(self.app, "abort_storyline_start"):
+                self.app.abort_storyline_start()
+            return
+        self.message = ""
 
     def handle_event(self, event):
         for button in self.buttons:
@@ -295,6 +312,11 @@ class FactionSelectScreen(BaseScreen):
             DIM,
         )
         screen.blit(note, note.get_rect(center=(640, 660)))
+        if self.message:
+            error = self.app.font_tiny.render(
+                self.message, True, (230, 160, 120)
+            )
+            screen.blit(error, error.get_rect(center=(640, 676)))
         self.back_button.draw(screen)
         self.continue_button.draw(screen)
 

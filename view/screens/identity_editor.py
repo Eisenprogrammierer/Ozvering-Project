@@ -290,11 +290,24 @@ class IdentityEditorScreen(BaseScreen):
             self.message = "Сюжет не выбран."
             self.started = False
             return
-        self.app.start_storyline(
-            self.storyline,
-            faction_id=self.faction_id,
-            player_identity=identity,
-        )
+        try:
+            self.app.start_storyline(
+                self.storyline,
+                faction_id=self.faction_id,
+                player_identity=identity,
+            )
+        except Exception as exc:  # noqa: BLE001 — игра не падает
+            logger.exception(
+                "Сюжет с личностью не запущен: %s", self.storyline
+            )
+            self.message = (
+                "Не удалось запустить сюжет: %s. Проверьте его данные "
+                "и журнал." % exc
+            )
+            self.started = False
+            if hasattr(self.app, "abort_storyline_start"):
+                self.app.abort_storyline_start()
+            return
 
     def _category_rect(self, index):
         return pygame.Rect(

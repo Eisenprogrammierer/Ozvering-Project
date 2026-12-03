@@ -343,6 +343,22 @@ class AppStorylineMixin:
         )
         self._play_next_scene()
 
+    def abort_storyline_start(self):
+        """Сбросить частично собранное состояние после ошибки запуска."""
+        self.storyline_interpreter = None
+        self.pending_storyline_outcome = None
+        self.campaign_preset = None
+        self.automata_campaign = None
+        self.strategy = None
+        self.strategy_config = None
+        self.world = None
+        self.world_config = None
+        self.world_clock = None
+        self.player_profile = None
+        self.state = None
+        self.engine = None
+        self.player_idx = 0
+
     def _free_start_entry(self, storyline, scene=None):
         """Стартовая должность свободного режима по архетипу.
 

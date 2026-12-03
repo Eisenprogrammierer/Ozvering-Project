@@ -72,6 +72,91 @@ def test_storyline_screen_paginates_instead_of_truncating(monkeypatch):
     assert screen.selected_id == "s5"
 
 
+def test_storyline_start_failure_is_shown_instead_of_crashing(monkeypatch):
+    import os
+
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+    os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+    pygame = pytest.importorskip("pygame")
+    pygame.display.init()
+    pygame.font.init()
+    pygame.display.set_mode((64, 64))
+
+    import view.screens.storyline_select as module
+
+    class Manager:
+        def pop(self):
+            pass
+
+    class App:
+        font_body = pygame.font.Font(None, 20)
+        font_title = pygame.font.Font(None, 24)
+        font_small = pygame.font.Font(None, 18)
+        font_tiny = pygame.font.Font(None, 14)
+        manager = Manager()
+        selected_role = None
+        selected_archetype_id = ""
+
+        def start_storyline(self, storyline):
+            raise RuntimeError("битый world_path")
+
+        def abort_storyline_start(self):
+            self.aborted = True
+
+    entries = [
+        {
+            "storyline_id": "broken",
+            "title": "Сломанный",
+            "description": "",
+            "tags": [],
+        }
+    ]
+    monkeypatch.setattr(module, "list_storylines", lambda tags=None: entries)
+    monkeypatch.setattr(
+        "view.support.storyline.load_storyline",
+        lambda storyline_id: {"storyline_id": storyline_id},
+    )
+
+    app = App()
+    screen = module.StorylineSelectScreen(app)
+    screen.continue_to_storyline()
+
+    assert "Не удалось запустить сюжет" in screen.message
+    assert "битый world_path" in screen.message
+    assert app.aborted is True
+
+
+def test_abort_storyline_start_clears_partial_state():
+    from view.app_storyline import AppStorylineMixin
+
+    class App(AppStorylineMixin):
+        pass
+
+    app = App()
+    app.storyline_interpreter = object()
+    app.pending_storyline_outcome = "win"
+    app.campaign_preset = object()
+    app.automata_campaign = object()
+    app.strategy = object()
+    app.world = object()
+    app.world_config = {"id": "broken"}
+    app.player_profile = {"name": "x"}
+    app.selected_role = "role"
+
+    app.abort_storyline_start()
+
+    assert app.storyline_interpreter is None
+    assert app.pending_storyline_outcome is None
+    assert app.campaign_preset is None
+    assert app.automata_campaign is None
+    assert app.strategy is None
+    assert app.strategy_config is None
+    assert app.world is None
+    assert app.world_config is None
+    assert app.player_profile is None
+    assert app.selected_role == "role"
+
+
 def test_storyline_condition_type_can_be_registered():
     from view.support import storyline
 
