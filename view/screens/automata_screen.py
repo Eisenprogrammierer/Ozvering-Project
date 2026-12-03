@@ -388,6 +388,12 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             self.message = result.get("reason") or "Работа не начата."
             logger.info("Работа отклонена: %s (%s)", action_id, self.message)
             return
+        try:
+            from view.support.product_metrics import first_decision
+
+            first_decision("automata")
+        except Exception:
+            pass
         process = result.get("process") or {}
         self.selected_action_id = None
         self.last_result = result

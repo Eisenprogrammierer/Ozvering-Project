@@ -10,11 +10,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 import os
+import time
 
 from .paths import data_root, ensure_dir
 
 
 ENV_ENABLED = "OZVERING_METRICS"
+_STARTED_AT = time.monotonic()
+_FIRST_DECISION = set()
 
 
 def enabled():
@@ -77,10 +80,24 @@ def campaign_finished(outcome):
     return record("campaign_finished", outcome=str(outcome))
 
 
+def first_decision(mode="view"):
+    """Отметить первое осмысленное решение игрока один раз за запуск."""
+    mode = str(mode)
+    if mode in _FIRST_DECISION:
+        return None
+    _FIRST_DECISION.add(mode)
+    return record(
+        "first_decision",
+        mode=mode,
+        elapsed_ms=int((time.monotonic() - _STARTED_AT) * 1000),
+    )
+
+
 __all__ = [
     "ENV_ENABLED",
     "campaign_finished",
     "enabled",
+    "first_decision",
     "metrics_path",
     "record",
     "save_loaded",

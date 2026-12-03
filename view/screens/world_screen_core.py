@@ -262,6 +262,12 @@ class WorldScreenCoreMixin:
         if not result.get("ok"):
             self.message = str(result.get("reason") or "Действие недоступно")
             return
+        try:
+            from view.support.product_metrics import first_decision
+
+            first_decision("world")
+        except Exception:
+            pass
         self.last_result = result
         self.selected_action_id = None
         self.selected_action_option = None

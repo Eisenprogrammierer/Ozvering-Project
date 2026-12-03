@@ -16,6 +16,7 @@ class SavesMenuScreen(BaseScreen):
         super().__init__(app)
         self.panel = Panel((340, 90, 600, 540))
         self.buttons = []
+        self.message = ""
         saves = list_saves()
         self.empty = not saves
         logger.info("Меню сохранений открыто: сохранений=%d", len(saves))
@@ -62,7 +63,12 @@ class SavesMenuScreen(BaseScreen):
 
     def load(self, name):
         logger.info("Загрузка сохранения: %s", name)
-        self.app.load_game(name)
+        if not self.app.load_game(name):
+            self.message = (
+                "Не удалось загрузить сохранение: файл повреждён, "
+                "несовместим или неполон."
+            )
+            logger.warning("Загрузка отклонена: %s", name)
 
     def delete(self, name):
         logger.info("Удаление сохранения: %s", name)
@@ -73,10 +79,14 @@ class SavesMenuScreen(BaseScreen):
     def new_save(self):
         slot_name = self._slot_name()
         if slot_name is None:
+            self.message = "Нет активной игры для сохранения."
             logger.warning("Сохранение недоступно: нет активного режима")
             return
         logger.info("Создание нового сохранения: %s", slot_name)
-        self.app.save_game(slot_name)
+        if self.app.save_game(slot_name) is None:
+            self.message = "Не удалось записать сохранение."
+            logger.warning("Сохранение не создано: %s", slot_name)
+            return
         self.app.manager.pop()
         self.app.open_saves()
 
@@ -111,3 +121,8 @@ class SavesMenuScreen(BaseScreen):
             screen.blit(msg, msg.get_rect(center=(640, 300)))
         for b in self.buttons:
             b.draw(screen)
+        if self.message:
+            note = self.app.font_small.render(
+                self.message, True, (230, 160, 120)
+            )
+            screen.blit(note, note.get_rect(center=(640, 590)))

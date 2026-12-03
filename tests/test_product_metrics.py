@@ -31,3 +31,23 @@ def test_metrics_append_local_jsonl(monkeypatch, tmp_path):
     ]
     assert rows[0]["mode"] == "view"
     assert rows[1]["ok"] is True
+
+
+def test_first_decision_is_recorded_once_per_mode(monkeypatch, tmp_path):
+    monkeypatch.setenv("OZVERING_METRICS", "1")
+    monkeypatch.setenv("OZVERING_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(product_metrics, "_FIRST_DECISION", set())
+
+    product_metrics.first_decision("world")
+    product_metrics.first_decision("world")
+    product_metrics.first_decision("automata")
+
+    rows = [
+        json.loads(line)
+        for line in (tmp_path / "metrics.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
+    first = [row for row in rows if row["event"] == "first_decision"]
+    assert [row["mode"] for row in first] == ["world", "automata"]
+    assert all(isinstance(row["elapsed_ms"], int) for row in first)

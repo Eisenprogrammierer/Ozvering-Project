@@ -39,6 +39,7 @@ jobs:
           python -m campaign.dialogue.lint
           python -m campaign.content_lint
           python -m campaign.narrative_audit --strict
+          python -m view.ui.asset_audit --strict
 
       - name: Линтеры когнитивного слоя
         # Артефакты RiveScript и Soar генерируются из configs/ и обязаны
@@ -61,6 +62,29 @@ jobs:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
         run: pytest -q
+
+  # Чистая сборка пакета: колесо должно импортироваться без дерева
+  # репозитория и без тестовых зависимостей.
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Сборка колеса
+        run: |
+          pip install build
+          python -m build --wheel
+
+      - name: Импорт из колеса
+        run: |
+          pip install --force-reinstall --no-deps dist/*.whl
+          pip install -r requirements.txt
+          python -c "import campaign, view, core41, automata; print('package import ok')"
 
   # Phase 2: Soar в тени NeedPolicy. SML-колесо собрано только под
   # manylinux x86_64, поэтому вынесено в requirements-soar.txt: основной
