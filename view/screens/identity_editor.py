@@ -11,7 +11,6 @@ import random
 
 import pygame
 
-import warfare as W
 from campaign.identity import (
     IdentityError,
     load_archetypes_catalog,
@@ -26,6 +25,14 @@ from view.support.log_journal import get_logger
 from view.support.metrics import effect_phrase
 
 logger = get_logger("view.identity_editor")
+
+
+def _need_label(key):
+    from bdi import load_bdi
+
+    definition = load_bdi().needs.get(str(key))
+    return definition.label if definition is not None else str(key)
+
 
 SECTION_TABLE = {
     "gender": "genders",
@@ -414,7 +421,7 @@ class IdentityEditorScreen(BaseScreen):
             labels.append(
                 "Потребности: "
                 + ", ".join(
-                    effect_phrase(W.NEEDS_RU.get(key, key), value)
+                    effect_phrase(_need_label(key), value)
                     for key, value in sorted(needs.items())
                 )
             )

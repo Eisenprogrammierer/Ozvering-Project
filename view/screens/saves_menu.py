@@ -1,5 +1,3 @@
-import os
-
 import pygame
 
 from ..ui.screen_manager import BaseScreen
@@ -9,9 +7,6 @@ from view.support.log_journal import get_logger
 
 logger = get_logger("view.saves_menu")
 
-SAVES_DIR = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "..", "saves")
-)
 MAX_VISIBLE_SAVES = 7
 
 

@@ -1454,3 +1454,30 @@ def campaign_world_is_risky(action):
     from campaign.world import _is_wound_risky
 
     return _is_wound_risky(action)
+
+
+def test_storyline_overrides_world_without_copying_content():
+    from campaign.world import apply_storyline_overrides
+
+    base = {
+        "id": "base",
+        "sandbox": True,
+        "days": 30,
+        "nodes": [{"id": "n"}],
+    }
+    merged = apply_storyline_overrides(
+        base,
+        {
+            "sandbox": False,
+            "days": 12,
+            "storyline": {"win": {"standing_at_least": 0.7}},
+            "unknown": "ignored",
+        },
+    )
+
+    assert base["sandbox"] is True
+    assert merged["sandbox"] is False
+    assert merged["days"] == 12
+    assert merged["storyline"]["win"]["standing_at_least"] == 0.7
+    assert "unknown" not in merged
+    assert merged["nodes"] is base["nodes"]

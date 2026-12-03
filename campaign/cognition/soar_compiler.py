@@ -211,7 +211,8 @@ def render_policy(model: DecisionModel) -> str:
         "sp {npc*propose",
         "   (state <s> ^io.input-link <il>)",
         "   (<il> ^candidate <c>)",
-        "   (<c> ^option <oid> ^base <b> ^weight <w> ^need <v> ^rank <r> ^rl <rl>)",
+        "   (<c> ^option <oid> ^base <b> ^weight <w> ^need <v> "
+        "^rank <r> ^rl <rl>)",
         "-->",
         "   (<s> ^operator <o> + = %s)" % score,
         "   (<o> ^option <oid>)",

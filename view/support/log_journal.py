@@ -13,8 +13,10 @@ from __future__ import annotations
 import logging
 import os
 
+from .paths import logs_dir
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-LOG_PATH = os.path.join(ROOT, "operation_ozverin.log")
+LOG_PATH = str(logs_dir() / "operation_ozverin.log")
 DEFAULT_MAX_BYTES = 5 * 1024 * 1024
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 _HANDLER_MARK = "_ozverin_journal_handler"
@@ -87,6 +89,10 @@ def configure_logging(
     if not enabled:
         return None
     target = os.path.abspath(path or LOG_PATH)
+    try:
+        os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
+    except OSError:
+        return None
     try:
         size = int(max_bytes)
     except (TypeError, ValueError):

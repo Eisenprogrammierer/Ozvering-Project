@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.12"]
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +24,9 @@ jobs:
           cache: pip
 
       - name: Установка тестовых зависимостей
-        run: pip install -r requirements.txt -r requirements-dev.txt
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          pip check
 
       - name: Компиляция (все пакеты, точка входа, эксперименты)
         run: python -m compileall -q warfare.py main.py bdi.py character_traits.py information.py lod.py observability.py core41 agents campaign naming systems organizations interaction automata view experiments

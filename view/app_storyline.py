@@ -12,7 +12,7 @@ from .app_support import (
 class AppStorylineMixin:
 
     def _start_world_storyline(self, storyline, role):
-        from campaign.world import load_world
+        from campaign.world import apply_storyline_overrides, load_world
         from view.support.storyline import StorylineInterpreter
 
         self.campaign_preset = None
@@ -41,7 +41,10 @@ class AppStorylineMixin:
             (self.player_identity or {}).get("archetype_id", ""),
         )
         self._set_identity_variables(interp)
-        self.world_config = load_world(storyline.get("world_path") or None)
+        self.world_config = apply_storyline_overrides(
+            load_world(storyline.get("world_path") or None),
+            storyline,
+        )
         interp.set_variable(
             "world_title",
             self.world_config.get("title", "Мир"),

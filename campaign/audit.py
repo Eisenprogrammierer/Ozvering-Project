@@ -31,7 +31,22 @@ from .faction_state import asset_breakdowns, derived_assets
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PATH = ROOT / "campaign_stats.log"
+
+
+def _default_stats_dir():
+    override = os.environ.get("OZVERING_DATA_DIR")
+    if override:
+        return Path(os.path.expanduser(override)).resolve()
+    xdg = os.environ.get("XDG_DATA_HOME")
+    base = (
+        Path(os.path.expanduser(xdg))
+        if xdg
+        else Path.home() / ".local" / "share"
+    )
+    return (base / "ozvering").resolve()
+
+
+DEFAULT_PATH = _default_stats_dir() / "campaign_stats.log"
 ENV_ENABLED = "OZVERIN_STATS"
 ENV_PATH = "OZVERIN_STATS_LOG"
 MAX_BYTES = 16 * 1024 * 1024

@@ -110,3 +110,25 @@ def test_list_compatible_saves_filters_legacy_entries(tmp_path, monkeypatch):
     assert [
         item["name"] for item in save_system.list_compatible_saves()
     ] == ["automata"]
+
+
+def test_corrupted_save_is_rejected_without_crashing(tmp_path, monkeypatch):
+    monkeypatch.setattr(save_system, "SAVES_DIR", tmp_path)
+    (tmp_path / "broken.json").write_text("{not json", encoding="utf-8")
+
+    assert save_system.load_game("broken") is None
+    assert save_system.list_saves() == []
+
+
+def test_non_object_save_is_rejected():
+    assert save_system.migrate_save([]) is None
+    assert save_system.migrate_save("broken") is None
+
+
+def test_all_supported_versions_migrate_to_current():
+    for version in range(1, save_system.SAVE_VERSION + 1):
+        migrated = save_system.migrate_save(
+            {"version": version, "campaign": {"day": version}}
+        )
+        assert migrated["version"] == save_system.SAVE_VERSION
+        assert migrated["campaign"]["day"] == version

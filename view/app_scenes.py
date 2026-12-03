@@ -7,7 +7,35 @@ from .app_support import (
 )
 
 
+#: Реестр типов сцен: данные объявляют ``type``, код регистрирует метод.
+SCENE_HANDLERS = {
+    "character_creation": "_play_character_creation",
+    "automaton_choice": "_play_automaton_choice",
+    "world": "_play_world",
+    "world_briefing": "_play_world_briefing",
+    "visual_novel": "_play_visual_novel",
+    "document": "_play_document",
+    "dialogue": "_play_dialogue",
+    "strategy": "_play_strategy",
+    "automata": "_play_automata",
+}
+
+
 class AppScenesMixin:
+
+    @classmethod
+    def register_scene_type(cls, type_name, method_name):
+        """Добавить тип сцены без правки ``_play_scene``.
+
+        Плагин/новый слой может зарегистрировать свой тип и метод
+        миксина; неизвестный тип по-прежнему безопасно пропускается.
+        """
+        name = str(type_name or "").strip()
+        method = str(method_name or "").strip()
+        if not name or not method or not hasattr(cls, method):
+            raise ValueError("некорректный обработчик сцены: %r" % (name,))
+        SCENE_HANDLERS[name] = method
+        return method
 
     def _play_next_scene(self):
         interp = self.storyline_interpreter
@@ -33,29 +61,14 @@ class AppScenesMixin:
     def _play_scene(self, scene):
         scene_type = scene.get("type", "")
         logger.debug("Запуск сцены: %s", scene_type)
-        if scene_type == "character_creation":
-            self._play_character_creation(scene)
-        elif scene_type == "automaton_choice":
-            self._play_automaton_choice(scene)
-        elif scene_type == "world":
-            self._play_world(scene)
-        elif scene_type == "world_briefing":
-            self._play_world_briefing(scene)
-        elif scene_type == "visual_novel":
-            self._play_visual_novel(scene)
-        elif scene_type == "document":
-            self._play_document(scene)
-        elif scene_type == "dialogue":
-            self._play_dialogue(scene)
+        handler = SCENE_HANDLERS.get(scene_type)
+        if handler is not None:
+            getattr(self, handler)(scene)
         elif scene_type in ("rts_scene", "hq_scene"):
             logger.warning(
                 "Сцена %s относилась к удалённой легаси-RTS", scene_type
             )
             self._skip_scene(scene)
-        elif scene_type == "strategy":
-            self._play_strategy(scene)
-        elif scene_type == "automata":
-            self._play_automata(scene)
         elif scene_type == "gameplay":
             if self._is_automata_campaign():
                 self._play_automata(scene)
@@ -124,7 +137,7 @@ class AppScenesMixin:
     def _play_world_briefing(self, scene):
         """Показать сводку мира, собранную из конфига и состояния."""
 
-        from campaign.world import load_world
+        from campaign.world import apply_storyline_overrides, load_world
         from campaign.world_briefing import briefing_slides
         from .screens.visual_novel import VisualNovelScreen
 
@@ -135,7 +148,9 @@ class AppScenesMixin:
             path = scene.get("world_path")
             if not path and interp is not None:
                 path = storyline.get("world_path")
-            config = load_world(path or None)
+            config = apply_storyline_overrides(
+                load_world(path or None), storyline
+            )
             self.world_config = config
         profile = self.player_profile
         if profile is None and (self.player_identity or interp is not None):
@@ -163,7 +178,11 @@ class AppScenesMixin:
         ))
 
     def _play_world(self, scene):
-        from campaign.world import WorldEngine, load_world
+        from campaign.world import (
+            WorldEngine,
+            apply_storyline_overrides,
+            load_world,
+        )
         from .screens.world_screen import WorldScreen
 
         interp = self.storyline_interpreter
@@ -174,7 +193,9 @@ class AppScenesMixin:
             path = scene.get("world_path")
             if not path and interp is not None:
                 path = storyline.get("world_path")
-            config = load_world(path or None)
+            config = apply_storyline_overrides(
+                load_world(path or None), storyline
+            )
             self.world_config = config
         profile = self.player_profile
         if profile is None and snapshot:

@@ -466,19 +466,20 @@ def _preset_data(preset):
 
 
 def _character_from_record(record, seed):
-    # Легаси-граница: кампанийный персонаж — это warfare.Character,
-    # который наследует simulation.UtilityAI. Импорт намеренно ленивый,
-    # чтобы `import campaign.automata` не тянул simulation в sys.modules;
-    # зависимость нужна только при создании персонажа.
-    import warfare as W
+    # Кампанийный персонаж — Character из warfare_character, без
+    # фасада warfare.py. Импорт ленивый: создание людей не должно
+    # подтягивать старую тактическую симуляцию без необходимости.
+    from warfare_character import Character
 
-    character = W.Character(
+    character = Character(
         record.get("name") or "Участник",
         record.get("side"),
         seed=int(record.get("seed", seed)),
         archetype=record.get("archetype") or "citizen",
         role=record.get("post_id") or record.get("role") or "citizen",
     )
+    # Кампанийный контракт: смерть по здоровью; сила — влияние.
+    character.death_metric = "health"
     # Пресет хранит силу поста отдельно от BDI-персонажа. Без переноса
     # все кампанийные люди стартовали с одинаковой силой 10, хотя у
     # лидера Империи в контенте 26, а у главы собора — 2.

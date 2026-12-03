@@ -1228,3 +1228,25 @@ def test_personal_relations_seed_axes_debt_and_executor_bonus():
     assert campaign._personal_relation_bonus(
         character, {"organ_id": "propaganda"}, faction
     ) > 0.0
+
+
+def test_campaign_character_dies_by_health_not_force():
+    from campaign.automata_support import _character_from_record
+
+    character = _character_from_record(
+        {"name": "Тест", "side": "red", "seed": 3}, 3
+    )
+    character.force = 0.0
+    character.health = 80.0
+    assert character.is_dead is False
+
+    character.health = 0.0
+    assert character.is_dead is True
+
+
+def test_legacy_character_keeps_force_death_metric():
+    import warfare as W
+
+    character = W.Character("Легаси", "red", seed=1)
+    character.force = 0.0
+    assert character.is_dead is True

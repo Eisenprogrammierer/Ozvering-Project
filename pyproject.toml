@@ -46,10 +46,16 @@ ozvering = "main:main"
 # Корневые модули игры и канона не входят ни в один пакет.
 py-modules = [
     "main",
-    "warfare",
+    "bdi",
+    "bdi_defaults",
+    "character_traits",
     "information",
     "lod",
     "observability",
+    "warfare",
+    "warfare_character",
+    "warfare_core",
+    "warfare_support",
 ]
 
 [tool.setuptools.packages.find]

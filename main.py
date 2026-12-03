@@ -105,6 +105,12 @@ def main(argv=None):
 
     configure_logging(enabled=log_enabled, path=log_path or None)
     automata = ("--automata" in argv) or ("--editor" in argv)
+    try:
+        from view.support.product_metrics import session_started
+
+        session_started("automata" if automata else "view")
+    except Exception:
+        pass
     argv = [
         a
         for a in argv

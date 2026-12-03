@@ -8,7 +8,7 @@ from view.support.log_journal import get_logger
 
 logger = get_logger("view.storyline_select")
 
-MAX_VISIBLE_STORYLINES = 5
+MAX_VISIBLE_STORYLINES = 5  # размер страницы, а не общий лимит
 TEXT = (224, 229, 238)
 MUTED = (150, 162, 180)
 DIM = (108, 120, 138)
@@ -29,14 +29,48 @@ class StorylineSelectScreen(BaseScreen):
         self.panel = Panel((60, 60, 1160, 600))
         self.role = getattr(app, "selected_role", None)
         self.tags = self._storyline_tags()
-        storylines = list_storylines(tags=self.tags)[:MAX_VISIBLE_STORYLINES]
-        self.storylines = storylines
-        self.empty = not storylines
-        self.selected_id = (
-            storylines[0]["storyline_id"] if storylines else None
+        self.storylines = list_storylines(tags=self.tags)
+        self.empty = not self.storylines
+        self.page = 0
+        self.page_size = MAX_VISIBLE_STORYLINES
+        self.page_count = max(
+            1,
+            (len(self.storylines) + self.page_size - 1) // self.page_size,
         )
+        self.selected_id = (
+            self.storylines[0]["storyline_id"] if self.storylines else None
+        )
+        self.continue_button = Button(
+            (1010, 610, 190, 40),
+            "Продолжить",
+            app.font_body,
+            self.continue_to_storyline,
+        )
+        self.back_button = Button(
+            (80, 610, 160, 40),
+            "Назад",
+            app.font_body,
+            app.manager.pop,
+        )
+        self._rebuild_buttons()
+        logger.info(
+            "Экран выбора сюжета: доступно сюжетов=%d, страниц=%d, "
+            "роль=%s, теги=%s",
+            len(self.storylines),
+            self.page_count,
+            getattr(self.role, "id", "—"),
+            ", ".join(self.tags) or "—",
+        )
+
+    @property
+    def visible_storylines(self):
+        start = self.page * self.page_size
+        return self.storylines[start:start + self.page_size]
+
+    def _rebuild_buttons(self):
+        app = self.app
         self.buttons = []
-        for index, entry in enumerate(storylines):
+        for index, entry in enumerate(self.visible_storylines):
             self.buttons.append(
                 Button(
                     (
@@ -50,25 +84,38 @@ class StorylineSelectScreen(BaseScreen):
                     lambda sid=entry["storyline_id"]: self.select(sid),
                 )
             )
-        self.continue_button = Button(
-            (1010, 610, 190, 40),
-            "Продолжить",
-            app.font_body,
-            self.continue_to_storyline,
-        )
-        self.back_button = Button(
-            (80, 610, 160, 40),
-            "Назад",
-            app.font_body,
-            app.manager.pop,
-        )
+        if self.page_count > 1:
+            self.buttons.append(
+                Button(
+                    (80, 560, 44, 36),
+                    "◀",
+                    app.font_body,
+                    lambda: self.change_page(-1),
+                )
+            )
+            self.buttons.append(
+                Button(
+                    (LIST_X + LIST_W - 44, 560, 44, 36),
+                    "▶",
+                    app.font_body,
+                    lambda: self.change_page(1),
+                )
+            )
         self.buttons.extend((self.continue_button, self.back_button))
-        logger.info(
-            "Экран выбора сюжета: доступно сюжетов=%d, роль=%s, теги=%s",
-            len(storylines),
-            getattr(self.role, "id", "—"),
-            ", ".join(self.tags) or "—",
-        )
+        if self.selected_id and not any(
+            entry["storyline_id"] == self.selected_id
+            for entry in self.visible_storylines
+        ):
+            self.selected_id = (
+                self.visible_storylines[0]["storyline_id"]
+                if self.visible_storylines
+                else None
+            )
+
+    def change_page(self, delta):
+        self.page = (self.page + delta) % self.page_count
+        self._rebuild_buttons()
+        logger.info("Страница сюжетов: %d/%d", self.page + 1, self.page_count)
 
     def _storyline_tags(self):
         """Теги роли и выбранного архетипа: по ним подбирается сюжет."""
@@ -207,7 +254,7 @@ class StorylineSelectScreen(BaseScreen):
                 "Пока пусто", True, (150, 150, 160)
             )
             screen.blit(msg, msg.get_rect(center=(640, 350)))
-        for index, entry in enumerate(self.storylines):
+        for index, entry in enumerate(self.visible_storylines):
             rect = pygame.Rect(
                 LIST_X,
                 LIST_Y + index * ROW_GAP,
@@ -234,6 +281,16 @@ class StorylineSelectScreen(BaseScreen):
                     lines[0][:40], True, TEXT
                 ),
                 (rect.x + 12, rect.y + 18),
+            )
+        if self.page_count > 1:
+            page_label = self.app.font_tiny.render(
+                "Страница %d из %d" % (self.page + 1, self.page_count),
+                True,
+                MUTED,
+            )
+            screen.blit(
+                page_label,
+                page_label.get_rect(center=(LIST_X + LIST_W // 2, 578)),
             )
         self._draw_preview(screen)
         self.back_button.draw(screen)

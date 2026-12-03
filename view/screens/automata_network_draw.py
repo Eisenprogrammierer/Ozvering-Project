@@ -436,7 +436,9 @@ class AutomataNetworkDrawMixin:
             )
             y += 18
         y += 2
-        for line in wrap_text(self.app.font_tiny, traits_text, right_width)[:1]:
+        for line in wrap_text(
+            self.app.font_tiny, traits_text, right_width
+        )[:1]:
             screen.blit(
                 self.app.font_tiny.render(line, True, DIM),
                 (right_x, y),

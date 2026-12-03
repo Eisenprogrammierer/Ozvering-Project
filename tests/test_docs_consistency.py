@@ -145,3 +145,35 @@ def test_production_roles_and_world_are_documented_as_current():
     assert "`configs/worlds/` пуст" not in readme
     assert "free_citizen" in world
     assert "пять ролей" in readme
+
+
+def test_all_active_docs_are_in_source_of_truth_map():
+    source = (ROOT / "docs" / "SOURCE_OF_TRUTH.md").read_text(
+        encoding="utf-8"
+    )
+    missing = [
+        path.name
+        for path in sorted((ROOT / "docs").glob("*.md"))
+        if path.name != "SOURCE_OF_TRUTH.md" and path.name not in source
+    ]
+    assert not missing, "документы вне карты SOURCE_OF_TRUTH: " + ", ".join(
+        missing
+    )
+
+
+def test_markdown_links_resolve():
+    import re
+
+    files = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
+    broken = []
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        for match in re.finditer(r"\]\(([^)]+)\)", text):
+            target = match.group(1).split("#")[0].strip()
+            if not target or target.startswith(("http", "mailto:")):
+                continue
+            if not (path.parent / target).exists():
+                broken.append(
+                    "%s -> %s" % (path.relative_to(ROOT), target)
+                )
+    assert not broken, "битые ссылки: " + "; ".join(broken)

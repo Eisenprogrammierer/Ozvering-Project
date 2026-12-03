@@ -521,33 +521,44 @@ def _apply_relations(faction, values, scale, applied, scope):
             )
 
 
+#: Реестр эффектов: ключ словаря → обработчик.
+EFFECT_HANDLERS = {
+    "assets": _apply_assets,
+    "needs": _apply_needs,
+    "traits": _apply_traits,
+    "conditions": _apply_conditions,
+    "beliefs": _apply_beliefs,
+    "intentions": _apply_intentions,
+    "organs": _apply_organs,
+    "subfactions": _apply_subfactions,
+    "flags": _apply_flags,
+    "morale": _apply_morale,
+    "relations": _apply_relations,
+}
+
+
+def register_effect(key, handler):
+    """Добавить эффект без правки ``_apply_scope``.
+
+    Обработчик получает ``(faction, value, scale, applied, scope)``.
+    Неизвестный ключ по-прежнему трактуется как актив — это сохраняет
+    совместимость старых данных.
+    """
+    name = str(key or "").strip()
+    if not name or not callable(handler):
+        raise ValueError("некорректный обработчик эффекта: %r" % (name,))
+    EFFECT_HANDLERS[name] = handler
+    return handler
+
+
 def _apply_scope(faction, payload, scope, scale, applied):
     payload = _as_mapping(payload)
     for key, value in payload.items():
-        if key == "assets":
-            _apply_assets(faction, value, scale, applied, scope)
-        elif key == "needs":
-            _apply_needs(faction, value, scale, applied, scope)
-        elif key == "traits":
-            _apply_traits(faction, value, scale, applied, scope)
-        elif key == "conditions":
-            _apply_conditions(faction, value, scale, applied, scope)
-        elif key == "beliefs":
-            _apply_beliefs(faction, value, scale, applied, scope)
-        elif key == "intentions":
-            _apply_intentions(faction, value, scale, applied, scope)
-        elif key == "organs":
-            _apply_organs(faction, value, scale, applied, scope)
-        elif key == "subfactions":
-            _apply_subfactions(faction, value, scale, applied, scope)
-        elif key == "flags":
-            _apply_flags(faction, value, scale, applied, scope)
-        elif key == "morale":
-            _apply_morale(faction, value, scale, applied, scope)
-        elif key == "relations":
-            _apply_relations(faction, value, scale, applied, scope)
-        elif key == "text" or key == "scope" or key == "character_id":
+        if key in ("text", "scope", "character_id"):
             continue
+        handler = EFFECT_HANDLERS.get(key)
+        if handler is not None:
+            handler(faction, value, scale, applied, scope)
         else:
             _apply_assets(
                 faction, {key: value}, scale, applied, scope
@@ -690,7 +701,9 @@ def apply_report(
 
 
 __all__ = [
+    "EFFECT_HANDLERS",
     "STRUCTURAL_KEYS",
     "apply_effects",
     "apply_report",
+    "register_effect",
 ]

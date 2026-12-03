@@ -484,7 +484,11 @@ class AutomataProcessesMixin:
             "route": selected_route,
             "label": str(
                 spec.get("label")
-                or ("Полные процедуры" if selected_route == "standard" else selected_route)
+                or (
+                    "Полные процедуры"
+                    if selected_route == "standard"
+                    else selected_route
+                )
             ),
             "selected": selected,
             "skipped": skipped,

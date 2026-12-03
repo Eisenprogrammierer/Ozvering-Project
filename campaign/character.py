@@ -83,8 +83,10 @@ class CampaignCharacter(dict):
 
     @property
     def health(self):
-        """Запас жизни: словарь — проекция для мира и сейвов, автомат — ядро."""
-        return _clamp(self.get("health", self.unit.health), 0.0, HEALTH_MAX)
+        """Запас жизни: словарь — проекция мира и сейвов, автомат — ядро."""
+        return _clamp(
+            self.get("health", self.unit.health), 0.0, HEALTH_MAX
+        )
 
     @health.setter
     def health(self, value):

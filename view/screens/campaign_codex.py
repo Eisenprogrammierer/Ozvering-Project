@@ -15,8 +15,6 @@ from __future__ import annotations
 
 import pygame
 
-import warfare as W
-
 from ..ui.placeholders import backdrop_surface, icon_surface
 from ..ui.portraits import draw_portrait
 from ..ui.screen_manager import BaseScreen
@@ -34,6 +32,14 @@ from view.support.metrics import (
 )
 
 logger = get_logger("view.campaign_codex")
+
+
+def _trait_label(key):
+    from character_traits import load_traits
+
+    definition = load_traits().traits.get(str(key))
+    return definition.label if definition is not None else str(key)
+
 
 WIDTH, HEIGHT = 1280, 720
 PANEL_RECT = pygame.Rect(30, 30, 1220, 660)
@@ -735,7 +741,7 @@ class CampaignCodexScreen(BaseScreen):
             personality.items(), key=lambda item: float(item[1]), reverse=True
         )[:6]
         trait_text = " · ".join(
-            metric_phrase(W.TRAITS_RU.get(key, key), float(value))
+            metric_phrase(_trait_label(key), float(value))
             for key, value in top_traits
         )
         for line in wrap_text(self.app.font_tiny, trait_text, width)[:2]:

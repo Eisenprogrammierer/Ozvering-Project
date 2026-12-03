@@ -215,6 +215,34 @@ from .world_day import WorldDayMixin
 from .world_snapshot import WorldSnapshotMixin
 
 
+#: Поля сюжета, которые переопределяют конфиг мира без копирования JSON.
+STORYLINE_WORLD_KEYS = (
+    "sandbox",
+    "realtime",
+    "days",
+    "seconds_per_day",
+    "time_speeds",
+    "actions_per_day",
+    "storyline",
+)
+
+
+def apply_storyline_overrides(config, storyline):
+    """Наложить поля сюжета на конфиг мира.
+
+    Один и тот же JSON мира может запускаться и как песочница, и как
+    глава с дедлайном: сюжет задаёт ``sandbox``/``days``/``storyline``,
+    а мир остаётся единственным источником геометрии, узлов и действий.
+    Неизвестные поля сюжета игнорируются.
+    """
+    merged = dict(config or {})
+    story = storyline if isinstance(storyline, Mapping) else {}
+    for key in STORYLINE_WORLD_KEYS:
+        if key in story:
+            merged[key] = story[key]
+    return merged
+
+
 def load_world(path=None):
     """Загрузить мир из JSON.
 
@@ -603,11 +631,13 @@ def build_world(
 __all__ = [
     "DEFAULT_BIOGRAPHY_PATH",
     "DEFAULT_WORLD_PATH",
+    "STORYLINE_WORLD_KEYS",
     "DOMAIN_SKILLS",
     "NODE_STATS",
     "PLAYER_STATS",
     "WorldEngine",
     "WorldError",
+    "apply_storyline_overrides",
     "build_player_profile",
     "build_world",
     "default_worlds_dir",

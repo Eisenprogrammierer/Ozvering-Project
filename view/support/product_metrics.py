@@ -1,0 +1,88 @@
+"""Локальные продуктовые метрики (opt-in).
+
+Метрики нужны для релизных решений, а не для скрытой аналитики: по
+умолчанию они выключены. Включаются ``OZVERING_METRICS=1`` и пишутся в
+``<data-dir>/metrics.jsonl``. Никакой сети и идентификаторов игрока.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import json
+import os
+
+from .paths import data_root, ensure_dir
+
+
+ENV_ENABLED = "OZVERING_METRICS"
+
+
+def enabled():
+    raw = os.environ.get(ENV_ENABLED)
+    if raw is None:
+        return False
+    return str(raw).strip().lower() not in (
+        "",
+        "0",
+        "false",
+        "no",
+        "off",
+    )
+
+
+def metrics_path():
+    return data_root() / "metrics.jsonl"
+
+
+def record(event, **fields):
+    """Записать одно событие; вернуть путь или ``None``."""
+    if not enabled():
+        return None
+    name = str(event or "").strip()
+    if not name:
+        return None
+    path = metrics_path()
+    try:
+        ensure_dir(path.parent)
+        payload = {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "event": name,
+        }
+        payload.update(
+            {
+                str(key): value
+                for key, value in fields.items()
+                if isinstance(value, (str, int, float, bool, type(None)))
+            }
+        )
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(
+                json.dumps(payload, ensure_ascii=False, sort_keys=True)
+            )
+            handle.write("\n")
+    except OSError:
+        return None
+    return path
+
+
+def session_started(mode="view"):
+    return record("session_started", mode=str(mode))
+
+
+def save_loaded(ok, slot=""):
+    return record("save_loaded", ok=bool(ok), slot=str(slot))
+
+
+def campaign_finished(outcome):
+    return record("campaign_finished", outcome=str(outcome))
+
+
+__all__ = [
+    "ENV_ENABLED",
+    "campaign_finished",
+    "enabled",
+    "metrics_path",
+    "record",
+    "save_loaded",
+    "session_started",
+]

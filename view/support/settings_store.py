@@ -14,11 +14,12 @@ import os
 from pathlib import Path
 
 from .log_journal import get_logger
+from .paths import settings_path
 
 logger = get_logger("view.settings")
 
 ROOT = Path(__file__).resolve().parents[2]
-SETTINGS_PATH = ROOT / "saves" / "settings.json"
+SETTINGS_PATH = settings_path()
 SCHEMA_VERSION = 1
 
 DEFAULT_SETTINGS = {

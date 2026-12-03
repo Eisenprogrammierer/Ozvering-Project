@@ -42,6 +42,7 @@ DEFAULT_NEGLECT_HEALTH = {
     "critical_multiplier": 2.0,
 }
 
+
 def neglect_health_spec(raw):
     """Слить блок ``neglect_health`` с запасными значениями.
 

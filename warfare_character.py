@@ -81,6 +81,9 @@ class Character(S.UtilityAI):
         self.casualties = 0
 
         self.dead = False
+        # Легаси-арена умирает по силе; кампанийные персонажи явно
+        # переключаются на здоровье (см. campaign/automata_support.py).
+        self.death_metric = "force"
 
         # Ролевые деления: 15 измерений из
         # ``configs/characters/divisions.json``.
@@ -223,12 +226,17 @@ class Character(S.UtilityAI):
 
     @property
     def is_dead(self):
-        """Смерть персонажа наступает, когда кончается сила ``F``.
+        """Жив ли персонаж по выбранной метрике смерти.
 
-        Здоровье, раны и болезнь — состояния BDI; они давят на силу и
-        энергию, но не являются отдельным порогом смерти.
+        Легаси-арена сохраняет смерть по силе ``F``; кампанийные
+        персонажи используют ``health <= 0``, а ``force = 0`` означает
+        потерю влияния, а не смерть.
         """
-        return bool(self.dead or float(self.force) <= 0.0)
+        if self.dead:
+            return True
+        if str(getattr(self, "death_metric", "force")) == "health":
+            return float(self.health) <= 0.0
+        return float(self.force) <= 0.0
 
     def add_force(self, amount):
         before = float(self.force)

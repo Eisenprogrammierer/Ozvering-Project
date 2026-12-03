@@ -132,11 +132,29 @@ def load_storyline(storyline_id, directory=None):
     }
 
 
+#: Реестр условий: точный ``type`` → обработчик.
+#: Обработчик получает ``(condition, state, storyline_state)`` и
+#: возвращает истинность. Новый тип не требует правки if/elif.
+CONDITION_HANDLERS = {}
+
+
+def register_condition_type(type_name, handler):
+    """Зарегистрировать условие сюжета."""
+    name = str(type_name or "").strip()
+    if not name or not callable(handler):
+        raise ValueError("некорректный обработчик условия: %r" % (name,))
+    CONDITION_HANDLERS[name] = handler
+    return handler
+
+
 def check_storyline_condition(condition, state, storyline_state):
     if not condition:
         return False
     t = condition.get("type", "")
-    if t == "all_of":
+    handler = CONDITION_HANDLERS.get(t)
+    if handler is not None:
+        result = bool(handler(condition, state, storyline_state))
+    elif t == "all_of":
         result = all(
             check_storyline_condition(c, state, storyline_state)
             for c in condition.get("conditions", [])

@@ -13,7 +13,6 @@ import os
 import pygame
 
 from campaign import CampaignPresetGenerator
-from warfare import NEEDS_RU
 from view.support.log_journal import get_logger
 from view.support.metrics import metric_word
 from view.support.storyline import load_storyline
@@ -23,6 +22,14 @@ from ..ui.text_layout import draw_fitted
 from ..ui.widgets import Button, Panel
 
 logger = get_logger("view.character_select")
+
+
+def _need_label(key):
+    from bdi import load_bdi
+
+    definition = load_bdi().needs.get(str(key))
+    return definition.label if definition is not None else str(key)
+
 
 BASE_DIR = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..")
@@ -247,8 +254,8 @@ class CharacterSelectScreen(BaseScreen):
         need_text = ", ".join(
             "%s %s"
             % (
-                NEEDS_RU.get(key, key),
-                metric_word(NEEDS_RU.get(key, key), value),
+                _need_label(key),
+                metric_word(_need_label(key), value),
             )
             for value, key in top
         )

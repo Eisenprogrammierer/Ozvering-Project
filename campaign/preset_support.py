@@ -452,10 +452,10 @@ def _make_character(
     is_player=False,
     is_leader=False,
 ):
-    # Легаси-граница: генератор персонажей опирается на warfare.Character
-    # (он наследует simulation.UtilityAI). Импорт ленивый, чтобы загрузка
-    # пресета не подтягивала simulation без создания персонажа.
-    import warfare as W
+    # Кампанийный персонаж берётся из warfare_character напрямую, без
+    # фасада warfare.py: пресету не нужна тактическая симуляция целиком.
+    from warfare_character import Character
+    from warfare_core import Personality
 
     defaults = _as_mapping(cfg.get("character_defaults"))
     post_data = _as_mapping(post)
@@ -472,15 +472,17 @@ def _make_character(
         post_data.get("intentions") or ()
     )
     needs = _make_needs(randomizer, priority_needs)
-    personality = W.Personality.from_seed(seed=char_seed, archetype=archetype)
+    personality = Personality.from_seed(seed=char_seed, archetype=archetype)
 
-    character = W.Character(
+    character = Character(
         name.full,
         side,
         seed=char_seed,
         archetype=archetype,
         role=post.get("id") or archetype,
     )
+    # Кампанийный контракт: смерть по здоровью; сила — влияние.
+    character.death_metric = "health"
     character.needs.update(needs)
     if beliefs:
         character.bdi.seed(beliefs=beliefs)

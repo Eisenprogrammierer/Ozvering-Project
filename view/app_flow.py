@@ -20,6 +20,12 @@ class AppFlowMixin:
             return False
         self.pending_storyline_outcome = outcome
         self.storyline_interpreter.finished = True
+        try:
+            from .support.product_metrics import campaign_finished
+
+            campaign_finished(outcome)
+        except Exception:
+            pass
         return True
 
     def check_storyline_end_of_day(self):

@@ -510,7 +510,8 @@ def test_route_standard_is_longer_than_shortcut(campaign):
     faction.add_asset("supply", 1.0)
     action = _action(campaign, "imperial_edict")
     routes = {
-        item["id"]: item for item in campaign.action_routes(action, actor=faction)
+        item["id"]: item
+        for item in campaign.action_routes(action, actor=faction)
     }
     assert set(routes) == {"standard", "shortcut"}
     assert routes["standard"]["procedures"] == 3

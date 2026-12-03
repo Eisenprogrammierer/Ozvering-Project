@@ -4,10 +4,11 @@ import time
 from pathlib import Path
 
 from .log_journal import get_logger
+from .paths import saves_dir
 
 logger = get_logger("view.save")
 ROOT = Path(__file__).resolve().parents[2]
-SAVES_DIR = ROOT / "saves" / "campaign"
+SAVES_DIR = saves_dir()
 SAVE_VERSION = 4
 CAPABILITY_SCHEMA_VERSION = 2
 WORK_TRACE_VERSION = 1
@@ -234,6 +235,12 @@ def save_game(
         os.fsync(f.fileno())
     os.replace(tmp, path)
     logger.info("Сохранение записано: %s", path)
+    try:
+        from .product_metrics import save_loaded
+
+        save_loaded(True, slot=path.stem)
+    except Exception:
+        pass
     return str(path)
 
 
@@ -241,13 +248,32 @@ def load_game(slot_name):
     path = _path(slot_name)
     if not path.exists():
         logger.warning("Сохранение не найдено: %s", path)
+        try:
+            from .product_metrics import save_loaded
+
+            save_loaded(False, slot=path.stem)
+        except Exception:
+            pass
         return None
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        return migrate_save(data)
+        result = migrate_save(data)
+        try:
+            from .product_metrics import save_loaded
+
+            save_loaded(result is not None, slot=path.stem)
+        except Exception:
+            pass
+        return result
     except Exception as exc:
         logger.warning("Не удалось прочитать %s: %s", path, exc)
+        try:
+            from .product_metrics import save_loaded
+
+            save_loaded(False, slot=path.stem)
+        except Exception:
+            pass
         return None
 
 
