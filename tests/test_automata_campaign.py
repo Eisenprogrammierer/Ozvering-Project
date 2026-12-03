@@ -766,21 +766,40 @@ def test_character_interaction_changes_selected_character_in_slot():
     )
 
 
-def test_feed_work_closes_target_needs():
+def test_feed_work_is_personal_care_only():
     campaign = AutomataCampaign(
         _preset("empire_campaign", seed=11), seed=11
     )
     faction = campaign.faction(campaign.player_side)
     faction.add_asset("supply", 0.2)
     options = campaign.character_options(campaign.player_side)
-    target_id = next(
+    other_id = next(
         item["id"] for item in options if not item.get("is_player")
     )
-    character = faction.character(target_id)
-    character.needs["hunger"] = 0.9
-    character.needs["thirst"] = 0.9
+    other = faction.character(other_id)
+    other.needs["hunger"] = 0.9
+    other.needs["thirst"] = 0.9
     result = campaign.perform_character_interaction(
-        campaign.player_side, target_id, "feed"
+        campaign.player_side, other_id, "feed"
+    )
+    assert result["ok"] is False
+    assert "не найдено" in result["reason"]
+    assert other.needs["hunger"] == pytest.approx(0.9)
+    assert other.needs["thirst"] == pytest.approx(0.9)
+
+
+def test_feed_work_closes_hero_needs():
+    campaign = AutomataCampaign(
+        _preset("empire_campaign", seed=11), seed=11
+    )
+    faction = campaign.faction(campaign.player_side)
+    faction.add_asset("supply", 0.2)
+    hero = campaign.avatar_character()
+    assert hero is not None
+    hero.needs["hunger"] = 0.9
+    hero.needs["thirst"] = 0.9
+    result = campaign.perform_character_interaction(
+        campaign.player_side, hero.campaign_id, "feed"
     )
     assert result["ok"] is True
     assert result["started"] is True

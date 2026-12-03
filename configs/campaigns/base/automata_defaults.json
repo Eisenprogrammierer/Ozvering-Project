@@ -1943,6 +1943,7 @@
       },
       "cooldown": 1,
       "allow_self": true,
+      "self_only": true,
       "needs": {
         "hunger": -0.22,
         "thirst": -0.18
@@ -1968,6 +1969,7 @@
       },
       "cooldown": 2,
       "allow_self": true,
+      "self_only": true,
       "needs": {
         "fatigue": -0.25,
         "anxiety": -0.06
@@ -1994,6 +1996,7 @@
       },
       "cooldown": 3,
       "allow_self": true,
+      "self_only": true,
       "needs": {
         "health": -0.25,
         "fatigue": -0.05

@@ -9,8 +9,10 @@ from view.support.metrics import (
     delta_phrase,
     effect_phrase,
     metric_phrase,
+    need_alerts,
     need_band,
     need_icon_name,
+    need_label,
     need_phrase,
     progress_phrase,
     relation_phrase,
@@ -86,3 +88,21 @@ def test_need_icon_name_follows_band():
     assert len(names) >= 3
     assert all(name.startswith("needs/hunger/") for name in names)
     assert "needs/hunger/critical" in names
+
+
+def test_need_alerts_skip_calm_and_sort_by_severity():
+    alerts = need_alerts(
+        {
+            "hunger": 0.0,
+            "thirst": 0.55,
+            "fatigue": 0.95,
+            "health": 0.1,
+        }
+    )
+    assert [item["key"] for item in alerts] == ["fatigue", "thirst"]
+    assert alerts[0]["band"] == "critical"
+    assert alerts[0]["icon"] == "needs/fatigue/critical"
+    assert need_alerts({"hunger": 0.0}) == []
+    limited = need_alerts({"thirst": 0.55, "fatigue": 0.95}, limit=1)
+    assert [item["key"] for item in limited] == ["fatigue"]
+    assert need_label("hunger") == "голод"

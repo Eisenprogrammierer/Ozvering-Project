@@ -82,6 +82,40 @@ def test_automata_screen_opens_processes_and_emulation():
     app.quit()
 
 
+def test_automata_screen_opens_needs_tab_and_shows_only_alerts():
+    from view.screens.automata_screen import AutomataScreen
+    from view.screens.campaign_needs import NeedsOverlay
+
+    app, campaign = _app_with_campaign()
+    hero = campaign.avatar_character()
+    hero.needs["hunger"] = 0.0
+    hero.needs["thirst"] = 1.0
+    screen = AutomataScreen(app, campaign)
+    alerts = screen._need_alert_items()
+    assert "thirst" in [item["key"] for item in alerts]
+    assert "hunger" not in [item["key"] for item in alerts]
+    assert all(item["band"] != "calm" for item in alerts)
+
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN,
+            pos=screen._needs_rect().center,
+            button=1,
+        )
+    )
+    assert isinstance(app.manager.current, NeedsOverlay)
+    app.manager.pop()
+    screen.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEBUTTONDOWN,
+            pos=screen._need_alerts_rect().center,
+            button=1,
+        )
+    )
+    assert isinstance(app.manager.current, NeedsOverlay)
+    app.quit()
+
+
 def test_automata_header_text_stays_out_of_button_gaps():
     """Длинная шапка не должна просвечивать между верхними кнопками."""
 

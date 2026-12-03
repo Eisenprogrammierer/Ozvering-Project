@@ -810,6 +810,10 @@ class AutomataInteractionsMixin:
         assets = derived_assets(faction)
         options = []
         for interaction in faction.character_interactions:
+            if interaction.get("self_only") and not is_self:
+                # Личную заботу нельзя применить к чужому персонажу:
+                # его нужды закрывает рутина за счёт пайка и быта.
+                continue
             cost = _as_mapping(interaction.get("cost"))
             affordable = all(
                 assets.get(str(key), 0.0) + 1e-9

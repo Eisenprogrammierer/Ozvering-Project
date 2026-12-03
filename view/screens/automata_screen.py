@@ -523,6 +523,9 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
             self._cycle_route()
             return
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_n:
+            self._open_needs()
+            return
         if event.type != pygame.MOUSEBUTTONDOWN or event.button != 1:
             return
         pos = event.pos
@@ -552,6 +555,12 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             return
         if self._codex_rect().collidepoint(pos):
             self._open_codex()
+            return
+        if self._needs_rect().collidepoint(pos):
+            self._open_needs()
+            return
+        if self._need_alerts_rect().collidepoint(pos):
+            self._open_needs()
             return
         if self.campaign.finished and self._finish_rect().collidepoint(pos):
             self._accept_outcome()
@@ -617,6 +626,32 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
             80,
             40,
         )
+
+    def _needs_rect(self):
+        """Вкладка личных потребностей героя в панели сведений."""
+        return pygame.Rect(
+            METRICS_RECT.right - 126,
+            METRICS_RECT.y + 6,
+            112,
+            24,
+        )
+
+    def _need_alerts_rect(self):
+        """Строка тревожных нужд внизу панели сведений."""
+        if not self._need_alert_items():
+            return pygame.Rect(0, 0, 0, 0)
+        return pygame.Rect(
+            METRICS_RECT.x + 6,
+            METRICS_RECT.bottom - 29,
+            METRICS_RECT.width - 12,
+            26,
+        )
+
+    def _open_needs(self):
+        from .campaign_needs import NeedsOverlay
+
+        logger.info("Открытие вкладки потребностей героя")
+        self.app.manager.push(NeedsOverlay(self.app, self.campaign))
 
     def _chat_rect(self):
         """Кнопка «СВЯЗЬ»: свободная область сверху справа."""

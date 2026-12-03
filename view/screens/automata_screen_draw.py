@@ -19,6 +19,7 @@ from view.support.metrics import (
     cost_phrase,
     delta_phrase,
     metric_phrase,
+    need_alerts,
     progress_phrase,
 )
 from .automata_screen_support import *  # noqa: F401,F403
@@ -291,6 +292,9 @@ class AutomataDrawMixin:
 
     def _draw_metrics(self, screen):
         _panel(screen, METRICS_RECT)
+        self._draw_button(
+            screen, self._needs_rect(), "ПОТРЕБНОСТИ", enabled=True
+        )
         intel = getattr(self.campaign, "intel", None)
         if intel is None:
             screen.blit(
@@ -303,6 +307,7 @@ class AutomataDrawMixin:
                 ),
                 (METRICS_RECT.x + 12, METRICS_RECT.y + 40),
             )
+            self._draw_need_alerts(screen)
             return
         side = str(self.selected_map_node or self.campaign.player_side)
         if not intel.knows(side):
@@ -310,7 +315,7 @@ class AutomataDrawMixin:
         title = "СВЕДЕНИЯ · %s" % intel.label(side)
         screen.blit(
             self.app.font_small.render(
-                fit_line(self.app.font_small, title, METRICS_RECT.width - 24),
+                fit_line(self.app.font_small, title, METRICS_RECT.width - 154),
                 True,
                 MUTED,
             ),
@@ -352,7 +357,55 @@ class AutomataDrawMixin:
                 self.app.font_tiny.render(
                     "Прочитайте доклад, чтобы обновить метрику.", True, DIM
                 ),
-                (METRICS_RECT.x + 12, METRICS_RECT.bottom - 24),
+                (METRICS_RECT.x + 12, METRICS_RECT.bottom - 42),
+            )
+        self._draw_need_alerts(screen)
+
+    def _need_alert_items(self):
+        """Иконки только тех нужд героя, что вышли из спокойной полосы."""
+        hero = self.campaign.avatar_character()
+        return need_alerts(getattr(hero, "needs", {}) or {})
+
+    def _draw_need_alerts(self, screen):
+        alerts = self._need_alert_items()
+        if not alerts:
+            return
+        colors = {
+            "strained": WARN,
+            "urgent": (235, 150, 80),
+            "critical": BAD,
+        }
+        y = METRICS_RECT.bottom - 24
+        x = METRICS_RECT.x + 12
+        screen.blit(
+            self.app.font_tiny.render("нужды:", True, DIM),
+            (x, y),
+        )
+        x += 54
+        for item in alerts[:3]:
+            screen.blit(
+                icon_surface(item["icon"], (13, 13)),
+                (x, y + 1),
+            )
+            screen.blit(
+                self.app.font_tiny.render(
+                    fit_line(
+                        self.app.font_tiny,
+                        item["label"],
+                        66,
+                    ),
+                    True,
+                    colors.get(item["band"], MUTED),
+                ),
+                (x + 17, y),
+            )
+            x += 86
+        if len(alerts) > 3:
+            screen.blit(
+                self.app.font_tiny.render(
+                    "+%d" % (len(alerts) - 3), True, WARN
+                ),
+                (x, y),
             )
 
     def _draw_header(self, screen):
@@ -727,7 +780,8 @@ class AutomataDrawMixin:
                 y += 16
             need = str(first.get("kind") or "") == "need"
             hint = (
-                "Накормите или дайте отдых в сети либо проигнорируйте."
+                "Откройте «ПОТРЕБНОСТИ» и закройте нужду либо "
+                "проигнорируйте."
                 if need
                 else "Откройте «ДОКЛАДЫ» и примите решение."
             )

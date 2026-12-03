@@ -245,6 +245,9 @@
         "allow_self": {
           "type": "boolean"
         },
+        "self_only": {
+          "type": "boolean"
+        },
         "relations": {
           "type": "object"
         },
