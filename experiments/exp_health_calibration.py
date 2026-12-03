@@ -30,7 +30,7 @@ from contextlib import contextmanager
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from agents import BDIPolicy, QTablePolicy
-from core41 import ArenaMatch
+from core41.arena import ArenaMatch
 import core41.arena as arena
 import core41.environment as environment
 import core41.model as model

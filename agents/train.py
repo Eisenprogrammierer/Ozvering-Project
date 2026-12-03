@@ -31,13 +31,8 @@ import json
 import os
 import random
 
-from core41 import (
-    ArenaEnv,
-    DuelEnv,
-    REWARD_PROFILE_DEFAULT,
-    REWARD_PROFILES,
-    randomize_draw,
-)
+from core41.arena import REWARD_PROFILE_DEFAULT, REWARD_PROFILES
+from core41.env import ArenaEnv, DuelEnv, randomize_draw
 from core41.types import Action, CampaignAction, Transition
 
 from .policies import load_policy, make_policy

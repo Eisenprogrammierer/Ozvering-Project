@@ -4,12 +4,9 @@ from agents import BDIPolicy, default_actions
 from agents.policies import features
 from core41 import (
     Action,
-    ArenaAgent,
-    ArenaMatch,
     Automaton,
     CONTAGION_CHANCE,
     CONTAGION_SEVERITY,
-    DuelWorld,
     SICKNESS_DAMAGE_BONUS,
     SICKNESS_HEALTH_DECAY,
     SICKNESS_MAX,
@@ -23,10 +20,11 @@ from core41 import (
     WOUND_MAX,
     WOUND_TREAT_RATE,
     Work,
-    run_duel_tick,
     success_probability,
     transmit_sickness,
 )
+from core41.arena import ArenaAgent, ArenaMatch, run_duel_tick
+from core41.duel import DuelWorld
 
 
 def test_sickness_is_separate_state_and_clamped():

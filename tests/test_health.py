@@ -3,20 +3,22 @@ import pytest
 from agents import BDIPolicy
 from agents.policies import FEATURE_COUNT
 from core41 import (
-    CAPTURE_STREAK,
     Action,
-    ArenaAgent,
-    ArenaMatch,
     Automaton,
-    DuelWorld,
     HEALTH_CRITICAL,
     HEALTH_DAMAGE_RATIO,
     HEALTH_MAX,
     HEALTH_REST_REGEN,
     HEALTH_STARVE_DECAY,
+)
+from core41.arena import (
+    ArenaAgent,
+    ArenaMatch,
+    CAPTURE_STREAK,
     check_capture,
     run_duel_tick,
 )
+from core41.duel import DuelWorld
 
 
 def _duel(left_action, right_action, **kwargs):

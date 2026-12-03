@@ -6,12 +6,11 @@ import pytest
 
 from core41 import (
     Action,
-    ArenaAgent,
-    ArenaEnv,
     ArenaEnvironment,
-    ArenaMatch,
     load_environment_plan,
 )
+from core41.arena import ArenaAgent, ArenaMatch
+from core41.env import ArenaEnv
 from core41.environment import (
     ENV_BONUS,
     ENV_DEFENSE_MATCH,

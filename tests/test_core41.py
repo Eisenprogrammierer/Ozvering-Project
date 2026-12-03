@@ -22,35 +22,36 @@ from agents import (
 from agents.train import evaluate, train
 from core41 import (
     Action,
-    ArenaAgent,
-    ArenaEnv,
-    ArenaMatch,
     Automaton,
-    CAPTURE_STREAK,
-    CORE_ACTIONS,
-    DuelEnv,
-    DuelWorld,
     ENERGY_STORAGE_SHARE,
     Observation,
     RECEIVE_ENERGY_SHARE,
+    WOUND_MAX,
+    Work,
+    conversion_efficiency,
+    conversion_report,
+)
+from core41.arena import (
+    ArenaAgent,
+    ArenaMatch,
+    CAPTURE_STREAK,
+    CORE_ACTIONS,
     REWARD_ADVANTAGE_ENERGY_COST,
     REWARD_TERMINAL_LOSS,
     REWARD_TERMINAL_WIN,
     REWARD_WOUND_OPPONENT,
     REWARD_WOUND_SELF,
     WAIT_ACTION,
-    WOUND_MAX,
-    Work,
     action_from_index,
     check_capture,
-    conversion_efficiency,
-    conversion_report,
     reward_delta,
     run_duel_tick,
     terminal_reward,
     work_amount,
     work_duration,
 )
+from core41.duel import DuelWorld
+from core41.env import ArenaEnv, DuelEnv
 from core41.types import Transition
 
 
@@ -1054,7 +1055,7 @@ def test_arena_capture_is_a_projection_not_typed_energy():
 def test_randomize_draw_is_deterministic_and_in_range():
     import random
 
-    from core41 import randomize_draw
+    from core41.env import randomize_draw
 
     first = randomize_draw(
         rng=random.Random(5),
@@ -1091,7 +1092,7 @@ def test_randomize_draw_is_deterministic_and_in_range():
 
 
 def test_arena_env_apply_domain_rebuilds_match_and_rejects_unknown_keys():
-    from core41 import ArenaEnv
+    from core41.env import ArenaEnv
 
     env = ArenaEnv(seed=1, steps=40)
     observation = env.apply_domain(
