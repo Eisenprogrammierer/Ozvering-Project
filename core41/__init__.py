@@ -21,21 +21,6 @@ from .clock import (
     normalize_speed,
     speed_label,
 )
-from .environment import (
-    ENV_ENERGY_DRAIN,
-    ENV_ENERGY_RELIEF,
-    ENV_EVENT_INTERVAL,
-    ENV_HEALTH_DRAIN,
-    ENV_HEALTH_RELIEF,
-    ENV_ILLNESS_INTERVAL,
-    ENV_RELIEF_INTERVAL,
-    ENV_SICKNESS,
-    ENV_WOUND_DAMAGE,
-    ENV_WOUND_INTERVAL,
-    ENV_WOUND_SEVERITY,
-    ArenaEnvironment,
-    load_environment_plan,
-)
 from .model import (
     CONTAGION_CHANCE,
     CONTAGION_SEVERITY,
@@ -109,6 +94,34 @@ from .payload import (
     payload_map,
     payload_state,
 )
+
+_ENVIRONMENT_NAMES = frozenset(
+    {
+        "ArenaEnvironment",
+        "ENV_ENERGY_DRAIN",
+        "ENV_ENERGY_RELIEF",
+        "ENV_EVENT_INTERVAL",
+        "ENV_HEALTH_DRAIN",
+        "ENV_HEALTH_RELIEF",
+        "ENV_ILLNESS_INTERVAL",
+        "ENV_RELIEF_INTERVAL",
+        "ENV_SICKNESS",
+        "ENV_WOUND_DAMAGE",
+        "ENV_WOUND_INTERVAL",
+        "ENV_WOUND_SEVERITY",
+        "load_environment_plan",
+    }
+)
+
+
+def __getattr__(name):
+    """Лениво отдавать легаси-среду арены, не загружая её при импорте."""
+    if name in _ENVIRONMENT_NAMES:
+        from . import environment
+
+        return getattr(environment, name)
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
+
 
 __all__ = [
     "Action",

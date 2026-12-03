@@ -47,7 +47,7 @@
 import json
 from pathlib import Path
 
-from .model import SICKNESS_MAX
+from .model import SEASONS, SICKNESS_MAX
 
 ENV_EVENT_INTERVAL = 17
 ENV_RELIEF_INTERVAL = 31
@@ -61,12 +61,6 @@ ENV_SICKNESS = 0.04
 ENV_WOUND_DAMAGE = 3.0
 ENV_WOUND_SEVERITY = 0.30
 ENV_SEASON_LENGTH = 240
-SEASONS = (
-    ("calm", 0.60),
-    ("lean", 1.00),
-    ("harsh", 1.30),
-    ("recovery", 0.80),
-)
 ENV_SECONDARY_SHARE = 0.5
 
 ENV_PRESSURE_GAIN = 0.01

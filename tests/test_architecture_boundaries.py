@@ -53,6 +53,22 @@ def test_campaign_automata_import_does_not_load_warfare():
     assert result.returncode == 0, result.stderr
 
 
+def test_campaign_economy_does_not_load_arena_environment():
+    code = (
+        "import sys\n"
+        "import campaign.economy\n"
+        "assert 'core41.environment' not in sys.modules, "
+        "'среда арены загружена на импорте'\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
 ACTIVE_ROOTS = (
     "campaign",
     "view",

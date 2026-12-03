@@ -16,6 +16,15 @@ PRESSURE_PER_WORK = 0.30
 REST_REGEN = 14.0
 REST_FORCE = 0.6
 
+# Сезонный ряд общий для арены и экономики кампании. Он живёт в
+# production-ядре, чтобы кампания не импортировала легаси-среду арены.
+SEASONS = (
+    ("calm", 0.60),
+    ("lean", 1.00),
+    ("harsh", 1.30),
+    ("recovery", 0.80),
+)
+
 HEALTH_MAX = 100.0
 HEALTH_CRITICAL = 25.0
 HEALTH_REST_REGEN = 0.78

@@ -22,9 +22,9 @@
 
 from __future__ import annotations
 
-from core41.environment import SEASONS
 from core41.model import (
     ENERGY_STORAGE_SHARE,
+    SEASONS,
     conversion_efficiency,
     conversion_report,
 )

@@ -115,7 +115,9 @@
   мёртвых легаси-модулей. Сделано: `core41/__init__` больше не тянет
   `arena`/`duel`/`env`, `organizations.runtime` не наследует
   `warfare_support.Environment`, а `agents` грузит `PolicyAgent` лениво;
-  обычный запуск игры не загружает `warfare_support` и арену.
+  `core41/__init__` отдаёт среду арены лениво, `campaign.economy` больше
+  не импортирует `core41.environment`; обычный запуск игры не загружает
+  `warfare_support`, арену и среду арены.
 
 ## 7. Отложено по решению владельца
 
