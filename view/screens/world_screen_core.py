@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 from .world_screen_support import (
     ACTION_ROW_H,
     LEFT_RECT,
@@ -15,6 +17,23 @@ from .world_screen_support import (
 
 
 class WorldScreenCoreMixin:
+
+    def _note_dead_end(self, force=False):
+        """Проверить тупик не чаще двух раз в секунду и записать метрику."""
+        now = time.monotonic()
+        if (
+            not force
+            and now - getattr(self, "_dead_end_checked_at", 0.0) < 0.5
+        ):
+            return
+        self._dead_end_checked_at = now
+        try:
+            from view.support.playability import world_dead_end
+            from view.support.product_metrics import dead_end
+
+            dead_end("world", world_dead_end(self.engine))
+        except Exception:
+            pass
 
     @staticmethod
     def _initial_target_id(engine):
@@ -415,6 +434,7 @@ class WorldScreenCoreMixin:
         состояние (смерть, болезнь, завершённый сюжет, отсутствие
         должности) ставит часы на паузу.
         """
+        self._note_dead_end()
         engine = self.engine
         if engine.finished or not engine.attached:
             self.autopilot = False

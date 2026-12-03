@@ -118,7 +118,9 @@ class WorldScreen(
         self.item_rows = []
         self._overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
         self._overlay.fill((7, 10, 16, 150))
+        self._dead_end_checked_at = 0.0
         self._sync_storyline()
+        self._note_dead_end(force=True)
         logger.info(
             "Экран мира: день=%d, узлов=%d, действий=%d, персонажей=%d",
             engine.day,

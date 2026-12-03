@@ -51,3 +51,25 @@ def test_first_decision_is_recorded_once_per_mode(monkeypatch, tmp_path):
     first = [row for row in rows if row["event"] == "first_decision"]
     assert [row["mode"] for row in first] == ["world", "automata"]
     assert all(isinstance(row["elapsed_ms"], int) for row in first)
+
+
+def test_dead_end_is_recorded_once_per_episode(monkeypatch, tmp_path):
+    monkeypatch.setenv("OZVERING_METRICS", "1")
+    monkeypatch.setenv("OZVERING_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(product_metrics, "_DEAD_END_ACTIVE", set())
+
+    product_metrics.dead_end("world", True)
+    product_metrics.dead_end("world", True)
+    product_metrics.dead_end("world", False)
+    product_metrics.dead_end("world", True)
+    product_metrics.dead_end("automata", True)
+    product_metrics.dead_end("automata", True)
+
+    rows = [
+        json.loads(line)
+        for line in (tmp_path / "metrics.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
+    dead = [row for row in rows if row["event"] == "dead_end"]
+    assert [row["mode"] for row in dead] == ["world", "world", "automata"]

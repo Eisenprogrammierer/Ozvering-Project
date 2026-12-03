@@ -46,7 +46,9 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         self._options_cache_at = 0.0
         self._chronicle_cache = None
         self._chronicle_key = None
+        self._dead_end_checked_at = 0.0
         self._sync_storyline()
+        self._note_dead_end(force=True)
         slots = campaign.slot_state(campaign.player_side)
         logger.info(
             "Экран автоматов: фракций=%d, цикл=%d, "
@@ -84,6 +86,7 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
 
     def update(self, dt):
         """Реальное время: кампания идёт, пока открыт её экран."""
+        self._note_dead_end()
         if self.campaign.finished:
             return
         before = self.campaign.turn
@@ -196,6 +199,23 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
 
     def _player(self):
         return self.campaign.faction(self.campaign.player_side)
+
+    def _note_dead_end(self, force=False):
+        """Проверить тупик не чаще двух раз в секунду и записать метрику."""
+        now = time.monotonic()
+        if (
+            not force
+            and now - getattr(self, "_dead_end_checked_at", 0.0) < 0.5
+        ):
+            return
+        self._dead_end_checked_at = now
+        try:
+            from view.support.playability import automata_dead_end
+            from view.support.product_metrics import dead_end
+
+            dead_end("automata", automata_dead_end(self.campaign))
+        except Exception:
+            pass
 
     def _invalidate_options(self):
         self._options_cache = None

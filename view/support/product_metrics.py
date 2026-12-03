@@ -18,6 +18,7 @@ from .paths import data_root, ensure_dir
 ENV_ENABLED = "OZVERING_METRICS"
 _STARTED_AT = time.monotonic()
 _FIRST_DECISION = set()
+_DEAD_END_ACTIVE = set()
 
 
 def enabled():
@@ -93,9 +94,29 @@ def first_decision(mode="view"):
     )
 
 
+def dead_end(mode, active):
+    """Учесть эпизод тупика: вход пишется один раз до выхода из него.
+
+    Функцию можно вызывать каждый кадр: пока ``active`` остаётся истинным,
+    повторной записи нет. Выход из тупика сбрасывает флаг, поэтому
+    следующий эпизод считается отдельно.
+    """
+    mode = str(mode or "")
+    if not mode:
+        return None
+    if not active:
+        _DEAD_END_ACTIVE.discard(mode)
+        return None
+    if mode in _DEAD_END_ACTIVE:
+        return None
+    _DEAD_END_ACTIVE.add(mode)
+    return record("dead_end", mode=mode)
+
+
 __all__ = [
     "ENV_ENABLED",
     "campaign_finished",
+    "dead_end",
     "enabled",
     "first_decision",
     "metrics_path",

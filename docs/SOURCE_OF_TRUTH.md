@@ -182,6 +182,7 @@
 | Потребность | Куда идти |
 |---|---|
 | Сейвы `view/` | `view/app.py`, `view/support/save_system.py` (`SAVE_VERSION = 4`); тест `test_save_system.py` |
+| Продуктовые метрики и тупики | `view/support/product_metrics.py` (локально, opt-in `OZVERING_METRICS=1`), `view/support/playability.py` (read-only проверка доступных действий); `test_product_metrics.py`, `test_playability.py` |
 | Снимок мира и кампании автоматов | `SCHEMA_VERSION = 3` (аватар, `entity_ref`/обязательства, сцена, окно исхода); `migrate_snapshot()`; `WorldEngine.to_dict()/load_snapshot()`; `test_projections.py`, `test_migrations.py` |
 | Контент без Python | `test_content_without_python.py`; `configs/schemas/` и `campaign/content_schema.py`; `content_lint`; `test_content_lint.py`, `test_content_schema.py` |
 | Стабильность кампании | `test_campaign_golden.py`; `tests/fixtures/golden/empire_seed13.json` |

@@ -1,3 +1,5 @@
+import time
+
 import pygame
 
 from ..ui.screen_manager import BaseScreen
@@ -53,13 +55,35 @@ class StrategyScreen(BaseScreen):
         self.action_scroll = 0
         self.last_result = engine.last_result
         self.message = ""
+        self._dead_end_checked_at = 0.0
         self._sync_storyline()
+        self._note_dead_end(force=True)
         logger.info(
             "Стратегический экран: сущностей=%d, действий=%d, день=%d",
             len(self.entities),
             len(engine.actions),
             engine.day,
         )
+
+    def update(self, dt):
+        self._note_dead_end()
+
+    def _note_dead_end(self, force=False):
+        """Проверить тупик не чаще двух раз в секунду и записать метрику."""
+        now = time.monotonic()
+        if (
+            not force
+            and now - getattr(self, "_dead_end_checked_at", 0.0) < 0.5
+        ):
+            return
+        self._dead_end_checked_at = now
+        try:
+            from view.support.playability import strategy_dead_end
+            from view.support.product_metrics import dead_end
+
+            dead_end("strategy", strategy_dead_end(self.engine))
+        except Exception:
+            pass
 
     def _sync_storyline(self):
         interp = getattr(self.app, "storyline_interpreter", None)
