@@ -29,6 +29,7 @@ from .actions import (
     normalize_action,
     parse_entity_ref,
 )
+from .canon import CHARACTER_CIRCLES, DOMAIN_SKILLS, SKILL_ORDER
 from .character import CampaignCharacter
 from .handlers import HandlerRegistry
 from .work import build_work
@@ -236,11 +237,8 @@ KIND_LABELS = {
     "network": "сеть",
     "event": "событие",
 }
-CHARACTER_CIRCLES = {
-    "close": "ближний круг",
-    "companion": "попутчики",
-    "acquaintance": "знакомства",
-}
+from .canon import CHARACTER_CIRCLES, DOMAIN_SKILLS, SKILL_ORDER
+
 ORGANIZATION_CATEGORIES = {
     "allied": "союзные",
     "hostile": "враждебные",
@@ -257,26 +255,6 @@ LABOR_NEGOTIATION_MARGIN_WEIGHT = 4.0
 LABOR_NEGOTIATION_RELATION_WEIGHT = 1.2
 LABOR_NEGOTIATION_RETRY_BONUS = 0.12
 LABOR_NEGOTIATION_RETRY_BONUS_MAX = 0.36
-SKILL_ORDER = (
-    "administration",
-    "diplomacy",
-    "command",
-    "faith",
-    "trade",
-    "scholarship",
-    "care",
-    "intrigue",
-    "media",
-)
-DOMAIN_SKILLS = {
-    "order": ("administration", "command"),
-    "meaning": ("faith", "diplomacy"),
-    "provision": ("trade", "administration"),
-    "status": ("diplomacy", "intrigue"),
-    "knowledge": ("scholarship", "media"),
-    "care": ("care", "diplomacy"),
-    "exchange": ("trade", "intrigue"),
-}
 
 
 class WorldError(CampaignError):
