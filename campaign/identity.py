@@ -28,37 +28,12 @@ from typing import Dict, Iterable, Mapping, Optional, Tuple
 
 import character_traits as CT
 
+from .canon import ENTITY_KINDS, IDENTITY_SECTIONS, SOCIAL_LAYERS
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PATH = ROOT / "configs" / "characters" / "identity.json"
 DEFAULT_ARCHETYPES_PATH = (
     ROOT / "configs" / "characters" / "archetypes.json"
-)
-
-ENTITY_KINDS = (
-    "character",
-    "organization",
-    "item",
-    "place",
-)
-
-SOCIAL_LAYERS = (
-    "street",
-    "school",
-    "temple",
-    "court",
-    "market",
-    "army",
-    "guild",
-    "free",
-)
-
-IDENTITY_SECTIONS = (
-    "genders",
-    "origins",
-    "vocations",
-    "values",
-    "flaws",
-    "traits",
 )
 
 

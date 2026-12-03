@@ -7,27 +7,10 @@ from pathlib import Path
 import re
 from typing import Dict, Iterable, Mapping, Optional, Tuple
 
+from .canon import ENTITY_KINDS, SOCIAL_LAYERS
 from .errors import CampaignError
 
 ROLE_ID_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
-
-ENTITY_KINDS = (
-    "character",
-    "organization",
-    "item",
-    "place",
-)
-
-SOCIAL_LAYERS = (
-    "street",
-    "school",
-    "temple",
-    "court",
-    "market",
-    "army",
-    "guild",
-    "free",
-)
 
 
 class RoleError(CampaignError):
