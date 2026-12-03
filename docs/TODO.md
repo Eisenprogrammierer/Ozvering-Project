@@ -114,8 +114,9 @@
   `campaign/`, `view/`, `organizations/`. Критерий: production-сборка
   импортируется и проходит тесты без легаси-пакета; в дереве не остаётся
   мёртвых легаси-модулей. Сделано: `core41/__init__` больше не тянет
-  `arena`/`duel`/`env`, поэтому `import campaign` их не загружает;
-  остались сами файлы для старых тестов и экспериментов.
+  `arena`/`duel`/`env`, `organizations.runtime` не наследует
+  `warfare_support.Environment`, а `agents` грузит `PolicyAgent` лениво;
+  обычный запуск игры не загружает `warfare_support` и арену.
 
 ## 7. Продакшен: P2
 

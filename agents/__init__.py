@@ -8,7 +8,6 @@ from .checkpoints import (
     list_checkpoints,
     resolve_checkpoint,
 )
-from .legacy import PolicyAgent
 from .policies import (
     BDIPolicy,
     CHECKPOINT_VERSION,
@@ -28,6 +27,17 @@ from .policies import (
     make_policy,
     supports_campaign,
 )
+
+
+def __getattr__(name):
+    """Лениво отдавать легаси-политику, не загружая warfare_support."""
+    if name == "PolicyAgent":
+        from .legacy import PolicyAgent
+
+        return PolicyAgent
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
+
+
 __all__ = [
     "BDIPolicy",
     "DuelMLPPolicy",

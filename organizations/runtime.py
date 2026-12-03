@@ -3,8 +3,6 @@ from __future__ import annotations
 import math
 from typing import Mapping
 
-import warfare_support as S
-
 from .model import (
     Member,
     OrganizationParameters,
@@ -51,7 +49,21 @@ def _as_mapping(value):
     return value if isinstance(value, Mapping) else {}
 
 
-class OrganizationRuntime(S.Environment):
+class _RuntimeBase:
+    """Минимальное состояние организации без легаси-среды.
+
+    Раньше ``OrganizationRuntime`` наследовал ``warfare_support.Environment``,
+    хотя использует только силу, энергию и список участников. Локальная
+    база убирает загрузку тактического легаси из продакшена.
+    """
+
+    def __init__(self, start_force=10, members=None):
+        self.force = float(start_force)
+        self.energy_pool = 3.0
+        self.members = list(members or ())
+
+
+class OrganizationRuntime(_RuntimeBase):
 
     def __init__(
         self,
@@ -505,19 +517,8 @@ class OrganizationRuntime(S.Environment):
         self._last_crisis = False
 
 
-def build_runtime_demo(seed=7, turns=12, side="red", name="фронт"):
-    import warfare as W
-
-    sim = W.build_demo_scenario(seed=seed, turns=max(1, int(turns)))
-    detachments = [det for det in sim.detachments if det.side == side]
-    organization = OrganizationRuntime(name, side, detachments=detachments)
-    sim.add_organization(organization)
-    return sim, organization
-
-
 __all__ = [
     "MODE_EFFECTS",
     "OrganizationRuntime",
     "PHASE_ORDER",
-    "build_runtime_demo",
 ]

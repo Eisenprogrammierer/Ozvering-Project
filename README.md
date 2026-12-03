@@ -136,7 +136,6 @@ rest_gain = MAX_REST_DELTA * (E/L) * (1 - E/L),  L = L_BASE + L_STEP * rest_unit
 python3 main.py                  # ИГРА: современный клиент view (меню кампании)
 python3 main.py --automata       # РЕДАКТОР: графовый редактор автоматов (JSON)
 python3 -m organizations         # ГЕНЕРАТОР: аналитические организации -> JSON
-python3 -m organizations --runtime  # runtime-демо организации в warfare
 python3 -m campaign              # РОЛИ/ПРЕСЕТЫ: каталог ролей и тестовая кампания
 python3 -m campaign --generate --seed 7  # пресет в указанный --out путь
 python3 main.py --log            # файловый журнал (перезапись при запуске)
