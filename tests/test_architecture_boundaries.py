@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import os
 import pathlib
 import subprocess
 import sys
@@ -65,6 +66,29 @@ def test_campaign_economy_does_not_load_arena_environment():
         cwd=ROOT,
         capture_output=True,
         text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_view_import_does_not_load_legacy_train_or_arena():
+    code = (
+        "import sys\n"
+        "import view.app\n"
+        "legacy = {'agents', 'warfare', 'warfare_core', 'warfare_support',\n"
+        "          'core41.arena', 'core41.duel', 'core41.env',\n"
+        "          'core41.environment'}\n"
+        "loaded = sorted(legacy.intersection(sys.modules))\n"
+        "assert not loaded, 'легаси загружено на импорте: %s' % loaded\n"
+    )
+    env = dict(os.environ)
+    env.setdefault("SDL_VIDEODRIVER", "dummy")
+    env.setdefault("SDL_AUDIODRIVER", "dummy")
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        env=env,
     )
     assert result.returncode == 0, result.stderr
 
