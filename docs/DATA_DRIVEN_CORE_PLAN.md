@@ -28,9 +28,9 @@
 
 ## 2. P4b. Работа в дневном мире
 
-- [ ] Перевести `WorldEngine.execute()` на общий
+- [x] Перевести `WorldEngine.execute()` на общий
   `campaign/work.py` → `handlers.py` → `WorkReport` → `apply_report`.
-- [ ] Открыть реестр `payload` для данных.
+- [x] Открыть реестр `payload` для данных.
 - [ ] Подключить квинтуплы `configs/naming/interactions`.
 - [ ] Считать шанс из контекста получателя, а не пары активов.
 

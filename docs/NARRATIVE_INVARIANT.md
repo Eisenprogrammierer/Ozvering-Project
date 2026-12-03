@@ -3,7 +3,6 @@
 > **Дата:** 2026-11-24.
 > **Статус:** обязательный архитектурный инвариант.
 > **Связанные документы:** [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md),
-> [`LORE_IMPLEMENTATION_PLAN.md`](LORE_IMPLEMENTATION_PLAN.md),
 > [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md), [`TODO.md`](TODO.md).
 
 ## 1. Формулировка

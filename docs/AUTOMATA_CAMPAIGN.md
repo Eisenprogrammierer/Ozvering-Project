@@ -284,9 +284,9 @@ campaign.geometry_bearing("red", "staff", "field", "rear")
 `configs/campaigns/base/chronicle_phrases.json`; лента экрана показывает
 хронику вместе с фоновыми вестями без дублей. Стартовая сводка и финал
 (`chronicle.briefing_slides` / `ending_view`) тоже вычисляются из
-состояния. Инвариант и остаток работ — в
-[`NARRATIVE_INVARIANT.md`](NARRATIVE_INVARIANT.md) и
-[`LORE_IMPLEMENTATION_PLAN.md`](LORE_IMPLEMENTATION_PLAN.md).
+состояния. Инвариант — в
+[`NARRATIVE_INVARIANT.md`](NARRATIVE_INVARIANT.md), открытые работы —
+в [`TODO.md`](TODO.md).
 
 «Продолжить» в главном меню выбирает только совместимые сохранения: снимок
 автоматов, стратегии или мира. Легаси-военные снимки без этих веток не

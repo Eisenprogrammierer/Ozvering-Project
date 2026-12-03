@@ -132,15 +132,15 @@ actor.forget("actor-1", "trusts")
 
 `decision` задаёт веса выбора намерения: `need_weight`,
 `belief_weight`, `intention_weight`, `novelty` и
-`predicate_weights`. `death.metric` обязан быть `"force"`; любое другое
+`predicate_weights`. `death.metric` обязан быть `"health"`; любое другое
 значение отвергается загрузчиком.
 
 ```json
 {
   "death": {
-    "metric": "force",
+    "metric": "health",
     "at_or_below": 0.0,
-    "note": "Здоровье — состояние BDI, а не порог смерти."
+    "note": "Персонаж умирает, когда заканчивается здоровье. Сила, раны и болезнь — состояния BDI и автомата, но не отдельный порог смерти."
   }
 }
 ```
@@ -174,7 +174,7 @@ actor.forget("actor-1", "trusts")
   работы добавляется к ним.
 
 Так работы связывают экономику, органы и поведение лидеров без правки
-Python. Полный производственный набор сейчас: **130 предикатов
+Python. Полный производственный набор сейчас: **131 предикат
 убеждений** и **99 сутей намерений** в `bdi.json`, **65 работ** с
 `essence` в `lore_factions.json`.
 
@@ -541,7 +541,7 @@ from systems.events import EventCatalog
 
 config = bdi.load_bdi()
 assert len(config.needs) == 16
-assert config.death["metric"] == "force"
+assert config.death["metric"] == "health"
 
 catalog = load_divisions()
 assert len(catalog.dimensions) == 15

@@ -35,8 +35,10 @@
 * `free_life` — бесконечная RTS-песочница: время идёт физическими
   секундами, скорость не ниже `1x`, без rewind; `days`, глава мира и
   `world_outcome` отключены флагами `sandbox`/`realtime`, production-мир
-  не задаёт `days`. Модель — [`FREE_MODE_RTS.md`](FREE_MODE_RTS.md).
-* `faction_leader` сохранён для старых тестов и легаси-потока «Хартия Агоры».
+  не задаёт `days`. Детали — в §5 и инварианте 16
+  [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md).
+* `faction_leader` остался только в тестовых фикстурах и легаси-потоке
+  «Хартия Агоры»; в production-каталоге `configs/roles/roles.json` его нет.
   У роли есть тег `legacy`, поэтому `RoleSelectScreen` не показывает её в
   обычном списке.
 * Канон `warfare_support.py` и `warfare.py` не изменяется. `campaign/world.py` не
@@ -116,8 +118,8 @@ production-мира, а компактный тестовый набор леж�
 Режим времени задают поля мира: `sandbox: true` отключает главу и
 `world_outcome`, `realtime: true` включает `FreeClock`,
 `seconds_per_day` задаёт длительность суток в физических секундах, а
-`time_speeds` — доступные множители `>= 1`. Полная модель —
-[`FREE_MODE_RTS.md`](FREE_MODE_RTS.md).
+`time_speeds` — доступные множители `>= 1`. Детали — в §5 и инварианте
+16 [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md).
 
 Локальные сцены подключаются полем `scene_catalog`. `SceneSpec`
 (`campaign/scenes.py`) задаёт локацию, теги, публику, работы и правила
@@ -327,7 +329,7 @@ P4 добавляет шесть форм-примитивов: `contact` (по�
 
 | Путь | Назначение |
 |---|---|
-| `configs/roles/*.json` | роли; `free_citizen` ведёт в мир, четыре лидера — в кампании автоматов; легаси-тег `faction_leader` |
+| `configs/roles/*.json` | роли; `free_citizen` ведёт в мир, четыре лидера — в кампании автоматов; `faction_leader` — только легаси-тег в тестовых фикстурах |
 | `configs/storylines/<id>.json` | сюжет, привязка мира и биографии |
 | `configs/storylines/<id>_char.json` | шаги создания персонажа |
 | `configs/storylines/<id>_scenes.json` | вступления, выбор автомата, сцена мира |

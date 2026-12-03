@@ -42,7 +42,7 @@ class AutomataCoreMixin:
 
     @staticmethod
     def _load_machine_catalog():
-        """Прочитать исполняемые автоматы из ``configs/automata``."""
+        """Прочитать автоматы из ``configs/campaigns/base/automata``."""
         try:
             return load_catalog()
         except (OSError, StateMachineError, ValueError) as error:
