@@ -13,6 +13,11 @@ def test_data_root_honours_explicit_override(tmp_path, monkeypatch):
     assert paths.logs_dir() == tmp_path.resolve() / "logs"
     assert paths.saves_dir() == tmp_path.resolve() / "saves" / "campaign"
     assert paths.settings_path() == tmp_path.resolve() / "settings.json"
+    assert paths.automata_dir() == tmp_path.resolve() / "automata"
+    assert (
+        paths.automata_settings_path()
+        == tmp_path.resolve() / "automata" / "settings.json"
+    )
 
 
 def test_data_root_uses_xdg_when_override_is_absent(tmp_path, monkeypatch):

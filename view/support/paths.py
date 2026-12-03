@@ -40,6 +40,14 @@ def settings_path() -> Path:
     return data_root() / "settings.json"
 
 
+def automata_dir() -> Path:
+    return data_root() / "automata"
+
+
+def automata_settings_path() -> Path:
+    return automata_dir() / "settings.json"
+
+
 def ensure_dir(path: Path) -> Path:
     path.mkdir(parents=True, exist_ok=True)
     return path
@@ -47,6 +55,8 @@ def ensure_dir(path: Path) -> Path:
 
 __all__ = [
     "APP_DIR_NAME",
+    "automata_dir",
+    "automata_settings_path",
     "data_root",
     "ensure_dir",
     "logs_dir",

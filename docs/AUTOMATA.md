@@ -25,9 +25,10 @@ python3 main.py --automata --new        # новый автомат
 python3 main.py --automata -f           # полный экран
 ```
 
-Настройки окна (`fullscreen`) хранятся в `saves/automata/settings.json`
-(каталог `saves/` в `.gitignore`). Контент — в `configs/automata/*.json` и
-версионируется вместе с репозиторием.
+Настройки окна (`fullscreen`) хранятся в пользовательском data-dir:
+`<OZVERING_DATA_DIR или ~/.local/share/ozvering>/automata/settings.json`.
+Контент — в `configs/automata/*.json` и версионируется вместе с
+репозиторием.
 
 ## 3. Экран библиотеки
 

@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import os
 import sys
-from pathlib import Path
 
 import pygame
 
@@ -12,10 +11,11 @@ from .kit import scene as scene_base
 
 from .model import Automaton
 from .storage import AutomataStore, StoreError
+from view.support.paths import automata_settings_path
 
 FPS = getattr(runtime, "FPS", 60)
-SAVE_DIR = Path(__file__).resolve().parents[1] / "saves" / "automata"
-SETTINGS_PATH = SAVE_DIR / "settings.json"
+SETTINGS_PATH = automata_settings_path()
+SETTINGS_DIR = SETTINGS_PATH.parent
 
 
 class AutomataApp:
@@ -74,7 +74,7 @@ class AutomataApp:
 
     def _save_settings(self):
         try:
-            SAVE_DIR.mkdir(parents=True, exist_ok=True)
+            SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
             tmp = SETTINGS_PATH.with_name(SETTINGS_PATH.name + ".tmp")
             with open(tmp, "w", encoding="utf-8") as handle:
                 json.dump(self.settings, handle, ensure_ascii=False, indent=2)
