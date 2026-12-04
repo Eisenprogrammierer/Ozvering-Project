@@ -86,7 +86,7 @@ class EffectsMixin:
                     source.believe(
                         leader_key, predicate, str(target or "")
                     )
-                except Exception:
+                except (AttributeError, KeyError, TypeError, ValueError):
                     pass
                 changes["belief"] = {
                     "subject": leader_key,
@@ -185,7 +185,7 @@ class EffectsMixin:
                     "predicate": predicate,
                     "object": str(target or ""),
                 }
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 pass
         if motive:
             changes["motive"] = motive
@@ -213,7 +213,7 @@ class EffectsMixin:
                         _number(threat.get("confidence"), 0.7),
                     )
                     changes["threat"] = target
-                except Exception:
+                except (AttributeError, KeyError, TypeError, ValueError):
                     pass
         return changes
 

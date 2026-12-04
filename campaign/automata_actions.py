@@ -624,7 +624,7 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
                 self,
                 success=roll["success"],
             )
-        except Exception as exc:
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
             logger.warning("Обработчик работы не сработал: %s", exc)
             return None, {
                 "ok": False,
@@ -691,7 +691,7 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             trace = trace_from_report(
                 plan, roll["chance"], roll["roll"], roll["success"], report
             ).as_dict()
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             trace = None
         return {
             "plan": plan,

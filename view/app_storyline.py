@@ -213,8 +213,20 @@ class AppStorylineMixin:
         )
         if archetype_id and "archetype_id" not in self.player_identity:
             self.player_identity["archetype_id"] = archetype_id
-        if storyline.get("world_path"):
+        if self._storyline_mode(storyline, role) == "free":
+            if not storyline.get("world_path"):
+                logger.warning(
+                    "Свободный сюжет %s не задаёт world_path",
+                    storyline.get("storyline_id", "?"),
+                )
+                return
             self._start_world_storyline(storyline, role)
+            return
+        if not storyline.get("campaign_template"):
+            logger.warning(
+                "Сюжет %s не задаёт campaign_template для главы",
+                storyline.get("storyline_id", "?"),
+            )
             return
         template_path = storyline.get("campaign_template") or None
         if template_path and not os.path.isabs(template_path):
@@ -358,6 +370,23 @@ class AppStorylineMixin:
         self.state = None
         self.engine = None
         self.player_idx = 0
+
+    def _storyline_mode(self, storyline, role):
+        """Режим запуска сюжета: роль переопределяет файл.
+
+        ``free`` ведёт в дневной мир, ``chapter`` — в кампанию автоматов.
+        Пустое значение означает автоматический выбор по данным сюжета,
+        поэтому один файл может описывать оба режима.
+        """
+        mode = str(getattr(role, "story_mode", "") or "").strip().lower()
+        if mode in ("free", "chapter"):
+            return mode
+        mode = str((storyline or {}).get("mode") or "").strip().lower()
+        if mode in ("free", "chapter"):
+            return mode
+        if (storyline or {}).get("world_path"):
+            return "free"
+        return "chapter"
 
     def _free_start_entry(self, storyline, scene=None):
         """Стартовая должность свободного режима по архетипу.

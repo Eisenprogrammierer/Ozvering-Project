@@ -844,7 +844,7 @@ class SceneAdapter(WorldEngineAdapter):
         if not current and hasattr(self.world, "current_scene"):
             try:
                 current = _text(getattr(self.world.current_scene(), "id", ""))
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 current = ""
         return world_view(
             self.world,

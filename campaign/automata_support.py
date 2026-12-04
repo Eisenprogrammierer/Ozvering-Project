@@ -33,6 +33,7 @@ from .work import build_interaction_work, build_work
 from .work_trace import trace_from_report
 from .handlers import receive
 from .defaults import (
+    CampaignDefaultsError,
     default_dict,
     default_list,
     default_section,
@@ -245,22 +246,46 @@ AI_MODEL_DEFAULTS = default_dict("ai_model")
 STORY_DEFAULTS = default_dict("story")
 try:
     DEBUG_DEFAULTS = default_dict("debug")
-except Exception:  # pragma: no cover - совместимость со старым конфигом
+except (
+    CampaignDefaultsError,
+    KeyError,
+    OSError,
+    TypeError,
+    ValueError,
+):  # pragma: no cover
     DEBUG_DEFAULTS = {"stats": False}
 ASSET_LABELS = default_dict("asset_labels")
 RELATION_MODEL_DEFAULTS = default_dict("relation_model")
 ORDER_MODEL_DEFAULTS = default_dict("order_model")
 try:
     DISPATCH_DEFAULTS = default_dict("dispatch")
-except Exception:  # pragma: no cover - совместимость со старым конфигом
+except (
+    CampaignDefaultsError,
+    KeyError,
+    OSError,
+    TypeError,
+    ValueError,
+):  # pragma: no cover
     DISPATCH_DEFAULTS = {"enabled": False}
 try:
     ROUTINE_CONFIG_DEFAULTS = default_dict("bdi_routine")
-except Exception:  # pragma: no cover - совместимость со старым конфигом
+except (
+    CampaignDefaultsError,
+    KeyError,
+    OSError,
+    TypeError,
+    ValueError,
+):  # pragma: no cover
     ROUTINE_CONFIG_DEFAULTS = dict(ROUTINE_DEFAULTS)
 try:
     NEEDS_EMULATION_DEFAULTS = default_dict("needs_emulation")
-except Exception:  # pragma: no cover - совместимость со старым конфигом
+except (
+    CampaignDefaultsError,
+    KeyError,
+    OSError,
+    TypeError,
+    ValueError,
+):  # pragma: no cover
     NEEDS_EMULATION_DEFAULTS = {
         "enabled": True,
         "pause_for_player": True,
@@ -466,10 +491,10 @@ def _preset_data(preset):
 
 
 def _character_from_record(record, seed):
-    # Кампанийный персонаж — Character из warfare_character, без
-    # фасада warfare.py. Импорт ленивый: создание людей не должно
-    # подтягивать старую тактическую симуляцию без необходимости.
-    from warfare_character import Character
+    # Кампанийный персонаж — Character из кампанийной модели, без
+    # легаси-арены. Импорт ленивый: создание людей не должно подтягивать
+    # старую тактическую симуляцию без необходимости.
+    from .agent_model import Character
 
     character = Character(
         record.get("name") or "Участник",
@@ -540,7 +565,7 @@ def _character_from_record(record, seed):
     if divisions and getattr(character, "divisions", None) is not None:
         try:
             character.divisions.update(divisions)
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             pass
     character.campaign_post = record.get("post")
     character.campaign_post_id = record.get("post_id", "")

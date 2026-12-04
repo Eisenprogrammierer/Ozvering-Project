@@ -224,7 +224,7 @@ def test_empty_candidates_return_none():
 
 def test_character_deliberates_with_soar_backend():
     pytest.importorskip("soar_sml")
-    import warfare as W
+    from campaign import agent_model as W
 
     legacy = W.Character("actor", "red", seed=3, archetype="veteran")
     legacy.bdi.backend = "legacy"

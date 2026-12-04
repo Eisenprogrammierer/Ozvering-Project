@@ -63,7 +63,7 @@ def test_archetype_catalog_rejects_unknown_fields():
 
 def test_archetype_keys_match_trait_and_need_models():
     import bdi
-    import warfare as W
+    from campaign import agent_model as W
 
     catalog = load_archetypes_catalog()
     assert catalog is not None

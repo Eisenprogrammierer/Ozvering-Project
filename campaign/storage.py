@@ -40,7 +40,7 @@ def save_preset(preset, path=None, directory=None):
         path = directory / ("%s.json" % preset.preset_id)
     try:
         return preset.save(path)
-    except Exception as exc:
+    except (CampaignError, KeyError, OSError, TypeError, ValueError) as exc:
         raise CampaignStorageError("не удалось сохранить пресет: %s" % exc)
 
 
@@ -50,7 +50,7 @@ def load_preset(path_or_id, directory=None):
         raise CampaignStorageError("пресет не найден: %s" % path)
     try:
         return CampaignPreset.load(path)
-    except Exception as exc:
+    except (CampaignError, KeyError, OSError, TypeError, ValueError) as exc:
         raise CampaignStorageError("не удалось прочитать пресет: %s" % exc)
 
 
@@ -62,7 +62,7 @@ def list_presets(directory=None):
     for path in sorted(directory.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError):
             continue
         if not isinstance(data, dict) or "preset_id" not in data:
             continue

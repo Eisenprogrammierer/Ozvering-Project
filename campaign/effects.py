@@ -685,7 +685,7 @@ def apply_report(
     if hasattr(report, "as_dict"):
         try:
             report_dict = report.as_dict()
-        except Exception:
+        except (AttributeError, TypeError, ValueError):
             report_dict = {}
     elif isinstance(report, Mapping):
         report_dict = dict(report)

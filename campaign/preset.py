@@ -195,6 +195,86 @@ class CampaignPresetGenerator:
                 preset_id=preset_id,
                 player_faction_id=player_faction_id,
             )
+        player_side, enemy_side, default_player_side = self._resolve_sides(
+            template, role, player_faction_id
+        )
+        sides = _ordered_sides(template)
+        per_company = max(
+            1, _as_int(scenario_cfg.get("characters_per_company"), 4)
+        )
+        characters, units, side_characters, side_units = self._build_force(
+            template,
+            sides,
+            seed,
+            player_side,
+            per_company,
+            role,
+        )
+        organizations, automata, factions = self._build_factions(
+            template, sides, side_characters, seed, player_side
+        )
+        player_faction = next(
+            item for item in factions if item["side"] == player_side
+        )
+        player_character = next(
+            item
+            for item in side_characters[player_side]
+            if item.get("is_player")
+        )
+        player_character["campaign_role_id"] = role.id
+
+        environment = self._build_environment(seed)
+        events = self._build_events(
+            seed,
+            player_faction,
+            characters,
+            next(item for item in factions if item["side"] == enemy_side),
+            organizations,
+        )
+        playwright = self._build_playwright(seed, characters, organizations)
+
+        scenario = {
+            "template_id": _text(template.get("template_id"), "test_skirmish"),
+            "seed": seed,
+            "turns": _as_int(scenario_cfg.get("turns"), 2016),
+            "map_name": _text(scenario_cfg.get("map_name"), "valley_01"),
+            "player_side": player_side,
+            "enemy_side": enemy_side,
+            "companies": {side: len(side_units[side]) for side in sides},
+            "characters_per_company": per_company,
+            "units": units,
+        }
+        explicit_id = _text(preset_id).strip()
+        preset_id = explicit_id or "%s_seed%d" % (
+            _text(template.get("template_id"), "test_skirmish"),
+            seed,
+        )
+        if not explicit_id and player_side != default_player_side:
+            preset_id += "_%s" % _text(player_faction["id"]).replace(
+                "faction_", ""
+            )
+        return CampaignPreset(
+            schema=SCHEMA,
+            template_id=_text(template.get("template_id"), "test_skirmish"),
+            preset_id=preset_id,
+            title=_text(template.get("title"), "Тестовая кампания"),
+            description=_text(template.get("description")),
+            seed=seed,
+            role=role,
+            player_faction_id=player_faction["id"],
+            player_character_id=player_character["id"],
+            factions=factions,
+            characters=characters,
+            organizations=organizations,
+            automata=automata,
+            environment=environment,
+            events=events,
+            playwright=playwright,
+            scenario=scenario,
+            world_map=dict(template.get("map") or {}),
+        )
+
+    def _resolve_sides(self, template, role, player_faction_id):
         slots = template.get("faction_slots") or {}
         slot = role.faction_slot or "player"
         other_slot = "enemy" if slot == "player" else "player"
@@ -234,11 +314,18 @@ class CampaignPresetGenerator:
             )
         if player_side == enemy_side:
             raise CampaignPresetError("не удалось выбрать фракцию противника")
-        sides = _ordered_sides(template)
-        companies = scenario_cfg.get("companies") or {}
-        per_company = max(
-            1, _as_int(scenario_cfg.get("characters_per_company"), 4)
-        )
+        return player_side, enemy_side, default_player_side
+
+    def _build_force(
+        self,
+        template,
+        sides,
+        seed,
+        player_side,
+        per_company,
+        role,
+    ):
+        companies = (template.get("scenario") or {}).get("companies") or {}
         name_generator = PersonNameGenerator(seed=seed)
         characters = []
         units = []
@@ -346,6 +433,11 @@ class CampaignPresetGenerator:
                 units.append(unit)
                 side_units[side].append(unit)
 
+        return characters, units, side_characters, side_units
+
+    def _build_factions(
+        self, template, sides, side_characters, seed, player_side
+    ):
         organizations = []
         automata = []
         factions = []
@@ -409,111 +501,16 @@ class CampaignPresetGenerator:
                 seed,
             )
 
-        player_faction = next(
-            item for item in factions if item["side"] == player_side
-        )
-        player_character = next(
-            item
-            for item in side_characters[player_side]
-            if item.get("is_player")
-        )
-        player_character["campaign_role_id"] = role.id
-
-        environment = self._build_environment(seed)
-        events = self._build_events(
-            seed,
-            player_faction,
-            characters,
-            next(item for item in factions if item["side"] == enemy_side),
-            organizations,
-        )
-        playwright = self._build_playwright(seed, characters, organizations)
-
-        scenario = {
-            "template_id": _text(template.get("template_id"), "test_skirmish"),
-            "seed": seed,
-            "turns": _as_int(scenario_cfg.get("turns"), 2016),
-            "map_name": _text(scenario_cfg.get("map_name"), "valley_01"),
-            "player_side": player_side,
-            "enemy_side": enemy_side,
-            "companies": {side: len(side_units[side]) for side in sides},
-            "characters_per_company": per_company,
-            "units": units,
-        }
-        explicit_id = _text(preset_id).strip()
-        preset_id = explicit_id or "%s_seed%d" % (
-            _text(template.get("template_id"), "test_skirmish"),
-            seed,
-        )
-        if not explicit_id and player_side != default_player_side:
-            preset_id += "_%s" % _text(player_faction["id"]).replace(
-                "faction_", ""
-            )
-        return CampaignPreset(
-            schema=SCHEMA,
-            template_id=_text(template.get("template_id"), "test_skirmish"),
-            preset_id=preset_id,
-            title=_text(template.get("title"), "Тестовая кампания"),
-            description=_text(template.get("description")),
-            seed=seed,
-            role=role,
-            player_faction_id=player_faction["id"],
-            player_character_id=player_character["id"],
-            factions=factions,
-            characters=characters,
-            organizations=organizations,
-            automata=automata,
-            environment=environment,
-            events=events,
-            playwright=playwright,
-            scenario=scenario,
-            world_map=dict(template.get("map") or {}),
-        )
+        return organizations, automata, factions
 
     def _generate_automata(
         self, role, seed, preset_id=None, player_faction_id=None
     ):
         template = self.template
         scenario_cfg = template.get("scenario") or {}
-        slots = template.get("faction_slots") or {}
-        slot = role.faction_slot or "player"
-        other_slot = "enemy" if slot == "player" else "player"
-        default_player_side = _text(
-            slots.get(slot, template.get("player_side")), "red"
+        player_side, enemy_side, default_player_side = self._resolve_sides(
+            template, role, player_faction_id
         )
-        player_side = default_player_side
-        if player_faction_id:
-            chosen = next(
-                (
-                    side
-                    for side, cfg in template["factions"].items()
-                    if _text(cfg.get("id")) == _text(player_faction_id)
-                ),
-                None,
-            )
-            if chosen is None:
-                raise CampaignPresetError(
-                    "нет фракции %r" % (player_faction_id,)
-                )
-            player_side = chosen
-        enemy_side = _text(
-            slots.get(other_slot, template.get("enemy_side")), "blue"
-        )
-        if player_side not in template["factions"]:
-            raise CampaignPresetError("нет фракции игрока %r" % player_side)
-        if enemy_side not in template["factions"]:
-            raise CampaignPresetError("нет фракции противника %r" % enemy_side)
-        if player_side == enemy_side:
-            enemy_side = next(
-                (
-                    side
-                    for side in _ordered_sides(template)
-                    if side != player_side
-                ),
-                enemy_side,
-            )
-        if player_side == enemy_side:
-            raise CampaignPresetError("не удалось выбрать фракцию противника")
         sides = _ordered_sides(template)
         default_population = max(
             1,
@@ -602,69 +599,9 @@ class CampaignPresetGenerator:
                 characters.append(character)
                 side_characters[side].append(character)
 
-        organizations = []
-        automata = []
-        factions = []
-        for side in sides:
-            cfg = template["factions"][side]
-            side_chars = side_characters[side]
-            organization, org_automaton = _build_organization(
-                cfg,
-                side,
-                side_chars,
-                seed + _stable_offset("org:%s" % side),
-            )
-            organizations.append(organization)
-            automata.append(
-                {
-                    "id": organization["automaton_id"],
-                    "kind": "organization",
-                    "side": side,
-                    "owner_id": organization["id"],
-                    "name": org_automaton.name,
-                    "automaton": org_automaton.to_dict(),
-                }
-            )
-            leader = next(
-                (item for item in side_chars if item.get("is_faction_leader")),
-                side_chars[0],
-            )
-            priority = (cfg.get("priority_needs") or [""])[0]
-            faction_automaton = _build_faction_automaton(
-                cfg["name"],
-                leader["name"],
-                priority,
-                seed + _stable_offset("faction:%s" % side),
-            )
-            factions.append(
-                _build_faction_record(
-                    cfg,
-                    side,
-                    side_chars,
-                    organization,
-                    faction_automaton,
-                    player_side,
-                )
-            )
-            automata.append(
-                {
-                    "id": "automaton_%s" % cfg["id"],
-                    "kind": "faction",
-                    "side": side,
-                    "owner_id": cfg["id"],
-                    "name": faction_automaton.name,
-                    "automaton": faction_automaton.to_dict(),
-                }
-            )
-            _append_organ_automata(
-                automata,
-                factions[-1],
-                cfg,
-                side,
-                leader["name"],
-                seed,
-            )
-
+        organizations, automata, factions = self._build_factions(
+            template, sides, side_characters, seed, player_side
+        )
         player_faction = next(
             item for item in factions if item["side"] == player_side
         )
@@ -741,45 +678,9 @@ class CampaignPresetGenerator:
     ):
         template = self.template
         scenario_cfg = template.get("scenario") or {}
-        slots = template.get("faction_slots") or {}
-        slot = role.faction_slot or "player"
-        other_slot = "enemy" if slot == "player" else "player"
-        default_player_side = _text(
-            slots.get(slot, template.get("player_side")), "red"
+        player_side, enemy_side, default_player_side = self._resolve_sides(
+            template, role, player_faction_id
         )
-        player_side = default_player_side
-        if player_faction_id:
-            chosen = next(
-                (
-                    side
-                    for side, cfg in template["factions"].items()
-                    if _text(cfg.get("id")) == _text(player_faction_id)
-                ),
-                None,
-            )
-            if chosen is None:
-                raise CampaignPresetError(
-                    "нет фракции %r" % (player_faction_id,)
-                )
-            player_side = chosen
-        enemy_side = _text(
-            slots.get(other_slot, template.get("enemy_side")), "blue"
-        )
-        if player_side not in template["factions"]:
-            raise CampaignPresetError("нет фракции игрока %r" % player_side)
-        if enemy_side not in template["factions"]:
-            raise CampaignPresetError("нет фракции противника %r" % enemy_side)
-        if player_side == enemy_side:
-            enemy_side = next(
-                (
-                    side
-                    for side in _ordered_sides(template)
-                    if side != player_side
-                ),
-                enemy_side,
-            )
-        if player_side == enemy_side:
-            raise CampaignPresetError("не удалось выбрать фракцию противника")
         sides = _ordered_sides(template)
         groups = scenario_cfg.get("groups") or {}
         per_group = max(

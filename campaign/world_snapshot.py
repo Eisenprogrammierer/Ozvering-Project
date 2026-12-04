@@ -138,6 +138,18 @@ class WorldSnapshotMixin:
         if not snapshot:
             return
         snapshot = migrate_snapshot(snapshot)
+        self._load_snapshot_header(snapshot)
+        self._load_snapshot_scene(snapshot)
+        self._load_snapshot_player(snapshot.get("player") or {})
+        self._load_snapshot_characters(snapshot)
+        self._load_snapshot_nodes(snapshot)
+        self._load_snapshot_relations(snapshot)
+        self._load_snapshot_labor(snapshot)
+        self._load_snapshot_runtime(snapshot)
+        self._load_snapshot_strategy(snapshot)
+        self._load_snapshot_finalize(snapshot)
+
+    def _load_snapshot_header(self, snapshot):
         self.seed = _as_int(snapshot.get("seed"), self.seed)
         self.day = max(1, _as_int(snapshot.get("day"), 1))
         self.days = max(1, _as_int(snapshot.get("days"), self.days))
@@ -145,6 +157,8 @@ class WorldSnapshotMixin:
             snapshot.get("actions_left"), self.actions_per_day
         )
         self.action_count = _as_int(snapshot.get("action_count"), 0)
+
+    def _load_snapshot_scene(self, snapshot):
         scene = snapshot.get("scene") or {}
         if scene:
             scene_id = _text(scene.get("id"))
@@ -154,7 +168,8 @@ class WorldSnapshotMixin:
             self.scene_entered_day = _as_int(scene.get("entered_day"), 0)
         if snapshot.get("profile"):
             self.profile = normalize_profile(snapshot["profile"])
-        player = snapshot.get("player") or {}
+
+    def _load_snapshot_player(self, player):
         self.player_node_id = _text(player.get("node_id"))
         self.player_office_id = _text(player.get("office_id"))
         self.player_authority = _as_float(player.get("authority"), 0.0)
@@ -219,6 +234,8 @@ class WorldSnapshotMixin:
                 saved = saved_automata.get(item_id)
                 if isinstance(saved, dict):
                     restore_item_automaton(automaton, saved)
+
+    def _load_snapshot_characters(self, snapshot):
         for character_id, saved in (snapshot.get("characters") or {}).items():
             character = self.characters.get(character_id)
             if character is None:
@@ -253,6 +270,8 @@ class WorldSnapshotMixin:
                 character["alive"] = character["health"] > 0.0
             if "needs" in saved:
                 character.load_needs(saved.get("needs"))
+
+    def _load_snapshot_nodes(self, snapshot):
         for node_id, saved in (snapshot.get("nodes") or {}).items():
             node = self.nodes.get(node_id)
             if node is None:
@@ -275,6 +294,8 @@ class WorldSnapshotMixin:
                     for axis in self.relation_axis_ids
                 }
                 node["relations"][other_id] = stored[other_id]["affinity"]
+
+    def _load_snapshot_relations(self, snapshot):
         self.player_relations = {}
         for character_id, view in (
             snapshot.get("player_relations") or {}
@@ -291,6 +312,8 @@ class WorldSnapshotMixin:
             str(key): _as_int(value)
             for key, value in (snapshot.get("cooldowns") or {}).items()
         }
+
+    def _load_snapshot_labor(self, snapshot):
         self.labor_negotiations = {}
         for office_id, per_office in (
             snapshot.get("labor_negotiations") or {}
@@ -312,6 +335,8 @@ class WorldSnapshotMixin:
                 for rival_id, record in per_office.items()
                 if isinstance(record, dict)
             }
+
+    def _load_snapshot_runtime(self, snapshot):
         self.used_actions = list(snapshot.get("used_actions") or [])
         self.log = list(snapshot.get("log") or [])
         self.log_trimmed = _as_int(snapshot.get("log_trimmed"), 0)
@@ -359,6 +384,8 @@ class WorldSnapshotMixin:
                 snapshot.get("node_action_day") or {}
             ).items()
         }
+
+    def _load_snapshot_strategy(self, snapshot):
         self.strategy_state = {}
         for node_id, per_node in (
             snapshot.get("node_strategy_state") or {}
@@ -388,6 +415,9 @@ class WorldSnapshotMixin:
                 }
             if kept:
                 self.strategy_state[node_id] = kept
+
+    def _load_snapshot_finalize(self, snapshot):
+        player = snapshot.get("player") or {}
         self.attached = bool(
             snapshot.get("attached")
             or (self.player_node_id and self.player_office_id)

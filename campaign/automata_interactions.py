@@ -269,7 +269,7 @@ class AutomataInteractionsMixin:
                 self,
                 success=True,
             )
-        except Exception as exc:
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
             logger.warning(
                 "Обработчик organ_interaction не сработал: %s", exc
             )
@@ -579,7 +579,7 @@ class AutomataInteractionsMixin:
                 self,
                 success=True,
             )
-        except Exception as exc:
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
             logger.warning(
                 "Обработчик automaton_interaction не сработал: %s", exc
             )
@@ -962,7 +962,7 @@ class AutomataInteractionsMixin:
                 self,
                 success=True,
             )
-        except Exception as exc:
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
             logger.warning(
                 "Обработчик character_interaction не сработал: %s", exc
             )

@@ -278,7 +278,7 @@ class NewsMixin:
 
             if len(events) > EVENT_LOG_LIMIT:
                 del events[:-EVENT_LOG_LIMIT]
-        except Exception:
+        except ImportError:
             pass
         return entry
 

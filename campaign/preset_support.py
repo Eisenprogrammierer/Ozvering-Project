@@ -104,7 +104,7 @@ def _read_json(path):
             return json.load(handle)
     except FileNotFoundError:
         raise CampaignPresetError("шаблон пресета не найден: %s" % path)
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         raise CampaignPresetError("не удалось прочитать %s: %s" % (path, exc))
 
 
@@ -421,7 +421,7 @@ def _make_divisions(cfg, post, name):
     """
     try:
         catalog = load_divisions()
-    except Exception:
+    except (KeyError, OSError, TypeError, ValueError):
         return {}
     culture = _text(cfg.get("culture")).lower()
     values = catalog.preset(culture)
@@ -452,10 +452,9 @@ def _make_character(
     is_player=False,
     is_leader=False,
 ):
-    # Кампанийный персонаж берётся из warfare_character напрямую, без
-    # фасада warfare.py: пресету не нужна тактическая симуляция целиком.
-    from warfare_character import Character
-    from warfare_core import Personality
+    # Кампанийный персонаж берётся из кампанийной модели напрямую:
+    # пресету не нужна тактическая симуляция и легаси-арена.
+    from .agent_model import Character, Personality
 
     defaults = _as_mapping(cfg.get("character_defaults"))
     post_data = _as_mapping(post)
@@ -500,7 +499,7 @@ def _make_character(
     if divisions:
         try:
             character.divisions.update(divisions)
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             pass
     morale = character.morale
     if is_leader:

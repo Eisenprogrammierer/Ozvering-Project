@@ -61,7 +61,7 @@ class ReportMixin:
         if callable(getter):
             try:
                 leader = getter(faction.side)
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 leader = None
         if leader is None and getattr(faction, "characters", None):
             leader = faction.characters[0]
@@ -154,7 +154,7 @@ class ReportMixin:
                         report.get("source_id"), faction.id
                     ).get("trust", 0.0)
                 )
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 trust_axis = 0.0
                 source_to_leader = 0.0
         memory = self._memory_for(

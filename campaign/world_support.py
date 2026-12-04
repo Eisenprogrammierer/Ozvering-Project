@@ -369,7 +369,7 @@ def _read_json(path):
             return json.load(handle)
     except FileNotFoundError:
         raise WorldError("файл мира не найден: %s" % target)
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         raise WorldError("не удалось прочитать %s: %s" % (target, exc))
 
 
@@ -883,7 +883,14 @@ def profile_from_identity(identity, biography=None, seed=0):
             for key, amount in (identity.get("traits") or {}).items()
             if _as_float(amount) > 0.0
         ]
-    except Exception:
+    except (
+        AttributeError,
+        ImportError,
+        KeyError,
+        OSError,
+        TypeError,
+        ValueError,
+    ):
         trait_labels = []
     for label in trait_labels:
         if label and label not in profile["traits"]:

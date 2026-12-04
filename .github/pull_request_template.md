@@ -10,7 +10,7 @@
       зафиксирована в `docs/history/BASELINE.md`.
 - [ ] Если менялись константы легаси-`simulation.py`, они синхронно обновлены
       в таблице `docs/history/MODEL.md` (§8); это проверяет
-      `tests/test_docs_sync.py`.
+      `tests/test_docs_consistency.py`.
 - [ ] Изменения активной механики/архитектуры отражены в `SOURCE_OF_TRUTH.md`,
       `WORLD_CORE_MODEL.md` и `ALGORITHMS.md`; легаси-спецификации —
       в `docs/history/`; новых расхождений «доки ↔ код» не внесено.

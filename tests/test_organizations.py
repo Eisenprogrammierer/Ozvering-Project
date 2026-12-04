@@ -40,7 +40,7 @@ def _population(needs, count, complete_weight=1.0, force=1.0):
 
 
 def test_need_order_and_names_match_warfare():
-    import warfare
+    from campaign import agent_model as warfare
 
     assert NEEDS == warfare.NEEDS
     assert NEEDS_RU == warfare.NEEDS_RU
@@ -66,7 +66,7 @@ def test_member_normalizes_needs_and_urgency():
 
 
 def test_member_from_character_uses_bdi_and_metrics():
-    import warfare
+    from campaign import agent_model as warfare
 
     character = warfare.Character("бойец", "red", seed=3)
     character.needs["fear"] = 0.73

@@ -20,7 +20,7 @@ PY
 ```
 
 Границы замера: `campaign/`, `core41/`, `view/`, `systems/`, `agents/`,
-`warfare.py`, `main.py`; `venv/` и `__pycache__/` исключены.
+`main.py`; `venv/` и `__pycache__/` исключены.
 
 ## 2. Сводка
 
@@ -28,9 +28,9 @@ PY
 |---|---|
 | Python-файлов в области замера | 281 |
 | Строк Python (весь репозиторий) | ~193 600 |
-| Широких `except Exception`/`BaseException`/`except:` | 149 |
+| Широких `except Exception`/`BaseException`/`except:` | 127 |
 | `TODO`/`FIXME`/`XXX`/`HACK` в коде | 1 |
-| Функций от 180 строк в области замера | 28 |
+| Функций от 180 строк в области замера | 21 |
 
 ## 3. Категории долга
 
@@ -62,20 +62,23 @@ PY
 
 ### 3.2. Широкие `except`
 
-149 обработчиков ловит всё. `campaign/dispatch_resolve.py` и
-`campaign/dispatch_intercepts.py` уже вычищены (по 0 широких
-`except`); оставшиеся худшие точки:
+Сейчас 127 обработчиков ловит всё. Ядро кампании, работа, обработчики
+работ, пресеты, хранилище, стратегия, восприятие и доклады уже сужены
+до конкретных исключений (`KeyError`, `TypeError`, `ValueError`,
+`OSError`, `ImportError` и т.п.); ошибки данных логируются на границе.
+Оставшиеся худшие точки:
 
 | Файл | Широких `except` |
 |---|---|
+| `view/support/save_system.py` | 7 |
 | `view/screens/dialogue_chat.py` | 7 |
 | `campaign/cognition/rive_runtime.py` | 6 |
-| `view/app_support.py` | 5 |
-| `campaign/automata_support.py` | 4 |
 | `campaign/automata_snapshot.py` | 4 |
+| `campaign/dialogue/inference_backend.py` | 4 |
 
-Не все они плохи: слой снимка и UI обязаны не падать на битых данных.
-Плохи те, что глотают ошибку и возвращают `None`/`{}` без лога.
+Не все они плохи: слой снимка, UI и замороженная когниция обязаны не
+падать на битых данных и уже логируют отказ. Плохи те, что глотают
+ошибку и возвращают `None`/`{}` без лога.
 
 **Шаги.**
 
@@ -99,22 +102,24 @@ PY
 | `agents/train.py:main` | 362 | Обучение и оценка. |
 | `campaign/dialogue/knowledge.py:build_knowledge` | 352 | Сборка знаний диалога. |
 | `campaign/dialogue/lint_base.py:_synthesis_problems` | 300 | Проверка синтеза. |
-| `campaign/preset.py:_generate` | 292 | Сборка пресета. |
 | `campaign/world.py:__init__` | 290 | Инициализация мира. |
 | `campaign/content_lint.py:check_faction` | 281 | Проверка фракции. |
 | `campaign/geometry.py:from_record` | 268 | Разбор геометрии. |
-| `campaign/preset.py:_generate_automata` | 265 | Автоматы пресета. |
-| `campaign/world_snapshot.py:load_snapshot` | 260 | Снимок мира. |
+| `campaign/preset.py:_generate_strategy` | 201 | Стратегический пресет. |
+
+`campaign/world_snapshot.load_snapshot` уже разбит по секциям снимка:
+каждый загрузчик короче 120 строк, порядок применения полей сохранён.
+`campaign/preset._generate` (97), `_generate_automata` (169) и
+`_generate_strategy` (201) используют общие `_resolve_sides` и
+`_build_factions`; сборка силы вынесена в `_build_force` (118 строк).
 
 **Шаги.**
 
-1. Начать с `campaign/world_snapshot.load_snapshot`: он повторяет шов,
-   уже сделанный в `automata_snapshot`.
-2. `campaign/preset._generate` и `_generate_automata` делить по
+1. Дальше делить `_generate_strategy` и `_generate_automata` по
    секциям данных, а не по типам сущностей.
-3. `agents/train.main` и `dialogue/knowledge.build_knowledge` — после
+2. `agents/train.main` и `dialogue/knowledge.build_knowledge` — после
    стабилизации соответствующих тестов.
-4. Критерий: каждая новая функция ≤ 120 строк, поведение и снимок
+3. Критерий: каждая новая функция ≤ 120 строк, поведение и снимок
    не меняются (golden-тесты).
 
 ### 3.4. Значения по умолчанию размазаны
@@ -166,8 +171,7 @@ PY
 | Приоритет | Задача | Причина |
 |---|---|---|
 | P1 | Ручная правка `events.json` по аудиту | Игрок видит несвязанные места и повторяющиеся кризисы. |
-| P2 | Широкие `except` вне границ снимка и UI | Ошибки выбора игрока исчезают молча. |
-| P2 | `world_snapshot.load_snapshot` по секциям | Повторяет уже сделанный шов, риск при добавлении поля. |
+| P2 | Широкие `except` в UI и замороженной когниции | Ошибки отрисовки/решений исчезают молча. |
 | P2 | Оставшиеся крупные функции (`train.main`, `build_knowledge`, `preset._generate`) | Сложно менять поведение без регрессий. |
 | P3 | Типы для `story_events`/`reports` | Меньше рантайм-ошибок. |
 | P3 | Перенос значений по умолчанию в JSON | Один источник правды. |

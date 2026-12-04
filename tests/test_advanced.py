@@ -4,7 +4,6 @@ import random
 import pytest
 
 import information
-import lod
 import observability
 from experiments import simulation as S
 
@@ -112,46 +111,6 @@ def test_entropy_smoke():
     assert sum(res.values()) == 1
 
 
-def test_lod_integrate_time_close_to_ticks():
-    a = S.Agent()
-    a.force, a.energy_pool = 50, 5
-    b = S.Agent()
-    b.force, b.energy_pool = 50, 5
-    for _ in range(5):
-        a.upkeep()
-        a.tick_energy()
-        a.tick_input_state()
-        a.do_rest(chosen=True)
-    lod.integrate_time(b, 5)
-    assert abs(a.force - b.force) <= 2.0
-    assert abs(a.energy_pool - b.energy_pool) <= 5.0
-
-
-def test_lod_level_selection():
-    c = lod.LodController()
-    a, b = S.Agent(), S.Agent()
-    for x in (a, b):
-        x.force, x.energy_pool, x.w_adopt, x.in_open = 100, 100, 0.0, False
-    assert c.level(a, b) == lod.LOD3
-    a.w_adopt = a.schmitt_on() * 0.9
-    assert c.level(a, b) == lod.LOD1
-    a.w_adopt = a.schmitt_on() * 2.0
-    assert c.level(a, b) == lod.LOD2
-
-
-def test_lod_runner_deterministic():
-    def rest(me, opp, rng):
-        return "REST", 0
-
-    a, b = S.Agent(), S.Agent()
-    ha, hb, lv = lod.run_duel_lod(a, b, rest, rest, random.Random(0), None, 20)
-    c, d = S.Agent(), S.Agent()
-    hc, hd, lv2 = lod.run_duel_lod(
-        c, d, rest, rest, random.Random(0), None, 20
-    )
-    assert (ha, hb, lv) == (hc, hd, lv2)
-
-
 def test_capture_scales_force_and_rest_ceiling_together():
     rl, ai = S.Agent(), S.Agent()
     rl.force, rl.energy_pool, rl.rest_units = 50, 5, 10
@@ -187,30 +146,6 @@ def test_capture_starts_new_entropy_lineage_without_resetting_cum():
     assert rl.info.lineage == lineage + 1
     assert rl.info.H_cum == pytest.approx(cum)
     assert rl.info.H_local == pytest.approx(information.H_MAX)
-
-
-def test_integrate_time_reports_discrete_window_close():
-    a = S.Agent()
-    a.w_adopt = 100.0
-    a.in_open = True
-    a.open_timer = 1
-    assert lod.integrate_time(a, 5) is False
-    assert not a.in_open
-
-
-def test_integrate_time_accepts_smooth_interval():
-    a = S.Agent()
-    a.force = 5
-    a.w_adopt = 0.0
-    assert lod.integrate_time(a, 3) is True
-
-
-def test_work_threshold_controls_lod2_interval():
-    a, b = S.Agent(), S.Agent()
-    low = lod.LodController(work_threshold=10, horizon=20)
-    high = lod.LodController(work_threshold=60, horizon=20)
-    assert low.work_interval(a, b) <= high.work_interval(a, b)
-    assert high.work_interval(a, b) <= 20
 
 
 def test_public_snapshot_hides_internals():

@@ -6,21 +6,8 @@
 
 ## 0. Демо
 
-- [ ] **После демо:** свободный режим (P1), играбельность и контент (P1),
-  инфраструктура (P2) — см. [`DEMO.md`](DEMO.md) §4 и разделы ниже.
-
-## 0.1. Свободный режим
-
-- [ ] **Свободный режим — в специфике сюжета кампании.** Свободный режим не
-  должен быть отдельной игрой и отдельным набором артефактов: он задаётся
-  полями того же сюжета кампании (режим, стартовая точка, отсутствие главы
-  и `days`), а не отдельным `free_life`-сюжетом. Отдельный
-  `configs/storylines/free_life_scenes.json` уже удалён, сцены лежат
-  inline в `free_life.json`; осталось свести сам `free_life.json` к
-  специфике общего сюжета и убрать артефакты, которые существуют только
-  ради отдельного свободного режима. Критерий: один сюжет кампании умеет
-  запускаться и как глава, и как свободный мир; в данных нет отдельного
-  `free_life`-сюжета.
+- [ ] **После демо:** играбельность и контент (P1), инфраструктура (P2) —
+  см. [`DEMO.md`](DEMO.md) §4 и разделы ниже.
 
 ## 1. Кампания, время и работа
 
@@ -73,10 +60,13 @@
 ## 4. Архитектура (следующие шаги)
 
 - [ ] **Технический долг: разобрать по карте.** Порядок и критерии —
-  в [`TECH_DEBT_MAP.md`](TECH_DEBT_MAP.md). Следующие шаги: разбить
-  `world_snapshot.load_snapshot`, сузить широкие `except` вне границ
-  снимка и UI, затем взяться за `train.main`, `build_knowledge` и
-  `preset._generate`.
+  в [`TECH_DEBT_MAP.md`](TECH_DEBT_MAP.md). Сделано:
+  `world_snapshot.load_snapshot` разбит по секциям, широкие `except`
+  в ядре кампании сужены, `preset._generate`/`_generate_automata`
+  используют общие
+  секции. Следующие шаги: `train.main`, `build_knowledge`,
+  `_generate_strategy`; широкие `except` остаются только на границах
+  UI, снимка и замороженной когниции.
 
 ## 5. Продакшен: P0
 
@@ -107,21 +97,22 @@
 
 ## 6. Продакшен: P1
 
-- [ ] **Удалить легаси и обеспечить независимость сборки.** Удалить
-  `warfare*.py`, арену/дуэль `core41`, стек `agents/` и старые
-  RTS-конфиги, которые не участвуют в продакшене; убрать их импорты из
-  `campaign/`, `view/`, `organizations/`. Критерий: production-сборка
-  импортируется и проходит тесты без легаси-пакета; в дереве не остаётся
-  мёртвых легаси-модулей. Сделано: `core41/__init__` больше не тянет
-  `arena`/`duel`/`env`, `organizations.runtime` не наследует
-  `warfare_support.Environment`, а `agents` грузит `PolicyAgent` лениво;
-  `core41/__init__` отдаёт среду арены лениво, `campaign.economy` больше
-  не импортирует `core41.environment`; обычный запуск игры не загружает
-  `warfare_support`, арену и среду арены. Остаток: automata-слой пока
-  создаёт людей через `warfare_character.Character` (лениво), поэтому
-  удаление `warfare*.py` требует сначала заменить этот контракт
-  персонажа; тесты `test_architecture_boundaries.py` уже фиксируют
-  независимость импорта `view`, кампании и экономики.
+- [ ] **Убрать неиспользуемые RTS-конфиги. (контент — владелец)**
+  Старые файлы `configs/content/` и пустые каталоги
+  `configs/classes/`, `configs/environments/`, `configs/presets/` больше
+  не участвуют в производственном потоке; удалять их должен владелец
+  контента. Кодовая часть закрыта: `warfare*.py`, `lod.py`,
+  `agents/legacy.py` (`PolicyAgent`), скрипт `exp_warfare` и их тесты
+  удалены; `campaign.agent_model.Character` заменил контракт персонажа;
+  `organizations.runtime` больше не наследует легаси-среду;
+  `core41/__init__` отдаёт арену/среду лениво, `campaign.economy` не
+  импортирует `core41.environment`, а обычный запуск игры не загружает
+  арену. Библиотечная арена `core41/arena.py` и `core41/duel.py`
+  оставлена осознанно: её используют `agents.train` и тесты, в игровой
+  поток она не входит. `agents/` остаётся production-зависимостью для
+  чекпойнтов и политик без легаси-моста;
+  `test_architecture_boundaries.py` фиксирует независимость импортов
+  `view`, кампании и экономики.
 
 ## 7. Отложено по решению владельца
 
@@ -141,6 +132,6 @@
 venv/bin/python -m pytest -q
 venv/bin/python -m campaign.content_lint
 venv/bin/python -m campaign.dialogue.lint
-venv/bin/python -m compileall -q campaign warfare.py view tests
+venv/bin/python -m compileall -q campaign core41 agents view tests
 git diff --check
 ```

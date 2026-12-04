@@ -29,15 +29,6 @@ from .policies import (
 )
 
 
-def __getattr__(name):
-    """Лениво отдавать легаси-политику, не загружая warfare_support."""
-    if name == "PolicyAgent":
-        from .legacy import PolicyAgent
-
-        return PolicyAgent
-    raise AttributeError("module %r has no attribute %r" % (__name__, name))
-
-
 __all__ = [
     "BDIPolicy",
     "DuelMLPPolicy",
@@ -50,7 +41,6 @@ __all__ = [
     "FEATURE_COUNT",
     "OpponentModel",
     "MLPPolicy",
-    "PolicyAgent",
     "QTablePolicy",
     "RandomPolicy",
     "checkpoint_kind",

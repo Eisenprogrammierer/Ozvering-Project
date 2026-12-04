@@ -152,7 +152,7 @@ venv/bin/python main.py
 |---|---|---|---|
 | «Хочу просто поиграть» | §1.3, [`HOWTO.md`](HOWTO.md) §1 | `main.py`, `view/app.py` | `tests/test_gui_smoke.py` |
 | «Хочу запустить конкретный режим» | §1.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `main.py` | `tests/test_view_strategy.py` |
-| «Хочу понять модель мира» | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/`, `warfare_support.py`, `warfare.py` | `tests/test_core41.py`, `tests/test_warfare.py` |
+| «Хочу понять модель мира» | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/`, `campaign/agent_model.py` | `tests/test_core41.py`, `tests/test_lore_characters.py` |
 | «Хочу понять формулы» | [`FORMULAS.md`](FORMULAS.md) | `core41/model.py`, `core41/arena.py`, `campaign/` | `tests/test_math_model.py`, профильные тесты |
 | «Хочу править контент без кода» | §5.2, [`CONTENT.md`](CONTENT.md) | `configs/` | `tests/test_content_pipeline.py` |
 | «Хочу править современный GUI» | §5.3, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `view/` | `tests/test_gui_smoke.py`, `tests/test_view_*.py` |
@@ -182,8 +182,8 @@ venv/bin/python main.py
 | `campaign/` | дневной мир и кампания | роли, пресеты, `WorldEngine`, `CampaignEnv`, `AutomataCampaign`, BDI игрока и NPC (`actor.py`, `character.py`), суточная рутина `routine.py`, политика NPC `npc_policy.py` и метрики решений `npc_decisions.py`, сеть органов `fractal.py`, производные активы `faction_state.py`, доклады (`dispatch.py` + `dispatch_*.py`), метрики `qualitative.py`, аудит `audit.py`, сейвы |
 | `campaign/dialogue/` | детерминированный диалог | парсер, вывод, план ответа, синтез, стили, дискурс, сравнения, контрфакты, речевые действия, память |
 | `agents/` | обучаемые политики | BDI/QTable/MLP, чекпойнты, `agents.train` |
-| `warfare.py` | войсковые автоматы | персонажи (`warfare_character.py`), константы и приказы (`warfare_core.py`), отделения, станы, симуляция |
-| `warfare_support.py` | ядро warfare-дуэли | `Agent`/`UtilityAI`/`Environment`, воспроизводимый baseline; полный движок — архив в `experiments/simulation.py` |
+| `campaign/agent_model.py` | кампанийный персонаж-агент | BDI, 16 потребностей, черты, мораль, паника, ролевые деления; смерть по здоровью |
+| `docs/history/WARFARE.md` | историческая спецификация | легаси-отряды, приказы и симуляция; в production не входит |
 
 ### 3.2. Слои и зависимости
 
@@ -194,7 +194,7 @@ main.py
   ├─ view/        современный GUI + сюжет
   │    ├─ campaign/  мир, пресеты, кампания автоматов
   │    │    ├─ campaign/dialogue/  диалоговый слой (D0–D5.4, D3.2, D6.2a–d, D6.3, D6.4, D7.0–D7.4)
-  │    │    └─ warfare.py / core41
+  │    │    └─ agent_model.py / core41
   │    ├─ view/support/  адаптеры, сейвы, время, эффекты
   │    └─ view/ui/       менеджер экранов, HUD, виджеты, ассеты
   └─ automata/    независимый редактор
@@ -211,11 +211,12 @@ main.py
   Data-Driven: данные в `configs/dialogue/`, Python только
   интерпретирует. Сквозные ограничения контрфактов и отрицания
   описаны в §5.9.
-* `warfare.py` — персонажи и отделения (персонаж вынесен в
-  `warfare_character.py`, константы — в `warfare_core.py`); кампания автоматов использует его
-  для состава фракций и организаций. Импорт ленивый (внутри фабрик
-  персонажей), поэтому `import campaign.automata` не загружает `warfare`;
-  границу стережёт `tests/test_architecture_boundaries.py`.
+* `campaign/agent_model.py` — кампанийный персонаж: BDI, черты, мораль,
+  паника и ролевые деления. Кампания автоматов и организации используют
+  его для состава фракций; смерть считается по здоровью, а `force` —
+  влияние поста. Легаси `warfare*.py` удалён; производственные импорты
+  не зависят от него, границу стережёт
+  `tests/test_architecture_boundaries.py`.
 * `view/` — представление и ввод. Логику лучше держать в чистых модулях
   (`campaign/`, `interaction/`), а экран — тонким.
 * `configs/` — данные, а не код. Новый контент по возможности добавляется
@@ -228,11 +229,11 @@ main.py
 | Путь | Содержимое | Загрузчик |
 |---|---|---|
 | `configs/roles/roles.json` | четыре роли лорных кампаний и `free_citizen` | `campaign.roles.RoleCatalog` |
-| `configs/storylines/*.json` | сюжеты четырёх фракций, `free_life` и их сцены | `view.support.storyline` |
+| `configs/storylines/*.json` | сюжеты четырёх фракций, `agora_campaign` и их сцены | `view.support.storyline` |
 | `configs/campaigns/*.json` | шаблоны кампаний автоматов | `campaign.preset` |
 | `configs/content/*.json` | приказы, документы, диалоги, время | `view.support.content.Content` |
 | `configs/characters/traits.json` | 12 черт, архетипы, влияние | `character_traits.load_traits()` |
-| `configs/characters/bdi.json` | 16 желаний | `bdi.py`, `warfare.py` |
+| `configs/characters/bdi.json` | 16 желаний | `bdi.py`, `campaign.agent_model` |
 | `configs/characters/divisions.json` | 15 делений | `campaign.divisions` |
 | `configs/systems/*.json` | среда, события, драматург | `systems.*` |
 | `configs/naming/*.json` | лексикон и имена | `naming.*` |
@@ -290,7 +291,7 @@ GUI существует и играется, но это **рабочий пе�
   сохранения, настройки, выход.
 * Четыре лорные кампании через `configs/roles/roles.json` и
   `configs/storylines/`: Империя, Республика, Культ Земли, Торговая планета.
-* Свободный житель `free_citizen`: `free_life` ведёт в дневной мир
+* Свободный житель `free_citizen`: `agora_campaign` ведёт в дневной мир
   `agora_world.json`; архетип выбирает стартовую должность, а без
   архетипа игрок сам выбирает её в мире.
 * Визуальная новелла, экран кампании автоматов с работами,
@@ -307,7 +308,7 @@ GUI существует и играется, но это **рабочий пе�
   `configs/worlds/agora_world.json` входит в поставку, поэтому экран
   запускается сразу. Если файл удалён, появится просьба добавить мир в
   `configs/worlds/*.json`. «Новая игра» от этого не зависит: она идёт
-  через кампании автоматов или свободный режим `free_life`.
+  через кампании автоматов или свободный режим `agora_campaign`.
 * **Ассеты — плейсхолдеры.** `configs/view/presentation.json` в поставке
   отсутствует, поэтому `AssetLoader` использует процедурные заглушки;
   реальные JPG/PNG не обязательны для запуска.
@@ -368,8 +369,8 @@ GUI существует и играется, но это **рабочий пе�
    модели мира.
 3. [`history/MODEL.md`](history/MODEL.md) — историческая спецификация
    архивного легаси-движка (`experiments/simulation.py`).
-4. [`WARFARE.md`](WARFARE.md) — персонажи, потребности, черты, отделения,
-   мораль и паника.
+4. [`history/WARFARE.md`](history/WARFARE.md) — архивная спецификация
+   легаси-отрядов и приказов; в production её нет.
 5. [`ALGORITHMS.md`](ALGORITHMS.md) — точные формулы арены, признаки
    политик, TD(0), чекпойнты.
 6. [`SUMMARY.md`](SUMMARY.md) — сжатая карта, но проверяйте её по коду.
@@ -377,10 +378,9 @@ GUI существует и играется, но это **рабочий пе�
 Код:
 
 * `core41/model.py`, `core41/arena.py`, `core41/duel.py` — целевое ядро и
-  арена;
-* `warfare.py` — войсковые автоматы (фасад: `warfare_core.py`,
-  `warfare_character.py`);
-* `warfare_support.py` — ядро warfare-дуэли, не активный игровой поток;
+  библиотечная арена;
+* `campaign/agent_model.py` — кампанийный персонаж: BDI, потребности,
+  черты, мораль и паника; смерть по здоровью;
 * `campaign/world.py` — дневной мир должностного лица: фасад
   `WorldEngine`, реализация — в `world_core.py`, `world_entities.py`,
   `world_relations.py`, `world_career.py`, `world_actions.py`,
@@ -401,8 +401,8 @@ GUI существует и играется, но это **рабочий пе�
   `world_screen_personality.py`, `automata_network_selection.py`,
   `automata_network_actions.py`), константы — в `*_support.py`.
 
-Тесты-опоры: `test_core41.py`, `test_canon.py`, `test_warfare.py`,
-`test_campaign_env.py`, `test_math_model.py`.
+Тесты-опоры: `test_core41.py`, `test_canon.py`,
+`test_lore_characters.py`, `test_campaign_env.py`, `test_math_model.py`.
 
 ### 5.2. «Хочу править контент без кода»
 
@@ -415,7 +415,8 @@ GUI существует и играется, но это **рабочий пе�
 * общие фракции, органы и работы — `configs/campaigns/base/lore_factions.json`;
 * варианты личности героя — `configs/characters/identity.json`;
 * стартовые архетипы — `configs/characters/archetypes.json` и
-  `free_start` в `configs/storylines/free_life.json`;
+  `free_start` в `configs/storylines/agora_campaign.json`; режим
+  запуска задают `mode` сюжета и `story_mode` роли (`free`/`chapter`);
 * новый мир — `configs/worlds/*.json` (production-пример —
   `agora_world.json`; тестовый — в `tests/fixtures/content/`); для
   свободного режима в мире задаются `sandbox`, `realtime`,
@@ -431,7 +432,7 @@ GUI существует и играется, но это **рабочий пе�
 
 ```bash
 venv/bin/python -m pytest -q tests/test_content_pipeline.py
-venv/bin/python -m pytest -q tests/test_docs_sync.py
+venv/bin/python -m pytest -q tests/test_docs_consistency.py
 ```
 
 Если добавили новый тип загрузчика или поля, нужен ещё и тест в
@@ -530,8 +531,8 @@ venv/bin/python -m pytest -q tests/test_gui_smoke.py
 ### 5.5. «Хочу добавить механику»
 
 1. Определите слой: `core41` (физика арены), `campaign` (дневной мир,
-   кампании), `campaign/dialogue` (диалог), `warfare` (персонажи/
-   отделения), `view/` (только представление; виджеты — `view/ui/`).
+   кампании), `campaign/dialogue` (диалог), `campaign/agent_model.py`
+   (персонаж-агент), `view/` (только представление; виджеты — `view/ui/`).
 2. Сформулируйте инвариант и напишите тест до реализации. Для модели —
    `tests/test_math_model.py`/`test_core41.py`; для кампании —
    `test_campaign_env.py`/`test_world.py`; для GUI — `test_gui_smoke.py`;
@@ -539,12 +540,8 @@ venv/bin/python -m pytest -q tests/test_gui_smoke.py
 3. Если поведение должно быть data-driven, сначала добавьте поле/схему в
    JSON и загрузчик, затем код.
 4. Обновите профильный документ; для арены — `ALGORITHMS.md`, для
-   констант `warfare_support.py` — `history/MODEL.md` (это ловит
-   `test_docs_sync.py`).
+   кампанийного персонажа — `SOURCE_OF_TRUTH.md`.
 5. Прогоните `pytest -q` и `git diff --check`.
-
-Не добавляйте доменные ветки в ядро: `test_domain_audit.py` следит за
-инвариантностью.
 
 ### 5.6. «Хочу обучить агента»
 
@@ -740,7 +737,7 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 Для контента:
 
 ```bash
-venv/bin/python -m pytest -q tests/test_content_pipeline.py tests/test_docs_sync.py
+venv/bin/python -m pytest -q tests/test_content_pipeline.py tests/test_docs_consistency.py
 ```
 
 Для диалога:
@@ -760,14 +757,14 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 
 | Область | Файлы | Что проверяют |
 |---|---|---|
-| Ядро warfare и архивный канон | `test_canon.py`, `test_checks.py`, `test_math_model.py`, `test_advanced.py` | воспроизводимость, инварианты, скрипты-проверки |
+| Архивный канон и детерминизм | `test_canon.py`, `test_checks.py`, `test_math_model.py`, `test_advanced.py` | воспроизводимость, инварианты, скрипты-проверки |
 | Ядро 4-2-1 и арена | `test_core41.py`, `test_clock.py`, `test_health.py`, `test_sickness.py`, `test_environment.py` | энергия/сила/здоровье, болезнь, раны, часы, среда |
-| Войсковые автоматы | `test_warfare.py`, `test_lore_characters.py` | персонажи, потребности, черты, отделения, мораль |
-| Границы архитектуры | `test_architecture_boundaries.py` | в `campaign/` нет верхнеуровневых импортов `warfare`/`warfare_support`; `campaign.automata` не грузит `warfare` |
+| Кампанийный персонаж | `test_lore_characters.py`, `test_archetypes.py` | потребности, черты, ролевые деления, мораль |
+| Границы архитектуры | `test_architecture_boundaries.py` | в `campaign/` нет верхнеуровневых импортов легаси; `campaign.automata` не грузит легаси-бой |
 | Дневной мир | `test_world.py`, `test_campaign_env.py`, `test_campaign_planner.py`, `test_campaign_clock.py`, `test_campaign_energy.py` | `WorldEngine`, `CampaignEnv`, планировщик, время |
 | Кампания автоматов | `test_automata_campaign.py`, `test_identity.py` | работы, кулдауны, исходы, органы, личность, кодекс, детерминизм, снимки |
 | Доклады и вести | `test_campaign_dispatch.py`, `test_campaign_reports_overlay.py`, `test_campaign_overlays.py` | очередь докладов, искажение, выбор игрока, память источника, слухи, перехваты и контрмеры |
-| Рутина, метрики, аудит | `test_campaign_routine.py`, `test_campaign_stats.py`, `test_domain_audit.py` | суточная рутина BDI, `CampaignStats`, качественные уровни, сводки |
+| Рутина, метрики, аудит | `test_campaign_routine.py`, `test_campaign_stats.py` | суточная рутина BDI, `CampaignStats`, качественные уровни, сводки |
 | Work и схемы контента | `test_world_work.py`, `test_action_processes.py`, `test_content_lint.py`, `test_content_schema.py` | единый Work-путь, процессы действий, семантический линтер и JSON Schema |
 | Восприятие и провенанс | `test_perception.py`, `test_provenance.py`, `test_items.py`, `test_free_clock.py` | видимость, источник знаний, предметы-автоматы, свободные часы |
 | Диалог D0 | `test_dialogue.py` | онтология, лексикон, грамматика, golden-разборы, JSON-only расширение |
@@ -791,7 +788,7 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 | D7.3 (время) | `test_d7_time.py` | `time.json`, разбор `wait`/`speed`, ожидание и фазы суток, множитель темпа, лимиты, read-only, TextGame и откат времени |
 | D7.4 (описание) | `test_d7_narrator.py` | `narrator.json`, видимость story, работы из `log` без дубля, виды событий, fallback, важность/формы/исходы, лимит и хронология, read-only, `/look` |
 | GUI `view/` | `test_gui_smoke.py`, `test_campaign.py`, `test_view_world.py`, `test_view_strategy.py` | живой цикл, экраны, навигация, отрисовка |
-| Контент | `test_content_pipeline.py`, `test_story_arcs.py`, `test_docs_sync.py` | загрузка/правка/удаление JSON, ссылки |
+| Контент | `test_content_pipeline.py`, `test_story_arcs.py`, `test_docs_consistency.py` | загрузка/правка/удаление JSON, ссылки |
 | Агенты | `test_train_cli.py`, `test_checkpoints.py`, `test_health.py`, `test_sickness.py` | CLI, чекпойнты, политики |
 | Инструменты | `test_automata.py`, `test_automata_ui.py`, `test_naming.py`, `test_people.py`, `test_organizations.py`, `test_systems.py`, `test_interaction.py` | редактор, имена, организации, системы, взаимодействия |
 | Сейвы и долгие прогоны | `test_save_system.py`, `test_soak.py` | миграции, совместимость, длинная игра |
@@ -810,7 +807,7 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 | [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) | детализация целевой модели 4-2-1 |
 | [`history/MODEL.md`](history/MODEL.md) | историческая спецификация легаси-`simulation.py`, константы |
 | [`history/BASELINE.md`](history/BASELINE.md), [`history/DESIGN_ADVANCED.md`](history/DESIGN_ADVANCED.md) | исторические базовая линия и дизайн lossy/LOD/энтропии |
-| [`WARFARE.md`](WARFARE.md) | персонажи, потребности, черты, отделения |
+| [`history/WARFARE.md`](history/WARFARE.md) | архив: легаси-отряды, приказы, симуляция |
 | [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | современный клиент `view/`, кампанийные потоки |
 | [`history/UI.md`](history/UI.md) | исторический легаси-клиент `ui/`, сцены, сейвы, RTS |
 | [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) | кампании четырёх фракций-автоматов, конвейер работы и правила обработчика |
@@ -842,8 +839,8 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
   `campaign/handlers.py` → `WorkReport` → `campaign/effects.apply_report`.
   Не добавляйте `effects`/`failure` обратно в capability: эффект живёт в
   `configs/campaigns/base/handlers/*.json`.
-* `warfare_support.py` — ядро warfare-baseline: не менять его поведение без
-  обоснования и обновления `history/BASELINE.md`/`test_canon.py`.
+* `campaign/agent_model.py` — кампанийный персонаж: его смерть считается
+  по здоровью, а `force` — влияние; не смешивайте это с легаси-ареной.
 * `core41/` — целевое ядро; изменения физики арены требуют тестов и
   калибровки.
 * `campaign/` — дневной мир; не переписывайте аренные константы ради

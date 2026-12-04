@@ -50,7 +50,7 @@ def test_all_config_json_files_are_parseable():
 
 
 def test_character_traits_are_valid_content():
-    import warfare as W
+    from campaign import agent_model as W
 
     model = CT.load_traits()
     assert set(model.traits) == set(W.TRAITS)

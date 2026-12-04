@@ -78,7 +78,13 @@ def list_storylines(directory=None, tags=None):
     return storylines
 
 
+#: Старые сейвы ссылались на отдельный свободный сюжет; файл переименован
+#: в обычный сюжет кампании с режимом ``free``.
+_STORYLINE_ALIASES = {"free_life": "agora_campaign"}
+
+
 def load_storyline(storyline_id, directory=None):
+    storyline_id = _STORYLINE_ALIASES.get(str(storyline_id), str(storyline_id))
     root = os.path.abspath(directory or STORYLINES_DIR)
     main_path = os.path.join(root, f"{storyline_id}.json")
     main_data = load_json(main_path, None)
@@ -113,6 +119,7 @@ def load_storyline(storyline_id, directory=None):
         "storyline_tags": list(
             _storyline_tags(main_data.get("storyline_tags"))
         ),
+        "mode": str(main_data.get("mode") or "").strip().lower(),
         "campaign_template": main_data.get("campaign_template", ""),
         "strategy_path": main_data.get("strategy_path", ""),
         "world_path": main_data.get("world_path", ""),

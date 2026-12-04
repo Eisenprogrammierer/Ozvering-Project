@@ -118,7 +118,8 @@
       "faction_kind": "none",
       "faction_slot": "none",
       "faction_choice": false,
-      "storyline_id": "free_life",
+      "storyline_id": "agora_campaign",
+      "story_mode": "free",
       "available": true,
       "sort_order": 40,
       "grants": {

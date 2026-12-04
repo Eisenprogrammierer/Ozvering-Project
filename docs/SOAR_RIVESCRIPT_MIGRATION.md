@@ -1289,7 +1289,7 @@ Deliverables:
   выбирается `preferred`, при отсутствии намерения выше `-1.0` —
   `rest`/первая суть;
 - `AutomataCampaign.intention_report()` сводит мониторы персонажей по
-  фракциям; `warfare.Character.deliberate` (арена и кампания) идёт
+  фракциям; `campaign.agent_model.Character.deliberate` (кампания) идёт
   через тот же путь;
 - паритет: 180 комбинаций желаний/черт/контекста — 0 расхождений по
   `target`/`essence`; теневой прогон кампании (6 ходов) совпадает по

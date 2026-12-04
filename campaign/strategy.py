@@ -51,7 +51,7 @@ def load_strategy(path=None):
             data = json.load(handle)
     except FileNotFoundError:
         raise StrategyError("файл стратегии не найден: %s" % target)
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         raise StrategyError(
             "не удалось прочитать стратегию %s: %s" % (target, exc)
         )

@@ -106,7 +106,7 @@ def convert_cost(cost, form, campaign=None):
         from .economy import conversion_quote
 
         report = conversion_quote(base, str(form or "force"))
-    except Exception:
+    except (ImportError, TypeError, ValueError, OverflowError):
         return base, 1.0, 0.0, 0.0, None
     amount = _number(report.get("amount"), base)
     efficiency = _number(report.get("efficiency"), 1.0)
@@ -292,7 +292,7 @@ def build_work(
             entropy=entropy,
             meta={},
         )
-    except Exception:
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
         return None
 
 
@@ -381,7 +381,7 @@ def build_interaction_work(record, kind, source, target, campaign=None):
             entropy=entropy,
             meta=meta,
         )
-    except Exception:
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
         return None
 
 

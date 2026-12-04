@@ -42,7 +42,7 @@ def _reset_audio():
 def storyline():
     from view.support.storyline import load_storyline
 
-    data = load_storyline("free_life", directory=str(STORYLINES))
+    data = load_storyline("agora_campaign", directory=str(STORYLINES))
     assert data is not None
     return data
 
@@ -85,7 +85,7 @@ def _free_app(archetype_id="street_musician", name="Лира"):
     app.role_catalog = RoleCatalog.load(ROLES)
     app.selected_role = app.role_catalog.select("free_citizen")
     app.selected_archetype_id = archetype_id
-    data = load_storyline("free_life", directory=str(STORYLINES))
+    data = load_storyline("agora_campaign", directory=str(STORYLINES))
     assert data is not None
     identity = _identity(archetype_id, name)
     app.start_storyline(data, player_identity=identity)
@@ -106,7 +106,8 @@ def test_free_role_exists_without_faction_or_office():
     catalog = RoleCatalog.load(ROLES)
     role = catalog.select("free_citizen")
     assert role.available is True
-    assert role.storyline_id == "free_life"
+    assert role.storyline_id == "agora_campaign"
+    assert role.story_mode == "free"
     assert role.archetype_id == "street_musician"
     assert role.faction_kind == "none"
     assert role.leadership == "none"

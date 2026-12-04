@@ -123,6 +123,15 @@ def lint_storylines_data(path, data):
             "storyline_id %r не совпадает с именем файла %r"
             % (storyline_id, path.stem)
         )
+    mode = str(data.get("mode") or "").strip().lower()
+    if mode and mode not in ("auto", "free", "chapter"):
+        problems.append(
+            "mode=%r не из auto/free/chapter" % mode
+        )
+    if mode == "free" and not data.get("world_path"):
+        problems.append("mode=free требует world_path")
+    if mode == "chapter" and not data.get("campaign_template"):
+        problems.append("mode=chapter требует campaign_template")
     tags = data.get("storyline_tags")
     if tags is not None:
         if not isinstance(tags, (list, tuple)):

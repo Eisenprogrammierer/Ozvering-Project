@@ -533,13 +533,13 @@ def _apply_archetype(player, archetype_id):
         from .identity import load_archetypes_catalog
 
         catalog = load_archetypes_catalog()
-    except Exception:
+    except (ImportError, KeyError, OSError, TypeError, ValueError):
         return None
     if catalog is None:
         return None
     try:
         archetype = catalog.require(archetype_id)
-    except Exception:
+    except (AttributeError, KeyError, TypeError, ValueError):
         return None
     player["archetype"] = archetype.id
     player["social_layer"] = archetype.social_layer

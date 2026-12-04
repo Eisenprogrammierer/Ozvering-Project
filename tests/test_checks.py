@@ -13,7 +13,6 @@ CHECK_SCRIPTS = [
     "exp_hierarchy_depth",
     "exp_retaliation_faithful",
     "exp_domain_invariance",
-    "exp_warfare",
 ]
 
 

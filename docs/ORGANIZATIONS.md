@@ -1,10 +1,9 @@
 # ORGANIZATIONS.md — аналитические организации-суперсистемы
 
 > **Статус.** Чистое Python-ядро, runtime-слой и генератор JSON для редактора
-> [`automata/`](../automata). Слой не импортирует pygame и не меняет канон
-> `warfare_support.py`: боевой закон остаётся в `run_tick`, а runtime
-> организаций подключается к `WarfareSimulation` опционально. Без
-> `add_organization` поведение войны не меняется.
+> [`automata/`](../automata). Слой не импортирует pygame и не зависит от
+> легаси-боевого ядра: runtime организаций работает с кампанийными
+> персонажами и не требует арены.
 
 ## 1. Что это
 
@@ -12,7 +11,7 @@
 готовый шаблон:
 
 * **приоритетная потребность** — одна из 16 канонических потребностей
-  (`warfare.NEEDS`), как смесь приоритета массы и лидера;
+  (`campaign.agent_model.NEEDS`), как смесь приоритета массы и лидера;
 * **масштаб удовлетворения** — из энергии участников и плотности связей;
 * **уровень организации** — из эффективного числа участников и порога 165;
 * **экономика участия** — организация живёт, пока есть участники, которым
@@ -259,27 +258,26 @@ r     = 0.05 + 0.12·m_order + 0.03·m_status + 0.04·hierarchy
 
 ## 8. Runtime-слой
 
-`organizations/runtime.py` превращает срез в такт. `OrganizationRuntime` —
-наследник `warfare_support.Environment` (суперсистема с `members` и `snapshot()`), но
-его `tick()` не вызывает канонический `Environment.tick`: бой по-прежнему
-делает `WarfareSimulation`, а организация живёт после боя.
+`organizations/runtime.py` превращает срез в такт. `OrganizationRuntime`
+наследует локальную `_RuntimeBase` с полями `force`, `energy_pool` и
+`members`; легаси-среда арены больше не загружается. Runtime работает с
+любым носителем персонажей, у которого есть `characters`, `broken` и
+`refresh_psychology()` (например, отделение кампании).
 
 ```python
-import warfare as W
+from campaign import agent_model as W
 from organizations import OrganizationRuntime
 
-det = W.Detachment("линия", "red", [
-    W.Character("боец-1", "red", seed=1),
-    W.Character("боец-2", "red", seed=2),
-])
-sim = W.WarfareSimulation(seed=7, turns=20)
-sim.add_detachment(det)
-
-org = OrganizationRuntime("государство", "red", detachments=[det])
-sim.add_organization(org)
-sim.run()
-
-print(sim.summary()["organizations"])
+org = OrganizationRuntime(
+    "государство",
+    "red",
+    characters=[
+        W.Character("боец-1", "red", seed=1),
+        W.Character("боец-2", "red", seed=2),
+    ],
+)
+org.tick(turn=1)
+print(org.snapshot())
 ```
 
 За такт runtime:
@@ -316,14 +314,13 @@ print(sim.summary()["organizations"])
 | `allow_rejoin` | `False` | односторонний выход или повторный вход |
 
 `tick()` возвращает `snapshot()` плюс `events` этого такта; `snapshot()` —
-устойчивый снимок для `WarfareSimulation.summary()`, `public_snapshot()` —
-срез без точных весов и identity вышедших.
+устойчивый снимок для вызывающего слоя, `public_snapshot()` — срез без
+точных весов и identity вышедших.
 
-`WarfareSimulation.add_organization(org)` вызывает социальный такт после
-`_after_fight()` и до проверки победы. События `organization`,
-`organization_exit`, `organization_crisis`, `organization_dissolved`
-попадают в общий журнал, а `summary()["organizations"]` содержит снимки.
-Если организации не добавлены, список пуст и поведение симуляции не меняется.
+События `organization`, `organization_exit`, `organization_crisis` и
+`organization_dissolved` накапливаются в runtime и попадают в снимок
+такта. Runtime не привязан к легаси-симуляции войны: игровой слой вызывает
+`tick()` сам и решает, как отобразить снимок.
 
 ## 9. CLI и API
 
@@ -387,7 +384,7 @@ python3 -m compileall -q organizations automata main.py
 
 `tests/test_organizations.py` проверяет аналитическое ядро и генератор:
 
-* совпадение 16 потребностей с `warfare.NEEDS`;
+* совпадение 16 потребностей с `campaign.agent_model.NEEDS`;
 * плотность, центральность, `N_eff`, `S` и пороги 165/660/1485;
 * смесь приоритета лидера и массы (включая чистые режимы `λ = 0/1`);
 * выход нежелающих, распад при нуле желающих и слабой потребности;
@@ -397,12 +394,12 @@ python3 -m compileall -q organizations automata main.py
 
 `tests/test_organization_runtime.py` проверяет runtime:
 
-* наследование `warfare_support.Environment` и применение эффектов к 16 каноническим
-  потребностям без новых метрик;
+* локальная база runtime без легаси-среды и применение эффектов к 16
+  каноническим потребностям без новых метрик;
 * детерминизм фаз и тактов;
 * односторонний выход и распад без желающих;
-* интеграцию с `WarfareSimulation`, события и `summary()["organizations"]`;
-* отсутствие изменений поведения войны, если организация не добавлена.
+* события такта и форму `snapshot()`/`public_snapshot()`;
+* независимость от легаси-симуляции войны.
 
 ## 12. Границы
 

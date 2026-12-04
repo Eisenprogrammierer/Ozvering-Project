@@ -1,19 +1,233 @@
-"""Персонаж тактической симуляции: BDI, черты и состояния.
+"""Кампанийная модель персонажа-агента.
 
-Вынесено из ``warfare.py`` после W4. Общие константы и приказы живут в
-``warfare_core.py``; ``warfare.py`` остаётся фасадом и хранит отряды и
-симуляцию.
+Этот модуль заменяет легаси ``warfare_character.Character`` и
+``warfare_core`` в production-коде. У персонажа остаются BDI-потребности,
+черты личности, мораль, паника и ролевые деления, но нет тактической
+арены, силы как метрики смерти и общего легаси-движка ``warfare``.
+
+Кампанийные персонажи создаются через ``Character``; смерть считается по
+здоровью (``death_metric = "health"``), а ``force`` — это влияние поста.
 """
 
 from __future__ import annotations
 
 import random
+from dataclasses import dataclass, field
 
-import warfare_support as S
-from warfare_core import *  # noqa: F401,F403
+import bdi as BDI
+import character_traits as CT
+
+# Потребности, подписи и темпы роста — данные BDI, а не копия в Python.
+_BDI_CONFIG = BDI.load_bdi()
+NEEDS = tuple(_BDI_CONFIG.needs)
+NEEDS_RU = {
+    key: definition.label for key, definition in _BDI_CONFIG.needs.items()
+}
 
 
-class Character(S.UtilityAI):
+HEALTH_NEED_WEIGHTS = {
+    "hunger": 0.10,
+    "thirst": 0.14,
+    "fatigue": 0.12,
+    "fear": 0.08,
+    "anxiety": 0.07,
+    "loneliness": 0.04,
+    "reproduction": 0.02,
+    "knowledge": 0.02,
+    "creativity": 0.02,
+    "boredom": 0.03,
+    "status": 0.03,
+    "spirituality": 0.02,
+    "skill": 0.02,
+    "love": 0.03,
+    "friendship": 0.03,
+}
+HEALTH_MULTIPLIER_MIN = 0.35
+HEALTH_MULTIPLIER_MAX = 3.00
+
+
+TRAIT_MODEL = CT.load_traits()
+
+TRAITS = TRAIT_MODEL.trait_names
+TRAITS_RU = {
+    key: definition.label.lower()
+    for key, definition in TRAIT_MODEL.traits.items()
+}
+
+_ARCHETYPES = {
+    name: dict(item["modifiers"])
+    for name, item in TRAIT_MODEL.archetypes.items()
+}
+
+PROFILES = {
+    "ZEALOT": 0.7,
+    "ORTHODOX": 0.85,
+    "CANON": 1.0,
+}
+
+
+@dataclass
+class Personality:
+
+    values: dict
+    archetype: str = "rifleman"
+    seed: int = 0
+
+    @classmethod
+    def from_seed(cls, seed=0, archetype="rifleman"):
+        values = TRAIT_MODEL.roll(seed=seed, archetype=archetype)
+        return cls(values=values, archetype=archetype, seed=int(seed))
+
+    def __getitem__(self, name):
+        return self.values[name]
+
+    def get(self, name, default=0.5):
+        return self.values.get(name, default)
+
+    def as_dict(self):
+        return dict(self.values)
+
+
+# Намерение персонажа — дуплет BDI ``(объект, суть)``.
+Intention = BDI.Intention
+
+# Тактические виды намерений из ``traits.json`` переводятся в BDI-сути.
+ESSENCE_FOR_KIND = dict(TRAIT_MODEL.essence_for_kind)
+
+
+@dataclass
+class OrderSignal:
+
+    aggression: float = 0.0
+    discipline: float = 0.0
+    morale: float = 0.0
+    fear: float = 0.0
+    fanaticism: float = 0.0
+    retreat_allowed: bool = True
+    needs: dict = field(default_factory=dict)
+    label: str = ""
+
+
+class Order:
+
+    def __init__(
+        self, name, signal=None, duration=5, targets=(), side=None, defer=False
+    ):
+        self.name = name
+        self.side = side
+        self.signal = (
+            signal
+            if isinstance(signal, OrderSignal)
+            else OrderSignal(**(signal or {}))
+        )
+        self.duration = int(duration)
+        self.state = {"ttl": self.duration, "active": self.duration > 0}
+        self.targets = []
+        self._pending_targets = list(targets)
+        if not defer:
+            self.activate()
+
+    @property
+    def active(self):
+        return self.state["active"]
+
+    @property
+    def ttl(self):
+        return self.state["ttl"]
+
+    def activate(self):
+        for target in self._pending_targets:
+            self.touch(target)
+        self._pending_targets = []
+        return self
+
+    def touch(self, target):
+        if target is None or target in self.targets:
+            return
+        self.targets.append(target)
+        receiver = getattr(target, "receive_order", None)
+        if callable(receiver):
+            receiver(self)
+
+    def tick(self):
+        if not self.state["active"]:
+            return False
+        self.state["ttl"] -= 1
+        if self.state["ttl"] <= 0:
+            self.state["active"] = False
+        return self.state["active"]
+
+    def modulation(self):
+        return self.signal if self.active else OrderSignal()
+
+    def snapshot(self):
+        return {
+            "name": self.name,
+            "side": self.side,
+            "ttl": self.ttl,
+            "active": self.active,
+            "signal": self.signal.__dict__.copy(),
+            "targets": [getattr(t, "name", repr(t)) for t in self.targets],
+        }
+
+
+class _AgentBase:
+    """Минимальное состояние агента без тактической арены."""
+
+    def __init__(self, profile="CANON"):
+        self.set_profile(profile)
+        self.reset_state()
+
+    def set_profile(self, profile):
+        if isinstance(profile, bool):
+            raise ValueError(f"profile не может быть bool: {profile!r}")
+        if isinstance(profile, str):
+            if profile not in PROFILES:
+                raise ValueError(
+                    f"неизвестный профиль {profile!r}; допустимы: "
+                    f"{sorted(PROFILES)}"
+                )
+            p, norm = PROFILES[profile], profile
+        else:
+            p, norm = float(profile), round(float(profile), 4)
+        if not (0.0 < p <= 1.0):
+            raise ValueError(
+                f"профиль p={p} вне допустимого диапазона 0 < p ≤ 1"
+            )
+        self.profile, self.p = norm, p
+
+    def reset_state(self):
+        self.state = {
+            "force": 10,
+            "energy_pool": 3,
+            "rest_units": 0.0,
+            "last_act": "REST",
+            "last_work": 0,
+            "w_adopt": 0.0,
+            "in_open": False,
+            "open_timer": 0,
+        }
+        self.beliefs = {}
+
+    @property
+    def force(self):
+        return self.state["force"]
+
+    @force.setter
+    def force(self, value):
+        self.state["force"] = value
+
+    @property
+    def energy_pool(self):
+        return self.state["energy_pool"]
+
+    @energy_pool.setter
+    def energy_pool(self, value):
+        self.state["energy_pool"] = value
+
+
+class Character(_AgentBase):
+    """Кампанийный персонаж: BDI, черты, мораль и ролевые деления."""
 
     def __init__(
         self,
@@ -81,9 +295,8 @@ class Character(S.UtilityAI):
         self.casualties = 0
 
         self.dead = False
-        # Легаси-арена умирает по силе; кампанийные персонажи явно
-        # переключаются на здоровье (см. campaign/automata_support.py).
-        self.death_metric = "force"
+        # Кампанийный персонаж умирает по здоровью; сила — влияние.
+        self.death_metric = "health"
 
         # Ролевые деления: 15 измерений из
         # ``configs/characters/divisions.json``.
@@ -91,7 +304,7 @@ class Character(S.UtilityAI):
             from campaign.divisions import Divisions
 
             self.divisions = Divisions.from_data({})
-        except Exception:
+        except (ImportError, KeyError, TypeError, ValueError):
             self.divisions = None
 
     def set_division(self, dimension, value_id):
@@ -142,8 +355,7 @@ class Character(S.UtilityAI):
     def beliefs(self, values):
         bdi = getattr(self, "bdi", None)
         if bdi is None:
-            # ``simulation.Agent.reset_state`` пишет сюда легаси-словарь до
-            # создания BDI. Не смешиваем его с триплетами.
+            # ``reset_state`` пишет сюда словарь до создания BDI.
             self._legacy_beliefs = dict(values or {})
             return
         self.bdi.beliefs = [
@@ -228,9 +440,9 @@ class Character(S.UtilityAI):
     def is_dead(self):
         """Жив ли персонаж по выбранной метрике смерти.
 
-        Легаси-арена сохраняет смерть по силе ``F``; кампанийные
-        персонажи используют ``health <= 0``, а ``force = 0`` означает
-        потерю влияния, а не смерть.
+        Кампанийные персонажи используют ``health <= 0``, а ``force = 0``
+        означает потерю влияния, а не смерть. Ветка ``force`` остаётся
+        для совместимости тестов легаси-арены.
         """
         if self.dead:
             return True
@@ -581,3 +793,22 @@ class Character(S.UtilityAI):
             ),
             "personality": self.personality.as_dict(),
         }
+
+
+__all__ = [
+    "Character",
+    "ESSENCE_FOR_KIND",
+    "HEALTH_MULTIPLIER_MAX",
+    "HEALTH_MULTIPLIER_MIN",
+    "HEALTH_NEED_WEIGHTS",
+    "Intention",
+    "NEEDS",
+    "NEEDS_RU",
+    "Order",
+    "OrderSignal",
+    "PROFILES",
+    "Personality",
+    "TRAITS",
+    "TRAITS_RU",
+    "TRAIT_MODEL",
+]

@@ -919,10 +919,11 @@ MAX_CATCHUP_DAYS = 7
 
 ---
 
-## 11. Ядро warfare-дуэли `warfare_support.py`
+## 11. Архивное ядро warfare-дуэли
 
-**Код:** `warfare_support.py`, `p_success()`; архивная копия полного
-движка — `experiments/simulation.py`.
+**Код:** `experiments/simulation.py`, `p_success()`. Модули
+`warfare_support.py`/`warfare.py` удалены из дерева; формула ниже —
+историческая спецификация архивного движка.
 
 Старый канон дуэлей использует другую формулу:
 
@@ -933,8 +934,7 @@ logit   = K_MASS · ln(mass) − penalty
 p       = P_BASE / (1 + e^(−logit))
 ```
 
-Это **не** активный игровой поток арены: `warfare_support.py` —
-нейтральное ядро warfare-модулей, а полный легаси-движок с `RLAgent`
+Это **не** активный игровой поток арены: полный легаси-движок с `RLAgent`
 архивно лежит в `experiments/simulation.py`. Активная сцена `view/`
 использует `core41`; отдельного клиента арены больше нет.
 

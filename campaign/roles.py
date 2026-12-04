@@ -23,7 +23,7 @@ def _read_json(path):
             return json.load(handle)
     except FileNotFoundError:
         raise RoleError("конфиг ролей не найден: %s" % path)
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         raise RoleError("не удалось прочитать %s: %s" % (path, exc))
 
 
@@ -100,6 +100,7 @@ class RoleSpec:
     faction_slot: str = "player"
     faction_choice: bool = False
     storyline_id: str = ""
+    story_mode: str = ""
     available: bool = True
     sort_order: int = 0
     grants: Mapping[str, object] = field(default_factory=dict)
@@ -148,6 +149,13 @@ class RoleSpec:
         object.__setattr__(
             self, "storyline_id", str(self.storyline_id or "").strip()
         )
+        story_mode = str(self.story_mode or "").strip().lower()
+        if story_mode not in ("", "auto", "free", "chapter"):
+            raise RoleError(
+                "%s: story_mode=%r не из auto/free/chapter"
+                % (role_id, story_mode)
+            )
+        object.__setattr__(self, "story_mode", story_mode)
         object.__setattr__(self, "available", bool(self.available))
         object.__setattr__(self, "sort_order", _as_int(self.sort_order, 0))
         object.__setattr__(self, "grants", dict(self.grants))
@@ -196,6 +204,7 @@ class RoleSpec:
             faction_slot=data.get("faction_slot", "player"),
             faction_choice=data.get("faction_choice", False),
             storyline_id=data.get("storyline_id", ""),
+            story_mode=data.get("story_mode", ""),
             available=data.get("available", True),
             sort_order=data.get("sort_order", index),
             grants=data.get("grants") or {},
@@ -233,6 +242,7 @@ class RoleSpec:
             "faction_slot": self.faction_slot,
             "faction_choice": self.faction_choice,
             "storyline_id": self.storyline_id,
+            "story_mode": self.story_mode,
             "available": self.available,
             "sort_order": self.sort_order,
             "grants": dict(self.grants),

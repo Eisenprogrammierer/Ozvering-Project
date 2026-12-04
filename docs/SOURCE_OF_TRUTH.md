@@ -59,7 +59,7 @@
 | Включить файловый журнал | вход | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Играть в кампанию автоматов | кампания | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/free_life*.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/world.py` (`profile_from_identity`), `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/world.py` (`profile_from_identity`), `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Библиотечная дуэль (арена) | арена | `core41/arena.py` · `configs/content/` · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Говорить с агентом в чате | диалог | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md) |
 
@@ -104,7 +104,7 @@
 | Сеть органов и взаимодействия | кампания | `campaign/fractal.py` · поле `links` в `configs/campaigns/base/lore_factions.json` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) §3.2 |
 | Производные активы фракции | кампания | `campaign/faction_state.py` · `faction_state` в `configs/campaigns/base/automata_defaults.json` · `test_automata_campaign.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §3 |
 | Знания игрока: карта и метрики | кампания | `campaign/intel.py`, `campaign/automata_support.py` (`_build_world_map`), `campaign/automata_reports.py` (`refresh_intel`, `mark_report_read`) · блок `map` в `configs/campaigns/base/lore_factions.json` · `test_intel.py`, `test_campaign_reports_overlay.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) §2, [`AUTOMATA_GEOMETRY.md`](AUTOMATA_GEOMETRY.md) §6.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) |
-| BDI персонажей, полосы, здоровье | кампания | `bdi.py`, `warfare.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py` · `configs/characters/bdi.json` (`bands`, `neglect_health`, `death`), `bdi_routine` в мире · `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) |
+| BDI персонажей, полосы, здоровье | кампания | `bdi.py`, `campaign/agent_model.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py` · `configs/characters/bdi.json` (`bands`, `neglect_health`, `death`), `bdi_routine` в мире · `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) |
 | Политика NPC поверх BDI | кампания | `campaign/npc_policy.py` (`NeedPolicy` — запасное решение, `LEGACY_ROLE = "decision-fallback"`), `campaign/automata_ai.py` (`npc_outcome_report`), `campaign/npc_decisions.py` (`NpcDecisionMonitor`, `job_diversity`) · `ai_model.npc_policy` (`backend`, `backends`, `timeout_ms`, `tick_timeout_ms`) в `configs/campaigns/base/automata_defaults.json` · `test_npc_policy.py`, `test_npc_decisions.py` · — |
 | 16 потребностей и 15 делений | кампания | `organizations/needs.py`, `campaign/divisions.py`, `character_traits.py` · `configs/characters/bdi.json`, `configs/characters/divisions.json`, `configs/characters/traits.json` · `test_organizations.py`, `test_divisions.py`, `test_people.py` · [`ORGANIZATIONS.md`](ORGANIZATIONS.md), [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1–§2 |
 | События и их условия | кампания | `systems/events.py` · `configs/systems/events.json` · `test_events_runtime.py`, `test_automata_campaign.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §4 |
@@ -141,7 +141,7 @@
 | Миры кампании | `configs/worlds/agora_world.json` (production), `configs/worlds/agora_strategies.json`; `campaign/world.py::load_world`; блок `bdi_routine` включает суточные потребности |
 | Биография и личность героя | `configs/worlds/biography.json`, `configs/characters/identity.json`, `configs/characters/archetypes.json`; `campaign/identity.py`, `campaign/world.py::profile_from_identity`, `test_identity.py`, `test_archetypes.py` |
 | Черты персонажей | `configs/characters/traits.json`; `character_traits.py`; `test_people.py` |
-| BDI персонажей | `configs/characters/bdi.json`; `bdi.py`, `warfare.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`; `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py`; [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1 |
+| BDI персонажей | `configs/characters/bdi.json`; `bdi.py`, `campaign/agent_model.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`; `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py`; [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1 |
 | 15 делений | `configs/characters/divisions.json`; `campaign/divisions.py`; `test_divisions.py`; [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §2 |
 | Формулы активов фракции | `configs/campaigns/base/automata_defaults.json` → `faction_state`; `campaign/faction_state.py`; `test_automata_campaign.py` |
 | Среда, события, драматург | `configs/systems/`; `systems/`; `test_systems.py`, `test_events_runtime.py` |
@@ -199,7 +199,7 @@
 | Все тесты | `venv/bin/python -m pytest -q`; карта ниже в §0.14 |
 | Стиль | `venv/bin/python -m pycodestyle`; `setup.cfg` (`max-line-length = 79`) |
 | Проверка компиляции | `venv/bin/python -m compileall core41 agents campaign automata naming systems organizations interaction view` |
-| Согласованность документации | `tests/test_docs_sync.py`, `tests/test_docs_core41.py` |
+| Согласованность документации | `tests/test_docs_consistency.py`, `tests/test_docs_core41.py` |
 
 ### 0.12. Карта пакетов
 
@@ -217,17 +217,16 @@
 | `organizations/` | организации-суперсистемы, 16 потребностей | активный инструмент |
 | `interaction/` | доменно-нейтральные взаимодействия | активный инструмент |
 | `view/` | кампанийный UI | активный |
-| `warfare_support.py` | ядро warfare-дуэли (`Agent`/`UtilityAI`/`Environment`, `run_tick`) | активное ядро warfare |
+| `campaign/agent_model.py` | кампанийный персонаж: BDI, черты, мораль, паника, ролевые деления; смерть по здоровью | активный production |
 | `experiments/simulation.py` | архивная копия полного легаси-движка (`RLAgent`, `play_game`, `run_batch`) | архив экспериментов |
-| `warfare.py` | войсковые автоматы (фасад; персонаж — `warfare_character.py`, константы — `warfare_core.py`) | отдельный слой |
-| `observability.py`, `lod.py`, `information.py` | наблюдаемость, LOD, энтропия | текущий код |
+| `observability.py`, `information.py` | наблюдаемость и энтропия для архивных экспериментов | архив |
 
 ### 0.13. Карта конфигов
 
 | Каталог | Что лежит в поставке | Загрузчик |
 |---|---|---|
 | `configs/roles/` | `roles.json` — 5 ролей (4 лидера + `free_citizen`) | `campaign/roles.py` |
-| `configs/storylines/` | 5 сюжетов + сцены (4 лорных + `free_life`), у каждого `storyline_tags`; у 4 лорных — только метаданные и сцена `gameplay`, сюжет собирается из `AutomataCampaign.narrative`; у `free_life` — `world_briefing` + `world`, без главы и `days` | `view/support/storyline.py`, `campaign/chronicle.py` |
+| `configs/storylines/` | 5 сюжетов + сцены (4 лорных + `agora_campaign`), у каждого `storyline_tags`; поле `mode` (`free`/`chapter`/`auto`) задаёт запуск, а `story_mode` роли переопределяет его. У 4 лорных — только метаданные и сцена `gameplay`, сюжет собирается из `AutomataCampaign.narrative`; у `agora_campaign` — `mode: free`, `world_briefing` + `world`, без главы и `days` | `view/support/storyline.py`, `view/app_storyline.py`, `campaign/chronicle.py` |
 | `configs/campaigns/` | 4 шаблона + `base/`; `base/handlers/*.json` — правила получателя по формам работы; `forms.json` — манифест 19 форм; `base/chronicle_phrases.json` — языковые шаблоны хроники | `campaign/preset.py`, `campaign/defaults.py`, `campaign/handlers.py`, `campaign/actions.py`, `campaign/chronicle.py` |
 | `configs/content/` | приказы, документы, диалоги, время, LOD | `view/support/content.py` |
 | `configs/characters/` | `traits.json` (12 черт), `bdi.json` (16 желаний), `divisions.json` (15 делений), `identity.json`, `archetypes.json` | `character_traits.py`, `bdi.py`, `campaign/divisions.py`, `campaign/identity.py` |
@@ -255,12 +254,12 @@
 | Кампания автоматов | `test_automata_campaign.py`, `test_automata_network.py`, `test_campaign_golden.py`, `test_bdi.py`, `test_divisions.py`, `test_events_runtime.py` |
 | Доклады источников | `test_campaign_dispatch.py`, `test_campaign_reports_overlay.py`, `test_campaign_overlays.py`, `test_perception.py`, `test_provenance.py` |
 | Дневной мир | `test_campaign.py`, `test_world.py`, `test_world_primitives.py`, `test_world_work.py`, `test_scene.py`, `test_free_clock.py`, `test_campaign_energy.py`, `test_campaign_economy.py`, `test_campaign_relations.py`, `test_campaign_values.py`, `test_campaign_coalitions.py`, `test_campaign_planner.py`, `test_campaign_control.py`, `test_campaign_clock.py`, `test_campaign_logbook.py`, `test_campaign_routine.py`, `test_campaign_stats.py`, `test_campaign_success.py`, `test_projections.py`, `test_node_strategy.py` |
-| Контент и документы | `test_content_pipeline.py`, `test_content_lint.py`, `test_content_schema.py`, `test_action_processes.py`, `test_docs_sync.py`, `test_docs_core41.py`, `test_identity.py`, `test_archetypes.py`, `test_player_avatar.py`, `test_story_arcs.py`, `test_narrative_emergence.py`, `test_storyline_flex.py`, `test_lore_characters.py`, `test_commonsense.py`, `test_items.py` |
+| Контент и документы | `test_content_pipeline.py`, `test_content_lint.py`, `test_content_schema.py`, `test_action_processes.py`, `test_docs_consistency.py`, `test_docs_core41.py`, `test_identity.py`, `test_archetypes.py`, `test_player_avatar.py`, `test_story_arcs.py`, `test_narrative_emergence.py`, `test_storyline_flex.py`, `test_lore_characters.py`, `test_commonsense.py`, `test_items.py` |
 | Когнитивный фасад | `test_cognition_frame.py`, `test_cognition_backends.py`, `test_cognition_nlu.py`, `test_cognition_corpus.py`, `test_cognition_corpus_builder.py`, `test_cognition_parity.py`, `test_cognition_rive.py`, `test_cognition_macros.py`, `test_cognition_lint.py`, `test_cognition_soar.py`, `test_cognition_boundaries.py`, `test_npc_decisions.py`, `test_soar_bridge.py` |
 | Диалог | `test_dialogue.py`, `test_d1_dialogue.py`, `test_d1_5_synthesis.py`, `test_d2_state.py`, `test_d3_comparison.py`, `test_d4_social.py`, `test_d5_discourse.py`, `test_d5_discourse_paragraph.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_dialogue_fallback.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`, `test_view_dialogue_chat.py` |
 | Инструменты | `test_automata.py`, `test_automata_ui.py`, `test_naming.py`, `test_people.py`, `test_systems.py`, `test_organizations.py`, `test_organization_runtime.py`, `test_interaction.py` |
 | UI и сейвы | `test_view_world.py`, `test_view_strategy.py`, `test_gui_smoke.py`, `test_save_system.py`, `test_world_text.py`, `test_logging_setup.py` |
-| Легаси и прочее | `test_canon.py`, `test_strategy.py`, `test_warfare.py`, `test_advanced.py`, `test_soak.py`, `test_checks.py`, `test_domain_audit.py` |
+| Легаси и прочее | `test_canon.py`, `test_strategy.py`, `test_advanced.py`, `test_soak.py`, `test_checks.py` |
 
 ### 0.15. Быстрые команды
 
@@ -287,10 +286,10 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy venv/bin/python -m pytest -q tests/t
 
 В репозитории одновременно существуют:
 
-- **текущий код** — `warfare_support.py` (ядро warfare-дуэли),
-  `campaign/world.py` (кампания с дневным ходом), `warfare.py`, UI и
-  инструменты; полный легаси-движок архивно лежит в
-  `experiments/simulation.py`;
+- **текущий код** — `campaign/agent_model.py` (кампанийный персонаж),
+  `campaign/world.py` (кампания с дневным ходом), `core41/` (библиотечная
+  арена), `agents/`, UI и инструменты; полный легаси-движок архивно лежит
+  в `experiments/simulation.py`;
 - **целевая модель мира** — 4-2-1, одна универсальная энергия, BDI/не-BDI,
   реальное время, бесконечная RTS;
 - **переходный период** — целевая модель описана; `core41` и `agents` уже
@@ -389,7 +388,7 @@ loss  = amount * (1 - efficiency(context))
 | Ускорение | автоматически прерывается на критических событиях |
 | Фон | первый срез: ограниченный фоновый догон при неактивном окне и оффлайн-догон после загрузки (`saved_at`, `MAX_CATCHUP_DAYS`) |
 | Победа | объективной победы нет; условие «дожил до 31 дня» убрано |
-| Поражение | в world-кампании и быстрой кампании — смерть персонажа при `health <= 0`; в automata-кампании пока смерть по `force` (открытый долг, см. `TODO.md`); распад организации |
+| Поражение | в world-, быстрой и automata-кампании — смерть персонажа при `health <= 0`; `force = 0` — потеря влияния; распад организации |
 | Распад организации | первый срез: `power`/`cohesion <= 0.05` в течение 2 дней подряд (полный ноль — сразу) |
 | Увольнение | смена роли: другая должность в той же структуре или выбор роли вне службы; не поражение |
 | Старые шкалы | проекции ядра, не независимые ресурсы |
@@ -432,8 +431,8 @@ BDI — не третий тип и не отдельная онтология. 
 состояния. BDI-автомат всё равно имеет `I/O/H/S/F/E/W` и отправляет работу.
 
 **Граница текущей реализации.** `BDIState` с 16 желаниями есть у
-`warfare.Character` — это персонажи арены, automata-кампаний и отрядов
-RTS-мира. Персонажи дневного мира (`campaign/character.py`,
+`campaign.agent_model.Character` — это персонажи automata-кампаний и
+организаций. Персонажи дневного мира (`campaign/character.py`,
 `CampaignCharacter`) и игрок мира (`campaign/actor.py`, `CampaignActor`) —
 упрощённые `Automaton`-обёртки без BDI; их отношения, доверие, здоровье и
 болезнь живут отдельными полями. То есть тезис «BDI у всех персонажей» —
@@ -473,8 +472,8 @@ RTS-мира. Персонажи дневного мира (`campaign/character.
 - в world-кампании и быстрой кампании (`CampaignActor`/`CampaignCharacter`)
   смерть при `health <= 0`: пренебрежение потребностями ускоряет распад
   здоровья, а `force = 0` означает потерю влияния, но не смерть;
-- в automata-кампании (`warfare.Character`) пока действует легаси-правило
-  `force <= 0`; унификация с `health` — открытый долг в `TODO.md`;
+- в automata-кампании (`campaign.agent_model.Character`) смерть также
+  считается по `health <= 0`; `force = 0` — потеря влияния;
 - распад организации.
 
 Для старта распад организации считается потерей силы: `power` или
@@ -561,12 +560,12 @@ rewind отсутствует.
 
 | Область | Сейчас | Цель |
 |---|---|---|
-| `warfare_support.py` | ядро warfare-дуэли: `Agent`/`UtilityAI`/`Environment`, тики, `force`/`energy_pool`, контекстные фазы типа; полный легаси-движок — архив в `experiments/simulation.py` | не трогать без отдельного решения; целевой мир — 4-2-1 |
+| `campaign/agent_model.py` | кампанийный персонаж: BDI, 16 потребностей, черты, мораль, паника, ролевые деления; смерть по здоровью, `force` — влияние | развитие автономии персонажа без легаси-боя |
 | `core41/` | срез 4-2-1: `Work`, `WorkReport`, `Automaton`, `DuelWorld`, `DuelEnv`, `ArenaAgent`, `ArenaMatch`, `run_duel_tick`, `SimulationClock`; одна универсальная энергия, обработчики, логистический успех, конверсии с потерями, здоровье/смерть, секундный тик и скорости | полный мир, кампанийный планировщик |
 | Кампания автоматов (работа) | `campaign/work.py` строит `WorkPlan`; `campaign/handlers.py` выбирает JSON-правило по `form`; `apply_report` применяет проекции; `trace` версии 1 | дневной мир на том же конвейере (фаза 4b), кампании автоматов и сцена P6 |
 | `campaign/actions.py` | манифест форм (`FormCatalog`), `ActionSpec`-нормализация и линтер, слияние каталогов по `id`, `entity_ref`, `build_spec_work`, выключенная по умолчанию импровизация | UI-адресация P6 |
 | `campaign/item_automaton.py` | предмет как автомат `I/O/H/S/F/E/W`: нормализация JSON, обработчики, `F/E/S`, журнал `W`, снимок и восстановление; эффекты применяет `WorldEngine` | автономные реакции предмета без действия игрока |
-| `agents/` | `BDIPolicy`, `QTablePolicy`, `ArenaAgent`-политики, `PolicyAgent` как легаси-мост, `load_policy`, online-обновление и CLI обучения; у BDI отдельные `campaign_weights` | production-модель, оценка и кампанийная загрузка чекпойнтов |
+| `agents/` | `BDIPolicy`, `QTablePolicy`, `ArenaAgent`-политики, `load_policy`, online-обновление и CLI обучения; у BDI отдельные `campaign_weights` | production-модель, оценка и кампанийная загрузка чекпойнтов |
 | Здоровье | `H=100`, отдых `+0.78/тик`, голод `-0.20/тик`, переполнение урона с коэффициентом `0.25` после `F=0`; факторы `aging/illness/stress/care`; болезнь `sickness ∈ [0,1]` с прогрессом, уроном, отдыхом, `treat()` и шестым действием `TREAT`; контактная передача `CONTAGION_*`; средовой резервуар болезни и острые раны `ArenaEnvironment`; кампанийная передача в одном узле; `condition_state()` и сейв текущих `health`/`sickness`; дневной срез болезни/смерти/распада в кампании; калибровка §2.3.2–2.3.5 | production-планировщик сквозного цикла игрока |
 | `campaign/world.py` | дневной ход; production-мир `configs/worlds/agora_world.json` (44 узла, 72 должности, 65 действий после слияния `action_catalogs`, `norms`, `sandbox`/`realtime`, без `days` и главы), тестовый мир в `tests/fixtures/content/configs/worlds/`; `power/wealth/...`, `CampaignActor` на `E/F/H`, planner, экономика, отношения, ценности, коалиции; `entity_ref`/`target_ref` для персонажа, предмета, нормы, обязательства и узла; эффекты `item`/`item_work`/`norm`/`obligation` и `cost.items`; `requires.target_status` для отмены нормы и `requires.item_handler` для предмета; `relation_axes`/`relation_effect_weights` из конфига мира, эмоциональные оси `romance/family/ritual/vassalage`; grace-распад, смена роли, бесконечный горизонт, ограниченный догон; `profile_from_identity` собирает профиль свободного режима без фракции; навыки растут от действий с насыщением `CAMPAIGN_SKILL_CAP`; доход должности возвращает влияние/связи; блок `storyline` задаёт главу с `deadline_day`, `sandbox` отключает её | полная миграция организационных шкал в `F/E/H`, автоматическая карьера политики |
 | `campaign/free_clock.py` | RTS-часы свободного режима: физические секунды, скорость `>= 1x`, без rewind, снимок часов | — |
@@ -575,28 +574,23 @@ rewind отсутствует.
 | `WorldScreen` | бесконечный день, смена должности, фоновый догон, win/lose/neutral в авторских мирах; вкладки «Персонажи/Организации/Нормы/Личность», адресация персонажа, предмета и нормы через `entity_ref`; в свободном режиме — RTS-время, `−`/`+` скорости, песочница (`test_view_world_targets.py`) | бесконечная RTS, только поражения |
 | ИИ арены | `core41.ArenaAgent`: QTable/BDI-политики, `UtilityAI` — только baseline и эксперименты | BDI/не-BDI, стоимость работы, энергия |
 | ИИ кампании | рейтинг действий, стоимость `E`/ресурсов, отношения, стратегии и коалиции в `_ai_score` | BDI/не-BDI, полная стоимость работы и энергии |
-| Энергия | активные сцены — одна универсальная через `core41.arena`; `warfare_support.py` — контекстные фазы типа | одна универсальная энергия во всём мире |
+| Энергия | активные сцены — одна универсальная через `core41.arena`; легаси-типы энергии удалены | одна универсальная энергия во всём мире |
 | Предметы | автоматы `I/O/H/S/F/E/W` (`campaign/item_automaton.py`): `inputs`/`outputs`/`handlers`/`state`/`force`/`energy`/`work`, действие `use_item`, снимок состояния | расширение обработчиков и автономные реакции без игрока |
 | Персонажи | частично автономны | BDI-автоматы, действуют сами |
 | Старые шкалы | основные | проекции ядра |
 
-**Важно:** `warfare_support.py` — действующее ядро warfare-модулей, а не
-целевая модель мира. В нём есть трёхфазный тип энергии
-(`WATER/FIRE/EARTH`). Библиотечная арена (`core41`) уже использует одну
-универсальную энергию и контекстные обработчики.
-`core41` пока остаётся дуэльным/аренным срезом, а не всем миром; вопрос о
-переносе/удалении механизма `warfare_support.py` относится к миграции
-кампании и пока не закрыт.
+**Важно:** легаси-ядро `warfare*.py` удалено из дерева. Кампанийный
+персонаж живёт в `campaign/agent_model.py`, библиотечная арена — в
+`core41/`, а архивный легаси-движок — только в
+`experiments/simulation.py`. Историческая спецификация войны сохранена в
+[`history/WARFARE.md`](history/WARFARE.md).
 
-**Граница кампании и warfare-ядра.** Прямых импортов `warfare`/
-`warfare_support` в `campaign/` на верхнем уровне больше нет:
-`campaign.automata` и `campaign.preset` создают `warfare.Character` лениво,
-внутри функций. Поэтому `import campaign.automata` не загружает `warfare`.
-Остаётся транзитивная зависимость через
-`organizations.runtime.OrganizationRuntime`, который наследует
-`warfare_support.Environment`; она зафиксирована guard-тестом
-`tests/test_architecture_boundaries.py`. `Agent`/`Environment` уже вынесены
-в нейтральный модуль `warfare_support.py`.
+**Граница кампании и легаси.** Прямых импортов `warfare`/`simulation` в
+`campaign/` нет ни на верхнем уровне, ни лениво: `campaign.automata` и
+`campaign.preset` создают `campaign.agent_model.Character`.
+`organizations.runtime.OrganizationRuntime` больше не наследует
+легаси-среду. Независимость импортов `view`, кампании и экономики
+фиксирует `tests/test_architecture_boundaries.py`.
 
 ---
 
@@ -679,7 +673,7 @@ rewind отсутствует.
 | [`SYSTEMS.md`](SYSTEMS.md) | среда, события, драматург | текущая реализация |
 | [`INTERACTION.md`](INTERACTION.md) | доменно-нейтральные взаимодействия | текущая реализация |
 | [`AUTOMATA.md`](AUTOMATA.md) | редактор автоматов | текущий инструмент |
-| [`WARFARE.md`](WARFARE.md) | войсковые автоматы, психология отрядов | текущий код |
+| [`history/WARFARE.md`](history/WARFARE.md) | архив: войсковые автоматы, психология отрядов | историческая запись |
 | [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | кампанийный UI `view/` | текущая реализация |
 | [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md) | детерминированный диалог без LLM: архитектура, разбор, синтез, эпистемика | текущая реализация |
 | [`SOAR_RIVESCRIPT_MIGRATION.md`](SOAR_RIVESCRIPT_MIGRATION.md) | переход всего ИИ на Soar + RiveScript: границы, NLU-конвейер, фазы, принятые решения §12 | Phase 0–5 закрыты; Phase 6: этап 6a (явный fallback и метрики) закрыт, удаление legacy и shadow отложено до покрытия языка, RL-сравнения и переносимого Soar |
@@ -872,9 +866,8 @@ D7.4 (описание сцены из story/log/events).
   смерть при `health <= 0`, переполнение урона после `F=0`, отдых/голод и
   множители `aging/illness/stress/care`; дуэльный срез откалиброван
   экспериментом `experiments/exp_health_calibration.py`. В world-слое
-  кампании смерть определяется `health <= 0`; automata-слой
-  (`warfare.Character`) пока сохраняет легаси-правило `force <= 0`
-  (открытый долг в [`TODO.md`](TODO.md)).
+  кампании и в automata-слое (`campaign.agent_model.Character`) смерть
+  определяется `health <= 0`; `force = 0` — потеря влияния.
 - Реализована болезнь как процесс: `sickness ∈ [0,1]`, прогресс без отдыха,
   восстановление отдыхом, урон здоровью и добавка к переполнению урона,
   API `infect()`/`treat()`. Лечение встроено шестым действием `TREAT`
@@ -928,8 +921,8 @@ D7.4 (описание сцены из story/log/events).
   режим живут по физическому времени `1:1`, где ускорение — только явный
   множитель `speed`.
 - Реализован слой `agents`: `BDIPolicy` с online-обновлением,
-  `QTablePolicy`, `MLPPolicy` (tanh-hidden=16, без PyTorch, с target-сетью),
-  `PolicyAgent` как легаси-мост и CLI `python -m agents.train`. Вектор
+  `QTablePolicy`, `MLPPolicy` (tanh-hidden=16, без PyTorch, с target-сетью)
+  и CLI `python -m agents.train`. Вектор
   признаков — 22 (18 прежних, стабильный код действия и три признака среды:
   `env_pressure`, `env_season` и окно уязвимости `env_window` из среза A1),
   чекпойнты — `CHECKPOINT_VERSION = 3`; BDI
@@ -956,8 +949,8 @@ D7.4 (описание сцены из story/log/events).
   поддержку, но не завершают партию. `ArenaEnv` по умолчанию `with_env=True`
   (train/serve alignment); при `with_env=False` среды нет и прежняя
   калибровка сохраняется.
-- Клиент арены удалён; `core41` остаётся библиотекой дуэли, а `UtilityAI` и
-  `warfare_support.py` — baseline/легаси-ядро warfare.
+- Клиент арены удалён; `core41` остаётся библиотекой дуэли, а легаси-ядро
+  войны доступно только в архиве `experiments/simulation.py`.
 - Реализован диалоговый слой `campaign/dialogue/` — read-only над BDI и
   кампанией, без LLM и статистики. Данные лежат в `configs/dialogue/`,
   Python интерпретирует. Сделаны D0 (разбор), D1 (вопросы о мире), D1.5

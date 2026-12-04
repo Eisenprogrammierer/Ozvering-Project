@@ -239,7 +239,10 @@ def _condition_context(faction, target, plan, work, campaign):
     if campaign is not None:
         try:
             real = campaign._condition_context(faction, target)
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
+            logger.debug(
+                "контекст условий недоступен для %s", faction, exc_info=True
+            )
             real = None
         if real:
             base.update(real)
@@ -272,7 +275,7 @@ def _match_when(when, plan, work, faction, target, campaign):
             try:
                 if target.organ(expected) is None:
                     return False
-            except Exception:
+            except (AttributeError, KeyError, TypeError, ValueError):
                 return False
     if "requires" in when:
         reason = check_conditions(

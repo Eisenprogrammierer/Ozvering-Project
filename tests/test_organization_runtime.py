@@ -1,8 +1,24 @@
 from __future__ import annotations
 
-import warfare as W
+from campaign import agent_model as W
 from organizations import OrganizationRuntime
 from organizations.runtime import MODE_EFFECTS, PHASE_ORDER
+
+
+class Line:
+    """Минимальный носитель участников для проверки runtime организаций.
+
+    Полное отделение легаси-арены удалено; ``OrganizationRuntime`` нужен
+    только набор персонажей и точка обновления психологии.
+    """
+
+    def __init__(self, name, characters):
+        self.name = name
+        self.characters = list(characters)
+        self.broken = False
+
+    def refresh_psychology(self):
+        return None
 
 
 def _all_needs(character, value=0.0):
@@ -19,12 +35,12 @@ def _character(name, seed=0, fear=0.85, anxiety=0.55):
     return character
 
 
-def _detachment(name="линия", count=6, fear=0.85):
+def _line(name="линия", count=6, fear=0.85):
     characters = [
         _character("%s-%d" % (name, index), seed=index, fear=fear)
         for index in range(count)
     ]
-    return W.Detachment(name, "red", characters)
+    return Line(name, characters)
 
 
 def test_runtime_effects_use_only_canonical_needs():
@@ -43,9 +59,11 @@ def test_runtime_effects_use_only_canonical_needs():
 
 
 def test_runtime_is_an_environment_and_applies_effects():
-    det = _detachment(count=8)
-    before = det.needs_summary()
-    organization = OrganizationRuntime("государство", "red", detachments=[det])
+    line = _line(count=8)
+    before = line.characters[0].needs_summary()
+    organization = OrganizationRuntime(
+        "государство", "red", detachments=[line]
+    )
 
     assert organization.force >= 1.0
     update = organization.tick(turn=1)
@@ -56,7 +74,7 @@ def test_runtime_is_an_environment_and_applies_effects():
     assert update["priority_need"] == "fear"
     assert update["active_count"] > 0
     assert update["last_effects"]["fear"] > 0.0
-    after = det.needs_summary()
+    after = line.characters[0].needs_summary()
     assert after["fear"] < before["fear"]
 
     assert after["fatigue"] > before["fatigue"]
@@ -64,8 +82,10 @@ def test_runtime_is_an_environment_and_applies_effects():
 
 def test_runtime_phase_cycle_is_deterministic():
     def phases():
-        det = _detachment(count=6)
-        organization = OrganizationRuntime("порядок", "red", detachments=[det])
+        line = _line(count=6)
+        organization = OrganizationRuntime(
+            "порядок", "red", detachments=[line]
+        )
         return [
             organization.tick(turn=index + 1)["phase"] for index in range(4)
         ]
@@ -80,8 +100,10 @@ def test_runtime_phase_cycle_is_deterministic():
 def test_runtime_exits_are_one_way_by_default():
     active = _character("активный", fear=0.9)
     idle = _all_needs(_character("инертный"), 0.0)
-    det = W.Detachment("линия", "red", [active, idle])
-    organization = OrganizationRuntime("государство", "red", detachments=[det])
+    line = Line("линия", [active, idle])
+    organization = OrganizationRuntime(
+        "государство", "red", detachments=[line]
+    )
 
     first = organization.tick(turn=1)
     assert first["active_count"] == 1
@@ -100,10 +122,12 @@ def test_runtime_exits_are_one_way_by_default():
 
 
 def test_runtime_dissolves_without_willing_members():
-    det = _detachment(count=3, fear=0.0)
-    for character in det.characters:
+    line = _line(count=3, fear=0.0)
+    for character in line.characters:
         _all_needs(character, 0.0)
-    organization = OrganizationRuntime("пустое", "red", detachments=[det])
+    organization = OrganizationRuntime(
+        "пустое", "red", detachments=[line]
+    )
 
     update = organization.tick(turn=1)
     assert update["active"] is False
@@ -119,34 +143,11 @@ def test_runtime_dissolves_without_willing_members():
     assert again["events"] == []
 
 
-def test_warfare_simulation_runs_optional_organization():
-    sim = W.WarfareSimulation(seed=7, turns=2)
-    det = _detachment(count=4)
-    sim.add_detachment(det)
-    organization = OrganizationRuntime("государство", "red", detachments=[det])
-    assert sim.add_organization(organization) is organization
-
-    sim.tick()
-    summary = sim.summary()
-    assert summary["organizations"][0]["name"] == "государство"
-    assert summary["organizations"][0]["phase"] == "mobilizing"
-    assert any(event["kind"] == "organization" for event in summary["events"])
-
-
-def test_warfare_without_organizations_is_unchanged():
-    sim = W.WarfareSimulation(seed=7, turns=2)
-    sim.add_detachment(_detachment(count=3))
-    sim.tick()
-    summary = sim.summary()
-    assert summary["organizations"] == []
-    assert not any(
-        event["kind"].startswith("organization") for event in summary["events"]
-    )
-
-
 def test_public_snapshot_hides_exact_weights_and_exits():
-    det = _detachment(count=3)
-    organization = OrganizationRuntime("государство", "red", detachments=[det])
+    line = _line(count=3)
+    organization = OrganizationRuntime(
+        "государство", "red", detachments=[line]
+    )
     organization.tick(turn=1)
     public = organization.public_snapshot()
     assert public["name"] == "государство"

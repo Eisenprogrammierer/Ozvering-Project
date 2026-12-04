@@ -50,12 +50,7 @@ py-modules = [
     "bdi_defaults",
     "character_traits",
     "information",
-    "lod",
     "observability",
-    "warfare",
-    "warfare_character",
-    "warfare_core",
-    "warfare_support",
 ]
 
 [tool.setuptools.packages.find]

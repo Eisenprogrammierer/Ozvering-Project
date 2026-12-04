@@ -4,7 +4,6 @@ import random
 
 import pytest
 
-import warfare_support as S
 from agents import (
     BDIPolicy,
     CHECKPOINT_VERSION,
@@ -13,7 +12,6 @@ from agents import (
     DuelMLPPolicy,
     FEATURE_COUNT,
     MLPPolicy,
-    PolicyAgent,
     QTablePolicy,
     RandomPolicy,
     load_policy,
@@ -679,19 +677,6 @@ def test_random_policy_is_total():
     policy = RandomPolicy(seed=2)
     actions = (Action("REST", form="rest"),)
     assert policy.act(_observation(), actions) in actions
-
-
-def test_policy_agent_is_a_trainable_simulation_agent():
-    agent = PolicyAgent(profile="CANON")
-    opponent = S.Agent(profile="CANON")
-    rng = random.Random(7)
-    agent.sense(opponent, rng)
-    act, work = agent.form_intention()
-    assert act in tuple(S.TYPES) + ("REST",)
-    assert work >= 0
-    agent.observe_reward(0.1)
-    assert agent.policy.updates == 1
-    assert isinstance(agent, S.Agent)
 
 
 def test_core_training_smoke():

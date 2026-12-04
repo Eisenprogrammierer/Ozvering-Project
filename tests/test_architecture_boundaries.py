@@ -103,9 +103,10 @@ ACTIVE_ROOTS = (
 )
 ACTIVE_FILES = (
     "bdi.py",
-    "warfare.py",
-    "warfare_core.py",
-    "warfare_character.py",
+    "bdi_defaults.py",
+    "character_traits.py",
+    "information.py",
+    "observability.py",
 )
 MAX_MODULE_LINES = 1500
 LEGACY_MODULES = ("ui", "simulation")

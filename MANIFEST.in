@@ -8,9 +8,7 @@ include requirements-dev.txt
 include pytest.ini
 include pyproject.toml
 include main.py
-include warfare.py
 include information.py
-include lod.py
 include observability.py
 
 recursive-include agents *.py

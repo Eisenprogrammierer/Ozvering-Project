@@ -43,7 +43,7 @@
   схемой/полем, затем кодом и тестом.
 * **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) на каждый
   push/PR компилирует ядро/GUI/эксперименты и запускает `pytest`. Расхождения
-  «доки ↔ код» ловит `tests/test_docs_sync.py`.
+  «доки ↔ код» ловит `tests/test_docs_consistency.py`.
 * **PR-чек-лист** ([`.github/pull_request_template.md`](.github/pull_request_template.md))
   фиксирует обязательные проверки (канон не изменился, синхронность констант,
   детерминизм, отражение в доках).

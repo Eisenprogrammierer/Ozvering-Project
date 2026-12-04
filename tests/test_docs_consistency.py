@@ -21,7 +21,7 @@ PATH_ALLOWLIST = {
     "map_screen.py",  # удалён
     "my_screen.py",  # пример нового экрана в ONBOARDING.md
     "test_data_driven_core.py",  # планируемый тест
-    "warfare_support.py",  # планируемый модуль
+    "warfare_support.py",  # удалён, документы упоминают исторически
     "nlu_frame.py",
     "nlu_entities.py",
     "nlu_morph.py",

@@ -845,7 +845,7 @@ def check_defaults(defaults, factions=None):
     try:
         config = bdi.load_bdi()
         traits = set(CT.load_traits().traits)
-    except Exception:
+    except (AttributeError, KeyError, OSError, TypeError, ValueError):
         config = None
         traits = set()
 

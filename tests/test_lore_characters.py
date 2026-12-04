@@ -17,7 +17,7 @@ from campaign.preset import CampaignPresetGenerator
 from campaign.roles import RoleCatalog
 from naming.people import PersonNameGenerator, PersonPolicyCatalog
 
-import warfare as W
+from campaign import agent_model as W
 
 
 ROOT = Path(__file__).resolve().parents[1]

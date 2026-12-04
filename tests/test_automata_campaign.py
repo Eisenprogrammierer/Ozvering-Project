@@ -1244,9 +1244,10 @@ def test_campaign_character_dies_by_health_not_force():
     assert character.is_dead is True
 
 
-def test_legacy_character_keeps_force_death_metric():
-    import warfare as W
+def test_explicit_force_death_metric_keeps_legacy_behaviour():
+    from campaign import agent_model as W
 
     character = W.Character("Легаси", "red", seed=1)
+    character.death_metric = "force"
     character.force = 0.0
     assert character.is_dead is True
