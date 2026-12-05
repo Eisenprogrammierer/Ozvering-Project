@@ -116,13 +116,13 @@ def build_default_session(
     from campaign.preset import CampaignPresetGenerator
     from campaign.roles import RoleCatalog
 
-    root = Path(__file__).resolve().parents[2]
+    root = config_root()
     generator = CampaignPresetGenerator(
-        catalog=RoleCatalog.load(root / "configs" / "roles"),
-        template_path=root / "configs" / "campaigns" / "empire_campaign.json",
+        catalog=RoleCatalog.load(root / "roles"),
+        template_path=root / "campaigns" / "empire_campaign.json",
     )
     campaign = AutomataCampaign(generator.generate(seed=seed), seed=seed)
-    catalog = load_dialogue(root / "configs" / "dialogue")
+    catalog = load_dialogue(root / "dialogue")
     knowledge = build_knowledge(catalog, campaign, "red")
     if inference is None:
         inference = load_inference(catalog, knowledge)

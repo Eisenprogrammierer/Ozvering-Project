@@ -1,554 +1,554 @@
 {
-  "schema": 1,
-  "description": "Starter paraphrase corpus D6.2d: expected shape and key parse fields.",
-  "phrases": [
-    {
-      "id": "greeting_hello",
-      "text": "Привет.",
-      "kind": "greeting"
-    },
-    {
-      "id": "farewell_bye",
-      "text": "До свидания.",
-      "kind": "farewell"
-    },
-    {
-      "id": "request_tell",
-      "text": "Расскажи о Республике.",
-      "kind": "request",
-      "expect": {
-        "action": "tell"
-      }
-    },
-    {
-      "id": "yesno_belief",
-      "text": "Считает ли Империя Республику незаконной?",
-      "kind": "question",
-      "expect": {
-        "wh": "yesno",
-        "body.predicate": "believe",
-        "body.value": "illegal"
-      }
-    },
-    {
-      "id": "yesno_have_organ",
-      "text": "Есть ли у Империи Абвер?",
-      "kind": "question",
-      "expect": {
-        "wh": "yesno",
-        "body.have": true
-      }
-    },
-    {
-      "id": "wh_ruler",
-      "text": "Кто правит Империей?",
-      "kind": "question",
-      "expect": {
-        "wh": "who",
-        "body.predicate": "rule"
-      }
-    },
-    {
-      "id": "wh_what",
-      "text": "Что такое Абвер?",
-      "kind": "question",
-      "expect": {
-        "wh": "what"
-      }
-    },
-    {
-      "id": "wh_where",
-      "text": "Где находится Торговая планета?",
-      "kind": "question",
-      "expect": {
-        "wh": "where",
-        "body.predicate": "locate"
-      }
-    },
-    {
-      "id": "wh_when",
-      "text": "Когда началась война?",
-      "kind": "question",
-      "expect": {
-        "wh": "when",
-        "body.predicate": "begin"
-      }
-    },
-    {
-      "id": "wh_how_many",
-      "text": "Сколько законности у Империи?",
-      "kind": "question",
-      "expect": {
-        "wh": "how_many"
-      }
-    },
-    {
-      "id": "wh_organs",
-      "text": "Какие органы есть у Империи?",
-      "kind": "question",
-      "expect": {
-        "wh": "which",
-        "body.have": true,
-        "body.object.head.entity": "noun:organ"
-      }
-    },
-    {
-      "id": "wh_works",
-      "text": "Какие работы у Империи?",
-      "kind": "question",
-      "expect": {
-        "wh": "which"
-      }
-    },
-    {
-      "id": "wh_knowledge",
-      "text": "Что ты знаешь о Республике?",
-      "kind": "question",
-      "expect": {
-        "wh": "what",
-        "body.predicate": "know"
-      }
-    },
-    {
-      "id": "wh_why",
-      "text": "Почему Империя считает Республику незаконной?",
-      "kind": "question",
-      "expect": {
-        "wh": "why",
-        "body.predicate": "believe"
-      }
-    },
-    {
-      "id": "wh_how_are_you",
-      "text": "Как дела?",
-      "kind": "question",
-      "expect": {
-        "wh": "how"
-      }
-    },
-    {
-      "id": "assert_fight",
-      "text": "Империя воюет с Республикой.",
-      "kind": "assert",
-      "expect": {
-        "predicate": "fight",
-        "subject.head.entity": "faction:red",
-        "object.object.head.entity": "faction:blue"
-      }
-    },
-    {
-      "id": "assert_negated_fight",
-      "text": "Империя не воюет с Республикой.",
-      "kind": "assert",
-      "expect": {
-        "negated": true,
-        "predicate": "fight"
-      }
-    },
-    {
-      "id": "assert_belief",
-      "text": "Император считает Республику незаконной.",
-      "kind": "assert",
-      "expect": {
-        "predicate": "believe",
-        "value": "illegal"
-      }
-    },
-    {
-      "id": "counterfactual_short",
-      "text": "Что если Империя воюет с Республикой?",
-      "kind": "counterfactual",
-      "expect": {
-        "antecedent.predicate": "fight"
-      }
-    },
-    {
-      "id": "counterfactual_negated",
-      "text": "Что было бы, если бы Империя не издала эдикт, то Республика бы пала?",
-      "kind": "counterfactual",
-      "expect": {
-        "antecedent.negated": true,
-        "antecedent.predicate": "issue",
-        "consequent.predicate": "fall"
-      }
-    },
-    {
-      "id": "conditional_plain",
-      "text": "Если Империя воюет с Республикой, то Республика воюет с Империей.",
-      "kind": "conditional",
-      "expect": {
-        "antecedent.predicate": "fight",
-        "consequent.predicate": "fight"
-      }
-    },
-    {
-      "id": "conditional_negated",
-      "text": "Если Империя не издает эдикт, то Республика падет.",
-      "kind": "conditional",
-      "expect": {
-        "antecedent.negated": true,
-        "antecedent.predicate": "issue",
-        "consequent.predicate": "fall"
-      }
-    },
-    {
-      "id": "concessive_though",
-      "text": "Хотя Империя воюет с Республикой, Республика не воюет с Империей.",
-      "kind": "concessive",
-      "expect": {
-        "concession.predicate": "fight",
-        "clause.negated": true
-      }
-    },
-    {
-      "id": "concessive_despite",
-      "text": "Несмотря на Империя воюет с Республикой, Республика не воюет с Империей.",
-      "kind": "concessive",
-      "expect": {
-        "concession.predicate": "fight",
-        "clause.negated": true
-      }
-    },
-    {
-      "id": "report_indirect",
-      "text": "Император сказал, что Империя воюет с Республикой.",
-      "kind": "report",
-      "expect": {
-        "mode": "indirect",
-        "predicate": "say",
-        "body.predicate": "fight"
-      }
-    },
-    {
-      "id": "report_direct",
-      "text": "Император сказал: «Империя воюет с Республикой».",
-      "kind": "report",
-      "expect": {
-        "mode": "direct",
-        "predicate": "say",
-        "body.predicate": "fight"
-      }
-    },
-    {
-      "id": "greeting_hello_alt",
-      "text": "Здравствуй.",
-      "kind": "greeting"
-    },
-    {
-      "id": "request_tell_war",
-      "text": "Расскажи о войне.",
-      "kind": "request",
-      "expect": {
-        "action": "tell"
-      }
-    },
-    {
-      "id": "yesno_belief_reverse",
-      "text": "Считает ли Республика Империю незаконной?",
-      "kind": "question",
-      "expect": {
-        "wh": "yesno",
-        "body.predicate": "believe",
-        "body.value": "illegal"
-      }
-    },
-    {
-      "id": "yesno_have_organ_reverse",
-      "text": "Есть ли у Республики Абвер?",
-      "kind": "question",
-      "expect": {
-        "wh": "yesno",
-        "body.have": true
-      }
-    },
-    {
-      "id": "wh_ruler_reverse",
-      "text": "Кто правит Республикой?",
-      "kind": "question",
-      "expect": {
-        "wh": "who",
-        "body.predicate": "rule"
-      }
-    },
-    {
-      "id": "wh_where_organ",
-      "text": "Где находится Абвер?",
-      "kind": "question",
-      "expect": {
-        "wh": "where",
-        "body.predicate": "locate"
-      }
-    },
-    {
-      "id": "wh_why_reverse",
-      "text": "Почему Республика считает Империю незаконной?",
-      "kind": "question",
-      "expect": {
-        "wh": "why",
-        "body.predicate": "believe"
-      }
-    },
-    {
-      "id": "assert_negated_belief",
-      "text": "Император не считает Республику незаконной.",
-      "kind": "assert",
-      "expect": {
-        "negated": true,
-        "predicate": "believe"
-      }
-    },
-    {
-      "id": "counterfactual_past",
-      "text": "Что было бы, если бы Империя издала эдикт?",
-      "kind": "counterfactual",
-      "expect": {
-        "antecedent.predicate": "issue"
-      }
-    },
-    {
-      "id": "conditional_reverse",
-      "text": "Если Республика воюет с Империей, то Империя воюет с Республикой.",
-      "kind": "conditional",
-      "expect": {
-        "antecedent.predicate": "fight",
-        "consequent.predicate": "fight"
-      }
-    },
-    {
-      "id": "concessive_reverse",
-      "text": "Хотя Республика воюет с Империей, Империя не воюет с Республикой.",
-      "kind": "concessive",
-      "expect": {
-        "concession.predicate": "fight",
-        "clause.negated": true
-      }
-    },
-    {
-      "id": "report_indirect_reverse",
-      "text": "Император сказал, что Республика воюет с Империей.",
-      "kind": "report",
-      "expect": {
-        "mode": "indirect",
-        "predicate": "say",
-        "body.predicate": "fight"
-      }
-    },
-    {
-      "id": "report_direct_reverse",
-      "text": "Император сказал: «Республика воюет с Империей».",
-      "kind": "report",
-      "expect": {
-        "mode": "direct",
-        "predicate": "say",
-        "body.predicate": "fight"
-      }
-    },
-    {
-      "id": "imperative_show_synonym",
-      "text": "Продемонстрируй силу.",
-      "kind": "order",
-      "expect": {
-        "action": "show_force"
-      }
-    },
-    {
-      "id": "imperative_fortify_synonym",
-      "text": "Усиль гарнизон.",
-      "kind": "order",
-      "expect": {
-        "action": "fortify_garrison"
-      }
-    },
-    {
-      "id": "imperative_coordinate_synonym",
-      "text": "Утверди план.",
-      "kind": "order",
-      "expect": {
-        "action": "coordinate_plan"
-      }
-    },
-    {
-      "id": "imperative_publish_synonym",
-      "text": "Издай эдикт.",
-      "kind": "order",
-      "expect": {
-        "action": "publish_edict"
-      }
-    },
-    {
-      "id": "imperative_appoint_enemy",
-      "text": "Назначь врага.",
-      "kind": "order",
-      "expect": {
-        "action": "appoint_enemy"
-      }
-    },
-    {
-      "id": "imperative_convene_cathedral",
-      "text": "Созови собор.",
-      "kind": "order",
-      "expect": {
-        "action": "convene_cathedral"
-      }
-    },
-    {
-      "id": "imperative_deploy_hospitals",
-      "text": "Разверни госпитали.",
-      "kind": "order",
-      "expect": {
-        "action": "deploy_hospitals"
-      }
-    },
-    {
-      "id": "imperative_protect_ciphers",
-      "text": "Защити шифры.",
-      "kind": "order",
-      "expect": {
-        "action": "protect_ciphers"
-      }
-    },
-    {
-      "id": "imperative_hold_parade",
-      "text": "Проведи парад.",
-      "kind": "order",
-      "expect": {
-        "action": "hold_parade"
-      }
-    },
-    {
-      "id": "imperative_purge_officers",
-      "text": "Очисти корпус.",
-      "kind": "order",
-      "expect": {
-        "action": "purge_officers"
-      }
-    },
-    {
-      "id": "imperative_arrange_sabotage",
-      "text": "Устрой диверсию.",
-      "kind": "order",
-      "expect": {
-        "action": "arrange_sabotage"
-      }
-    },
-    {
-      "id": "imperative_breach_network",
-      "text": "Вскрой сеть.",
-      "kind": "order",
-      "expect": {
-        "action": "breach_network"
-      }
-    },
-    {
-      "id": "imperative_open_hospitals",
-      "text": "Открой больницы.",
-      "kind": "order",
-      "expect": {
-        "action": "open_hospitals"
-      }
-    },
-    {
-      "id": "greeting_zdravstvuyte",
-      "text": "Здравствуйте.",
-      "kind": "greeting",
-      "expect": {
-        "id": "hello"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "greeting_good_evening",
-      "text": "Добрый вечер.",
-      "kind": "greeting",
-      "expect": {
-        "id": "hello"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "greeting_good_morning",
-      "text": "Доброе утро.",
-      "kind": "greeting",
-      "expect": {
-        "id": "hello"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "greeting_privetstvuyu",
-      "text": "Приветствую.",
-      "kind": "greeting",
-      "expect": {
-        "id": "hello"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "farewell_proshchay",
-      "text": "Прощай.",
-      "kind": "farewell",
-      "expect": {
-        "id": "bye"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "order_kiss",
-      "text": "Поцелуй меня.",
-      "kind": "order",
-      "expect": {
-        "action": "act_kiss"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "social_beg_pardon",
-      "text": "Извиняюсь.",
-      "kind": "social",
-      "expect": {
-        "act": "beg_pardon"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "social_oath_honor",
-      "text": "Клянусь честью.",
-      "kind": "social",
-      "expect": {
-        "act": "oath",
-        "object.head.entity": "noun:honor"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "social_offer_deal",
-      "text": "Предлагаю сделку.",
-      "kind": "social",
-      "expect": {
-        "act": "offer",
-        "object.head.entity": "concept:deal"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "assert_promise",
-      "text": "Я обещаю.",
-      "kind": "assert",
-      "expect": {
-        "predicate": "promise",
-        "subject.head": "self"
-      },
-      "source": "commonsense"
-    },
-    {
-      "id": "assert_apology",
-      "text": "Я извиняюсь.",
-      "kind": "assert",
-      "expect": {
-        "predicate": "beg_pardon",
-        "subject.head": "self"
-      },
-      "source": "commonsense"
-    }
-  ]
+ "schema": 1,
+ "description": "English paraphrase corpus: same ids, kinds and expectations as the Russian source.",
+ "phrases": [
+  {
+   "id": "greeting_hello",
+   "text": "Hello.",
+   "kind": "greeting"
+  },
+  {
+   "id": "farewell_bye",
+   "text": "Goodbye.",
+   "kind": "farewell"
+  },
+  {
+   "id": "request_tell",
+   "text": "Tell me about the Republic.",
+   "kind": "request",
+   "expect": {
+    "action": "tell"
+   }
+  },
+  {
+   "id": "yesno_belief",
+   "text": "Does the Empire consider the Republic illegal?",
+   "kind": "question",
+   "expect": {
+    "wh": "yesno",
+    "body.predicate": "believe",
+    "body.value": "illegal"
+   }
+  },
+  {
+   "id": "yesno_have_organ",
+   "text": "Does the Empire have the Abwehr?",
+   "kind": "question",
+   "expect": {
+    "wh": "yesno",
+    "body.have": true
+   }
+  },
+  {
+   "id": "wh_ruler",
+   "text": "Who rules the Empire?",
+   "kind": "question",
+   "expect": {
+    "wh": "who",
+    "body.predicate": "rule"
+   }
+  },
+  {
+   "id": "wh_what",
+   "text": "What is the Abwehr?",
+   "kind": "question",
+   "expect": {
+    "wh": "what"
+   }
+  },
+  {
+   "id": "wh_where",
+   "text": "Where is the Trade Planet located?",
+   "kind": "question",
+   "expect": {
+    "wh": "where",
+    "body.predicate": "locate"
+   }
+  },
+  {
+   "id": "wh_when",
+   "text": "When did the war begin?",
+   "kind": "question",
+   "expect": {
+    "wh": "when",
+    "body.predicate": "begin"
+   }
+  },
+  {
+   "id": "wh_how_many",
+   "text": "How many laws does the Empire have?",
+   "kind": "question",
+   "expect": {
+    "wh": "how_many"
+   }
+  },
+  {
+   "id": "wh_organs",
+   "text": "Which organs does the Empire have?",
+   "kind": "question",
+   "expect": {
+    "wh": "which",
+    "body.have": true,
+    "body.object.head.entity": "noun:organ"
+   }
+  },
+  {
+   "id": "wh_works",
+   "text": "Which works does the Empire have?",
+   "kind": "question",
+   "expect": {
+    "wh": "which"
+   }
+  },
+  {
+   "id": "wh_knowledge",
+   "text": "What do you know about the Republic?",
+   "kind": "question",
+   "expect": {
+    "wh": "what",
+    "body.predicate": "know"
+   }
+  },
+  {
+   "id": "wh_why",
+   "text": "Why does the Empire consider the Republic illegal?",
+   "kind": "question",
+   "expect": {
+    "wh": "why",
+    "body.predicate": "believe"
+   }
+  },
+  {
+   "id": "wh_how_are_you",
+   "text": "How are you doing?",
+   "kind": "question",
+   "expect": {
+    "wh": "how"
+   }
+  },
+  {
+   "id": "assert_fight",
+   "text": "The Empire fights with the Republic.",
+   "kind": "assert",
+   "expect": {
+    "predicate": "fight",
+    "subject.head.entity": "faction:red",
+    "object.object.head.entity": "faction:blue"
+   }
+  },
+  {
+   "id": "assert_negated_fight",
+   "text": "The Empire does not fight with the Republic.",
+   "kind": "assert",
+   "expect": {
+    "negated": true,
+    "predicate": "fight"
+   }
+  },
+  {
+   "id": "assert_belief",
+   "text": "The Emperor considers the Republic illegal.",
+   "kind": "assert",
+   "expect": {
+    "predicate": "believe",
+    "value": "illegal"
+   }
+  },
+  {
+   "id": "counterfactual_short",
+   "text": "What if the Empire fights with the Republic?",
+   "kind": "counterfactual",
+   "expect": {
+    "antecedent.predicate": "fight"
+   }
+  },
+  {
+   "id": "counterfactual_negated",
+   "text": "What if the Empire had not issued the edict, then the Republic would fall?",
+   "kind": "counterfactual",
+   "expect": {
+    "antecedent.negated": true,
+    "antecedent.predicate": "issue",
+    "consequent.predicate": "fall"
+   }
+  },
+  {
+   "id": "conditional_plain",
+   "text": "If the Empire fights with the Republic, then the Republic fights with the Empire.",
+   "kind": "conditional",
+   "expect": {
+    "antecedent.predicate": "fight",
+    "consequent.predicate": "fight"
+   }
+  },
+  {
+   "id": "conditional_negated",
+   "text": "If the Empire does not issue the edict, then the Republic falls.",
+   "kind": "conditional",
+   "expect": {
+    "antecedent.negated": true,
+    "antecedent.predicate": "issue",
+    "consequent.predicate": "fall"
+   }
+  },
+  {
+   "id": "concessive_though",
+   "text": "Although the Empire fights with the Republic, the Republic does not fight with the Empire.",
+   "kind": "concessive",
+   "expect": {
+    "concession.predicate": "fight",
+    "clause.negated": true
+   }
+  },
+  {
+   "id": "concessive_despite",
+   "text": "Though the Empire fights with the Republic, the Republic does not fight with the Empire.",
+   "kind": "concessive",
+   "expect": {
+    "concession.predicate": "fight",
+    "clause.negated": true
+   }
+  },
+  {
+   "id": "report_indirect",
+   "text": "The Emperor said that the Empire fights with the Republic.",
+   "kind": "report",
+   "expect": {
+    "mode": "indirect",
+    "predicate": "say",
+    "body.predicate": "fight"
+   }
+  },
+  {
+   "id": "report_direct",
+   "text": "The Emperor said: \"The Empire fights with the Republic\".",
+   "kind": "report",
+   "expect": {
+    "mode": "direct",
+    "predicate": "say",
+    "body.predicate": "fight"
+   }
+  },
+  {
+   "id": "greeting_hello_alt",
+   "text": "Hi.",
+   "kind": "greeting"
+  },
+  {
+   "id": "request_tell_war",
+   "text": "Tell me about the war.",
+   "kind": "request",
+   "expect": {
+    "action": "tell"
+   }
+  },
+  {
+   "id": "yesno_belief_reverse",
+   "text": "Does the Republic consider the Empire illegal?",
+   "kind": "question",
+   "expect": {
+    "wh": "yesno",
+    "body.predicate": "believe",
+    "body.value": "illegal"
+   }
+  },
+  {
+   "id": "yesno_have_organ_reverse",
+   "text": "Does the Republic have the Abwehr?",
+   "kind": "question",
+   "expect": {
+    "wh": "yesno",
+    "body.have": true
+   }
+  },
+  {
+   "id": "wh_ruler_reverse",
+   "text": "Who rules the Republic?",
+   "kind": "question",
+   "expect": {
+    "wh": "who",
+    "body.predicate": "rule"
+   }
+  },
+  {
+   "id": "wh_where_organ",
+   "text": "Where is the Abwehr located?",
+   "kind": "question",
+   "expect": {
+    "wh": "where",
+    "body.predicate": "locate"
+   }
+  },
+  {
+   "id": "wh_why_reverse",
+   "text": "Why does the Republic consider the Empire illegal?",
+   "kind": "question",
+   "expect": {
+    "wh": "why",
+    "body.predicate": "believe"
+   }
+  },
+  {
+   "id": "assert_negated_belief",
+   "text": "The Emperor does not consider the Republic illegal.",
+   "kind": "assert",
+   "expect": {
+    "negated": true,
+    "predicate": "believe"
+   }
+  },
+  {
+   "id": "counterfactual_past",
+   "text": "What if the Empire had issued the edict?",
+   "kind": "counterfactual",
+   "expect": {
+    "antecedent.predicate": "issue"
+   }
+  },
+  {
+   "id": "conditional_reverse",
+   "text": "If the Republic fights with the Empire, then the Empire fights with the Republic.",
+   "kind": "conditional",
+   "expect": {
+    "antecedent.predicate": "fight",
+    "consequent.predicate": "fight"
+   }
+  },
+  {
+   "id": "concessive_reverse",
+   "text": "Though the Republic fights with the Empire, the Empire does not fight with the Republic.",
+   "kind": "concessive",
+   "expect": {
+    "concession.predicate": "fight",
+    "clause.negated": true
+   }
+  },
+  {
+   "id": "report_indirect_reverse",
+   "text": "The Emperor said that the Republic fights with the Empire.",
+   "kind": "report",
+   "expect": {
+    "mode": "indirect",
+    "predicate": "say",
+    "body.predicate": "fight"
+   }
+  },
+  {
+   "id": "report_direct_reverse",
+   "text": "The Emperor said: \"The Republic fights with the Empire\".",
+   "kind": "report",
+   "expect": {
+    "mode": "direct",
+    "predicate": "say",
+    "body.predicate": "fight"
+   }
+  },
+  {
+   "id": "imperative_show_synonym",
+   "text": "Demonstrate force.",
+   "kind": "order",
+   "expect": {
+    "action": "show_force"
+   }
+  },
+  {
+   "id": "imperative_fortify_synonym",
+   "text": "Strengthen the garrison.",
+   "kind": "order",
+   "expect": {
+    "action": "fortify_garrison"
+   }
+  },
+  {
+   "id": "imperative_coordinate_synonym",
+   "text": "Approve the plan.",
+   "kind": "order",
+   "expect": {
+    "action": "coordinate_plan"
+   }
+  },
+  {
+   "id": "imperative_publish_synonym",
+   "text": "Publish the edict.",
+   "kind": "order",
+   "expect": {
+    "action": "publish_edict"
+   }
+  },
+  {
+   "id": "imperative_appoint_enemy",
+   "text": "Appoint an enemy.",
+   "kind": "order",
+   "expect": {
+    "action": "appoint_enemy"
+   }
+  },
+  {
+   "id": "imperative_convene_cathedral",
+   "text": "Convene the cathedral.",
+   "kind": "order",
+   "expect": {
+    "action": "convene_cathedral"
+   }
+  },
+  {
+   "id": "imperative_deploy_hospitals",
+   "text": "Deploy the hospitals.",
+   "kind": "order",
+   "expect": {
+    "action": "deploy_hospitals"
+   }
+  },
+  {
+   "id": "imperative_protect_ciphers",
+   "text": "Protect the ciphers.",
+   "kind": "order",
+   "expect": {
+    "action": "protect_ciphers"
+   }
+  },
+  {
+   "id": "imperative_hold_parade",
+   "text": "Hold the parade.",
+   "kind": "order",
+   "expect": {
+    "action": "hold_parade"
+   }
+  },
+  {
+   "id": "imperative_purge_officers",
+   "text": "Cleanse the corps.",
+   "kind": "order",
+   "expect": {
+    "action": "purge_officers"
+   }
+  },
+  {
+   "id": "imperative_arrange_sabotage",
+   "text": "Arrange sabotage.",
+   "kind": "order",
+   "expect": {
+    "action": "arrange_sabotage"
+   }
+  },
+  {
+   "id": "imperative_breach_network",
+   "text": "Breach the network.",
+   "kind": "order",
+   "expect": {
+    "action": "breach_network"
+   }
+  },
+  {
+   "id": "imperative_open_hospitals",
+   "text": "Open the hospitals.",
+   "kind": "order",
+   "expect": {
+    "action": "open_hospitals"
+   }
+  },
+  {
+   "id": "greeting_zdravstvuyte",
+   "text": "Greetings.",
+   "kind": "greeting",
+   "expect": {
+    "id": "hello"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "greeting_good_evening",
+   "text": "Good evening.",
+   "kind": "greeting",
+   "expect": {
+    "id": "hello"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "greeting_good_morning",
+   "text": "Good morning.",
+   "kind": "greeting",
+   "expect": {
+    "id": "hello"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "greeting_privetstvuyu",
+   "text": "Welcome.",
+   "kind": "greeting",
+   "expect": {
+    "id": "hello"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "farewell_proshchay",
+   "text": "Farewell.",
+   "kind": "farewell",
+   "expect": {
+    "id": "bye"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "order_kiss",
+   "text": "Kiss me.",
+   "kind": "order",
+   "expect": {
+    "action": "act_kiss"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "social_beg_pardon",
+   "text": "Apologize.",
+   "kind": "social",
+   "expect": {
+    "act": "beg_pardon"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "social_oath_honor",
+   "text": "Swear on honor.",
+   "kind": "social",
+   "expect": {
+    "act": "oath",
+    "object.head.entity": "noun:honor"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "social_offer_deal",
+   "text": "Offer a deal.",
+   "kind": "social",
+   "expect": {
+    "act": "offer",
+    "object.head.entity": "concept:deal"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "assert_promise",
+   "text": "I promise.",
+   "kind": "assert",
+   "expect": {
+    "predicate": "promise",
+    "subject.head": "self"
+   },
+   "source": "commonsense"
+  },
+  {
+   "id": "assert_apology",
+   "text": "I apologize.",
+   "kind": "assert",
+   "expect": {
+    "predicate": "beg_pardon",
+    "subject.head": "self"
+   },
+   "source": "commonsense"
+  }
+ ]
 }

@@ -6,9 +6,18 @@
 сюжетного наполнения и не смешивает тестовые шаблоны с игровыми.
 """
 
+import json
+import os
 from pathlib import Path
 
 import pytest
+
+# Тесты по умолчанию идут на русском контенте, как в CI, и не зависят от
+# языка, выбранного игроком в ``settings.json``. Английский прогон
+# включается явно: ``OZVERING_LANG=en pytest``.
+os.environ.setdefault("OZVERING_LANG", "ru")
+TEST_LANGUAGE = os.environ["OZVERING_LANG"]
+SETTINGS_FILE = None
 
 FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures" / "content"
 
@@ -28,8 +37,9 @@ def quiet_campaign_stats(monkeypatch):
 
 
 @pytest.fixture(scope="session", autouse=True)
-def isolated_json_content():
+def isolated_json_content(tmp_path_factory):
     """Подменить корни контента на тестовый набор на всю сессию."""
+    global SETTINGS_FILE
     import automata.storage as automata_storage
     import campaign.__main__ as campaign_cli
     import campaign.cognition.backends as cognition_backends
@@ -45,9 +55,17 @@ def isolated_json_content():
     import view.support.config_loader as view_config_loader
     import view.support.content as view_content
     import view.support.storyline as view_storyline
+    import view.support.settings_store as settings_store
 
     configs = FIXTURE_ROOT / "configs"
+    settings_dir = tmp_path_factory.mktemp("settings")
+    SETTINGS_FILE = settings_dir / "settings.json"
+    SETTINGS_FILE.write_text(
+        json.dumps({"version": 1, "language": TEST_LANGUAGE}),
+        encoding="utf-8",
+    )
     patch = pytest.MonkeyPatch()
+    patch.setattr(settings_store, "SETTINGS_PATH", SETTINGS_FILE)
     patch.setattr(
         campaign_world,
         "DEFAULT_WORLD_PATH",
@@ -129,3 +147,23 @@ def isolated_json_content():
 
     naming_catalog.default_catalog.cache_clear()
     patch.undo()
+
+
+@pytest.fixture(autouse=True)
+def stable_language():
+    """Вернуть язык и настройки к базовому перед каждым тестом.
+
+    ``App`` при старте применяет ``language`` из ``settings.json``. Без
+    сброса один тест мог переключить глобальный язык и повлиять на все
+    последующие.
+    """
+
+    if SETTINGS_FILE is not None:
+        SETTINGS_FILE.write_text(
+            json.dumps({"version": 1, "language": TEST_LANGUAGE}),
+            encoding="utf-8",
+        )
+    import ozvering_i18n as i18n
+
+    i18n._language = TEST_LANGUAGE
+    yield

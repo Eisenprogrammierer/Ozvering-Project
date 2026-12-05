@@ -89,7 +89,7 @@
 | `configs/content/payload_kinds.json` | data-driven реестр видов `payload`: обязательные/default/числовые поля, подпись и шаблон описания | `core41.payload.load_payload_kinds()` (по умолчанию при импорте; env `OZVERING_PAYLOAD_KINDS`) | новый вид в `kinds` | `required`/`defaults`/`numeric`/`describe_defaults` | вид (проверить `python -m campaign.content_lint`) |
 | `configs/content/*.json` | именованный UI-контент | `view.support.content.Content` | новый `*.json` доступен через `get(name)` | содержимое файла | файл |
 | `configs/cognition/backends.json` | флаги и пороги когнитивного слоя: `ai_backend`, `nlu_backend`, `dialogue_backend`, `inference_backend`, `shadow`, `thresholds` (включая `fallback_rate_max`), `timeouts` | `campaign.cognition.load_flags()`; env `OZVERIN_AI_BACKEND`/`OZVERIN_NLU_BACKEND`/`OZVERIN_DIALOGUE_BACKEND`/`OZVERIN_INFERENCE_BACKEND` переопределяют только бэкенд | новый ключ в JSON | бэкенд/порог/таймаут | ключ (проверить `tests/test_cognition_backends.py`) |
-| `configs/cognition/golden_corpus.json` | золотой корпус диалога: 144 записи `(seed, snapshot, input) → кадр` legacy-NLU; фиксирует поведение до миграции | `python -m campaign.cognition.corpus_builder --write` | `configs/dialogue/*` (фразы и лексикон) | кадр, слоты, `intent`, `evidence` | `python -m campaign.cognition.corpus_builder --check` |
+| `configs/cognition/golden_corpus.json` | золотой корпус диалога: 144 записи `(seed, snapshot, input) → кадр` legacy-NLU (в английской копии 143); фиксирует поведение до миграции | `python -m campaign.cognition.corpus_builder --write` | `configs/dialogue/*` (фразы и лексикон) | кадр, слоты, `intent`, `evidence` | `python -m campaign.cognition.corpus_builder --check` |
 | `configs/rive/` | сгенерированные `dialogue.rive` и `manifest.json` для RiveScript NLU: точные фразы плюс грамматические триггеры (закрытые классы — литералы, открытые — слот `[*]`); **не редактировать вручную** | `python -m campaign.cognition.rive_compiler --write` | `configs/dialogue/lexicon.json`, `paraphrases.json`, `actions.json`, `grammar.json` | триггер, замена, манифест | `python -m campaign.cognition.rive_compiler --check` |
 | `configs/soar/decision.json` | формула и настройки выбора работы NPC: пороги оценки, `epsilon-greedy`, `epsilon`, seed, число циклов | `campaign.cognition.soar_compiler.load_model()` | новый ключ в JSON | формула, порог, режим выбора | `tests/test_cognition_soar.py` |
 | `configs/soar/npc_policy.soar` | сгенерированные продукции Soar: оценка кандидата и запись решения в output-link; **не редактировать вручную** | `python -m campaign.cognition.soar_compiler --write` | `configs/soar/decision.json` | продукция, digest | `python -m campaign.cognition.soar_compiler --check` |
@@ -708,9 +708,13 @@ RiveScript. Точные триггеры несут готовый кадр и�
 бэкенд один раз перезагружает движок и повторяет разбор, затем отдаёт
 legacy-ответ. Откат — `OZVERIN_NLU_BACKEND=legacy`.
 
-Поддерживается **только русский язык** (решение 2026-11-27): лексикон,
-триггеры, шаблоны и корпус русские; переключателя языка и
-мультиязычных веток нет. Снимок когниции — **полностью JSON**
+Поддерживаются **русский и английский** (решение 2026-12-05): язык
+выбирается при старте, конфиги читаются из `configs/` или `configs/en/`.
+Английские лексикон, грамматика, парафразы, действия, fallback,
+состояние и корпус лежат в `configs/en/dialogue/` и
+`configs/en/cognition/`; из них собираются `configs/en/rive/` и
+`configs/en/soar/`. Ветки в коде нет: оба языка идут через один
+чарт-парсер, Rive и planner. Снимок когниции — **полностью JSON**
 (состояние диалога и рабочая память Soar), родной бинарный снимок Soar
 не используется. Состояние разговора хранится в сейве под
 `dialogue.states` (`DialogueStateStore`: QUD, референты,

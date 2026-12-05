@@ -174,9 +174,9 @@ draw logic remained in `interaction/` and can be connected to any new screen.
   no requirements, consequences for the world, history or saving between runs.
 * `InteractionModel` does not change `Target`/`ActionSpec`; if a future mechanic
   needs to change world state, this should be done by a separate adapter layer.
-* The demo labels are Russian; the static screen labels are bilingual through
-  `App.t`. For full content localization, `label_ru/label_en` pairs or a
-  separate dictionary can be added.
+* Screen labels go through `App.t` and `ozvering_i18n`; English strings live in
+  `configs/i18n/en.json`, English content in `configs/en/`. New labels are
+  added to the catalog, not to screen code.
 * Forecast noise is a deterministic model, not a statistical calibration. For a
   real game it can be replaced with your own resolver while keeping the
   `forecasts()` / `resolve()` contract.

@@ -264,13 +264,19 @@ alias table — [`NAMING.md`](NAMING.md); code — `naming/people.py`,
 - English documentation — `docs/en/`; the Russian originals remain the source
   of truth. SWOT analyses live only in the repository root, are not published
   and are not translated.
-- NLU machine data in `configs/en/dialogue/` (`lexicon.json`,
-  `grammar.json`, keywords and patterns) and the morphological lexicon of the
-  name generator `configs/en/naming/lexicon.json` stay Russian: they are
-  morphology input, not interface text. Name lists, culture labels, lines,
-  `label`, `description` and answer templates are translated. A full English
-  NLU needs a separate English lexicon and grammar rather than translated
-  tokens.
+- English NLU is separate data in `configs/en/dialogue/`: `lexicon.json`
+  with English lemmas and forms, `grammar.json` with English rules,
+  `paraphrases.json`, `actions.json`, `fallback.json`, `state.json` and
+  `parsing.json`. Keywords, patterns and order phrases are translated; these
+  files compile into `configs/en/rive/` and `configs/en/soar/`. English
+  phrases are parsed by the same chart parser and Rive as Russian ones, with
+  no separate code branch.
+- Only machine data that needs Russian morphology and does not participate in
+  English dialogue stays Russian: `configs/en/naming/lexicon.json` and
+  `configs/en/naming/*/keywords`, the input of the name generator. Name
+  lists, culture labels, lines, `label`, `description`, answer templates and
+  the golden corpus `configs/en/cognition/golden_corpus.json` are translated
+  and rebuilt for English phrases.
 
 ### 0.14. Test map
 

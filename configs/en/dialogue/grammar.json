@@ -1,862 +1,2759 @@
 {
-  "schema": 1,
-  "start": "S",
-  "rules": [
-    {
-      "id": "np_noun",
-      "lhs": "NP",
-      "rhs": [{"cat": "N", "as": "head"}],
-      "head": "head",
-      "sem": {"kind": "np", "head": "$head"}
-    },
-    {
-      "id": "np_adj_noun",
-      "lhs": "NP",
-      "rhs": [
-        {"cat": "ADJ", "as": "mod"},
-        {"cat": "N", "as": "head"}
-      ],
-      "head": "head",
-      "sem": {"kind": "np", "head": "$head", "modifiers": ["$mod"]}
-    },
-    {
-      "id": "np_pronoun",
-      "lhs": "NP",
-      "rhs": [{"cat": "PRON", "as": "head"}],
-      "head": "head",
-      "sem": {"kind": "np", "head": "$head"}
-    },
-    {
-      "id": "pp_prep_np",
-      "lhs": "PP",
-      "rhs": [
-        {"cat": "P", "as": "prep"},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "pp", "prep": "$prep", "object": "$object"}
-    },
-    {
-      "id": "s_assert_np_v",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "V", "as": "verb"}
-      ],
-      "sem": {"kind": "assert", "predicate": "$verb", "subject": "$subj"}
-    },
-    {
-      "id": "s_assert_np_v_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_assert_np_v_np_adj",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "NP", "as": "obj"},
-        {"cat": "ADJ", "as": "value"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj",
-        "value": "$value"
-      }
-    },
-    {
-      "id": "s_assert_np_v_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "PP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_assert_np_cop_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "COP", "as": "cop"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "copula": true,
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_assert_np_have_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "HAVE", "as": "have"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "have": true,
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_assert_np_have_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "HAVE", "as": "have"},
-        {"cat": "PP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "have": true,
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_yesno_v_part_np_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "ли"}},
-        {"cat": "NP", "as": "subj"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "yesno",
-        "body": {
-          "kind": "assert",
-          "predicate": "$verb",
-          "subject": "$subj",
-          "object": "$obj"
-        }
-      }
-    },
-    {
-      "id": "s_yesno_v_part_np_np_adj",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "ли"}},
-        {"cat": "NP", "as": "subj"},
-        {"cat": "NP", "as": "obj"},
-        {"cat": "ADJ", "as": "value"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "yesno",
-        "body": {
-          "kind": "assert",
-          "predicate": "$verb",
-          "subject": "$subj",
-          "object": "$obj",
-          "value": "$value"
-        }
-      }
-    },
-    {
-      "id": "s_yesno_have_part_pp_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "HAVE", "as": "have"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "ли"}},
-        {"cat": "PP", "as": "owner"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "yesno",
-        "body": {
-          "kind": "assert",
-          "have": true,
-          "owner": "$owner",
-          "object": "$obj"
-        }
-      }
-    },
-    {
-      "id": "s_wh_s",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "S", "as": "body"}
-      ],
-      "sem": {"kind": "question", "wh": "$wh", "body": "$body"}
-    },
-    {
-      "id": "s_wh_cop_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "COP", "as": "cop"},
-        {"cat": "NP", "as": "subj"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "$wh",
-        "body": {"kind": "assert", "copula": true, "subject": "$subj"}
-      }
-    },
-    {
-      "id": "s_wh_np_have_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "NP", "as": "obj"},
-        {"cat": "HAVE", "as": "have"},
-        {"cat": "PP", "as": "owner"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "$wh",
-        "body": {
-          "kind": "assert",
-          "have": true,
-          "object": "$obj",
-          "owner": "$owner"
-        }
-      }
-    },
-    {
-      "id": "s_wh_np_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "NP", "as": "obj"},
-        {"cat": "PP", "as": "owner"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "$wh",
-        "body": {
-          "kind": "quantity",
-          "object": "$obj",
-          "owner": "$owner"
-        }
-      }
-    },
-    {
-      "id": "s_wh_v_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "$wh",
-        "body": {
-          "kind": "assert",
-          "predicate": "$verb",
-          "object": "$obj"
-        }
-      }
-    },
-    {
-      "id": "s_wh_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "NP", "as": "topic"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "$wh",
-        "body": {"kind": "topic", "topic": "$topic"}
-      }
-    },
-    {
-      "id": "s_wh_pron_v_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "PRON", "as": "subj"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "PP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "question",
-        "wh": "$wh",
-        "body": {
-          "kind": "assert",
-          "predicate": "$verb",
-          "subject": "$subj",
-          "object": "$obj"
-        }
-      }
-    },
-    {
-      "id": "np_neg_v_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "NEG", "as": "neg"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "negated": true,
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "np_neg_v_np_adj",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "NEG", "as": "neg"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "NP", "as": "obj"},
-        {"cat": "ADJ", "as": "value"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "negated": true,
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj",
-        "value": "$value"
-      }
-    },
-    {
-      "id": "np_neg_v_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "NEG", "as": "neg"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "PP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "negated": true,
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_counterfactual",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "COND", "as": "cond"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "S", "as": "body"}
-      ],
-      "sem": {
-        "kind": "counterfactual",
-        "antecedent": "$body"
-      }
-    },
-    {
-      "id": "s_counterfactual_short",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "COND", "as": "cond"},
-        {"cat": "S", "as": "body"}
-      ],
-      "sem": {
-        "kind": "counterfactual",
-        "antecedent": "$body"
-      }
-    },
-    {
-      "id": "s_counterfactual_neg",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "COND", "as": "cond"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "S", "as": "body"}
-      ],
-      "sem": {
-        "kind": "counterfactual",
-        "antecedent": "$body"
-      }
-    },
-    {
-      "id": "s_counterfactual_consequent",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "COND", "as": "cond"},
-        {"cat": "S", "as": "body"},
-        {"cat": "TO", "as": "then"},
-        {"cat": "S", "as": "consequent"}
-      ],
-      "sem": {
-        "kind": "counterfactual",
-        "antecedent": "$body",
-        "consequent": "$consequent"
-      }
-    },
-    {
-      "id": "s_counterfactual_consequent_would",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "COND", "as": "cond"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "S", "as": "body"},
-        {"cat": "TO", "as": "then"},
-        {"cat": "S", "as": "consequent"}
-      ],
-      "sem": {
-        "kind": "counterfactual",
-        "antecedent": "$body",
-        "consequent": "$consequent"
-      }
-    },
-    {
-      "id": "s_counterfactual_past",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "V", "features": {"lemma": "быть"}},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "COND", "as": "cond"},
-        {"cat": "PART", "as": "cond_part", "features": {"lemma": "бы"}},
-        {"cat": "S", "as": "body"}
-      ],
-      "sem": {
-        "kind": "counterfactual",
-        "antecedent": "$body"
-      }
-    },
-    {
-      "id": "s_counterfactual_past_consequent",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "WH", "as": "wh"},
-        {"cat": "V", "features": {"lemma": "быть"}},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "COND", "as": "cond"},
-        {"cat": "PART", "as": "cond_part", "features": {"lemma": "бы"}},
-        {"cat": "S", "as": "body"},
-        {"cat": "TO", "as": "then"},
-        {"cat": "S", "as": "consequent"}
-      ],
-      "sem": {
-        "kind": "counterfactual",
-        "antecedent": "$body",
-        "consequent": "$consequent"
-      }
-    },
-    {
-      "id": "s_assert_np_part_v",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "V", "as": "verb"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "predicate": "$verb",
-        "subject": "$subj"
-      }
-    },
-    {
-      "id": "s_assert_np_part_v_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "V", "as": "verb"},
-        {"cat": "NP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_assert_np_part_v_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subj"},
-        {"cat": "PART", "as": "part", "features": {"lemma": "бы"}},
-        {"cat": "V", "as": "verb"},
-        {"cat": "PP", "as": "obj"}
-      ],
-      "sem": {
-        "kind": "assert",
-        "predicate": "$verb",
-        "subject": "$subj",
-        "object": "$obj"
-      }
-    },
-    {
-      "id": "s_request_tell",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "рассказать"}},
-        {"cat": "PP", "as": "topic"}
-      ],
-      "sem": {"kind": "request", "action": "tell", "topic": "$topic"}
-    },
-    {
-      "id": "s_request_explain",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "объяснить"}},
-        {"cat": "PP", "as": "topic"}
-      ],
-      "sem": {"kind": "request", "action": "explain", "topic": "$topic"}
-    },
-    {
-      "id": "s_request_answer",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "ответить"}},
-        {"cat": "PP", "as": "topic"}
-      ],
-      "sem": {"kind": "request", "action": "answer", "topic": "$topic"}
-    },
-    {
-      "id": "s_greeting",
-      "lhs": "S",
-      "rhs": [{"cat": "GREETING", "as": "greeting"}],
-      "sem": {"kind": "greeting", "id": "hello"}
-    },
-    {
-      "id": "s_farewell",
-      "lhs": "S",
-      "rhs": [{"cat": "FAREWELL", "as": "farewell"}],
-      "sem": {"kind": "farewell", "id": "bye"}
-    },
-    {
-      "id": "s_move_go_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "идти"}},
-        {"cat": "PP", "as": "destination"}
-      ],
-      "sem": {"kind": "move", "destination": "$destination"}
-    },
-    {
-      "id": "s_move_depart_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "отправляться"}},
-        {"cat": "PP", "as": "destination"}
-      ],
-      "sem": {"kind": "move", "destination": "$destination"}
-    },
-    {
-      "id": "s_wait_v",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "ждать"}}
-      ],
-      "sem": {"kind": "wait"}
-    },
-    {
-      "id": "s_wait_v_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "ждать"}},
-        {"cat": "PP", "as": "until"}
-      ],
-      "sem": {"kind": "wait", "until": "$until"}
-    },
-    {
-      "id": "s_speed_up_v",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "ускорить"}}
-      ],
-      "sem": {"kind": "speed", "direction": "up"}
-    },
-    {
-      "id": "s_speed_down_v",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "замедлить"}}
-      ],
-      "sem": {"kind": "speed", "direction": "down"}
-    },
-    {
-      "id": "s_speed_reset_v",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "сбросить"}}
-      ],
-      "sem": {"kind": "speed", "direction": "reset"}
-    },
-    {
-      "id": "s_social_command",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "приказывать"}},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "command", "object": "$object"}
-    },
-    {
-      "id": "s_social_promise",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "обещать"}},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "promise", "object": "$object"}
-    },
-    {
-      "id": "s_social_threat",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "угрожать"}},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "threat", "object": "$object"}
-    },
-    {
-      "id": "s_social_insult",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "subject"},
-        {"cat": "N", "as": "object", "features": {"lemma": "дурак"}}
-      ],
-      "sem": {"kind": "social", "act": "insult"}
-    },
-    {
-      "id": "s_social_blackmail",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "шантажировать"}},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "blackmail", "object": "$object"}
-    },
-    {
-      "id": "s_social_offer",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "предлагать"}},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "offer", "object": "$object"}
-    },
-    {
-      "id": "s_social_apology",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "сожалеть"}},
-        {"cat": "PP", "as": "topic"}
-      ],
-      "sem": {"kind": "social", "act": "apology", "object": "$topic"}
-    },
-    {
-      "id": "s_social_flirt",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "флиртовать"}},
-        {"cat": "PP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "flirt", "object": "$object"}
-    },
-    {
-      "id": "s_social_confess",
-      "lhs": "S",
-      "rhs": [
-        {
-          "cat": "V",
-          "as": "verb",
-          "features": {"lemma": "признаваться"}
-        },
-        {"cat": "PP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "confess", "object": "$object"}
-    },
-    {
-      "id": "s_social_console",
-      "lhs": "S",
-      "rhs": [
-        {
-          "cat": "V",
-          "as": "verb",
-          "features": {"lemma": "сочувствовать"}
-        },
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "console", "object": "$object"}
-    },
-    {
-      "id": "s_social_bless",
-      "lhs": "S",
-      "rhs": [
-        {
-          "cat": "V",
-          "as": "verb",
-          "features": {"lemma": "благословлять"}
-        },
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "bless", "object": "$object"}
-    },
-    {
-      "id": "s_social_oath",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "клясться"}},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "oath", "object": "$object"}
-    },
-    {
-      "id": "s_social_beg_pardon",
-      "lhs": "S",
-      "rhs": [
-        {
-          "cat": "V",
-          "as": "verb",
-          "features": {"lemma": "извиняться"}
-        }
-      ],
-      "sem": {"kind": "social", "act": "beg_pardon"}
-    },
-    {
-      "id": "s_social_propose",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"lemma": "свататься"}},
-        {"cat": "PP", "as": "object"}
-      ],
-      "sem": {"kind": "social", "act": "propose", "object": "$object"}
-    },
-    {
-      "id": "s_imperative_v_np",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"mood": "imperative"}},
-        {"cat": "NP", "as": "object"}
-      ],
-      "sem": {"kind": "order", "action": "$verb", "instrument": "$object"}
-    },
-    {
-      "id": "s_imperative_v_np_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"mood": "imperative"}},
-        {"cat": "NP", "as": "object"},
-        {"cat": "PP", "as": "target"}
-      ],
-      "sem": {
-        "kind": "order",
-        "action": "$verb",
-        "instrument": "$object",
-        "target": "$target"
-      }
-    },
-    {
-      "id": "s_imperative_v_pp",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "V", "as": "verb", "features": {"mood": "imperative"}},
-        {"cat": "PP", "as": "target"}
-      ],
-      "sem": {
-        "kind": "order",
-        "action": "$verb",
-        "target": "$target"
-      }
-    },
-    {
-      "id": "s_conditional",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "COND", "as": "cond"},
-        {"cat": "S", "as": "antecedent"},
-        {"cat": "TO", "as": "then"},
-        {"cat": "S", "as": "consequent"}
-      ],
-      "sem": {
-        "kind": "conditional",
-        "antecedent": "$antecedent",
-        "consequent": "$consequent"
-      }
-    },
-    {
-      "id": "s_concessive",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "SCONJ", "as": "concession"},
-        {"cat": "S", "as": "first"},
-        {"cat": "S", "as": "clause"}
-      ],
-      "sem": {
-        "kind": "concessive",
-        "concession": "$first",
-        "clause": "$clause"
-      }
-    },
-    {
-      "id": "s_indirect_speech",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "speaker"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "COMP", "as": "comp"},
-        {"cat": "S", "as": "body"}
-      ],
-      "sem": {
-        "kind": "report",
-        "mode": "indirect",
-        "speaker": "$speaker",
-        "predicate": "$verb",
-        "body": "$body"
-      }
-    },
-    {
-      "id": "s_direct_speech",
-      "lhs": "S",
-      "rhs": [
-        {"cat": "NP", "as": "speaker"},
-        {"cat": "V", "as": "verb"},
-        {"cat": "QUOTE", "as": "open"},
-        {"cat": "S", "as": "body"},
-        {"cat": "QUOTE_END", "as": "close"}
-      ],
-      "sem": {
-        "kind": "report",
-        "mode": "direct",
-        "speaker": "$speaker",
-        "predicate": "$verb",
-        "body": "$body"
-      }
+ "schema": 1,
+ "start": "S",
+ "rules": [
+  {
+   "id": "np_noun",
+   "lhs": "NP",
+   "rhs": [
+    {
+     "cat": "N",
+     "as": "head"
     }
-  ]
+   ],
+   "sem": {
+    "kind": "np",
+    "head": "$head"
+   },
+   "head": "head"
+  },
+  {
+   "id": "np_adj_noun",
+   "lhs": "NP",
+   "rhs": [
+    {
+     "cat": "ADJ",
+     "as": "mod"
+    },
+    {
+     "cat": "N",
+     "as": "head"
+    }
+   ],
+   "sem": {
+    "kind": "np",
+    "head": "$head",
+    "modifiers": [
+     "$mod"
+    ]
+   },
+   "head": "head"
+  },
+  {
+   "id": "np_pronoun",
+   "lhs": "NP",
+   "rhs": [
+    {
+     "cat": "PRON",
+     "as": "head"
+    }
+   ],
+   "sem": {
+    "kind": "np",
+    "head": "$head"
+   },
+   "head": "head"
+  },
+  {
+   "id": "np_det_noun",
+   "lhs": "NP",
+   "rhs": [
+    {
+     "cat": "DET",
+     "as": "det"
+    },
+    {
+     "cat": "N",
+     "as": "head"
+    }
+   ],
+   "sem": {
+    "kind": "np",
+    "head": "$head"
+   },
+   "head": "head"
+  },
+  {
+   "id": "np_det_adj_noun",
+   "lhs": "NP",
+   "rhs": [
+    {
+     "cat": "DET",
+     "as": "det"
+    },
+    {
+     "cat": "ADJ",
+     "as": "mod"
+    },
+    {
+     "cat": "N",
+     "as": "head"
+    }
+   ],
+   "sem": {
+    "kind": "np",
+    "head": "$head",
+    "modifiers": [
+     "$mod"
+    ]
+   },
+   "head": "head"
+  },
+  {
+   "id": "np_det_number_noun",
+   "lhs": "NP",
+   "rhs": [
+    {
+     "cat": "DET",
+     "as": "det"
+    },
+    {
+     "cat": "N",
+     "as": "mod"
+    },
+    {
+     "cat": "N",
+     "as": "head"
+    }
+   ],
+   "sem": {
+    "kind": "np",
+    "head": "$head",
+    "modifiers": [
+     "$mod"
+    ]
+   },
+   "head": "head"
+  },
+  {
+   "id": "pp_prep_np",
+   "lhs": "PP",
+   "rhs": [
+    {
+     "cat": "P",
+     "as": "prep"
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "pp",
+    "prep": "$prep",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_assert_np_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj"
+   }
+  },
+  {
+   "id": "s_assert_np_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_v_np_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj",
+    "value": "$value"
+   }
+  },
+  {
+   "id": "s_assert_np_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_cop_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "copula": true,
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_cop_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "copula": true,
+    "subject": "$subj",
+    "value": "$value"
+   }
+  },
+  {
+   "id": "s_assert_np_have_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "HAVE",
+     "as": "have"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "have": true,
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_have_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "HAVE",
+     "as": "have"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "have": true,
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_aux_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj"
+   }
+  },
+  {
+   "id": "s_assert_np_aux_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_aux_v_np_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj",
+    "value": "$value"
+   }
+  },
+  {
+   "id": "s_assert_np_aux_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "np_neg_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "np_neg_v_np_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj",
+    "value": "$value"
+   }
+  },
+  {
+   "id": "np_neg_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "np_aux_neg_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "predicate": "$verb",
+    "subject": "$subj"
+   }
+  },
+  {
+   "id": "np_aux_neg_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "np_aux_neg_v_np_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj",
+    "value": "$value"
+   }
+  },
+  {
+   "id": "np_aux_neg_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_cop_neg_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "negated": true,
+    "copula": true,
+    "subject": "$subj",
+    "value": "$value"
+   }
+  },
+  {
+   "id": "s_assert_np_part_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "PART",
+     "as": "part"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj"
+   }
+  },
+  {
+   "id": "s_assert_np_part_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "PART",
+     "as": "part"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_assert_np_part_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "PART",
+     "as": "part"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "assert",
+    "predicate": "$verb",
+    "subject": "$subj",
+    "object": "$obj"
+   }
+  },
+  {
+   "id": "s_yesno_aux_np_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_aux_np_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_aux_np_v_np_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj",
+     "value": "$value"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_aux_np_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_aa_aux_np_have_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "HAVE",
+     "as": "have"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "have": true,
+     "owner": {
+      "kind": "pp",
+      "prep": "of",
+      "object": "$subj"
+     },
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_aa_aux_pron_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "PRON",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_ab_aux_pron_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "PRON",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_cop_np_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "copula": true,
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_cop_np_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "copula": true,
+     "subject": "$subj",
+     "value": "$value"
+    }
+   }
+  },
+  {
+   "id": "s_yesno_aux_np_neg_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "NEG",
+     "as": "neg"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "yesno",
+    "body": {
+     "kind": "assert",
+     "negated": true,
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_s",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "S",
+     "as": "body"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": "$body"
+   }
+  },
+  {
+   "id": "s_wh_cop_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "copula": true,
+     "subject": "$subj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_cop_np_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "object": "$subj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_cop_pron",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "PRON",
+     "as": "subj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "copula": true,
+     "subject": "$subj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_aux_np_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "object": "$subj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_aa_what_aux_np_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh",
+     "features": {
+      "lemma": "what"
+     }
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_aux_np_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_aux_np_v_np_adj",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "ADJ",
+     "as": "value"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj",
+     "value": "$value"
+    }
+   }
+  },
+  {
+   "id": "s_wh_aux_np_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_aa_aux_pron_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "PRON",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "PP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_np_aux_np_have",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "owner"
+    },
+    {
+     "cat": "HAVE",
+     "as": "have"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "have": true,
+     "object": "$obj",
+     "owner": {
+      "kind": "pp",
+      "prep": "of",
+      "object": "$owner"
+     }
+    }
+   }
+  },
+  {
+   "id": "s_wh_aux_np_have",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "HAVE",
+     "as": "have"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "have": true,
+     "subject": "$subj"
+    }
+   }
+  },
+  {
+   "id": "s_wh_np_have_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "HAVE",
+     "as": "have"
+    },
+    {
+     "cat": "PP",
+     "as": "owner"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "assert",
+     "have": true,
+     "object": "$obj",
+     "owner": "$owner"
+    }
+   }
+  },
+  {
+   "id": "s_wh_np_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "PP",
+     "as": "owner"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "quantity",
+     "object": "$obj",
+     "owner": "$owner"
+    }
+   }
+  },
+  {
+   "id": "s_wh_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "NP",
+     "as": "topic"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "topic",
+     "topic": "$topic"
+    }
+   }
+  },
+  {
+   "id": "s_wh_aa_how_are_you",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh",
+     "features": {
+      "lemma": "how"
+     }
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "PRON",
+     "as": "subj"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "topic",
+     "topic": {
+      "kind": "np",
+      "head": {
+       "entity": "concept:affairs"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s_wh_ab_how_are_you_doing",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh",
+     "features": {
+      "lemma": "how"
+     }
+    },
+    {
+     "cat": "COP",
+     "as": "cop"
+    },
+    {
+     "cat": "PRON",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    }
+   ],
+   "sem": {
+    "kind": "question",
+    "wh": "$wh",
+    "body": {
+     "kind": "topic",
+     "topic": {
+      "kind": "np",
+      "head": {
+       "entity": "concept:affairs"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "s_counterfactual_short",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COND",
+     "as": "cond"
+    },
+    {
+     "cat": "S",
+     "as": "body"
+    }
+   ],
+   "sem": {
+    "kind": "counterfactual",
+    "antecedent": "$body"
+   }
+  },
+  {
+   "id": "s_counterfactual",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COND",
+     "as": "cond"
+    },
+    {
+     "cat": "PART",
+     "as": "part"
+    },
+    {
+     "cat": "S",
+     "as": "body"
+    }
+   ],
+   "sem": {
+    "kind": "counterfactual",
+    "antecedent": "$body"
+   }
+  },
+  {
+   "id": "s_counterfactual_consequent",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COND",
+     "as": "cond"
+    },
+    {
+     "cat": "S",
+     "as": "body"
+    },
+    {
+     "cat": "TO",
+     "as": "then"
+    },
+    {
+     "cat": "S",
+     "as": "consequent"
+    }
+   ],
+   "sem": {
+    "kind": "counterfactual",
+    "antecedent": "$body",
+    "consequent": "$consequent"
+   }
+  },
+  {
+   "id": "s_counterfactual_past",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COND",
+     "as": "cond"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "counterfactual",
+    "antecedent": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    }
+   }
+  },
+  {
+   "id": "s_counterfactual_past_consequent",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "WH",
+     "as": "wh"
+    },
+    {
+     "cat": "COND",
+     "as": "cond"
+    },
+    {
+     "cat": "NP",
+     "as": "subj"
+    },
+    {
+     "cat": "AUX",
+     "as": "aux"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "TO",
+     "as": "then"
+    },
+    {
+     "cat": "S",
+     "as": "consequent"
+    }
+   ],
+   "sem": {
+    "kind": "counterfactual",
+    "antecedent": {
+     "kind": "assert",
+     "predicate": "$verb",
+     "subject": "$subj",
+     "object": "$obj"
+    },
+    "consequent": "$consequent"
+   }
+  },
+  {
+   "id": "s_conditional",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "COND",
+     "as": "cond"
+    },
+    {
+     "cat": "S",
+     "as": "antecedent"
+    },
+    {
+     "cat": "TO",
+     "as": "then"
+    },
+    {
+     "cat": "S",
+     "as": "consequent"
+    }
+   ],
+   "sem": {
+    "kind": "conditional",
+    "antecedent": "$antecedent",
+    "consequent": "$consequent"
+   }
+  },
+  {
+   "id": "s_conditional_short",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "COND",
+     "as": "cond"
+    },
+    {
+     "cat": "S",
+     "as": "antecedent"
+    },
+    {
+     "cat": "S",
+     "as": "consequent"
+    }
+   ],
+   "sem": {
+    "kind": "conditional",
+    "antecedent": "$antecedent",
+    "consequent": "$consequent"
+   }
+  },
+  {
+   "id": "s_concessive",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "SCONJ",
+     "as": "concession"
+    },
+    {
+     "cat": "S",
+     "as": "first"
+    },
+    {
+     "cat": "S",
+     "as": "clause"
+    }
+   ],
+   "sem": {
+    "kind": "concessive",
+    "concession": "$first",
+    "clause": "$clause"
+   }
+  },
+  {
+   "id": "s_indirect_speech",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "speaker"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "COMP",
+     "as": "comp"
+    },
+    {
+     "cat": "S",
+     "as": "body"
+    }
+   ],
+   "sem": {
+    "kind": "report",
+    "mode": "indirect",
+    "speaker": "$speaker",
+    "predicate": "$verb",
+    "body": "$body"
+   }
+  },
+  {
+   "id": "s_direct_speech",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "speaker"
+    },
+    {
+     "cat": "V",
+     "as": "verb"
+    },
+    {
+     "cat": "QUOTE",
+     "as": "open"
+    },
+    {
+     "cat": "S",
+     "as": "body"
+    },
+    {
+     "cat": "QUOTE_END",
+     "as": "close"
+    }
+   ],
+   "sem": {
+    "kind": "report",
+    "mode": "direct",
+    "speaker": "$speaker",
+    "predicate": "$verb",
+    "body": "$body"
+   }
+  },
+  {
+   "id": "s_request_tell",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "tell"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    },
+    {
+     "cat": "PP",
+     "as": "topic"
+    }
+   ],
+   "sem": {
+    "kind": "request",
+    "action": "tell",
+    "topic": "$topic"
+   }
+  },
+  {
+   "id": "s_request_tell_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "tell"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "topic"
+    }
+   ],
+   "sem": {
+    "kind": "request",
+    "action": "tell",
+    "topic": "$topic"
+   }
+  },
+  {
+   "id": "s_request_explain",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "explain"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "request",
+    "action": "explain",
+    "topic": "$obj"
+   }
+  },
+  {
+   "id": "s_request_answer",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "answer"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "obj"
+    }
+   ],
+   "sem": {
+    "kind": "request",
+    "action": "answer",
+    "topic": "$obj"
+   }
+  },
+  {
+   "id": "s_move_go_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "go"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "destination"
+    }
+   ],
+   "sem": {
+    "kind": "move",
+    "destination": "$destination"
+   }
+  },
+  {
+   "id": "s_move_depart_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "depart"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "destination"
+    }
+   ],
+   "sem": {
+    "kind": "move",
+    "destination": "$destination"
+   }
+  },
+  {
+   "id": "s_wait_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "wait"
+     }
+    }
+   ],
+   "sem": {
+    "kind": "wait"
+   }
+  },
+  {
+   "id": "s_wait_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "wait"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "until"
+    }
+   ],
+   "sem": {
+    "kind": "wait",
+    "until": "$until"
+   }
+  },
+  {
+   "id": "s_speed_up_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "accelerate"
+     }
+    }
+   ],
+   "sem": {
+    "kind": "speed",
+    "direction": "up"
+   }
+  },
+  {
+   "id": "s_speed_down_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "slow"
+     }
+    }
+   ],
+   "sem": {
+    "kind": "speed",
+    "direction": "down"
+   }
+  },
+  {
+   "id": "s_speed_reset_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "reset"
+     }
+    }
+   ],
+   "sem": {
+    "kind": "speed",
+    "direction": "reset"
+   }
+  },
+  {
+   "id": "s_social_aa_oath_on_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "swear"
+     }
+    },
+    {
+     "cat": "P",
+     "as": "prep"
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "oath",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_command",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "order"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "command",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_promise",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "promise"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "promise",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_threat",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "threaten"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "threat",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_blackmail",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "blackmail"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "blackmail",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_offer",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "offer"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "offer",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_console",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "console"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "console",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_bless",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "bless"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "bless",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_oath",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "swear"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "oath",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_insult",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "NP",
+     "as": "subject"
+    },
+    {
+     "cat": "N",
+     "as": "object",
+     "features": {
+      "lemma": "fool"
+     }
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "insult"
+   }
+  },
+  {
+   "id": "s_social_apology",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "regret"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "topic"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "apology",
+    "object": "$topic"
+   }
+  },
+  {
+   "id": "s_social_flirt",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "flirt"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "flirt",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_confess",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "confess"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "confess",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_oath_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "swear"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "oath",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_beg_pardon",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "apologize"
+     }
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "beg_pardon"
+   }
+  },
+  {
+   "id": "s_social_propose",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "woo"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "propose",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_command_i",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "PRON",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "order"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "command",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_promise_i",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "PRON",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "promise"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "promise",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_social_threat_i",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "PRON",
+     "as": "subj"
+    },
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "lemma": "threaten"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "social",
+    "act": "threat",
+    "object": "$object"
+   }
+  },
+  {
+   "id": "s_imperative_v_np",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "mood": "imperative"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    }
+   ],
+   "sem": {
+    "kind": "order",
+    "action": "$verb",
+    "instrument": "$object"
+   }
+  },
+  {
+   "id": "s_imperative_v_np_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "mood": "imperative"
+     }
+    },
+    {
+     "cat": "NP",
+     "as": "object"
+    },
+    {
+     "cat": "PP",
+     "as": "target"
+    }
+   ],
+   "sem": {
+    "kind": "order",
+    "action": "$verb",
+    "instrument": "$object",
+    "target": "$target"
+   }
+  },
+  {
+   "id": "s_imperative_v_pp",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "mood": "imperative"
+     }
+    },
+    {
+     "cat": "PP",
+     "as": "target"
+    }
+   ],
+   "sem": {
+    "kind": "order",
+    "action": "$verb",
+    "target": "$target"
+   }
+  },
+  {
+   "id": "s_imperative_v",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "V",
+     "as": "verb",
+     "features": {
+      "mood": "imperative"
+     }
+    }
+   ],
+   "sem": {
+    "kind": "order",
+    "action": "$verb"
+   }
+  },
+  {
+   "id": "s_greeting",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "GREETING",
+     "as": "greeting"
+    }
+   ],
+   "sem": {
+    "kind": "greeting",
+    "id": "hello"
+   }
+  },
+  {
+   "id": "s_greeting_adv",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "GREETING",
+     "as": "greeting"
+    },
+    {
+     "cat": "ADV",
+     "as": "adv"
+    }
+   ],
+   "sem": {
+    "kind": "greeting",
+    "id": "hello"
+   }
+  },
+  {
+   "id": "s_farewell",
+   "lhs": "S",
+   "rhs": [
+    {
+     "cat": "FAREWELL",
+     "as": "farewell"
+    }
+   ],
+   "sem": {
+    "kind": "farewell",
+    "id": "bye"
+   }
+  }
+ ]
 }

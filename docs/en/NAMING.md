@@ -1,10 +1,12 @@
 # NAMING.md — natural names of automata and character names
 
 > **Status.** A pure Python layer without pygame. It reads declarative configs from
-> [`configs/naming/`](../../configs/naming), builds Russian names by morphological
-> rules, and also generates real and fantasy character names. The schema of the
-> `automata/` editor does not change. The [`naming/`](../../naming) package can be
-> used separately from the UI and from the organization runtime.
+> [`configs/naming/`](../../configs/naming), builds names by Russian morphological
+> rules, and also generates real and fantasy character names. In English mode the
+> name pools and labels come from `configs/en/naming/`, but the morphological
+> lexicon stays Russian. The schema of the `automata/` editor does not change.
+> The [`naming/`](../../naming) package can be used separately from the UI and
+> from the organization runtime.
 
 ## 1. Why a separate layer
 
@@ -442,7 +444,10 @@ completeness of the ontology and the quintuple. A configuration error is a
   reduce but do not eliminate strange combinations.
 * The lexicon is limited and manually verified. Exotic words and irregular forms
   must be added via `forms`.
-* Names are not translated automatically: this is a Russian-language layer.
+* Names are not translated automatically: the morphological lexicon and
+  keywords stay Russian. English mode localizes character name pools
+  (`configs/en/naming/people.json`) and labels, but does not translate automaton
+  names built from the lexicon.
 * Character names are not declined by case; text templates must use neutral
   constructions. Cultures define pools, not ethnographically strict rules.
 * The layer does not import pygame and does not change `configs/classes/*.json`.

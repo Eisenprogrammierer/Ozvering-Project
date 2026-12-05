@@ -338,9 +338,10 @@ yields the same sequence of episodes.
 * The playwright does not guarantee a "good story". It formalizes temptation
   through four components and a stochastic choice; the resulting dramaturgy
   depends on the quality of the templates and the context.
-* Event texts are Russian-language blanks. They are not translated and not
-  checked syntactically; grammatical constraints are reduced by choosing neutral
-  wording.
+* Event texts are data-driven blanks; the Russian originals and their English
+  copies live in `configs/systems/events.json` and
+  `configs/en/systems/events.json`. They are not checked syntactically;
+  grammatical constraints are reduced by choosing neutral wording.
 * All layers are deterministic by seed, but the order of `tick()`/`interact()`
   calls is part of the state. For a reproducible scenario the seed must be passed
   explicitly.

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 
 from campaign.automata import AutomataCampaign
@@ -23,18 +21,20 @@ from campaign.dialogue import (
     build_knowledge,
     load_dialogue,
 )
+from campaign.dialogue.loader import DEFAULT_DIR
 from campaign.preset import CampaignPresetGenerator
 from campaign.roles import RoleCatalog
+from ozvering_i18n import config_root
 
-ROOT = Path(__file__).resolve().parents[1]
-DIALOGUE_DIR = ROOT / "configs" / "dialogue"
-TEMPLATE = ROOT / "configs" / "campaigns" / "empire_campaign.json"
+CONFIGS = config_root()
+DIALOGUE_DIR = DEFAULT_DIR
+TEMPLATE = CONFIGS / "campaigns" / "empire_campaign.json"
 
 
 @pytest.fixture(scope="module")
 def red():
     generator = CampaignPresetGenerator(
-        catalog=RoleCatalog.load(ROOT / "configs" / "roles"),
+        catalog=RoleCatalog.load(CONFIGS / "roles"),
         template_path=TEMPLATE,
     )
     campaign = AutomataCampaign(generator.generate(seed=13), seed=13)
@@ -49,8 +49,9 @@ def red():
 
 def test_committed_corpus_matches_current_dialogue(red):
     corpus = GoldenCorpus.load(DEFAULT_CORPUS_PATH)
-    assert len(corpus) == 144
-    check_corpus(red, corpus, dialogue_variants(collect_phrases()))
+    phrases = dialogue_variants(collect_phrases())
+    assert len(corpus) == len(phrases)
+    check_corpus(red, corpus, phrases)
 
 
 def test_main_check_mode_is_green():

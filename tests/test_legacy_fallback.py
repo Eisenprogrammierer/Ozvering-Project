@@ -32,7 +32,7 @@ def test_legacy_modules_explain_the_role_in_docstring():
 
 def test_legacy_roles_are_documented():
     text = (
-        ROOT / "docs" / "SOAR_RIVESCRIPT_MIGRATION.md"
+        ROOT / "docs" / "history" / "SOAR_RIVESCRIPT_MIGRATION.md"
     ).read_text(encoding="utf-8")
     assert "deep-fallback" in text
     assert "decision-fallback" in text

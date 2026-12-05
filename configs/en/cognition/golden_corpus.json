@@ -8,7 +8,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-1d035bfe1b5b",
+        "id": "u-614d3167b19e",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -16,17 +16,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Привет.",
+        "text": "Hello.",
         "tokens": [
           {
-            "surface": "привет"
+            "surface": "hello"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "000:greeting_hello",
-      "input": "Привет.",
+      "input": "Hello.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -43,7 +43,7 @@
         "evidence": [
           "parser:s_farewell"
         ],
-        "id": "u-c95ffe28e7f5",
+        "id": "u-dffa36c4a271",
         "intent": "farewell",
         "predicate": "",
         "referents": [],
@@ -51,20 +51,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "До свидания.",
+        "text": "Goodbye.",
         "tokens": [
           {
-            "surface": "до"
-          },
-          {
-            "surface": "свидания"
+            "surface": "goodbye"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "001:farewell_bye",
-      "input": "До свидания.",
+      "input": "Goodbye.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -81,7 +78,7 @@
         "evidence": [
           "parser:s_request_tell"
         ],
-        "id": "u-4c90af8fa72a",
+        "id": "u-db41d5b142e2",
         "intent": "request",
         "predicate": "tell",
         "referents": [],
@@ -89,23 +86,29 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Расскажи о Республике.",
+        "text": "Tell me about the Republic.",
         "tokens": [
           {
-            "surface": "расскажи"
+            "surface": "tell"
           },
           {
-            "surface": "о"
+            "surface": "me"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "002:request_tell",
-      "input": "Расскажи о Республике.",
+      "input": "Tell me about the Republic.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -124,11 +127,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_v_part_np_np_adj",
+          "parser:s_yesno_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-df4857d0afb6",
+        "id": "u-b524736ee48b",
         "intent": "ask_yesno",
         "predicate": "believe",
         "referents": [
@@ -140,29 +143,35 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "Считает ли Империя Республику незаконной?",
+        "text": "Does the Empire consider the Republic illegal?",
         "tokens": [
           {
-            "surface": "считает"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "империя"
+            "surface": "empire"
           },
           {
-            "surface": "республику"
+            "surface": "consider"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "003:yesno_belief",
-      "input": "Считает ли Империя Республику незаконной?",
+      "input": "Does the Empire consider the Republic illegal?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -179,10 +188,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_have_part_pp_np",
+          "parser:s_yesno_aa_aux_np_have_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-b0224bfc1824",
+        "id": "u-fc188a19d36f",
         "intent": "ask_yesno",
         "predicate": "",
         "referents": [
@@ -193,29 +202,32 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "Есть ли у Империи Абвер?",
+        "text": "Does the Empire have the Abwehr?",
         "tokens": [
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "у"
+            "surface": "empire"
           },
           {
-            "surface": "империи"
+            "surface": "have"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "004:yesno_have_organ",
-      "input": "Есть ли у Империи Абвер?",
+      "input": "Does the Empire have the Abwehr?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -235,7 +247,7 @@
           "parser:s_wh_v_np",
           "entity:faction:red"
         ],
-        "id": "u-bc11826c5006",
+        "id": "u-fe6a2c44887b",
         "intent": "ask_who",
         "predicate": "rule",
         "referents": [
@@ -246,23 +258,26 @@
           "wh": "who"
         },
         "speech_act": "question",
-        "text": "Кто правит Империей?",
+        "text": "Who rules the Empire?",
         "tokens": [
           {
-            "surface": "кто"
+            "surface": "who"
           },
           {
-            "surface": "правит"
+            "surface": "rules"
           },
           {
-            "surface": "империей"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "005:wh_ruler",
-      "input": "Кто правит Империей?",
+      "input": "Who rules the Empire?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -282,7 +297,7 @@
           "parser:s_wh_cop_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-06160a9a3d8c",
+        "id": "u-7395439a02a0",
         "intent": "ask_what",
         "predicate": "",
         "referents": [
@@ -293,23 +308,26 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "Что такое Абвер?",
+        "text": "What is the Abwehr?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "такое"
+            "surface": "is"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "006:wh_what",
-      "input": "Что такое Абвер?",
+      "input": "What is the Abwehr?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -326,10 +344,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_cop_np_v",
           "entity:faction:amber"
         ],
-        "id": "u-f8de4911bb90",
+        "id": "u-ffae9a782f42",
         "intent": "ask_where",
         "predicate": "locate",
         "referents": [
@@ -340,26 +358,32 @@
           "wh": "where"
         },
         "speech_act": "question",
-        "text": "Где находится Торговая планета?",
+        "text": "Where is the Trade Planet located?",
         "tokens": [
           {
-            "surface": "где"
+            "surface": "where"
           },
           {
-            "surface": "находится"
+            "surface": "is"
           },
           {
-            "surface": "торговая"
+            "surface": "the"
           },
           {
-            "surface": "планета"
+            "surface": "trade"
+          },
+          {
+            "surface": "planet"
+          },
+          {
+            "surface": "located"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "007:wh_where",
-      "input": "Где находится Торговая планета?",
+      "input": "Where is the Trade Planet located?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -376,10 +400,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_aux_np_v",
           "entity:concept:war"
         ],
-        "id": "u-c95f60b01d17",
+        "id": "u-c64408adce4c",
         "intent": "ask_when",
         "predicate": "begin",
         "referents": [
@@ -390,23 +414,29 @@
           "wh": "when"
         },
         "speech_act": "question",
-        "text": "Когда началась война?",
+        "text": "When did the war begin?",
         "tokens": [
           {
-            "surface": "когда"
+            "surface": "when"
           },
           {
-            "surface": "началась"
+            "surface": "did"
           },
           {
-            "surface": "война"
+            "surface": "the"
+          },
+          {
+            "surface": "war"
+          },
+          {
+            "surface": "begin"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "008:wh_when",
-      "input": "Когда началась война?",
+      "input": "When did the war begin?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -419,44 +449,53 @@
       "category": "wh_how_many",
       "expected": {
         "args": {
-          "patient": "asset:legitimacy"
+          "patient": "norm:law"
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
-          "entity:asset:legitimacy"
+          "parser:s_wh_np_aux_np_have",
+          "entity:norm:law"
         ],
-        "id": "u-42369679c1d9",
+        "id": "u-9538fe7027b5",
         "intent": "ask_how_many",
         "predicate": "",
         "referents": [
-          "asset:legitimacy"
+          "norm:law"
         ],
         "slots": {
           "polarity": "positive",
           "wh": "how_many"
         },
         "speech_act": "question",
-        "text": "Сколько законности у Империи?",
+        "text": "How many laws does the Empire have?",
         "tokens": [
           {
-            "surface": "сколько"
+            "surface": "how"
           },
           {
-            "surface": "законности"
+            "surface": "many"
           },
           {
-            "surface": "у"
+            "surface": "laws"
           },
           {
-            "surface": "империи"
+            "surface": "does"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "009:wh_how_many",
-      "input": "Сколько законности у Империи?",
+      "input": "How many laws does the Empire have?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -473,10 +512,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_have_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:organ"
         ],
-        "id": "u-f64c97a7f77d",
+        "id": "u-a385e05089e6",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -487,29 +526,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "Какие органы есть у Империи?",
+        "text": "Which organs does the Empire have?",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "органы"
+            "surface": "organs"
           },
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "у"
+            "surface": "the"
           },
           {
-            "surface": "империи"
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "010:wh_organs",
-      "input": "Какие органы есть у Империи?",
+      "input": "Which organs does the Empire have?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -526,10 +568,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:work"
         ],
-        "id": "u-1d122e27991e",
+        "id": "u-4a1a94e794d0",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -540,26 +582,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "Какие работы у Империи?",
+        "text": "Which works does the Empire have?",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "работы"
+            "surface": "works"
           },
           {
-            "surface": "у"
+            "surface": "does"
           },
           {
-            "surface": "империи"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "011:wh_works",
-      "input": "Какие работы у Империи?",
+      "input": "Which works does the Empire have?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -577,10 +625,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_pron_v_pp",
+          "parser:s_wh_aa_aux_pron_v_pp",
           "entity:faction:blue"
         ],
-        "id": "u-715864c91c9a",
+        "id": "u-60dc2538ef56",
         "intent": "ask_what",
         "predicate": "know",
         "referents": [
@@ -591,29 +639,35 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "Что ты знаешь о Республике?",
+        "text": "What do you know about the Republic?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "ты"
+            "surface": "do"
           },
           {
-            "surface": "знаешь"
+            "surface": "you"
           },
           {
-            "surface": "о"
+            "surface": "know"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "012:wh_knowledge",
-      "input": "Что ты знаешь о Республике?",
+      "input": "What do you know about the Republic?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -632,11 +686,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_s",
+          "parser:s_wh_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-72e7f5320a62",
+        "id": "u-994301ad74b6",
         "intent": "ask_reason",
         "predicate": "believe",
         "referents": [
@@ -648,29 +702,38 @@
           "wh": "why"
         },
         "speech_act": "question",
-        "text": "Почему Империя считает Республику незаконной?",
+        "text": "Why does the Empire consider the Republic illegal?",
         "tokens": [
           {
-            "surface": "почему"
+            "surface": "why"
           },
           {
-            "surface": "империя"
+            "surface": "does"
           },
           {
-            "surface": "считает"
+            "surface": "the"
           },
           {
-            "surface": "республику"
+            "surface": "empire"
           },
           {
-            "surface": "незаконной"
+            "surface": "consider"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "013:wh_why",
-      "input": "Почему Империя считает Республику незаконной?",
+      "input": "Why does the Empire consider the Republic illegal?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -685,9 +748,9 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_wh_np"
+          "parser:s_wh_ab_how_are_you_doing"
         ],
-        "id": "u-728fec24ecde",
+        "id": "u-3955493b4dd7",
         "intent": "ask_how",
         "predicate": "",
         "referents": [],
@@ -696,20 +759,26 @@
           "wh": "how"
         },
         "speech_act": "question",
-        "text": "Как дела?",
+        "text": "How are you doing?",
         "tokens": [
           {
-            "surface": "как"
+            "surface": "how"
           },
           {
-            "surface": "дела"
+            "surface": "are"
+          },
+          {
+            "surface": "you"
+          },
+          {
+            "surface": "doing"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "014:wh_how_are_you",
-      "input": "Как дела?",
+      "input": "How are you doing?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -731,7 +800,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-8525f4f4dbee",
+        "id": "u-93fdd24eda8d",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -742,26 +811,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Империя воюет с Республикой.",
+        "text": "The Empire fights with the Republic.",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "015:assert_fight",
-      "input": "Империя воюет с Республикой.",
+      "input": "The Empire fights with the Republic.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -779,11 +854,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:np_neg_v_pp",
+          "parser:np_aux_neg_v_pp",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-7310b723b53d",
+        "id": "u-9bd28a126314",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -791,32 +866,41 @@
           "faction:red"
         ],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Империя не воюет с Республикой.",
+        "text": "The Empire does not fight with the Republic.",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "empire"
           },
           {
-            "surface": "воюет"
+            "surface": "does"
           },
           {
-            "surface": "с"
+            "surface": "not"
           },
           {
-            "surface": "республикой"
+            "surface": "fight"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "016:assert_negated_fight",
-      "input": "Империя не воюет с Республикой.",
+      "input": "The Empire does not fight with the Republic.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -839,7 +923,7 @@
           "entity:faction:blue",
           "entity:post:red:leader"
         ],
-        "id": "u-38ff037614fd",
+        "id": "u-5d43986a2376",
         "intent": "inform",
         "predicate": "believe",
         "referents": [
@@ -850,26 +934,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Император считает Республику незаконной.",
+        "text": "The Emperor considers the Republic illegal.",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "считает"
+            "surface": "emperor"
           },
           {
-            "surface": "республику"
+            "surface": "considers"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "017:assert_belief",
-      "input": "Император считает Республику незаконной.",
+      "input": "The Emperor considers the Republic illegal.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -886,7 +976,7 @@
         "evidence": [
           "parser:s_counterfactual_short"
         ],
-        "id": "u-f192fdaada47",
+        "id": "u-ec8727cdbe13",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
@@ -894,32 +984,38 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Что если Империя воюет с Республикой?",
+        "text": "What if the Empire fights with the Republic?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "если"
+            "surface": "if"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "018:counterfactual_short",
-      "input": "Что если Империя воюет с Республикой?",
+      "input": "What if the Empire fights with the Republic?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -934,63 +1030,66 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_counterfactual_past_consequent"
+          "parser:s_counterfactual_consequent"
         ],
-        "id": "u-fdf4f22bf49f",
+        "id": "u-08163de15ac9",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Что было бы, если бы Империя не издала эдикт, то Республика бы пала?",
+        "text": "What if the Empire had not issued the edict, then the Republic would fall?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "было"
+            "surface": "if"
           },
           {
-            "surface": "бы"
+            "surface": "the"
           },
           {
-            "surface": "если"
+            "surface": "empire"
           },
           {
-            "surface": "бы"
+            "surface": "had"
           },
           {
-            "surface": "империя"
+            "surface": "not"
           },
           {
-            "surface": "не"
+            "surface": "issued"
           },
           {
-            "surface": "издала"
+            "surface": "the"
           },
           {
-            "surface": "эдикт"
+            "surface": "edict"
           },
           {
-            "surface": "то"
+            "surface": "then"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "бы"
+            "surface": "republic"
           },
           {
-            "surface": "пала"
+            "surface": "would"
+          },
+          {
+            "surface": "fall"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "019:counterfactual_negated",
-      "input": "Что было бы, если бы Империя не издала эдикт, то Республика бы пала?",
+      "input": "What if the Empire had not issued the edict, then the Republic would fall?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1007,7 +1106,7 @@
         "evidence": [
           "parser:s_conditional"
         ],
-        "id": "u-a0f6047aa0a7",
+        "id": "u-b83bb6e6b326",
         "intent": "conditional",
         "predicate": "",
         "referents": [],
@@ -1015,44 +1114,56 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Если Империя воюет с Республикой, то Республика воюет с Империей.",
+        "text": "If the Empire fights with the Republic, then the Republic fights with the Empire.",
         "tokens": [
           {
-            "surface": "если"
+            "surface": "if"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
           },
           {
-            "surface": "то"
+            "surface": "the"
           },
           {
-            "surface": "республика"
+            "surface": "republic"
           },
           {
-            "surface": "воюет"
+            "surface": "then"
           },
           {
-            "surface": "с"
+            "surface": "the"
           },
           {
-            "surface": "империей"
+            "surface": "republic"
+          },
+          {
+            "surface": "fights"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "020:conditional_plain",
-      "input": "Если Империя воюет с Республикой, то Республика воюет с Империей.",
+      "input": "If the Empire fights with the Republic, then the Republic fights with the Empire.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1069,46 +1180,58 @@
         "evidence": [
           "parser:s_conditional"
         ],
-        "id": "u-4a9a3b4d75e9",
+        "id": "u-4fda6dca4530",
         "intent": "conditional",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Если Империя не издает эдикт, то Республика падет.",
+        "text": "If the Empire does not issue the edict, then the Republic falls.",
         "tokens": [
           {
-            "surface": "если"
+            "surface": "if"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "empire"
           },
           {
-            "surface": "издает"
+            "surface": "does"
           },
           {
-            "surface": "эдикт"
+            "surface": "not"
           },
           {
-            "surface": "то"
+            "surface": "issue"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "падет"
+            "surface": "edict"
+          },
+          {
+            "surface": "then"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "falls"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "021:conditional_negated",
-      "input": "Если Империя не издает эдикт, то Республика падет.",
+      "input": "If the Empire does not issue the edict, then the Republic falls.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1125,52 +1248,67 @@
         "evidence": [
           "parser:s_concessive"
         ],
-        "id": "u-d75c366b18e2",
+        "id": "u-f2814664d059",
         "intent": "concessive",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Хотя Империя воюет с Республикой, Республика не воюет с Империей.",
+        "text": "Although the Empire fights with the Republic, the Republic does not fight with the Empire.",
         "tokens": [
           {
-            "surface": "хотя"
+            "surface": "although"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "republic"
           },
           {
-            "surface": "воюет"
+            "surface": "the"
           },
           {
-            "surface": "с"
+            "surface": "republic"
           },
           {
-            "surface": "империей"
+            "surface": "does"
+          },
+          {
+            "surface": "not"
+          },
+          {
+            "surface": "fight"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "022:concessive_though",
-      "input": "Хотя Империя воюет с Республикой, Республика не воюет с Империей.",
+      "input": "Although the Empire fights with the Republic, the Republic does not fight with the Empire.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1187,55 +1325,67 @@
         "evidence": [
           "parser:s_concessive"
         ],
-        "id": "u-b800d3b90377",
+        "id": "u-1cd2e6bb62b5",
         "intent": "concessive",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Несмотря на Империя воюет с Республикой, Республика не воюет с Империей.",
+        "text": "Though the Empire fights with the Republic, the Republic does not fight with the Empire.",
         "tokens": [
           {
-            "surface": "несмотря"
+            "surface": "though"
           },
           {
-            "surface": "на"
+            "surface": "the"
           },
           {
-            "surface": "империя"
+            "surface": "empire"
           },
           {
-            "surface": "воюет"
+            "surface": "fights"
           },
           {
-            "surface": "с"
+            "surface": "with"
           },
           {
-            "surface": "республикой"
+            "surface": "the"
           },
           {
-            "surface": "республика"
+            "surface": "republic"
           },
           {
-            "surface": "не"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "republic"
           },
           {
-            "surface": "с"
+            "surface": "does"
           },
           {
-            "surface": "империей"
+            "surface": "not"
+          },
+          {
+            "surface": "fight"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "023:concessive_despite",
-      "input": "Несмотря на Империя воюет с Республикой, Республика не воюет с Империей.",
+      "input": "Though the Empire fights with the Republic, the Republic does not fight with the Empire.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1257,7 +1407,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-89a57314b162",
+        "id": "u-1de10d5f54fb",
         "intent": "report",
         "predicate": "fight",
         "referents": [
@@ -1268,35 +1418,44 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Император сказал, что Империя воюет с Республикой.",
+        "text": "The Emperor said that the Empire fights with the Republic.",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "сказал"
+            "surface": "emperor"
           },
           {
-            "surface": "что"
+            "surface": "said"
           },
           {
-            "surface": "империя"
+            "surface": "that"
           },
           {
-            "surface": "воюет"
+            "surface": "the"
           },
           {
-            "surface": "с"
+            "surface": "empire"
           },
           {
-            "surface": "республикой"
+            "surface": "fights"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "024:report_indirect",
-      "input": "Император сказал, что Империя воюет с Республикой.",
+      "input": "The Emperor said that the Empire fights with the Republic.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1318,7 +1477,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-f3efbf427f2e",
+        "id": "u-1f7aca94ee23",
         "intent": "report",
         "predicate": "fight",
         "referents": [
@@ -1329,38 +1488,47 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Император сказал: «Империя воюет с Республикой».",
+        "text": "The Emperor said: \"The Empire fights with the Republic\".",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "сказал"
+            "surface": "emperor"
           },
           {
-            "surface": "«"
+            "surface": "said"
           },
           {
-            "surface": "империя"
+            "surface": "\""
           },
           {
-            "surface": "воюет"
+            "surface": "the"
           },
           {
-            "surface": "с"
+            "surface": "empire"
           },
           {
-            "surface": "республикой"
+            "surface": "fights"
           },
           {
-            "surface": "»"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "\""
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "025:report_direct",
-      "input": "Император сказал: «Империя воюет с Республикой».",
+      "input": "The Emperor said: \"The Empire fights with the Republic\".",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1377,7 +1545,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-1e754e95d41a",
+        "id": "u-73059db31ba9",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -1385,17 +1553,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Здравствуй.",
+        "text": "Hi.",
         "tokens": [
           {
-            "surface": "здравствуй"
+            "surface": "hi"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "026:greeting_hello_alt",
-      "input": "Здравствуй.",
+      "input": "Hi.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1412,7 +1580,7 @@
         "evidence": [
           "parser:s_request_tell"
         ],
-        "id": "u-85a2bf1250c7",
+        "id": "u-8557c62c4dcd",
         "intent": "request",
         "predicate": "tell",
         "referents": [],
@@ -1420,23 +1588,29 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Расскажи о войне.",
+        "text": "Tell me about the war.",
         "tokens": [
           {
-            "surface": "расскажи"
+            "surface": "tell"
           },
           {
-            "surface": "о"
+            "surface": "me"
           },
           {
-            "surface": "войне"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "war"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "027:request_tell_war",
-      "input": "Расскажи о войне.",
+      "input": "Tell me about the war.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1455,11 +1629,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_v_part_np_np_adj",
+          "parser:s_yesno_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-aa5ac5d2b47e",
+        "id": "u-1e6e49561ecf",
         "intent": "ask_yesno",
         "predicate": "believe",
         "referents": [
@@ -1471,29 +1645,35 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "Считает ли Республика Империю незаконной?",
+        "text": "Does the Republic consider the Empire illegal?",
         "tokens": [
           {
-            "surface": "считает"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "республика"
+            "surface": "republic"
           },
           {
-            "surface": "империю"
+            "surface": "consider"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "028:yesno_belief_reverse",
-      "input": "Считает ли Республика Империю незаконной?",
+      "input": "Does the Republic consider the Empire illegal?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1510,10 +1690,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_have_part_pp_np",
+          "parser:s_yesno_aa_aux_np_have_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-177350d92bd7",
+        "id": "u-aca52b202ff5",
         "intent": "ask_yesno",
         "predicate": "",
         "referents": [
@@ -1524,29 +1704,32 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "Есть ли у Республики Абвер?",
+        "text": "Does the Republic have the Abwehr?",
         "tokens": [
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "у"
+            "surface": "republic"
           },
           {
-            "surface": "республики"
+            "surface": "have"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "029:yesno_have_organ_reverse",
-      "input": "Есть ли у Республики Абвер?",
+      "input": "Does the Republic have the Abwehr?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1566,7 +1749,7 @@
           "parser:s_wh_v_np",
           "entity:faction:blue"
         ],
-        "id": "u-47760571ecae",
+        "id": "u-a36f22615d54",
         "intent": "ask_who",
         "predicate": "rule",
         "referents": [
@@ -1577,23 +1760,26 @@
           "wh": "who"
         },
         "speech_act": "question",
-        "text": "Кто правит Республикой?",
+        "text": "Who rules the Republic?",
         "tokens": [
           {
-            "surface": "кто"
+            "surface": "who"
           },
           {
-            "surface": "правит"
+            "surface": "rules"
           },
           {
-            "surface": "республикой"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "030:wh_ruler_reverse",
-      "input": "Кто правит Республикой?",
+      "input": "Who rules the Republic?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1610,10 +1796,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_cop_np_v",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-cc4fc1a4dc02",
+        "id": "u-031e1c1ca7b3",
         "intent": "ask_where",
         "predicate": "locate",
         "referents": [
@@ -1624,23 +1810,29 @@
           "wh": "where"
         },
         "speech_act": "question",
-        "text": "Где находится Абвер?",
+        "text": "Where is the Abwehr located?",
         "tokens": [
           {
-            "surface": "где"
+            "surface": "where"
           },
           {
-            "surface": "находится"
+            "surface": "is"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
+          },
+          {
+            "surface": "located"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "031:wh_where_organ",
-      "input": "Где находится Абвер?",
+      "input": "Where is the Abwehr located?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1659,11 +1851,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_s",
+          "parser:s_wh_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-ce787e142776",
+        "id": "u-b51b240db129",
         "intent": "ask_reason",
         "predicate": "believe",
         "referents": [
@@ -1675,29 +1867,38 @@
           "wh": "why"
         },
         "speech_act": "question",
-        "text": "Почему Республика считает Империю незаконной?",
+        "text": "Why does the Republic consider the Empire illegal?",
         "tokens": [
           {
-            "surface": "почему"
+            "surface": "why"
           },
           {
-            "surface": "республика"
+            "surface": "does"
           },
           {
-            "surface": "считает"
+            "surface": "the"
           },
           {
-            "surface": "империю"
+            "surface": "republic"
           },
           {
-            "surface": "незаконной"
+            "surface": "consider"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "032:wh_why_reverse",
-      "input": "Почему Республика считает Империю незаконной?",
+      "input": "Why does the Republic consider the Empire illegal?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1716,11 +1917,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:np_neg_v_np_adj",
+          "parser:np_aux_neg_v_np_adj",
           "entity:faction:blue",
           "entity:post:red:leader"
         ],
-        "id": "u-1c9c09c83310",
+        "id": "u-185aae0466b9",
         "intent": "inform",
         "predicate": "believe",
         "referents": [
@@ -1728,32 +1929,41 @@
           "post:red:leader"
         ],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Император не считает Республику незаконной.",
+        "text": "The Emperor does not consider the Republic illegal.",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "emperor"
           },
           {
-            "surface": "считает"
+            "surface": "does"
           },
           {
-            "surface": "республику"
+            "surface": "not"
           },
           {
-            "surface": "незаконной"
+            "surface": "consider"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "033:assert_negated_belief",
-      "input": "Император не считает Республику незаконной.",
+      "input": "The Emperor does not consider the Republic illegal.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1768,9 +1978,9 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_counterfactual_past"
+          "parser:s_counterfactual_short"
         ],
-        "id": "u-d2ee961ca2fb",
+        "id": "u-3e61e3fd64b3",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
@@ -1778,38 +1988,38 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Что было бы, если бы Империя издала эдикт?",
+        "text": "What if the Empire had issued the edict?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "было"
+            "surface": "if"
           },
           {
-            "surface": "бы"
+            "surface": "the"
           },
           {
-            "surface": "если"
+            "surface": "empire"
           },
           {
-            "surface": "бы"
+            "surface": "had"
           },
           {
-            "surface": "империя"
+            "surface": "issued"
           },
           {
-            "surface": "издала"
+            "surface": "the"
           },
           {
-            "surface": "эдикт"
+            "surface": "edict"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "034:counterfactual_past",
-      "input": "Что было бы, если бы Империя издала эдикт?",
+      "input": "What if the Empire had issued the edict?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1826,7 +2036,7 @@
         "evidence": [
           "parser:s_conditional"
         ],
-        "id": "u-9f9bc6336ec8",
+        "id": "u-0e32e198d6f9",
         "intent": "conditional",
         "predicate": "",
         "referents": [],
@@ -1834,44 +2044,56 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Если Республика воюет с Империей, то Империя воюет с Республикой.",
+        "text": "If the Republic fights with the Empire, then the Empire fights with the Republic.",
         "tokens": [
           {
-            "surface": "если"
+            "surface": "if"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "republic"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "империей"
+            "surface": "with"
           },
           {
-            "surface": "то"
+            "surface": "the"
           },
           {
-            "surface": "империя"
+            "surface": "empire"
           },
           {
-            "surface": "воюет"
+            "surface": "then"
           },
           {
-            "surface": "с"
+            "surface": "the"
           },
           {
-            "surface": "республикой"
+            "surface": "empire"
+          },
+          {
+            "surface": "fights"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "035:conditional_reverse",
-      "input": "Если Республика воюет с Империей, то Империя воюет с Республикой.",
+      "input": "If the Republic fights with the Empire, then the Empire fights with the Republic.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1888,52 +2110,67 @@
         "evidence": [
           "parser:s_concessive"
         ],
-        "id": "u-891f217cbf34",
+        "id": "u-ca6a5359e676",
         "intent": "concessive",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Хотя Республика воюет с Империей, Империя не воюет с Республикой.",
+        "text": "Though the Republic fights with the Empire, the Empire does not fight with the Republic.",
         "tokens": [
           {
-            "surface": "хотя"
+            "surface": "though"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "republic"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "империей"
+            "surface": "with"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "empire"
           },
           {
-            "surface": "воюет"
+            "surface": "the"
           },
           {
-            "surface": "с"
+            "surface": "empire"
           },
           {
-            "surface": "республикой"
+            "surface": "does"
+          },
+          {
+            "surface": "not"
+          },
+          {
+            "surface": "fight"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "036:concessive_reverse",
-      "input": "Хотя Республика воюет с Империей, Империя не воюет с Республикой.",
+      "input": "Though the Republic fights with the Empire, the Empire does not fight with the Republic.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -1955,7 +2192,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-6e8dfb016fd2",
+        "id": "u-71176720fece",
         "intent": "report",
         "predicate": "fight",
         "referents": [
@@ -1966,35 +2203,44 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Император сказал, что Республика воюет с Империей.",
+        "text": "The Emperor said that the Republic fights with the Empire.",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "сказал"
+            "surface": "emperor"
           },
           {
-            "surface": "что"
+            "surface": "said"
           },
           {
-            "surface": "республика"
+            "surface": "that"
           },
           {
-            "surface": "воюет"
+            "surface": "the"
           },
           {
-            "surface": "с"
+            "surface": "republic"
           },
           {
-            "surface": "империей"
+            "surface": "fights"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "037:report_indirect_reverse",
-      "input": "Император сказал, что Республика воюет с Империей.",
+      "input": "The Emperor said that the Republic fights with the Empire.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2016,7 +2262,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-96ac64c344e1",
+        "id": "u-42b15cf8717f",
         "intent": "report",
         "predicate": "fight",
         "referents": [
@@ -2027,38 +2273,47 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Император сказал: «Республика воюет с Империей».",
+        "text": "The Emperor said: \"The Republic fights with the Empire\".",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "сказал"
+            "surface": "emperor"
           },
           {
-            "surface": "«"
+            "surface": "said"
           },
           {
-            "surface": "республика"
+            "surface": "\""
           },
           {
-            "surface": "воюет"
+            "surface": "the"
           },
           {
-            "surface": "с"
+            "surface": "republic"
           },
           {
-            "surface": "империей"
+            "surface": "fights"
           },
           {
-            "surface": "»"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "\""
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "038:report_direct_reverse",
-      "input": "Император сказал: «Республика воюет с Империей».",
+      "input": "The Emperor said: \"The Republic fights with the Empire\".",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2078,7 +2333,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:force"
         ],
-        "id": "u-257ae9377e62",
+        "id": "u-b6e5bdf531b7",
         "intent": "act",
         "predicate": "show_force",
         "referents": [
@@ -2088,20 +2343,20 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Продемонстрируй силу.",
+        "text": "Demonstrate force.",
         "tokens": [
           {
-            "surface": "продемонстрируй"
+            "surface": "demonstrate"
           },
           {
-            "surface": "силу"
+            "surface": "force"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "039:imperative_show_synonym",
-      "input": "Продемонстрируй силу.",
+      "input": "Demonstrate force.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2121,7 +2376,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:garrison"
         ],
-        "id": "u-10ed4c5e90a0",
+        "id": "u-a76167352b32",
         "intent": "act",
         "predicate": "fortify_garrison",
         "referents": [
@@ -2131,20 +2386,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Усиль гарнизон.",
+        "text": "Strengthen the garrison.",
         "tokens": [
           {
-            "surface": "усиль"
+            "surface": "strengthen"
           },
           {
-            "surface": "гарнизон"
+            "surface": "the"
+          },
+          {
+            "surface": "garrison"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "040:imperative_fortify_synonym",
-      "input": "Усиль гарнизон.",
+      "input": "Strengthen the garrison.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2164,7 +2422,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:plan"
         ],
-        "id": "u-02b99a8ebc8b",
+        "id": "u-2897b11e9edb",
         "intent": "act",
         "predicate": "coordinate_plan",
         "referents": [
@@ -2174,20 +2432,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Утверди план.",
+        "text": "Approve the plan.",
         "tokens": [
           {
-            "surface": "утверди"
+            "surface": "approve"
           },
           {
-            "surface": "план"
+            "surface": "the"
+          },
+          {
+            "surface": "plan"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "041:imperative_coordinate_synonym",
-      "input": "Утверди план.",
+      "input": "Approve the plan.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2207,7 +2468,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:edict"
         ],
-        "id": "u-a218ae54513d",
+        "id": "u-b3372f049c5e",
         "intent": "act",
         "predicate": "publish_edict",
         "referents": [
@@ -2217,20 +2478,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Издай эдикт.",
+        "text": "Publish the edict.",
         "tokens": [
           {
-            "surface": "издай"
+            "surface": "publish"
           },
           {
-            "surface": "эдикт"
+            "surface": "the"
+          },
+          {
+            "surface": "edict"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "042:imperative_publish_synonym",
-      "input": "Издай эдикт.",
+      "input": "Publish the edict.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2250,7 +2514,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:enemy"
         ],
-        "id": "u-d30f298ee77a",
+        "id": "u-59a11decd185",
         "intent": "act",
         "predicate": "appoint_enemy",
         "referents": [
@@ -2260,20 +2524,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Назначь врага.",
+        "text": "Appoint an enemy.",
         "tokens": [
           {
-            "surface": "назначь"
+            "surface": "appoint"
           },
           {
-            "surface": "врага"
+            "surface": "an"
+          },
+          {
+            "surface": "enemy"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "043:imperative_appoint_enemy",
-      "input": "Назначь врага.",
+      "input": "Appoint an enemy.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2293,7 +2560,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:cathedral"
         ],
-        "id": "u-599139b8dc1d",
+        "id": "u-8bf3601ecfa1",
         "intent": "act",
         "predicate": "convene_cathedral",
         "referents": [
@@ -2303,20 +2570,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Созови собор.",
+        "text": "Convene the cathedral.",
         "tokens": [
           {
-            "surface": "созови"
+            "surface": "convene"
           },
           {
-            "surface": "собор"
+            "surface": "the"
+          },
+          {
+            "surface": "cathedral"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "044:imperative_convene_cathedral",
-      "input": "Созови собор.",
+      "input": "Convene the cathedral.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2329,37 +2599,40 @@
       "category": "imperative_deploy_hospitals",
       "expected": {
         "args": {
-          "patient": "noun:hospital"
+          "patient": "concept:hospital"
         },
         "confidence": 1.0,
         "evidence": [
           "parser:s_imperative_v_np",
-          "entity:noun:hospital"
+          "entity:concept:hospital"
         ],
-        "id": "u-7e15ad3e4195",
+        "id": "u-470739a99170",
         "intent": "act",
         "predicate": "deploy_hospitals",
         "referents": [
-          "noun:hospital"
+          "concept:hospital"
         ],
         "slots": {
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Разверни госпитали.",
+        "text": "Deploy the hospitals.",
         "tokens": [
           {
-            "surface": "разверни"
+            "surface": "deploy"
           },
           {
-            "surface": "госпитали"
+            "surface": "the"
+          },
+          {
+            "surface": "hospitals"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "045:imperative_deploy_hospitals",
-      "input": "Разверни госпитали.",
+      "input": "Deploy the hospitals.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2379,7 +2652,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:cipher"
         ],
-        "id": "u-128344d57e0d",
+        "id": "u-3c87999b4a2c",
         "intent": "act",
         "predicate": "protect_ciphers",
         "referents": [
@@ -2389,20 +2662,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Защити шифры.",
+        "text": "Protect the ciphers.",
         "tokens": [
           {
-            "surface": "защити"
+            "surface": "protect"
           },
           {
-            "surface": "шифры"
+            "surface": "the"
+          },
+          {
+            "surface": "ciphers"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "046:imperative_protect_ciphers",
-      "input": "Защити шифры.",
+      "input": "Protect the ciphers.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2422,7 +2698,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:parade"
         ],
-        "id": "u-c586ae2380f7",
+        "id": "u-9bb70015f304",
         "intent": "act",
         "predicate": "hold_parade",
         "referents": [
@@ -2432,20 +2708,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Проведи парад.",
+        "text": "Hold the parade.",
         "tokens": [
           {
-            "surface": "проведи"
+            "surface": "hold"
           },
           {
-            "surface": "парад"
+            "surface": "the"
+          },
+          {
+            "surface": "parade"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "047:imperative_hold_parade",
-      "input": "Проведи парад.",
+      "input": "Hold the parade.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2465,7 +2744,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:corps"
         ],
-        "id": "u-deb0654e7b4c",
+        "id": "u-2f380b74a4d5",
         "intent": "act",
         "predicate": "purge_officers",
         "referents": [
@@ -2475,20 +2754,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Очисти корпус.",
+        "text": "Cleanse the corps.",
         "tokens": [
           {
-            "surface": "очисти"
+            "surface": "cleanse"
           },
           {
-            "surface": "корпус"
+            "surface": "the"
+          },
+          {
+            "surface": "corps"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "048:imperative_purge_officers",
-      "input": "Очисти корпус.",
+      "input": "Cleanse the corps.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2508,7 +2790,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:sabotage"
         ],
-        "id": "u-ff066a5eeb13",
+        "id": "u-d2f068c63165",
         "intent": "act",
         "predicate": "arrange_sabotage",
         "referents": [
@@ -2518,20 +2800,20 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Устрой диверсию.",
+        "text": "Arrange sabotage.",
         "tokens": [
           {
-            "surface": "устрой"
+            "surface": "arrange"
           },
           {
-            "surface": "диверсию"
+            "surface": "sabotage"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "049:imperative_arrange_sabotage",
-      "input": "Устрой диверсию.",
+      "input": "Arrange sabotage.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2551,7 +2833,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:network"
         ],
-        "id": "u-1f3de7cd270c",
+        "id": "u-36199d29ea85",
         "intent": "act",
         "predicate": "breach_network",
         "referents": [
@@ -2561,20 +2843,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Вскрой сеть.",
+        "text": "Breach the network.",
         "tokens": [
           {
-            "surface": "вскрой"
+            "surface": "breach"
           },
           {
-            "surface": "сеть"
+            "surface": "the"
+          },
+          {
+            "surface": "network"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "050:imperative_breach_network",
-      "input": "Вскрой сеть.",
+      "input": "Breach the network.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2587,37 +2872,40 @@
       "category": "imperative_open_hospitals",
       "expected": {
         "args": {
-          "patient": "noun:clinic"
+          "patient": "concept:hospital"
         },
         "confidence": 1.0,
         "evidence": [
           "parser:s_imperative_v_np",
-          "entity:noun:clinic"
+          "entity:concept:hospital"
         ],
-        "id": "u-91558f8d307e",
+        "id": "u-8533376c27eb",
         "intent": "act",
         "predicate": "open_hospitals",
         "referents": [
-          "noun:clinic"
+          "concept:hospital"
         ],
         "slots": {
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Открой больницы.",
+        "text": "Open the hospitals.",
         "tokens": [
           {
-            "surface": "открой"
+            "surface": "open"
           },
           {
-            "surface": "больницы"
+            "surface": "the"
+          },
+          {
+            "surface": "hospitals"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "051:imperative_open_hospitals",
-      "input": "Открой больницы.",
+      "input": "Open the hospitals.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2634,7 +2922,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-5c7d174499f4",
+        "id": "u-642839403a27",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -2642,17 +2930,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Здравствуйте.",
+        "text": "Greetings.",
         "tokens": [
           {
-            "surface": "здравствуйте"
+            "surface": "greetings"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "052:greeting_zdravstvuyte",
-      "input": "Здравствуйте.",
+      "input": "Greetings.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2669,7 +2957,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-859daeda19f0",
+        "id": "u-eeef56efa1d0",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -2677,20 +2965,20 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Добрый вечер.",
+        "text": "Good evening.",
         "tokens": [
           {
-            "surface": "добрый"
+            "surface": "good"
           },
           {
-            "surface": "вечер"
+            "surface": "evening"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "053:greeting_good_evening",
-      "input": "Добрый вечер.",
+      "input": "Good evening.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2707,7 +2995,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-58c650719d47",
+        "id": "u-52ff9fe4bcde",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -2715,20 +3003,20 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Доброе утро.",
+        "text": "Good morning.",
         "tokens": [
           {
-            "surface": "доброе"
+            "surface": "good"
           },
           {
-            "surface": "утро"
+            "surface": "morning"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "054:greeting_good_morning",
-      "input": "Доброе утро.",
+      "input": "Good morning.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2745,7 +3033,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-1bf9d5f5444f",
+        "id": "u-704962b696a9",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -2753,17 +3041,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Приветствую.",
+        "text": "Welcome.",
         "tokens": [
           {
-            "surface": "приветствую"
+            "surface": "welcome"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "055:greeting_privetstvuyu",
-      "input": "Приветствую.",
+      "input": "Welcome.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2780,7 +3068,7 @@
         "evidence": [
           "parser:s_farewell"
         ],
-        "id": "u-cdfb4e81dcd2",
+        "id": "u-5678a8b56895",
         "intent": "farewell",
         "predicate": "",
         "referents": [],
@@ -2788,17 +3076,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Прощай.",
+        "text": "Farewell.",
         "tokens": [
           {
-            "surface": "прощай"
+            "surface": "farewell"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "056:farewell_proshchay",
-      "input": "Прощай.",
+      "input": "Farewell.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2817,7 +3105,7 @@
         "evidence": [
           "parser:s_imperative_v_np"
         ],
-        "id": "u-7371b2346068",
+        "id": "u-955ba8758d10",
         "intent": "act",
         "predicate": "act_kiss",
         "referents": [],
@@ -2825,20 +3113,20 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Поцелуй меня.",
+        "text": "Kiss me.",
         "tokens": [
           {
-            "surface": "поцелуй"
+            "surface": "kiss"
           },
           {
-            "surface": "меня"
+            "surface": "me"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "057:order_kiss",
-      "input": "Поцелуй меня.",
+      "input": "Kiss me.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2855,7 +3143,7 @@
         "evidence": [
           "parser:s_social_beg_pardon"
         ],
-        "id": "u-d659435621a4",
+        "id": "u-a8d003a7381c",
         "intent": "social",
         "predicate": "",
         "referents": [],
@@ -2863,17 +3151,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Извиняюсь.",
+        "text": "Apologize.",
         "tokens": [
           {
-            "surface": "извиняюсь"
+            "surface": "apologize"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "058:social_beg_pardon",
-      "input": "Извиняюсь.",
+      "input": "Apologize.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2890,10 +3178,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_social_oath",
+          "parser:s_social_aa_oath_on_np",
           "entity:noun:honor"
         ],
-        "id": "u-7b2eef0e3743",
+        "id": "u-6a59b506b93b",
         "intent": "social",
         "predicate": "",
         "referents": [
@@ -2903,20 +3191,23 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Клянусь честью.",
+        "text": "Swear on honor.",
         "tokens": [
           {
-            "surface": "клянусь"
+            "surface": "swear"
           },
           {
-            "surface": "честью"
+            "surface": "on"
+          },
+          {
+            "surface": "honor"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "059:social_oath_honor",
-      "input": "Клянусь честью.",
+      "input": "Swear on honor.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2936,7 +3227,7 @@
           "parser:s_social_offer",
           "entity:concept:deal"
         ],
-        "id": "u-7c5254b880f0",
+        "id": "u-536bdf83aa24",
         "intent": "social",
         "predicate": "",
         "referents": [
@@ -2946,20 +3237,23 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Предлагаю сделку.",
+        "text": "Offer a deal.",
         "tokens": [
           {
-            "surface": "предлагаю"
+            "surface": "offer"
           },
           {
-            "surface": "сделку"
+            "surface": "a"
+          },
+          {
+            "surface": "deal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "060:social_offer_deal",
-      "input": "Предлагаю сделку.",
+      "input": "Offer a deal.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -2978,7 +3272,7 @@
         "evidence": [
           "parser:s_assert_np_v"
         ],
-        "id": "u-5c9eab44c986",
+        "id": "u-1bab2972c497",
         "intent": "inform",
         "predicate": "promise",
         "referents": [],
@@ -2986,20 +3280,20 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Я обещаю.",
+        "text": "I promise.",
         "tokens": [
           {
-            "surface": "я"
+            "surface": "i"
           },
           {
-            "surface": "обещаю"
+            "surface": "promise"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "061:assert_promise",
-      "input": "Я обещаю.",
+      "input": "I promise.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3018,7 +3312,7 @@
         "evidence": [
           "parser:s_assert_np_v"
         ],
-        "id": "u-64b8783ee875",
+        "id": "u-fcf5a164f8b7",
         "intent": "inform",
         "predicate": "beg_pardon",
         "referents": [],
@@ -3026,20 +3320,20 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Я извиняюсь.",
+        "text": "I apologize.",
         "tokens": [
           {
-            "surface": "я"
+            "surface": "i"
           },
           {
-            "surface": "извиняюсь"
+            "surface": "apologize"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "062:assert_apology",
-      "input": "Я извиняюсь.",
+      "input": "I apologize.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3059,7 +3353,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:force"
         ],
-        "id": "u-be426300ab9e",
+        "id": "u-f84213ccce8b",
         "intent": "act",
         "predicate": "show_force",
         "referents": [
@@ -3069,20 +3363,20 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Покажи силу",
+        "text": "Show force",
         "tokens": [
           {
-            "surface": "покажи"
+            "surface": "show"
           },
           {
-            "surface": "силу"
+            "surface": "force"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "063:show_of_force",
-      "input": "Покажи силу",
+      "input": "Show force",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3104,7 +3398,7 @@
           "entity:concept:force",
           "entity:faction:blue"
         ],
-        "id": "u-f2c377e635e1",
+        "id": "u-15842e98a3e6",
         "intent": "act",
         "predicate": "show_force",
         "referents": [
@@ -3115,26 +3409,29 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Покажи силу против Республики",
+        "text": "Show force against the Republic",
         "tokens": [
           {
-            "surface": "покажи"
+            "surface": "show"
           },
           {
-            "surface": "силу"
+            "surface": "force"
           },
           {
-            "surface": "против"
+            "surface": "against"
           },
           {
-            "surface": "республики"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "064:show_of_force",
-      "input": "Покажи силу против Республики",
+      "input": "Show force against the Republic",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3154,7 +3451,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:garrison"
         ],
-        "id": "u-a6b2c550ab2e",
+        "id": "u-8231d180a740",
         "intent": "act",
         "predicate": "fortify_garrison",
         "referents": [
@@ -3164,20 +3461,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Укрепи гарнизон",
+        "text": "Fortify the garrison",
         "tokens": [
           {
-            "surface": "укрепи"
+            "surface": "fortify"
           },
           {
-            "surface": "гарнизон"
+            "surface": "the"
+          },
+          {
+            "surface": "garrison"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "065:garrison_network",
-      "input": "Укрепи гарнизон",
+      "input": "Fortify the garrison",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3197,7 +3497,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:plan"
         ],
-        "id": "u-d88fee9d4f1f",
+        "id": "u-8af61195e21b",
         "intent": "act",
         "predicate": "coordinate_plan",
         "referents": [
@@ -3207,20 +3507,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Согласуй план",
+        "text": "Coordinate the plan",
         "tokens": [
           {
-            "surface": "согласуй"
+            "surface": "coordinate"
           },
           {
-            "surface": "план"
+            "surface": "the"
+          },
+          {
+            "surface": "plan"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "066:staff_plan",
-      "input": "Согласуй план",
+      "input": "Coordinate the plan",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3240,7 +3543,7 @@
           "parser:s_imperative_v_np",
           "entity:concept:edict"
         ],
-        "id": "u-fc86666eef4d",
+        "id": "u-69edef74e4ca",
         "intent": "act",
         "predicate": "publish_edict",
         "referents": [
@@ -3250,20 +3553,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Опубликуй эдикт",
+        "text": "Publish the edict",
         "tokens": [
           {
-            "surface": "опубликуй"
+            "surface": "publish"
           },
           {
-            "surface": "эдикт"
+            "surface": "the"
+          },
+          {
+            "surface": "edict"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "067:imperial_edict",
-      "input": "Опубликуй эдикт",
+      "input": "Publish the edict",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3283,7 +3589,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:enemy"
         ],
-        "id": "u-49cc3d95b6ca",
+        "id": "u-9cdeb0d57e74",
         "intent": "act",
         "predicate": "appoint_enemy",
         "referents": [
@@ -3293,20 +3599,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Назначь врага",
+        "text": "Appoint an enemy",
         "tokens": [
           {
-            "surface": "назначь"
+            "surface": "appoint"
           },
           {
-            "surface": "врага"
+            "surface": "an"
+          },
+          {
+            "surface": "enemy"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "068:enemy_of_state",
-      "input": "Назначь врага",
+      "input": "Appoint an enemy",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3326,7 +3635,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:cathedral"
         ],
-        "id": "u-0dded84833c0",
+        "id": "u-01b0f9fb4732",
         "intent": "act",
         "predicate": "convene_cathedral",
         "referents": [
@@ -3336,20 +3645,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Созови собор",
+        "text": "Convene the cathedral",
         "tokens": [
           {
-            "surface": "созови"
+            "surface": "convene"
           },
           {
-            "surface": "собор"
+            "surface": "the"
+          },
+          {
+            "surface": "cathedral"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "069:imperial_church",
-      "input": "Созови собор",
+      "input": "Convene the cathedral",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3362,37 +3674,40 @@
       "category": "field_medicine",
       "expected": {
         "args": {
-          "patient": "noun:hospital"
+          "patient": "concept:hospital"
         },
         "confidence": 1.0,
         "evidence": [
           "parser:s_imperative_v_np",
-          "entity:noun:hospital"
+          "entity:concept:hospital"
         ],
-        "id": "u-208890cc2ba1",
+        "id": "u-82a2b55a5130",
         "intent": "act",
         "predicate": "deploy_hospitals",
         "referents": [
-          "noun:hospital"
+          "concept:hospital"
         ],
         "slots": {
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Разверни госпитали",
+        "text": "Deploy the hospitals",
         "tokens": [
           {
-            "surface": "разверни"
+            "surface": "deploy"
           },
           {
-            "surface": "госпитали"
+            "surface": "the"
+          },
+          {
+            "surface": "hospitals"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "070:field_medicine",
-      "input": "Разверни госпитали",
+      "input": "Deploy the hospitals",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3412,7 +3727,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:cipher"
         ],
-        "id": "u-709644b5e383",
+        "id": "u-bdc3ab459740",
         "intent": "act",
         "predicate": "protect_ciphers",
         "referents": [
@@ -3422,20 +3737,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Защити шифры",
+        "text": "Protect the ciphers",
         "tokens": [
           {
-            "surface": "защити"
+            "surface": "protect"
           },
           {
-            "surface": "шифры"
+            "surface": "the"
+          },
+          {
+            "surface": "ciphers"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "071:cipher_protection",
-      "input": "Защити шифры",
+      "input": "Protect the ciphers",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3455,7 +3773,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:parade"
         ],
-        "id": "u-8ecda97122ea",
+        "id": "u-688dd1bbb7a8",
         "intent": "act",
         "predicate": "hold_parade",
         "referents": [
@@ -3465,20 +3783,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Проведи парад",
+        "text": "Hold the parade",
         "tokens": [
           {
-            "surface": "проведи"
+            "surface": "hold"
           },
           {
-            "surface": "парад"
+            "surface": "the"
+          },
+          {
+            "surface": "parade"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "072:guard_parade",
-      "input": "Проведи парад",
+      "input": "Hold the parade",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3498,7 +3819,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:corps"
         ],
-        "id": "u-bed8a8d3fd09",
+        "id": "u-e57bdb7588c6",
         "intent": "act",
         "predicate": "purge_officers",
         "referents": [
@@ -3508,20 +3829,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Очисти корпус",
+        "text": "Cleanse the corps",
         "tokens": [
           {
-            "surface": "очисти"
+            "surface": "cleanse"
           },
           {
-            "surface": "корпус"
+            "surface": "the"
+          },
+          {
+            "surface": "corps"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "073:officer_purge",
-      "input": "Очисти корпус",
+      "input": "Cleanse the corps",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3541,7 +3865,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:sabotage"
         ],
-        "id": "u-d883b95ce994",
+        "id": "u-c021c825d0ce",
         "intent": "act",
         "predicate": "arrange_sabotage",
         "referents": [
@@ -3551,20 +3875,20 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Устрой диверсию",
+        "text": "Arrange sabotage",
         "tokens": [
           {
-            "surface": "устрой"
+            "surface": "arrange"
           },
           {
-            "surface": "диверсию"
+            "surface": "sabotage"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "074:abwehr_sabotage",
-      "input": "Устрой диверсию",
+      "input": "Arrange sabotage",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3584,7 +3908,7 @@
           "parser:s_imperative_v_np",
           "entity:noun:network"
         ],
-        "id": "u-e604cbb1fc5e",
+        "id": "u-215d359937cf",
         "intent": "act",
         "predicate": "breach_network",
         "referents": [
@@ -3594,20 +3918,23 @@
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Вскрой сеть",
+        "text": "Breach the network",
         "tokens": [
           {
-            "surface": "вскрой"
+            "surface": "breach"
           },
           {
-            "surface": "сеть"
+            "surface": "the"
+          },
+          {
+            "surface": "network"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "075:cyber_osint",
-      "input": "Вскрой сеть",
+      "input": "Breach the network",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3620,37 +3947,40 @@
       "category": "church_hospitals",
       "expected": {
         "args": {
-          "patient": "noun:clinic"
+          "patient": "concept:hospital"
         },
         "confidence": 1.0,
         "evidence": [
           "parser:s_imperative_v_np",
-          "entity:noun:clinic"
+          "entity:concept:hospital"
         ],
-        "id": "u-3922399786ae",
+        "id": "u-febafb9b98fe",
         "intent": "act",
         "predicate": "open_hospitals",
         "referents": [
-          "noun:clinic"
+          "concept:hospital"
         ],
         "slots": {
           "polarity": "positive"
         },
         "speech_act": "directive",
-        "text": "Открой больницы",
+        "text": "Open the hospitals",
         "tokens": [
           {
-            "surface": "открой"
+            "surface": "open"
           },
           {
-            "surface": "больницы"
+            "surface": "the"
+          },
+          {
+            "surface": "hospitals"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "076:church_hospitals",
-      "input": "Открой больницы",
+      "input": "Open the hospitals",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3667,9 +3997,9 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_social_command"
+          "parser:s_social_command_i"
         ],
-        "id": "u-751ca7f7cc4a",
+        "id": "u-cca1b7f67eca",
         "intent": "social",
         "predicate": "",
         "referents": [],
@@ -3677,20 +4007,23 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Приказываю тебе",
+        "text": "I order you",
         "tokens": [
           {
-            "surface": "приказываю"
+            "surface": "i"
           },
           {
-            "surface": "тебе"
+            "surface": "order"
+          },
+          {
+            "surface": "you"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "077:marker:command",
-      "input": "Приказываю тебе",
+      "input": "I order you",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3707,9 +4040,9 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_social_command"
+          "parser:s_social_command_i"
         ],
-        "id": "u-e9a2a14ca143",
+        "id": "u-90e6a427ba81",
         "intent": "social",
         "predicate": "",
         "referents": [],
@@ -3717,20 +4050,26 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Приказываю вам",
+        "text": "I order you all",
         "tokens": [
           {
-            "surface": "приказываю"
+            "surface": "i"
           },
           {
-            "surface": "вам"
+            "surface": "order"
+          },
+          {
+            "surface": "you"
+          },
+          {
+            "surface": "all"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "078:marker:command",
-      "input": "Приказываю вам",
+      "input": "I order you all",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3747,9 +4086,9 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_social_threat"
+          "parser:s_social_threat_i"
         ],
-        "id": "u-c8fb411382fb",
+        "id": "u-2ea1f42757d5",
         "intent": "social",
         "predicate": "",
         "referents": [],
@@ -3757,20 +4096,23 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Угрожаю тебе",
+        "text": "I threaten you",
         "tokens": [
           {
-            "surface": "угрожаю"
+            "surface": "i"
           },
           {
-            "surface": "тебе"
+            "surface": "threaten"
+          },
+          {
+            "surface": "you"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "079:marker:threat",
-      "input": "Угрожаю тебе",
+      "input": "I threaten you",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3787,9 +4129,9 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_social_threat"
+          "parser:s_social_threat_i"
         ],
-        "id": "u-a97b8011e9a9",
+        "id": "u-b1d7f91158b4",
         "intent": "social",
         "predicate": "",
         "referents": [],
@@ -3797,63 +4139,26 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Угрожаю вам",
+        "text": "I threaten you all",
         "tokens": [
           {
-            "surface": "угрожаю"
+            "surface": "i"
           },
           {
-            "surface": "вам"
+            "surface": "threaten"
+          },
+          {
+            "surface": "you"
+          },
+          {
+            "surface": "all"
           }
         ],
         "unknowns": [],
         "version": 1
       },
       "id": "080:marker:threat",
-      "input": "Угрожаю вам",
-      "notes": "",
-      "seed": 13,
-      "snapshot": {
-        "faction": "red",
-        "source": "dialogue"
-      },
-      "topic": "default"
-    },
-    {
-      "category": "marker:threat",
-      "expected": {
-        "args": {
-          "patient": "concept:force"
-        },
-        "confidence": 1.0,
-        "evidence": [
-          "parser:s_social_threat",
-          "entity:concept:force"
-        ],
-        "id": "u-7baf7ab313c6",
-        "intent": "social",
-        "predicate": "",
-        "referents": [
-          "concept:force"
-        ],
-        "slots": {
-          "polarity": "positive"
-        },
-        "speech_act": "inform",
-        "text": "Угрожаю силой",
-        "tokens": [
-          {
-            "surface": "угрожаю"
-          },
-          {
-            "surface": "силой"
-          }
-        ],
-        "unknowns": [],
-        "version": 1
-      },
-      "id": "081:marker:threat",
-      "input": "Угрожаю силой",
+      "input": "I threaten you all",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3870,9 +4175,9 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_social_promise"
+          "parser:s_social_promise_i"
         ],
-        "id": "u-a1c22a62016c",
+        "id": "u-2dba4b866a32",
         "intent": "social",
         "predicate": "",
         "referents": [],
@@ -3880,20 +4185,23 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Обещаю тебе",
+        "text": "I promise you",
         "tokens": [
           {
-            "surface": "обещаю"
+            "surface": "i"
           },
           {
-            "surface": "тебе"
+            "surface": "promise"
+          },
+          {
+            "surface": "you"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "082:marker:promise",
-      "input": "Обещаю тебе",
+      "id": "081:marker:promise",
+      "input": "I promise you",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3910,9 +4218,9 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_social_promise"
+          "parser:s_social_promise_i"
         ],
-        "id": "u-ef4dbcd189d5",
+        "id": "u-2b4afc7210ed",
         "intent": "social",
         "predicate": "",
         "referents": [],
@@ -3920,20 +4228,26 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Обещаю вам",
+        "text": "I promise you all",
         "tokens": [
           {
-            "surface": "обещаю"
+            "surface": "i"
           },
           {
-            "surface": "вам"
+            "surface": "promise"
+          },
+          {
+            "surface": "you"
+          },
+          {
+            "surface": "all"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "083:marker:promise",
-      "input": "Обещаю вам",
+      "id": "082:marker:promise",
+      "input": "I promise you all",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3950,7 +4264,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-9a6041bb0e44",
+        "id": "u-9c59b99c50ae",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -3958,17 +4272,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "ПРИВЕТ.",
+        "text": "HELLO.",
         "tokens": [
           {
-            "surface": "привет"
+            "surface": "hello"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "084:greeting_hello:upper",
-      "input": "ПРИВЕТ.",
+      "id": "083:greeting_hello:upper",
+      "input": "HELLO.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -3985,7 +4299,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-2c6147b4531a",
+        "id": "u-5c18aa7e6a80",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -3993,17 +4307,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Привет!",
+        "text": "Hello!",
         "tokens": [
           {
-            "surface": "привет"
+            "surface": "hello"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "085:greeting_hello:bang",
-      "input": "Привет!",
+      "id": "084:greeting_hello:bang",
+      "input": "Hello!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4020,7 +4334,7 @@
         "evidence": [
           "parser:s_greeting"
         ],
-        "id": "u-2c71884ddbc9",
+        "id": "u-9f9c9e9c07ed",
         "intent": "greeting",
         "predicate": "",
         "referents": [],
@@ -4028,17 +4342,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "  Привет.  ",
+        "text": "  Hello.  ",
         "tokens": [
           {
-            "surface": "привет"
+            "surface": "hello"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "086:greeting_hello:space",
-      "input": "  Привет.  ",
+      "id": "085:greeting_hello:space",
+      "input": "  Hello.  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4055,7 +4369,7 @@
         "evidence": [
           "parser:s_farewell"
         ],
-        "id": "u-56ffe9f05e1b",
+        "id": "u-b4d11f182c3a",
         "intent": "farewell",
         "predicate": "",
         "referents": [],
@@ -4063,20 +4377,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "ДО СВИДАНИЯ.",
+        "text": "GOODBYE.",
         "tokens": [
           {
-            "surface": "до"
-          },
-          {
-            "surface": "свидания"
+            "surface": "goodbye"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "087:farewell_bye:upper",
-      "input": "ДО СВИДАНИЯ.",
+      "id": "086:farewell_bye:upper",
+      "input": "GOODBYE.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4093,7 +4404,7 @@
         "evidence": [
           "parser:s_farewell"
         ],
-        "id": "u-8009d25db1fc",
+        "id": "u-b54f3d883958",
         "intent": "farewell",
         "predicate": "",
         "referents": [],
@@ -4101,20 +4412,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "До свидания!",
+        "text": "Goodbye!",
         "tokens": [
           {
-            "surface": "до"
-          },
-          {
-            "surface": "свидания"
+            "surface": "goodbye"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "088:farewell_bye:bang",
-      "input": "До свидания!",
+      "id": "087:farewell_bye:bang",
+      "input": "Goodbye!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4131,7 +4439,7 @@
         "evidence": [
           "parser:s_farewell"
         ],
-        "id": "u-d90bb8328840",
+        "id": "u-607562999034",
         "intent": "farewell",
         "predicate": "",
         "referents": [],
@@ -4139,20 +4447,17 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "  До свидания.  ",
+        "text": "  Goodbye.  ",
         "tokens": [
           {
-            "surface": "до"
-          },
-          {
-            "surface": "свидания"
+            "surface": "goodbye"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "089:farewell_bye:space",
-      "input": "  До свидания.  ",
+      "id": "088:farewell_bye:space",
+      "input": "  Goodbye.  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4169,7 +4474,7 @@
         "evidence": [
           "parser:s_request_tell"
         ],
-        "id": "u-015ba7ac6bda",
+        "id": "u-05359cc2a1d0",
         "intent": "request",
         "predicate": "tell",
         "referents": [],
@@ -4177,23 +4482,29 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "РАССКАЖИ О РЕСПУБЛИКЕ.",
+        "text": "TELL ME ABOUT THE REPUBLIC.",
         "tokens": [
           {
-            "surface": "расскажи"
+            "surface": "tell"
           },
           {
-            "surface": "о"
+            "surface": "me"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "090:request_tell:upper",
-      "input": "РАССКАЖИ О РЕСПУБЛИКЕ.",
+      "id": "089:request_tell:upper",
+      "input": "TELL ME ABOUT THE REPUBLIC.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4210,7 +4521,7 @@
         "evidence": [
           "parser:s_request_tell"
         ],
-        "id": "u-ef12137d7106",
+        "id": "u-42c54ac44c6f",
         "intent": "request",
         "predicate": "tell",
         "referents": [],
@@ -4218,23 +4529,29 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Расскажи о Республике!",
+        "text": "Tell me about the Republic!",
         "tokens": [
           {
-            "surface": "расскажи"
+            "surface": "tell"
           },
           {
-            "surface": "о"
+            "surface": "me"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "091:request_tell:bang",
-      "input": "Расскажи о Республике!",
+      "id": "090:request_tell:bang",
+      "input": "Tell me about the Republic!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4251,7 +4568,7 @@
         "evidence": [
           "parser:s_request_tell"
         ],
-        "id": "u-aec656d90ff8",
+        "id": "u-47f0b813c87c",
         "intent": "request",
         "predicate": "tell",
         "referents": [],
@@ -4259,23 +4576,29 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "  Расскажи о Республике.  ",
+        "text": "  Tell me about the Republic.  ",
         "tokens": [
           {
-            "surface": "расскажи"
+            "surface": "tell"
           },
           {
-            "surface": "о"
+            "surface": "me"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "092:request_tell:space",
-      "input": "  Расскажи о Республике.  ",
+      "id": "091:request_tell:space",
+      "input": "  Tell me about the Republic.  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4294,11 +4617,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_v_part_np_np_adj",
+          "parser:s_yesno_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-c901dfcfe1d4",
+        "id": "u-0a13092cf45a",
         "intent": "ask_yesno",
         "predicate": "believe",
         "referents": [
@@ -4310,29 +4633,35 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "СЧИТАЕТ ЛИ ИМПЕРИЯ РЕСПУБЛИКУ НЕЗАКОННОЙ?",
+        "text": "DOES THE EMPIRE CONSIDER THE REPUBLIC ILLEGAL?",
         "tokens": [
           {
-            "surface": "считает"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "империя"
+            "surface": "empire"
           },
           {
-            "surface": "республику"
+            "surface": "consider"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "093:yesno_belief:upper",
-      "input": "СЧИТАЕТ ЛИ ИМПЕРИЯ РЕСПУБЛИКУ НЕЗАКОННОЙ?",
+      "id": "092:yesno_belief:upper",
+      "input": "DOES THE EMPIRE CONSIDER THE REPUBLIC ILLEGAL?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4351,11 +4680,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_v_part_np_np_adj",
+          "parser:s_yesno_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-c030ea7ea207",
+        "id": "u-daf2412e430e",
         "intent": "ask_yesno",
         "predicate": "believe",
         "referents": [
@@ -4367,29 +4696,35 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "Считает ли Империя Республику незаконной!",
+        "text": "Does the Empire consider the Republic illegal!",
         "tokens": [
           {
-            "surface": "считает"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "империя"
+            "surface": "empire"
           },
           {
-            "surface": "республику"
+            "surface": "consider"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "094:yesno_belief:bang",
-      "input": "Считает ли Империя Республику незаконной!",
+      "id": "093:yesno_belief:bang",
+      "input": "Does the Empire consider the Republic illegal!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4408,11 +4743,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_v_part_np_np_adj",
+          "parser:s_yesno_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-c07fc6a68e96",
+        "id": "u-0884a3ac7dc8",
         "intent": "ask_yesno",
         "predicate": "believe",
         "referents": [
@@ -4424,29 +4759,35 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "  Считает ли Империя Республику незаконной?  ",
+        "text": "  Does the Empire consider the Republic illegal?  ",
         "tokens": [
           {
-            "surface": "считает"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "империя"
+            "surface": "empire"
           },
           {
-            "surface": "республику"
+            "surface": "consider"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "095:yesno_belief:space",
-      "input": "  Считает ли Империя Республику незаконной?  ",
+      "id": "094:yesno_belief:space",
+      "input": "  Does the Empire consider the Republic illegal?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4463,10 +4804,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_have_part_pp_np",
+          "parser:s_yesno_aa_aux_np_have_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-a951bc6e541f",
+        "id": "u-3ce98f253f39",
         "intent": "ask_yesno",
         "predicate": "",
         "referents": [
@@ -4477,29 +4818,32 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "ЕСТЬ ЛИ У ИМПЕРИИ АБВЕР?",
+        "text": "DOES THE EMPIRE HAVE THE ABWEHR?",
         "tokens": [
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "у"
+            "surface": "empire"
           },
           {
-            "surface": "империи"
+            "surface": "have"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "096:yesno_have_organ:upper",
-      "input": "ЕСТЬ ЛИ У ИМПЕРИИ АБВЕР?",
+      "id": "095:yesno_have_organ:upper",
+      "input": "DOES THE EMPIRE HAVE THE ABWEHR?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4516,10 +4860,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_have_part_pp_np",
+          "parser:s_yesno_aa_aux_np_have_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-e27c912d4d56",
+        "id": "u-525ba4a70770",
         "intent": "ask_yesno",
         "predicate": "",
         "referents": [
@@ -4530,29 +4874,32 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "Есть ли у Империи Абвер!",
+        "text": "Does the Empire have the Abwehr!",
         "tokens": [
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "у"
+            "surface": "empire"
           },
           {
-            "surface": "империи"
+            "surface": "have"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "097:yesno_have_organ:bang",
-      "input": "Есть ли у Империи Абвер!",
+      "id": "096:yesno_have_organ:bang",
+      "input": "Does the Empire have the Abwehr!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4569,10 +4916,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_yesno_have_part_pp_np",
+          "parser:s_yesno_aa_aux_np_have_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-24a3b527884f",
+        "id": "u-1cd137b15bff",
         "intent": "ask_yesno",
         "predicate": "",
         "referents": [
@@ -4583,29 +4930,32 @@
           "wh": "yesno"
         },
         "speech_act": "question",
-        "text": "  Есть ли у Империи Абвер?  ",
+        "text": "  Does the Empire have the Abwehr?  ",
         "tokens": [
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "ли"
+            "surface": "the"
           },
           {
-            "surface": "у"
+            "surface": "empire"
           },
           {
-            "surface": "империи"
+            "surface": "have"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "098:yesno_have_organ:space",
-      "input": "  Есть ли у Империи Абвер?  ",
+      "id": "097:yesno_have_organ:space",
+      "input": "  Does the Empire have the Abwehr?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4625,7 +4975,7 @@
           "parser:s_wh_v_np",
           "entity:faction:red"
         ],
-        "id": "u-9d7060d6c6ed",
+        "id": "u-79acc4da6dbc",
         "intent": "ask_who",
         "predicate": "rule",
         "referents": [
@@ -4636,23 +4986,26 @@
           "wh": "who"
         },
         "speech_act": "question",
-        "text": "КТО ПРАВИТ ИМПЕРИЕЙ?",
+        "text": "WHO RULES THE EMPIRE?",
         "tokens": [
           {
-            "surface": "кто"
+            "surface": "who"
           },
           {
-            "surface": "правит"
+            "surface": "rules"
           },
           {
-            "surface": "империей"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "099:wh_ruler:upper",
-      "input": "КТО ПРАВИТ ИМПЕРИЕЙ?",
+      "id": "098:wh_ruler:upper",
+      "input": "WHO RULES THE EMPIRE?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4672,7 +5025,7 @@
           "parser:s_wh_v_np",
           "entity:faction:red"
         ],
-        "id": "u-68f53c9a207b",
+        "id": "u-e2dee58e17b9",
         "intent": "ask_who",
         "predicate": "rule",
         "referents": [
@@ -4683,23 +5036,26 @@
           "wh": "who"
         },
         "speech_act": "question",
-        "text": "Кто правит Империей!",
+        "text": "Who rules the Empire!",
         "tokens": [
           {
-            "surface": "кто"
+            "surface": "who"
           },
           {
-            "surface": "правит"
+            "surface": "rules"
           },
           {
-            "surface": "империей"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "100:wh_ruler:bang",
-      "input": "Кто правит Империей!",
+      "id": "099:wh_ruler:bang",
+      "input": "Who rules the Empire!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4719,7 +5075,7 @@
           "parser:s_wh_v_np",
           "entity:faction:red"
         ],
-        "id": "u-cd9652912038",
+        "id": "u-6f6d6be0d712",
         "intent": "ask_who",
         "predicate": "rule",
         "referents": [
@@ -4730,23 +5086,26 @@
           "wh": "who"
         },
         "speech_act": "question",
-        "text": "  Кто правит Империей?  ",
+        "text": "  Who rules the Empire?  ",
         "tokens": [
           {
-            "surface": "кто"
+            "surface": "who"
           },
           {
-            "surface": "правит"
+            "surface": "rules"
           },
           {
-            "surface": "империей"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "101:wh_ruler:space",
-      "input": "  Кто правит Империей?  ",
+      "id": "100:wh_ruler:space",
+      "input": "  Who rules the Empire?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4766,7 +5125,7 @@
           "parser:s_wh_cop_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-0530b8a0c551",
+        "id": "u-def73ea567d4",
         "intent": "ask_what",
         "predicate": "",
         "referents": [
@@ -4777,23 +5136,26 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "ЧТО ТАКОЕ АБВЕР?",
+        "text": "WHAT IS THE ABWEHR?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "такое"
+            "surface": "is"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "102:wh_what:upper",
-      "input": "ЧТО ТАКОЕ АБВЕР?",
+      "id": "101:wh_what:upper",
+      "input": "WHAT IS THE ABWEHR?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4813,7 +5175,7 @@
           "parser:s_wh_cop_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-79fca1b1539f",
+        "id": "u-539706f02aae",
         "intent": "ask_what",
         "predicate": "",
         "referents": [
@@ -4824,23 +5186,26 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "Что такое Абвер!",
+        "text": "What is the Abwehr!",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "такое"
+            "surface": "is"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "103:wh_what:bang",
-      "input": "Что такое Абвер!",
+      "id": "102:wh_what:bang",
+      "input": "What is the Abwehr!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4860,7 +5225,7 @@
           "parser:s_wh_cop_np",
           "entity:organ:red:abwehr"
         ],
-        "id": "u-18113adcd568",
+        "id": "u-072a89f18a4b",
         "intent": "ask_what",
         "predicate": "",
         "referents": [
@@ -4871,23 +5236,26 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "  Что такое Абвер?  ",
+        "text": "  What is the Abwehr?  ",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "такое"
+            "surface": "is"
           },
           {
-            "surface": "абвер"
+            "surface": "the"
+          },
+          {
+            "surface": "abwehr"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "104:wh_what:space",
-      "input": "  Что такое Абвер?  ",
+      "id": "103:wh_what:space",
+      "input": "  What is the Abwehr?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4904,10 +5272,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_cop_np_v",
           "entity:faction:amber"
         ],
-        "id": "u-e62c8084b664",
+        "id": "u-cfd8d8deea58",
         "intent": "ask_where",
         "predicate": "locate",
         "referents": [
@@ -4918,26 +5286,32 @@
           "wh": "where"
         },
         "speech_act": "question",
-        "text": "ГДЕ НАХОДИТСЯ ТОРГОВАЯ ПЛАНЕТА?",
+        "text": "WHERE IS THE TRADE PLANET LOCATED?",
         "tokens": [
           {
-            "surface": "где"
+            "surface": "where"
           },
           {
-            "surface": "находится"
+            "surface": "is"
           },
           {
-            "surface": "торговая"
+            "surface": "the"
           },
           {
-            "surface": "планета"
+            "surface": "trade"
+          },
+          {
+            "surface": "planet"
+          },
+          {
+            "surface": "located"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "105:wh_where:upper",
-      "input": "ГДЕ НАХОДИТСЯ ТОРГОВАЯ ПЛАНЕТА?",
+      "id": "104:wh_where:upper",
+      "input": "WHERE IS THE TRADE PLANET LOCATED?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -4954,10 +5328,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_cop_np_v",
           "entity:faction:amber"
         ],
-        "id": "u-b39d84ec7c0b",
+        "id": "u-fdede1b64b3e",
         "intent": "ask_where",
         "predicate": "locate",
         "referents": [
@@ -4968,26 +5342,32 @@
           "wh": "where"
         },
         "speech_act": "question",
-        "text": "Где находится Торговая планета!",
+        "text": "Where is the Trade Planet located!",
         "tokens": [
           {
-            "surface": "где"
+            "surface": "where"
           },
           {
-            "surface": "находится"
+            "surface": "is"
           },
           {
-            "surface": "торговая"
+            "surface": "the"
           },
           {
-            "surface": "планета"
+            "surface": "trade"
+          },
+          {
+            "surface": "planet"
+          },
+          {
+            "surface": "located"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "106:wh_where:bang",
-      "input": "Где находится Торговая планета!",
+      "id": "105:wh_where:bang",
+      "input": "Where is the Trade Planet located!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5004,10 +5384,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_cop_np_v",
           "entity:faction:amber"
         ],
-        "id": "u-27f64cb188d3",
+        "id": "u-941134801af1",
         "intent": "ask_where",
         "predicate": "locate",
         "referents": [
@@ -5018,26 +5398,32 @@
           "wh": "where"
         },
         "speech_act": "question",
-        "text": "  Где находится Торговая планета?  ",
+        "text": "  Where is the Trade Planet located?  ",
         "tokens": [
           {
-            "surface": "где"
+            "surface": "where"
           },
           {
-            "surface": "находится"
+            "surface": "is"
           },
           {
-            "surface": "торговая"
+            "surface": "the"
           },
           {
-            "surface": "планета"
+            "surface": "trade"
+          },
+          {
+            "surface": "planet"
+          },
+          {
+            "surface": "located"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "107:wh_where:space",
-      "input": "  Где находится Торговая планета?  ",
+      "id": "106:wh_where:space",
+      "input": "  Where is the Trade Planet located?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5054,10 +5440,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_aux_np_v",
           "entity:concept:war"
         ],
-        "id": "u-f3a941d7b559",
+        "id": "u-e43a53e0b623",
         "intent": "ask_when",
         "predicate": "begin",
         "referents": [
@@ -5068,23 +5454,29 @@
           "wh": "when"
         },
         "speech_act": "question",
-        "text": "КОГДА НАЧАЛАСЬ ВОЙНА?",
+        "text": "WHEN DID THE WAR BEGIN?",
         "tokens": [
           {
-            "surface": "когда"
+            "surface": "when"
           },
           {
-            "surface": "началась"
+            "surface": "did"
           },
           {
-            "surface": "война"
+            "surface": "the"
+          },
+          {
+            "surface": "war"
+          },
+          {
+            "surface": "begin"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "108:wh_when:upper",
-      "input": "КОГДА НАЧАЛАСЬ ВОЙНА?",
+      "id": "107:wh_when:upper",
+      "input": "WHEN DID THE WAR BEGIN?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5101,10 +5493,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_aux_np_v",
           "entity:concept:war"
         ],
-        "id": "u-20e9569e4694",
+        "id": "u-31716a72e6b1",
         "intent": "ask_when",
         "predicate": "begin",
         "referents": [
@@ -5115,23 +5507,29 @@
           "wh": "when"
         },
         "speech_act": "question",
-        "text": "Когда началась война!",
+        "text": "When did the war begin!",
         "tokens": [
           {
-            "surface": "когда"
+            "surface": "when"
           },
           {
-            "surface": "началась"
+            "surface": "did"
           },
           {
-            "surface": "война"
+            "surface": "the"
+          },
+          {
+            "surface": "war"
+          },
+          {
+            "surface": "begin"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "109:wh_when:bang",
-      "input": "Когда началась война!",
+      "id": "108:wh_when:bang",
+      "input": "When did the war begin!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5148,10 +5546,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_v_np",
+          "parser:s_wh_aux_np_v",
           "entity:concept:war"
         ],
-        "id": "u-5b98335eac81",
+        "id": "u-8c7a619432ea",
         "intent": "ask_when",
         "predicate": "begin",
         "referents": [
@@ -5162,23 +5560,29 @@
           "wh": "when"
         },
         "speech_act": "question",
-        "text": "  Когда началась война?  ",
+        "text": "  When did the war begin?  ",
         "tokens": [
           {
-            "surface": "когда"
+            "surface": "when"
           },
           {
-            "surface": "началась"
+            "surface": "did"
           },
           {
-            "surface": "война"
+            "surface": "the"
+          },
+          {
+            "surface": "war"
+          },
+          {
+            "surface": "begin"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "110:wh_when:space",
-      "input": "  Когда началась война?  ",
+      "id": "109:wh_when:space",
+      "input": "  When did the war begin?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5191,44 +5595,53 @@
       "category": "wh_how_many:upper",
       "expected": {
         "args": {
-          "patient": "asset:legitimacy"
+          "patient": "norm:law"
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
-          "entity:asset:legitimacy"
+          "parser:s_wh_np_aux_np_have",
+          "entity:norm:law"
         ],
-        "id": "u-dcb1bb2b2655",
+        "id": "u-f870d0cbd9b0",
         "intent": "ask_how_many",
         "predicate": "",
         "referents": [
-          "asset:legitimacy"
+          "norm:law"
         ],
         "slots": {
           "polarity": "positive",
           "wh": "how_many"
         },
         "speech_act": "question",
-        "text": "СКОЛЬКО ЗАКОННОСТИ У ИМПЕРИИ?",
+        "text": "HOW MANY LAWS DOES THE EMPIRE HAVE?",
         "tokens": [
           {
-            "surface": "сколько"
+            "surface": "how"
           },
           {
-            "surface": "законности"
+            "surface": "many"
           },
           {
-            "surface": "у"
+            "surface": "laws"
           },
           {
-            "surface": "империи"
+            "surface": "does"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "111:wh_how_many:upper",
-      "input": "СКОЛЬКО ЗАКОННОСТИ У ИМПЕРИИ?",
+      "id": "110:wh_how_many:upper",
+      "input": "HOW MANY LAWS DOES THE EMPIRE HAVE?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5241,44 +5654,53 @@
       "category": "wh_how_many:bang",
       "expected": {
         "args": {
-          "patient": "asset:legitimacy"
+          "patient": "norm:law"
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
-          "entity:asset:legitimacy"
+          "parser:s_wh_np_aux_np_have",
+          "entity:norm:law"
         ],
-        "id": "u-fbcf1b93e32f",
+        "id": "u-298cdb9eff3f",
         "intent": "ask_how_many",
         "predicate": "",
         "referents": [
-          "asset:legitimacy"
+          "norm:law"
         ],
         "slots": {
           "polarity": "positive",
           "wh": "how_many"
         },
         "speech_act": "question",
-        "text": "Сколько законности у Империи!",
+        "text": "How many laws does the Empire have!",
         "tokens": [
           {
-            "surface": "сколько"
+            "surface": "how"
           },
           {
-            "surface": "законности"
+            "surface": "many"
           },
           {
-            "surface": "у"
+            "surface": "laws"
           },
           {
-            "surface": "империи"
+            "surface": "does"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "112:wh_how_many:bang",
-      "input": "Сколько законности у Империи!",
+      "id": "111:wh_how_many:bang",
+      "input": "How many laws does the Empire have!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5291,44 +5713,53 @@
       "category": "wh_how_many:space",
       "expected": {
         "args": {
-          "patient": "asset:legitimacy"
+          "patient": "norm:law"
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
-          "entity:asset:legitimacy"
+          "parser:s_wh_np_aux_np_have",
+          "entity:norm:law"
         ],
-        "id": "u-c26bb091404a",
+        "id": "u-5d3a818b7608",
         "intent": "ask_how_many",
         "predicate": "",
         "referents": [
-          "asset:legitimacy"
+          "norm:law"
         ],
         "slots": {
           "polarity": "positive",
           "wh": "how_many"
         },
         "speech_act": "question",
-        "text": "  Сколько законности у Империи?  ",
+        "text": "  How many laws does the Empire have?  ",
         "tokens": [
           {
-            "surface": "сколько"
+            "surface": "how"
           },
           {
-            "surface": "законности"
+            "surface": "many"
           },
           {
-            "surface": "у"
+            "surface": "laws"
           },
           {
-            "surface": "империи"
+            "surface": "does"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "113:wh_how_many:space",
-      "input": "  Сколько законности у Империи?  ",
+      "id": "112:wh_how_many:space",
+      "input": "  How many laws does the Empire have?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5345,10 +5776,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_have_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:organ"
         ],
-        "id": "u-dadc067512f3",
+        "id": "u-a2bc2ff380a9",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -5359,29 +5790,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "КАКИЕ ОРГАНЫ ЕСТЬ У ИМПЕРИИ?",
+        "text": "WHICH ORGANS DOES THE EMPIRE HAVE?",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "органы"
+            "surface": "organs"
           },
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "у"
+            "surface": "the"
           },
           {
-            "surface": "империи"
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "114:wh_organs:upper",
-      "input": "КАКИЕ ОРГАНЫ ЕСТЬ У ИМПЕРИИ?",
+      "id": "113:wh_organs:upper",
+      "input": "WHICH ORGANS DOES THE EMPIRE HAVE?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5398,10 +5832,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_have_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:organ"
         ],
-        "id": "u-7a0bb41239f1",
+        "id": "u-c59c8b83f9d3",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -5412,29 +5846,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "Какие органы есть у Империи!",
+        "text": "Which organs does the Empire have!",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "органы"
+            "surface": "organs"
           },
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "у"
+            "surface": "the"
           },
           {
-            "surface": "империи"
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "115:wh_organs:bang",
-      "input": "Какие органы есть у Империи!",
+      "id": "114:wh_organs:bang",
+      "input": "Which organs does the Empire have!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5451,10 +5888,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_have_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:organ"
         ],
-        "id": "u-475e6d2aed94",
+        "id": "u-e567e1bd6d16",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -5465,29 +5902,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "  Какие органы есть у Империи?  ",
+        "text": "  Which organs does the Empire have?  ",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "органы"
+            "surface": "organs"
           },
           {
-            "surface": "есть"
+            "surface": "does"
           },
           {
-            "surface": "у"
+            "surface": "the"
           },
           {
-            "surface": "империи"
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "116:wh_organs:space",
-      "input": "  Какие органы есть у Империи?  ",
+      "id": "115:wh_organs:space",
+      "input": "  Which organs does the Empire have?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5504,10 +5944,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:work"
         ],
-        "id": "u-09e41990e4ed",
+        "id": "u-7b6c450d2648",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -5518,26 +5958,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "КАКИЕ РАБОТЫ У ИМПЕРИИ?",
+        "text": "WHICH WORKS DOES THE EMPIRE HAVE?",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "работы"
+            "surface": "works"
           },
           {
-            "surface": "у"
+            "surface": "does"
           },
           {
-            "surface": "империи"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "117:wh_works:upper",
-      "input": "КАКИЕ РАБОТЫ У ИМПЕРИИ?",
+      "id": "116:wh_works:upper",
+      "input": "WHICH WORKS DOES THE EMPIRE HAVE?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5554,10 +6000,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:work"
         ],
-        "id": "u-c39ce738ecd8",
+        "id": "u-b3a79d6101d8",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -5568,26 +6014,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "Какие работы у Империи!",
+        "text": "Which works does the Empire have!",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "работы"
+            "surface": "works"
           },
           {
-            "surface": "у"
+            "surface": "does"
           },
           {
-            "surface": "империи"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "118:wh_works:bang",
-      "input": "Какие работы у Империи!",
+      "id": "117:wh_works:bang",
+      "input": "Which works does the Empire have!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5604,10 +6056,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_np_pp",
+          "parser:s_wh_np_aux_np_have",
           "entity:noun:work"
         ],
-        "id": "u-2dbbf2a5cec1",
+        "id": "u-74d54f47a1c8",
         "intent": "ask_which",
         "predicate": "",
         "referents": [
@@ -5618,26 +6070,32 @@
           "wh": "which"
         },
         "speech_act": "question",
-        "text": "  Какие работы у Империи?  ",
+        "text": "  Which works does the Empire have?  ",
         "tokens": [
           {
-            "surface": "какие"
+            "surface": "which"
           },
           {
-            "surface": "работы"
+            "surface": "works"
           },
           {
-            "surface": "у"
+            "surface": "does"
           },
           {
-            "surface": "империи"
+            "surface": "the"
+          },
+          {
+            "surface": "empire"
+          },
+          {
+            "surface": "have"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "119:wh_works:space",
-      "input": "  Какие работы у Империи?  ",
+      "id": "118:wh_works:space",
+      "input": "  Which works does the Empire have?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5655,10 +6113,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_pron_v_pp",
+          "parser:s_wh_aa_aux_pron_v_pp",
           "entity:faction:blue"
         ],
-        "id": "u-d3fb598b84e5",
+        "id": "u-0a3f09d14b63",
         "intent": "ask_what",
         "predicate": "know",
         "referents": [
@@ -5669,29 +6127,35 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "ЧТО ТЫ ЗНАЕШЬ О РЕСПУБЛИКЕ?",
+        "text": "WHAT DO YOU KNOW ABOUT THE REPUBLIC?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "ты"
+            "surface": "do"
           },
           {
-            "surface": "знаешь"
+            "surface": "you"
           },
           {
-            "surface": "о"
+            "surface": "know"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "120:wh_knowledge:upper",
-      "input": "ЧТО ТЫ ЗНАЕШЬ О РЕСПУБЛИКЕ?",
+      "id": "119:wh_knowledge:upper",
+      "input": "WHAT DO YOU KNOW ABOUT THE REPUBLIC?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5709,10 +6173,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_pron_v_pp",
+          "parser:s_wh_aa_aux_pron_v_pp",
           "entity:faction:blue"
         ],
-        "id": "u-0108df3b134f",
+        "id": "u-c047094791c7",
         "intent": "ask_what",
         "predicate": "know",
         "referents": [
@@ -5723,29 +6187,35 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "Что ты знаешь о Республике!",
+        "text": "What do you know about the Republic!",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "ты"
+            "surface": "do"
           },
           {
-            "surface": "знаешь"
+            "surface": "you"
           },
           {
-            "surface": "о"
+            "surface": "know"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "121:wh_knowledge:bang",
-      "input": "Что ты знаешь о Республике!",
+      "id": "120:wh_knowledge:bang",
+      "input": "What do you know about the Republic!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5763,10 +6233,10 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_pron_v_pp",
+          "parser:s_wh_aa_aux_pron_v_pp",
           "entity:faction:blue"
         ],
-        "id": "u-a29e64b53ec3",
+        "id": "u-f462979a5e6c",
         "intent": "ask_what",
         "predicate": "know",
         "referents": [
@@ -5777,29 +6247,35 @@
           "wh": "what"
         },
         "speech_act": "question",
-        "text": "  Что ты знаешь о Республике?  ",
+        "text": "  What do you know about the Republic?  ",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "ты"
+            "surface": "do"
           },
           {
-            "surface": "знаешь"
+            "surface": "you"
           },
           {
-            "surface": "о"
+            "surface": "know"
           },
           {
-            "surface": "республике"
+            "surface": "about"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "122:wh_knowledge:space",
-      "input": "  Что ты знаешь о Республике?  ",
+      "id": "121:wh_knowledge:space",
+      "input": "  What do you know about the Republic?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5818,11 +6294,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_s",
+          "parser:s_wh_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-ac8fd44dcb10",
+        "id": "u-d0380134b662",
         "intent": "ask_reason",
         "predicate": "believe",
         "referents": [
@@ -5834,29 +6310,38 @@
           "wh": "why"
         },
         "speech_act": "question",
-        "text": "ПОЧЕМУ ИМПЕРИЯ СЧИТАЕТ РЕСПУБЛИКУ НЕЗАКОННОЙ?",
+        "text": "WHY DOES THE EMPIRE CONSIDER THE REPUBLIC ILLEGAL?",
         "tokens": [
           {
-            "surface": "почему"
+            "surface": "why"
           },
           {
-            "surface": "империя"
+            "surface": "does"
           },
           {
-            "surface": "считает"
+            "surface": "the"
           },
           {
-            "surface": "республику"
+            "surface": "empire"
           },
           {
-            "surface": "незаконной"
+            "surface": "consider"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "123:wh_why:upper",
-      "input": "ПОЧЕМУ ИМПЕРИЯ СЧИТАЕТ РЕСПУБЛИКУ НЕЗАКОННОЙ?",
+      "id": "122:wh_why:upper",
+      "input": "WHY DOES THE EMPIRE CONSIDER THE REPUBLIC ILLEGAL?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5875,11 +6360,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_s",
+          "parser:s_wh_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-6e11f207e37e",
+        "id": "u-7783e814463e",
         "intent": "ask_reason",
         "predicate": "believe",
         "referents": [
@@ -5891,29 +6376,38 @@
           "wh": "why"
         },
         "speech_act": "question",
-        "text": "Почему Империя считает Республику незаконной!",
+        "text": "Why does the Empire consider the Republic illegal!",
         "tokens": [
           {
-            "surface": "почему"
+            "surface": "why"
           },
           {
-            "surface": "империя"
+            "surface": "does"
           },
           {
-            "surface": "считает"
+            "surface": "the"
           },
           {
-            "surface": "республику"
+            "surface": "empire"
           },
           {
-            "surface": "незаконной"
+            "surface": "consider"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "124:wh_why:bang",
-      "input": "Почему Империя считает Республику незаконной!",
+      "id": "123:wh_why:bang",
+      "input": "Why does the Empire consider the Republic illegal!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5932,11 +6426,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:s_wh_s",
+          "parser:s_wh_aux_np_v_np_adj",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-ddbb5d479d1f",
+        "id": "u-0f6e90471e10",
         "intent": "ask_reason",
         "predicate": "believe",
         "referents": [
@@ -5948,29 +6442,38 @@
           "wh": "why"
         },
         "speech_act": "question",
-        "text": "  Почему Империя считает Республику незаконной?  ",
+        "text": "  Why does the Empire consider the Republic illegal?  ",
         "tokens": [
           {
-            "surface": "почему"
+            "surface": "why"
           },
           {
-            "surface": "империя"
+            "surface": "does"
           },
           {
-            "surface": "считает"
+            "surface": "the"
           },
           {
-            "surface": "республику"
+            "surface": "empire"
           },
           {
-            "surface": "незаконной"
+            "surface": "consider"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "125:wh_why:space",
-      "input": "  Почему Империя считает Республику незаконной?  ",
+      "id": "124:wh_why:space",
+      "input": "  Why does the Empire consider the Republic illegal?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -5985,9 +6488,9 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_wh_np"
+          "parser:s_wh_ab_how_are_you_doing"
         ],
-        "id": "u-e803bc2d3cc5",
+        "id": "u-95cde5f85a8b",
         "intent": "ask_how",
         "predicate": "",
         "referents": [],
@@ -5996,20 +6499,26 @@
           "wh": "how"
         },
         "speech_act": "question",
-        "text": "КАК ДЕЛА?",
+        "text": "HOW ARE YOU DOING?",
         "tokens": [
           {
-            "surface": "как"
+            "surface": "how"
           },
           {
-            "surface": "дела"
+            "surface": "are"
+          },
+          {
+            "surface": "you"
+          },
+          {
+            "surface": "doing"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "126:wh_how_are_you:upper",
-      "input": "КАК ДЕЛА?",
+      "id": "125:wh_how_are_you:upper",
+      "input": "HOW ARE YOU DOING?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6024,9 +6533,9 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_wh_np"
+          "parser:s_wh_ab_how_are_you_doing"
         ],
-        "id": "u-1fab18df3414",
+        "id": "u-416500f11943",
         "intent": "ask_how",
         "predicate": "",
         "referents": [],
@@ -6035,20 +6544,26 @@
           "wh": "how"
         },
         "speech_act": "question",
-        "text": "Как дела!",
+        "text": "How are you doing!",
         "tokens": [
           {
-            "surface": "как"
+            "surface": "how"
           },
           {
-            "surface": "дела"
+            "surface": "are"
+          },
+          {
+            "surface": "you"
+          },
+          {
+            "surface": "doing"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "127:wh_how_are_you:bang",
-      "input": "Как дела!",
+      "id": "126:wh_how_are_you:bang",
+      "input": "How are you doing!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6063,9 +6578,9 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_wh_np"
+          "parser:s_wh_ab_how_are_you_doing"
         ],
-        "id": "u-b9cc1551c7b2",
+        "id": "u-b8bd679983c5",
         "intent": "ask_how",
         "predicate": "",
         "referents": [],
@@ -6074,20 +6589,26 @@
           "wh": "how"
         },
         "speech_act": "question",
-        "text": "  Как дела?  ",
+        "text": "  How are you doing?  ",
         "tokens": [
           {
-            "surface": "как"
+            "surface": "how"
           },
           {
-            "surface": "дела"
+            "surface": "are"
+          },
+          {
+            "surface": "you"
+          },
+          {
+            "surface": "doing"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "128:wh_how_are_you:space",
-      "input": "  Как дела?  ",
+      "id": "127:wh_how_are_you:space",
+      "input": "  How are you doing?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6109,7 +6630,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-b5ee6e6d7b7b",
+        "id": "u-330ffaf36939",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -6120,26 +6641,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "ИМПЕРИЯ ВОЮЕТ С РЕСПУБЛИКОЙ.",
+        "text": "THE EMPIRE FIGHTS WITH THE REPUBLIC.",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "129:assert_fight:upper",
-      "input": "ИМПЕРИЯ ВОЮЕТ С РЕСПУБЛИКОЙ.",
+      "id": "128:assert_fight:upper",
+      "input": "THE EMPIRE FIGHTS WITH THE REPUBLIC.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6161,7 +6688,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-631f37559fad",
+        "id": "u-664601c3e21e",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -6172,26 +6699,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Империя воюет с Республикой!",
+        "text": "The Empire fights with the Republic!",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "130:assert_fight:bang",
-      "input": "Империя воюет с Республикой!",
+      "id": "129:assert_fight:bang",
+      "input": "The Empire fights with the Republic!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6213,7 +6746,7 @@
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-d461ad4c24fd",
+        "id": "u-0223bfd7f32c",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -6224,26 +6757,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "  Империя воюет с Республикой.  ",
+        "text": "  The Empire fights with the Republic.  ",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "131:assert_fight:space",
-      "input": "  Империя воюет с Республикой.  ",
+      "id": "130:assert_fight:space",
+      "input": "  The Empire fights with the Republic.  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6261,11 +6800,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:np_neg_v_pp",
+          "parser:np_aux_neg_v_pp",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-e59335b364cd",
+        "id": "u-0a9a1d69ee6a",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -6273,32 +6812,41 @@
           "faction:red"
         ],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "ИМПЕРИЯ НЕ ВОЮЕТ С РЕСПУБЛИКОЙ.",
+        "text": "THE EMPIRE DOES NOT FIGHT WITH THE REPUBLIC.",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "empire"
           },
           {
-            "surface": "воюет"
+            "surface": "does"
           },
           {
-            "surface": "с"
+            "surface": "not"
           },
           {
-            "surface": "республикой"
+            "surface": "fight"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "132:assert_negated_fight:upper",
-      "input": "ИМПЕРИЯ НЕ ВОЮЕТ С РЕСПУБЛИКОЙ.",
+      "id": "131:assert_negated_fight:upper",
+      "input": "THE EMPIRE DOES NOT FIGHT WITH THE REPUBLIC.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6316,11 +6864,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:np_neg_v_pp",
+          "parser:np_aux_neg_v_pp",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-f631886cae34",
+        "id": "u-9f5607e213af",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -6328,32 +6876,41 @@
           "faction:red"
         ],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Империя не воюет с Республикой!",
+        "text": "The Empire does not fight with the Republic!",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "empire"
           },
           {
-            "surface": "воюет"
+            "surface": "does"
           },
           {
-            "surface": "с"
+            "surface": "not"
           },
           {
-            "surface": "республикой"
+            "surface": "fight"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "133:assert_negated_fight:bang",
-      "input": "Империя не воюет с Республикой!",
+      "id": "132:assert_negated_fight:bang",
+      "input": "The Empire does not fight with the Republic!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6371,11 +6928,11 @@
         },
         "confidence": 1.0,
         "evidence": [
-          "parser:np_neg_v_pp",
+          "parser:np_aux_neg_v_pp",
           "entity:faction:blue",
           "entity:faction:red"
         ],
-        "id": "u-9a82327e7405",
+        "id": "u-8c6dd68cba8e",
         "intent": "inform",
         "predicate": "fight",
         "referents": [
@@ -6383,32 +6940,41 @@
           "faction:red"
         ],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "  Империя не воюет с Республикой.  ",
+        "text": "  The Empire does not fight with the Republic.  ",
         "tokens": [
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "не"
+            "surface": "empire"
           },
           {
-            "surface": "воюет"
+            "surface": "does"
           },
           {
-            "surface": "с"
+            "surface": "not"
           },
           {
-            "surface": "республикой"
+            "surface": "fight"
+          },
+          {
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "134:assert_negated_fight:space",
-      "input": "  Империя не воюет с Республикой.  ",
+      "id": "133:assert_negated_fight:space",
+      "input": "  The Empire does not fight with the Republic.  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6431,7 +6997,7 @@
           "entity:faction:blue",
           "entity:post:red:leader"
         ],
-        "id": "u-6a2b9940bc27",
+        "id": "u-e85467e94c9d",
         "intent": "inform",
         "predicate": "believe",
         "referents": [
@@ -6442,26 +7008,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "ИМПЕРАТОР СЧИТАЕТ РЕСПУБЛИКУ НЕЗАКОННОЙ.",
+        "text": "THE EMPEROR CONSIDERS THE REPUBLIC ILLEGAL.",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "считает"
+            "surface": "emperor"
           },
           {
-            "surface": "республику"
+            "surface": "considers"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "135:assert_belief:upper",
-      "input": "ИМПЕРАТОР СЧИТАЕТ РЕСПУБЛИКУ НЕЗАКОННОЙ.",
+      "id": "134:assert_belief:upper",
+      "input": "THE EMPEROR CONSIDERS THE REPUBLIC ILLEGAL.",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6484,7 +7056,7 @@
           "entity:faction:blue",
           "entity:post:red:leader"
         ],
-        "id": "u-244503399d25",
+        "id": "u-0fe237ef60a6",
         "intent": "inform",
         "predicate": "believe",
         "referents": [
@@ -6495,26 +7067,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "Император считает Республику незаконной!",
+        "text": "The Emperor considers the Republic illegal!",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "считает"
+            "surface": "emperor"
           },
           {
-            "surface": "республику"
+            "surface": "considers"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "136:assert_belief:bang",
-      "input": "Император считает Республику незаконной!",
+      "id": "135:assert_belief:bang",
+      "input": "The Emperor considers the Republic illegal!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6537,7 +7115,7 @@
           "entity:faction:blue",
           "entity:post:red:leader"
         ],
-        "id": "u-2ceb64676367",
+        "id": "u-61e0e3355bb7",
         "intent": "inform",
         "predicate": "believe",
         "referents": [
@@ -6548,26 +7126,32 @@
           "polarity": "positive"
         },
         "speech_act": "statement",
-        "text": "  Император считает Республику незаконной.  ",
+        "text": "  The Emperor considers the Republic illegal.  ",
         "tokens": [
           {
-            "surface": "император"
+            "surface": "the"
           },
           {
-            "surface": "считает"
+            "surface": "emperor"
           },
           {
-            "surface": "республику"
+            "surface": "considers"
           },
           {
-            "surface": "незаконной"
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
+          },
+          {
+            "surface": "illegal"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "137:assert_belief:space",
-      "input": "  Император считает Республику незаконной.  ",
+      "id": "136:assert_belief:space",
+      "input": "  The Emperor considers the Republic illegal.  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6584,7 +7168,7 @@
         "evidence": [
           "parser:s_counterfactual_short"
         ],
-        "id": "u-744ffc558186",
+        "id": "u-1815b14fb8ac",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
@@ -6592,32 +7176,38 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "ЧТО ЕСЛИ ИМПЕРИЯ ВОЮЕТ С РЕСПУБЛИКОЙ?",
+        "text": "WHAT IF THE EMPIRE FIGHTS WITH THE REPUBLIC?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "если"
+            "surface": "if"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "138:counterfactual_short:upper",
-      "input": "ЧТО ЕСЛИ ИМПЕРИЯ ВОЮЕТ С РЕСПУБЛИКОЙ?",
+      "id": "137:counterfactual_short:upper",
+      "input": "WHAT IF THE EMPIRE FIGHTS WITH THE REPUBLIC?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6634,7 +7224,7 @@
         "evidence": [
           "parser:s_counterfactual_short"
         ],
-        "id": "u-b0a3da672264",
+        "id": "u-d1aed69c95ce",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
@@ -6642,32 +7232,38 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Что если Империя воюет с Республикой!",
+        "text": "What if the Empire fights with the Republic!",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "если"
+            "surface": "if"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "139:counterfactual_short:bang",
-      "input": "Что если Империя воюет с Республикой!",
+      "id": "138:counterfactual_short:bang",
+      "input": "What if the Empire fights with the Republic!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6684,7 +7280,7 @@
         "evidence": [
           "parser:s_counterfactual_short"
         ],
-        "id": "u-a10d891a6464",
+        "id": "u-cd8af09e1dad",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
@@ -6692,32 +7288,38 @@
           "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "  Что если Империя воюет с Республикой?  ",
+        "text": "  What if the Empire fights with the Republic?  ",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "если"
+            "surface": "if"
           },
           {
-            "surface": "империя"
+            "surface": "the"
           },
           {
-            "surface": "воюет"
+            "surface": "empire"
           },
           {
-            "surface": "с"
+            "surface": "fights"
           },
           {
-            "surface": "республикой"
+            "surface": "with"
+          },
+          {
+            "surface": "the"
+          },
+          {
+            "surface": "republic"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "140:counterfactual_short:space",
-      "input": "  Что если Империя воюет с Республикой?  ",
+      "id": "139:counterfactual_short:space",
+      "input": "  What if the Empire fights with the Republic?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6732,63 +7334,66 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_counterfactual_past_consequent"
+          "parser:s_counterfactual_consequent"
         ],
-        "id": "u-85a562bd3531",
+        "id": "u-9c12aa8e12b7",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "ЧТО БЫЛО БЫ, ЕСЛИ БЫ ИМПЕРИЯ НЕ ИЗДАЛА ЭДИКТ, ТО РЕСПУБЛИКА БЫ ПАЛА?",
+        "text": "WHAT IF THE EMPIRE HAD NOT ISSUED THE EDICT, THEN THE REPUBLIC WOULD FALL?",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "было"
+            "surface": "if"
           },
           {
-            "surface": "бы"
+            "surface": "the"
           },
           {
-            "surface": "если"
+            "surface": "empire"
           },
           {
-            "surface": "бы"
+            "surface": "had"
           },
           {
-            "surface": "империя"
+            "surface": "not"
           },
           {
-            "surface": "не"
+            "surface": "issued"
           },
           {
-            "surface": "издала"
+            "surface": "the"
           },
           {
-            "surface": "эдикт"
+            "surface": "edict"
           },
           {
-            "surface": "то"
+            "surface": "then"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "бы"
+            "surface": "republic"
           },
           {
-            "surface": "пала"
+            "surface": "would"
+          },
+          {
+            "surface": "fall"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "141:counterfactual_negated:upper",
-      "input": "ЧТО БЫЛО БЫ, ЕСЛИ БЫ ИМПЕРИЯ НЕ ИЗДАЛА ЭДИКТ, ТО РЕСПУБЛИКА БЫ ПАЛА?",
+      "id": "140:counterfactual_negated:upper",
+      "input": "WHAT IF THE EMPIRE HAD NOT ISSUED THE EDICT, THEN THE REPUBLIC WOULD FALL?",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6803,63 +7408,66 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_counterfactual_past_consequent"
+          "parser:s_counterfactual_consequent"
         ],
-        "id": "u-6e9562013875",
+        "id": "u-8fff8ecb10dd",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "Что было бы, если бы Империя не издала эдикт, то Республика бы пала!",
+        "text": "What if the Empire had not issued the edict, then the Republic would fall!",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "было"
+            "surface": "if"
           },
           {
-            "surface": "бы"
+            "surface": "the"
           },
           {
-            "surface": "если"
+            "surface": "empire"
           },
           {
-            "surface": "бы"
+            "surface": "had"
           },
           {
-            "surface": "империя"
+            "surface": "not"
           },
           {
-            "surface": "не"
+            "surface": "issued"
           },
           {
-            "surface": "издала"
+            "surface": "the"
           },
           {
-            "surface": "эдикт"
+            "surface": "edict"
           },
           {
-            "surface": "то"
+            "surface": "then"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "бы"
+            "surface": "republic"
           },
           {
-            "surface": "пала"
+            "surface": "would"
+          },
+          {
+            "surface": "fall"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "142:counterfactual_negated:bang",
-      "input": "Что было бы, если бы Империя не издала эдикт, то Республика бы пала!",
+      "id": "141:counterfactual_negated:bang",
+      "input": "What if the Empire had not issued the edict, then the Republic would fall!",
       "notes": "",
       "seed": 13,
       "snapshot": {
@@ -6874,63 +7482,66 @@
         "args": {},
         "confidence": 0.85,
         "evidence": [
-          "parser:s_counterfactual_past_consequent"
+          "parser:s_counterfactual_consequent"
         ],
-        "id": "u-6216e29d88ae",
+        "id": "u-a6cedade667e",
         "intent": "counterfactual",
         "predicate": "",
         "referents": [],
         "slots": {
-          "polarity": "negative"
+          "polarity": "positive"
         },
         "speech_act": "inform",
-        "text": "  Что было бы, если бы Империя не издала эдикт, то Республика бы пала?  ",
+        "text": "  What if the Empire had not issued the edict, then the Republic would fall?  ",
         "tokens": [
           {
-            "surface": "что"
+            "surface": "what"
           },
           {
-            "surface": "было"
+            "surface": "if"
           },
           {
-            "surface": "бы"
+            "surface": "the"
           },
           {
-            "surface": "если"
+            "surface": "empire"
           },
           {
-            "surface": "бы"
+            "surface": "had"
           },
           {
-            "surface": "империя"
+            "surface": "not"
           },
           {
-            "surface": "не"
+            "surface": "issued"
           },
           {
-            "surface": "издала"
+            "surface": "the"
           },
           {
-            "surface": "эдикт"
+            "surface": "edict"
           },
           {
-            "surface": "то"
+            "surface": "then"
           },
           {
-            "surface": "республика"
+            "surface": "the"
           },
           {
-            "surface": "бы"
+            "surface": "republic"
           },
           {
-            "surface": "пала"
+            "surface": "would"
+          },
+          {
+            "surface": "fall"
           }
         ],
         "unknowns": [],
         "version": 1
       },
-      "id": "143:counterfactual_negated:space",
-      "input": "  Что было бы, если бы Империя не издала эдикт, то Республика бы пала?  ",
+      "id": "142:counterfactual_negated:space",
+      "input": "  What if the Empire had not issued the edict, then the Republic would fall?  ",
       "notes": "",
       "seed": 13,
       "snapshot": {

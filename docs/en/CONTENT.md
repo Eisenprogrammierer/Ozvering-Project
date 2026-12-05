@@ -90,7 +90,7 @@ starts working without a code change if the loader scans the folder.
 | `configs/content/payload_kinds.json` | data-driven registry of `payload` kinds: required/default/numeric fields, signature and description template | `core41.payload.load_payload_kinds()` (by default on import; env `OZVERING_PAYLOAD_KINDS`) | new kind in `kinds` | `required`/`defaults`/`numeric`/`describe_defaults` | kind (check `python -m campaign.content_lint`) |
 | `configs/content/*.json` | named UI content | `view.support.content.Content` | new `*.json` available via `get(name)` | file contents | file |
 | `configs/cognition/backends.json` | flags and thresholds of the cognitive layer: `ai_backend`, `nlu_backend`, `dialogue_backend`, `inference_backend`, `shadow`, `thresholds` (including `fallback_rate_max`), `timeouts` | `campaign.cognition.load_flags()`; env `OZVERIN_AI_BACKEND`/`OZVERIN_NLU_BACKEND`/`OZVERIN_DIALOGUE_BACKEND`/`OZVERIN_INFERENCE_BACKEND` override only the backend | new key in JSON | backend/threshold/timeout | key (check `tests/test_cognition_backends.py`) |
-| `configs/cognition/golden_corpus.json` | golden dialogue corpus: 144 entries `(seed, snapshot, input) → frame` of legacy NLU; fixes behavior before migration | `python -m campaign.cognition.corpus_builder --write` | `configs/dialogue/*` (phrases and lexicon) | frame, slots, `intent`, `evidence` | `python -m campaign.cognition.corpus_builder --check` |
+| `configs/cognition/golden_corpus.json` | golden dialogue corpus: 144 entries `(seed, snapshot, input) → frame` of legacy NLU (143 in the English copy); fixes behavior before migration | `python -m campaign.cognition.corpus_builder --write` | `configs/dialogue/*` (phrases and lexicon) | frame, slots, `intent`, `evidence` | `python -m campaign.cognition.corpus_builder --check` |
 | `configs/rive/` | generated `dialogue.rive` and `manifest.json` for RiveScript NLU: exact phrases plus grammatical triggers (closed classes — literals, open — slot `[*]`); **do not edit manually** | `python -m campaign.cognition.rive_compiler --write` | `configs/dialogue/lexicon.json`, `paraphrases.json`, `actions.json`, `grammar.json` | trigger, replacement, manifest | `python -m campaign.cognition.rive_compiler --check` |
 | `configs/soar/decision.json` | formula and settings for choosing NPC work: evaluation thresholds, `epsilon-greedy`, `epsilon`, seed, number of cycles | `campaign.cognition.soar_compiler.load_model()` | new key in JSON | formula, threshold, selection mode | `tests/test_cognition_soar.py` |
 | `configs/soar/npc_policy.soar` | generated Soar productions: candidate evaluation and decision writing to the output-link; **do not edit manually** | `python -m campaign.cognition.soar_compiler --write` | `configs/soar/decision.json` | production, digest | `python -m campaign.cognition.soar_compiler --check` |
@@ -708,9 +708,13 @@ refuses with an explicit `BackendError`; an engine error mid-turn does not abort
 the backend reloads the engine once and repeats the parse, then returns the
 legacy answer. Rollback — `OZVERIN_NLU_BACKEND=legacy`.
 
-**Only Russian is supported** (decision 2026-11-27): the lexicon,
-triggers, templates and corpus are Russian; there is no language switcher and
-multilingual branches. The cognition snapshot is **fully JSON**
+**Russian and English are supported** (decision 2026-12-05): the language is
+chosen at startup and configs are read from `configs/` or `configs/en/`.
+The English lexicon, grammar, paraphrases, actions, fallback, state and corpus
+live in `configs/en/dialogue/` and `configs/en/cognition/`; they compile into
+`configs/en/rive/` and `configs/en/soar/`. There is no code branch: both
+languages go through the same chart parser, Rive and planner. The cognition
+snapshot is **fully JSON**
 (dialogue state and Soar working memory); the native Soar binary snapshot
 is not used. The conversation state is stored in the save under
 `dialogue.states` (`DialogueStateStore`: QUD, referents,

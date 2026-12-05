@@ -22,9 +22,23 @@ from campaign.dialogue.parser import ChartParser
 from campaign.dialogue.planner import Intent
 from campaign.preset import CampaignPresetGenerator
 from campaign.roles import RoleCatalog
+from ozvering_i18n import config_root
 
-ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "configs" / "campaigns" / "empire_campaign.json"
+CONFIGS = config_root()
+TEMPLATE = CONFIGS / "campaigns" / "empire_campaign.json"
+
+
+def _action_phrases(catalog, action_id):
+    for item in catalog.actions["actions"]:
+        if str(item.get("id")) == action_id:
+            return [str(phrase) for phrase in item.get("phrases") or ()]
+    return []
+
+
+def _first_phrase(catalog, action_id):
+    phrases = _action_phrases(catalog, action_id)
+    assert phrases, action_id
+    return phrases[0]
 
 
 def _copy_configs(tmp_path: Path) -> Path:
@@ -51,7 +65,7 @@ def catalog():
 @pytest.fixture
 def campaign():
     generator = CampaignPresetGenerator(
-        catalog=RoleCatalog.load(ROOT / "configs" / "roles"),
+        catalog=RoleCatalog.load(CONFIGS / "roles"),
         template_path=TEMPLATE,
     )
     return AutomataCampaign(generator.generate(seed=13), seed=13)
@@ -113,13 +127,13 @@ def test_resolve_alias_and_canonical(catalog):
 def test_imperative_phrases_parse_to_actions(catalog):
     parser = ChartParser(catalog)
     bridge = ActionBridge(catalog)
-    cases = {
-        "Покажи силу.": "show_of_force",
-        "Укрепи гарнизон.": "garrison_network",
-        "Согласуй план.": "staff_plan",
-        "Опубликуй эдикт.": "imperial_edict",
-    }
-    for phrase, expected in cases.items():
+    for expected in (
+        "show_of_force",
+        "garrison_network",
+        "staff_plan",
+        "imperial_edict",
+    ):
+        phrase = _first_phrase(catalog, expected)
         parse = parser.parse_best(phrase)
         assert parse is not None, phrase
         assert parse.sem["kind"] == "order"
@@ -130,12 +144,22 @@ def test_imperative_phrases_parse_to_actions(catalog):
 
 def test_imperative_with_target_pp(catalog):
     parser = ChartParser(catalog)
-    intent = ActionBridge(catalog).intent(
-        parser.parse_best("Покажи силу против Республики.").sem
-    )
-    assert intent is not None
-    assert intent.action_id == "show_of_force"
-    assert intent.target == "faction:blue"
+    bridge = ActionBridge(catalog)
+    intents = []
+    for phrase in _action_phrases(catalog, "show_of_force"):
+        parse = parser.parse_best(phrase)
+        assert parse is not None, phrase
+        intent = bridge.intent(parse.sem, phrase=phrase)
+        assert intent is not None
+        intents.append(intent)
+    targeted = [
+        item
+        for item in intents
+        if str(item.target).startswith("faction:")
+    ]
+    assert targeted
+    assert targeted[0].action_id == "show_of_force"
+    assert targeted[0].target == "faction:blue"
 
 
 def test_every_declared_phrase_parses_to_its_action(catalog):
@@ -157,7 +181,7 @@ def test_session_intent_resolves_alias(catalog, campaign):
         style_id="neutral",
         campaign=campaign,
     )
-    intent = session.intent("Покажи силу.")
+    intent = session.intent(_first_phrase(catalog, "show_of_force"))
     assert intent is not None
     assert intent.kind == "order"
     assert intent.action_id == "show_of_force"
@@ -186,7 +210,7 @@ def test_session_act_imperative(catalog, campaign):
         allow_actions=True,
         campaign=campaign,
     )
-    result = session.act("Покажи силу.")
+    result = session.act(_first_phrase(catalog, "show_of_force"))
     assert result.ok is True
     assert result.performed is True
     assert result.action_id == "show_of_force"
@@ -200,6 +224,6 @@ def test_session_act_imperative_disabled_by_default(catalog, campaign):
         campaign=campaign,
     )
     before = campaign.snapshot()
-    result = session.act("Покажи силу.")
+    result = session.act(_first_phrase(catalog, "show_of_force"))
     assert result.reason == "actions_disabled"
     assert campaign.snapshot() == before

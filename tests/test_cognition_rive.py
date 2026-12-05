@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
 
+from campaign.dialogue.morphology import surface, tokenize
 from campaign.cognition import RiveError
 from campaign.cognition.rive_compiler import (
     DEFAULT_DIALOGUE_DIR,
@@ -18,8 +20,29 @@ from campaign.cognition.rive_compiler import (
     write_artifacts,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
-DIALOGUE = ROOT / "configs" / "dialogue"
+DIALOGUE = DEFAULT_DIALOGUE_DIR
+
+
+def _lexicon_forms(cat: str):
+    lexicon = json.loads(
+        (DIALOGUE / "lexicon.json").read_text(encoding="utf-8")
+    )
+    forms = []
+    for entry in lexicon["entries"]:
+        if entry.get("cat") != cat:
+            continue
+        raw = entry.get("forms") or ()
+        if isinstance(raw, dict):
+            for value in raw.values():
+                for item in value or ():
+                    forms.append(str(item))
+        else:
+            for item in raw:
+                if isinstance(item, dict):
+                    forms.append(str(item.get("text") or ""))
+                else:
+                    forms.append(str(item))
+    return {item for item in forms if item}
 
 
 def test_committed_artifacts_match_sources():
@@ -42,8 +65,16 @@ def test_compile_is_deterministic_and_sorted():
 
 def test_lexicon_substitutions_are_unambiguous():
     manifest = compile_dialogue()
-    assert manifest.substitutions["империей"] == "империя"
-    assert "империя" not in manifest.substitutions
+    lexicon = json.loads(
+        (DIALOGUE / "lexicon.json").read_text(encoding="utf-8")
+    )
+    lemmas = {
+        surface(entry.get("lemma") or "") for entry in lexicon["entries"]
+    }
+    assert manifest.substitutions
+    for form, lemma in manifest.substitutions.items():
+        assert form != lemma
+        assert lemma in lemmas
     assert manifest.stats["lexicon_conflicts"] > 0
     assert any(
         "неоднозначных" in item for item in manifest.warnings
@@ -52,11 +83,23 @@ def test_lexicon_substitutions_are_unambiguous():
 
 def test_action_trigger_wins_over_paraphrase():
     manifest = compile_dialogue()
+    actions = json.loads(
+        (DIALOGUE / "actions.json").read_text(encoding="utf-8")
+    )
+    action = next(
+        item for item in actions["actions"]
+        if item.get("id") == "enemy_of_state"
+    )
+    phrase = action["phrases"][0]
+    expected = " ".join(
+        manifest.substitutions.get(token, token)
+        for token in tokenize(phrase)
+    )
     trigger = manifest.get("a:enemy_of_state:0")
     assert trigger is not None
     assert trigger.source == "action"
     assert trigger.action_id == "enemy_of_state"
-    assert trigger.trigger == "назначь враг"
+    assert trigger.trigger == expected
 
 
 def test_manifest_roundtrip(tmp_path):
@@ -151,15 +194,19 @@ def test_grammar_triggers_use_lexicon_forms_and_wildcards():
     conditional = manifest.get("g:s_conditional")
     assert conditional is not None
     assert conditional.text == "COND S TO S"
-    assert conditional.trigger.startswith("(если)")
-    assert "(то)" in conditional.trigger
     assert "*" in conditional.trigger
+    cond_forms = _lexicon_forms("COND")
+    to_forms = _lexicon_forms("TO")
+    assert any(form in conditional.trigger for form in cond_forms)
+    assert any(form in conditional.trigger for form in to_forms)
     negation = manifest.get("g:np_neg_v_np")
     assert negation is not None
-    assert negation.trigger == "* (не) * *"
+    assert "*" in negation.trigger
+    neg_forms = _lexicon_forms("NEG")
+    assert any(form in negation.trigger for form in neg_forms)
     greeting = manifest.get("g:s_greeting")
     assert greeting is not None
-    assert greeting.trigger == "добрый день"
+    assert greeting.trigger in _lexicon_forms("GREETING")
 
 
 def test_grammar_triggers_do_not_shadow_exact_phrases():
@@ -181,7 +228,9 @@ def test_render_is_stable_and_has_fallback():
     assert text == render_rive(manifest)
     assert "+ *" in text
     assert "- <call>nlu __fallback__</call>" in text
-    assert "! sub империей = империя" in text
+    if manifest.substitutions:
+        form, lemma = sorted(manifest.substitutions.items())[0]
+        assert "! sub %s = %s" % (form, lemma) in text
 
 
 def test_stale_and_missing_artifacts_are_reported(tmp_path):
@@ -223,6 +272,20 @@ def test_engine_matches_generated_triggers(tmp_path):
         "Если империя воюет то республика ждёт": "g:s_conditional",
         "абракадабра ксизи": "__fallback__",
     }
+    if DIALOGUE.parent.name == "en":
+        cases = {
+            "Hello.": "p:greeting_hello",
+            "Who rules the Empire?": "p:wh_ruler",
+            "Show force": "a:show_of_force:0",
+            "Show force against the Republic": "a:show_of_force:1",
+            "Appoint an enemy": "a:enemy_of_state:0",
+            "I order you": "m:command:0",
+            "The Empire does not consider the Republic illegal": (
+                "g:np_aux_neg_v_np_adj"
+            ),
+            "If the empire fights then the republic waits": "g:s_conditional",
+            "gibberish xyzzy": "__fallback__",
+        }
     for text, expected in cases.items():
         assert engine.reply("u", text) == expected
 

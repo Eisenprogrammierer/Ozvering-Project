@@ -34,14 +34,10 @@
 
 ## 1.3. Localization
 
-- [ ] **English NLU for dialogue.** The interface, documentation, answer
-  texts and the name generator are translated, but dialogue input is still
-  Russian: `configs/en/dialogue/lexicon.json`, `grammar.json`, `phrases`,
-  `order_words`, keywords and `configs/en/naming/*/keywords` are machine
-  data of Russian morphology. In English mode the player sees an English
-  UI, but NPC phrases are parsed with Russian grammar. A separate English
-  lexicon and grammar is needed, not translated tokens. `synthesis.json`
-  already provides English word forms and word order.
+- [ ] **Check the English build by hand.** The English lexicon, grammar,
+  paraphrases, orders, fallback, corpus and Rive/Soar artifacts are built and
+  covered by tests; what remains is a manual campaign run on a real display:
+  menu, flags, dialogue, orders and saves.
 - [ ] **Check language switching by hand.** Saving `language` in
   `settings.json` and restarting the process are covered by tests; a manual
   run on a real display is still pending.

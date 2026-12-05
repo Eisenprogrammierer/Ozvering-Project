@@ -39,6 +39,7 @@ GRAMMAR_CLOSED = (
     "GREETING",
     "FAREWELL",
     "WH",
+    "AUX",
     "COND",
     "COP",
     "HAVE",

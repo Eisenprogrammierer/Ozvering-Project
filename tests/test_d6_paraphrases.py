@@ -18,9 +18,7 @@ from campaign.dialogue.lint import lint_directory
 from campaign.dialogue.loader import DEFAULT_DIR, load_dialogue
 from campaign.dialogue.parser import ChartParser
 
-CORPUS = Path(__file__).resolve().parents[1] / (
-    "configs/dialogue/paraphrases.json"
-)
+CORPUS = DEFAULT_DIR / "paraphrases.json"
 ENTRIES = json.loads(CORPUS.read_text(encoding="utf-8"))["phrases"]
 
 

@@ -8,6 +8,16 @@
 
 from __future__ import annotations
 
+from ozvering_i18n import is_english
+
+LEVEL_WORDS_EN = {
+    0: "almost absent",
+    1: "low",
+    2: "moderate",
+    3: "high",
+    4: "very high",
+}
+
 LEVEL_WORDS = {
     0: "почти отсутствует",
     1: ("низкий", "низкая", "низкое"),
@@ -74,6 +84,8 @@ def _gender(label):
 def level_word(value, low=0.0, high=1.0):
     """Словесный уровень без числа."""
     rank = _level(value, low, high)
+    if is_english():
+        return LEVEL_WORDS_EN[rank]
     if rank == 0:
         return LEVEL_WORDS[0]
     return LEVEL_WORDS[rank]
@@ -82,6 +94,8 @@ def level_word(value, low=0.0, high=1.0):
 def metric_word(label, value, low=0.0, high=1.0):
     """Только слово уровня, согласованное с родом ``label``."""
     rank = _level(value, low, high)
+    if is_english():
+        return LEVEL_WORDS_EN[rank]
     if rank == 0:
         return LEVEL_WORDS[0]
     return LEVEL_WORDS[rank][_gender(label)]
@@ -110,13 +124,22 @@ def _past(gender, rise):
 
 def delta_phrase(label, before, after, scale=1.0):
     """Направление изменения: ``мораль заметно выросла``."""
+    no_change = "no change" if is_english() else "без изменений"
     try:
         delta = float(after) - float(before)
     except (TypeError, ValueError):
-        return "%s: без изменений" % label
+        return "%s: %s" % (label, no_change)
     step = abs(delta) / max(1e-9, float(scale))
     if step < 0.01:
-        return "%s: без изменений" % label
+        return "%s: %s" % (label, no_change)
+    if is_english():
+        if step < 0.08:
+            adverb = "slightly"
+        elif step < 0.25:
+            adverb = "noticeably"
+        else:
+            adverb = "sharply"
+        return "%s %s %s" % (label, adverb, "rose" if delta > 0.0 else "fell")
     gender = _gender(label)
     if step < 0.08:
         adverb = "слегка"
@@ -132,10 +155,24 @@ def effect_phrase(label, value):
     try:
         number = float(value)
     except (TypeError, ValueError):
-        return "%s меняется" % label
+        return "%s %s" % (label, "changes" if is_english() else "меняется")
     magnitude = abs(number)
     if magnitude < 1e-6:
-        return "%s без изменений" % label
+        return "%s %s" % (
+            label, "without change" if is_english() else "без изменений"
+        )
+    if is_english():
+        if magnitude < 0.03:
+            adverb = "barely"
+        elif magnitude < 0.10:
+            adverb = "slightly"
+        elif magnitude < 0.25:
+            adverb = "noticeably"
+        else:
+            adverb = "sharply"
+        return "%s %s %s" % (
+            label, adverb, "rises" if number > 0.0 else "falls"
+        )
     if magnitude < 0.03:
         adverb = "едва"
     elif magnitude < 0.10:
@@ -151,6 +188,16 @@ def effect_phrase(label, value):
 def cost_phrase(label, value):
     """Цена без точной дроби: ``влияние: умеренно``."""
     magnitude = abs(float(value or 0.0))
+    if is_english():
+        if magnitude < 0.03:
+            word = "almost nothing"
+        elif magnitude < 0.10:
+            word = "a little"
+        elif magnitude < 0.25:
+            word = "moderately"
+        else:
+            word = "a lot"
+        return "%s: %s" % (label, word)
     if magnitude < 0.03:
         word = "почти ничего"
     elif magnitude < 0.10:
@@ -165,6 +212,16 @@ def cost_phrase(label, value):
 def chance_phrase(value):
     """Вероятность успеха словами."""
     ratio = _clamp(value)
+    if is_english():
+        if ratio < 0.20:
+            return "unlikely"
+        if ratio < 0.45:
+            return "rather unlikely"
+        if ratio < 0.60:
+            return "possible"
+        if ratio < 0.80:
+            return "likely"
+        return "almost certain"
     if ratio < 0.20:
         return "маловероятно"
     if ratio < 0.45:
@@ -177,12 +234,20 @@ def chance_phrase(value):
 
 
 def efficiency_phrase(value):
-    return metric_phrase("КПД", value)
+    return metric_phrase("Efficiency" if is_english() else "КПД", value)
 
 
 def amount_phrase(value):
     """Объём работы без абсолютного числа."""
     ratio = _clamp(value)
+    if is_english():
+        if ratio < 0.06:
+            return "small"
+        if ratio < 0.18:
+            return "noticeable"
+        if ratio < 0.45:
+            return "substantial"
+        return "large-scale"
     if ratio < 0.06:
         return "небольшой"
     if ratio < 0.18:
@@ -194,6 +259,14 @@ def amount_phrase(value):
 
 def progress_phrase(value):
     ratio = _clamp(value)
+    if is_english():
+        if ratio < 0.10:
+            return "just started"
+        if ratio < 0.45:
+            return "underway"
+        if ratio < 0.80:
+            return "close to completion"
+        return "almost complete"
     if ratio < 0.10:
         return "только начата"
     if ratio < 0.45:
@@ -205,6 +278,16 @@ def progress_phrase(value):
 
 def share_phrase(value):
     ratio = _clamp(value)
+    if is_english():
+        if ratio < 0.10:
+            return "a few"
+        if ratio < 0.35:
+            return "a minority"
+        if ratio < 0.60:
+            return "about half"
+        if ratio < 0.85:
+            return "a majority"
+        return "almost all"
     if ratio < 0.10:
         return "единицы"
     if ratio < 0.35:
