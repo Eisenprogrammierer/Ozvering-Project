@@ -2,16 +2,13 @@ import os
 import re
 from collections.abc import Mapping
 
+from ozvering_i18n import configs_root
 from .config_loader import load_json
 from .log_journal import get_logger
 
 _VARIABLE_TOKEN = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
-STORYLINES_DIR = os.path.abspath(
-    os.path.join(
-        os.path.dirname(__file__), "..", "..", "configs", "storylines"
-    )
-)
+STORYLINES_DIR = str(configs_root() / "storylines")
 
 logger = get_logger("core.storyline")
 

@@ -3,6 +3,7 @@ import pygame
 from ..ui.screen_manager import BaseScreen
 from ..ui.widgets import Button, Panel
 from ..ui.text_layout import draw_fitted
+from ozvering_i18n import translate_text
 from view.support.effects import EffectInterpreter
 from view.support.log_journal import get_logger
 
@@ -335,7 +336,7 @@ class CharacterCreationScreen(BaseScreen):
     def _wrap_text(text, font, max_w):
         lines = []
         line = ""
-        for w in str(text).split():
+        for w in translate_text(str(text)).split():
             test = (line + " " + w).strip()
             if font.size(test)[0] > max_w:
                 lines.append(line)

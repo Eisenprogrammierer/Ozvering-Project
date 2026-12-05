@@ -1,3 +1,5 @@
+from ozvering_i18n import LANGUAGE_LABELS, get_language, tr
+
 from ..ui.screen_manager import BaseScreen
 from ..ui.widgets import Button, Panel
 from view.support.log_journal import get_logger
@@ -26,16 +28,31 @@ class SettingsMenuScreen(BaseScreen):
             return "%s: %d%%" % (text, round(float(value or 0.0) * 100))
         if key == "text_speed":
             return "%s: %.2fx" % (text, float(value or 1.0))
+        if key == "language":
+            return "%s: %s" % (text, LANGUAGE_LABELS[get_language()])
         return text
 
     def _rebuild(self):
         self.buttons = []
         rows = (
-            ("sound", "Звук и музыка", self.toggle),
-            ("music_volume", "Громкость музыки", self.cycle_volume),
-            ("fullscreen", "Полный экран", self.toggle),
-            ("animations", "Анимации боя", self.toggle),
-            ("text_speed", "Скорость текста", self.cycle_text_speed),
+            ("language", tr("Язык", "Language"), self.cycle_language),
+            ("sound", tr("Звук и музыка", "Sound and music"), self.toggle),
+            (
+                "music_volume",
+                tr("Громкость музыки", "Music volume"),
+                self.cycle_volume,
+            ),
+            ("fullscreen", tr("Полный экран", "Fullscreen"), self.toggle),
+            (
+                "animations",
+                tr("Анимации боя", "Combat animations"),
+                self.toggle,
+            ),
+            (
+                "text_speed",
+                tr("Скорость текста", "Text speed"),
+                self.cycle_text_speed,
+            ),
         )
         y = 175
         for key, label, handler in rows:
@@ -51,7 +68,7 @@ class SettingsMenuScreen(BaseScreen):
         self.buttons.append(
             Button(
                 (540, 560, 200, 40),
-                "Назад",
+                tr("Назад", "Back"),
                 self.app.font_body,
                 self.app.manager.pop,
             )
@@ -73,6 +90,11 @@ class SettingsMenuScreen(BaseScreen):
         )
         self._persist()
         self._rebuild()
+
+    def cycle_language(self, key):
+        language = "en" if get_language() == "ru" else "ru"
+        logger.info("Язык интерфейса: %s", language)
+        self.app.set_language(language)
 
     def cycle_volume(self, key):
         value = float(self.settings.get(key, 0.6) or 0.0)

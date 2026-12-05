@@ -1,0 +1,2312 @@
+{
+  "run_turns_default": 72,
+  "event_log_limit": 400,
+  "snapshot_tail": 80,
+  "story": {
+    "interval_seconds": 0.0,
+    "side": "player",
+    "render_context": [
+      "actor",
+      "target",
+      "rival",
+      "fallen",
+      "organization",
+      "rival_organization"
+    ]
+  },
+  "debug": {
+    "stats": true,
+    "stats_path": "campaign_stats.log",
+    "stats_formulas": true,
+    "stats_characters": true,
+    "stats_actions": true,
+    "stats_effects": true,
+    "stats_outcome": true,
+    "stats_verbose_report": false
+  },
+  "dispatch": {
+    "enabled": true,
+    "interval_seconds": 172800.0,
+    "max_pending": 8,
+    "history_limit": 32,
+    "assets": [
+      "supply",
+      "legitimacy",
+      "cohesion",
+      "morale",
+      "energy",
+      "influence",
+      "fear"
+    ],
+    "source_by_asset": {
+      "supply": [
+        "intendant",
+        "chief_of_staff"
+      ],
+      "legitimacy": [
+        "justice",
+        "propaganda"
+      ],
+      "cohesion": [
+        "chief_of_staff",
+        "cathedral"
+      ],
+      "morale": [
+        "cathedral",
+        "guard"
+      ],
+      "energy": [
+        "intendant",
+        "guard"
+      ],
+      "influence": [
+        "abwehr",
+        "chief_of_staff"
+      ],
+      "fear": [
+        "guard",
+        "justice"
+      ]
+    },
+    "asset_labels": {
+      "legitimacy": "legitimacy",
+      "influence": "influence",
+      "cohesion": "cohesion",
+      "supply": "supply",
+      "fear": "fear",
+      "morale": "morale",
+      "energy": "energy",
+      "myth": "myth"
+    },
+    "bands": [
+      {
+        "id": "critical",
+        "max": 0.2,
+        "label": "on the edge"
+      },
+      {
+        "id": "low",
+        "max": 0.4,
+        "label": "sagging"
+      },
+      {
+        "id": "strained",
+        "max": 0.55,
+        "label": "strained"
+      },
+      {
+        "id": "stable",
+        "max": 0.7,
+        "label": "steady"
+      },
+      {
+        "id": "strong",
+        "max": 0.85,
+        "label": "solid"
+      },
+      {
+        "id": "excellent",
+        "max": 1.01,
+        "label": "exemplary"
+      }
+    ],
+    "confidence": {
+      "base": 0.45,
+      "discipline": 0.35,
+      "curiosity": 0.15,
+      "fear": -0.15,
+      "min": 0.2,
+      "max": 0.95,
+      "noise": 0.35
+    },
+    "tone": {
+      "loyalty_high": 0.62,
+      "loyalty_low": 0.42,
+      "ambition": 0.55,
+      "fear": 0.5
+    },
+    "titles": {
+      "report": "Report: {asset_label}",
+      "rumor": "Rumor: {asset_label}"
+    },
+    "channels": {
+      "report": "report",
+      "rumor": "rumor"
+    },
+    "templates": {
+      "loyal": [
+        "I report: {asset_label} is \"{band}\". I consider the situation under control.",
+        "According to my information, {asset_label} is \"{band}\". We hold as best we can."
+      ],
+      "loyal_fearful": [
+        "My lord, {asset_label} is \"{band}\". I fear it will get worse unless measures are taken.",
+        "I do not wish to trouble you needlessly, but {asset_label} is \"{band}\"."
+      ],
+      "ambitious": [
+        "The faction is losing {asset_label}: it is now \"{band}\". Give me authority and I will fix it.",
+        "{asset_label} is \"{band}\". I know how to fix matters, but I need a free hand."
+      ],
+      "hostile": [
+        "{asset_label} is \"{band}\". I advise against illusions.",
+        "Your position on {asset_label} is \"{band}\". That is all I can say."
+      ],
+      "neutral": [
+        "I report: {asset_label} is \"{band}\".",
+        "Information on {asset_label}: \"{band}\". No details yet."
+      ]
+    },
+    "choices": [
+      {
+        "id": "trust",
+        "label": "Trust"
+      },
+      {
+        "id": "verify",
+        "label": "Verify"
+      },
+      {
+        "id": "ignore",
+        "label": "Ignore"
+      }
+    ],
+    "verify_tolerance": 0.12,
+    "effects": {
+      "trust": {
+        "morale": 2.0,
+        "player_trust": 0.08,
+        "source_trust": 0.05,
+        "needs": {
+          "fear": -0.01
+        },
+        "leader": {
+          "needs": {
+            "anxiety": -0.01
+          },
+          "predicate": "trusts",
+          "target": "source",
+          "confidence": 0.7
+        }
+      },
+      "verify_right": {
+        "morale": 1.0,
+        "player_trust": 0.06,
+        "source_trust": 0.04,
+        "leader": {
+          "predicate": "trusts",
+          "target": "source",
+          "confidence": 0.85
+        }
+      },
+      "verify_wrong": {
+        "morale": -5.0,
+        "player_trust": -0.08,
+        "source_trust": -0.04,
+        "needs": {
+          "fear": 0.02
+        },
+        "leader": {
+          "needs": {
+            "anxiety": 0.02
+          },
+          "predicate": "distrusts",
+          "target": "source",
+          "confidence": 0.7
+        }
+      },
+      "verify_lie": {
+        "morale": -2.0,
+        "player_trust": -0.12,
+        "source_trust": -0.1,
+        "needs": {
+          "fear": 0.02
+        },
+        "leader": {
+          "morale": -2.0,
+          "needs": {
+            "anxiety": 0.03,
+            "fear": 0.02
+          },
+          "predicate": "suspects",
+          "target": "source",
+          "confidence": 0.9
+        }
+      },
+      "ignore": {
+        "morale": -4.0,
+        "player_trust": -0.05,
+        "source_trust": -0.08,
+        "needs": {
+          "fear": 0.02
+        },
+        "leader": {
+          "needs": {
+            "anxiety": 0.01
+          },
+          "predicate": "distrusts",
+          "target": "source",
+          "confidence": 0.4
+        }
+      }
+    },
+    "result_texts": {
+      "trust": "You backed the source. {source} grew more confident in their trust.",
+      "verify_right": "Verification confirmed it: {asset_label} is \"{truth_band}\". {source} was right.",
+      "verify_wrong": "Verification showed: {asset_label} is \"{truth_band}\". {source} was wrong.",
+      "verify_lie": "Verification exposed a forgery: {asset_label} is \"{truth_band}\". {source} distorted the information for {motive}.",
+      "verify_lie_hidden": "Verification exposed a forgery: {asset_label} is \"{truth_band}\". {source}'s motive remained unclear.",
+      "ignore": "You set the report aside. {source} took it as neglect."
+    },
+    "distortion": {
+      "enabled": true,
+      "base": 0.06,
+      "ambition": 0.22,
+      "disloyalty": 0.18,
+      "fear": 0.08,
+      "grievance": 0.12,
+      "shift": 1,
+      "strong_shift": 2,
+      "strong_at": 0.7,
+      "motive_reveal": 0.75,
+      "motives": {
+        "ambitious": "authority",
+        "hostile": "subversion",
+        "loyal_fearful": "fear",
+        "loyal": "justification",
+        "neutral": "gain"
+      }
+    },
+    "memory": {
+      "enabled": true,
+      "confidence_step": 0.04,
+      "spread": {
+        "enabled": true,
+        "chance": 0.3,
+        "weight": 0.5,
+        "relation_weight": 0.4,
+        "include_player": false,
+        "distortion": {
+          "enabled": true,
+          "chance": 0.2,
+          "source_chance": 0.1,
+          "weight_scale": 1.5,
+          "outcomes": {
+            "trusted": "ignored",
+            "ignored": "trusted",
+            "verified_right": "verified_wrong",
+            "verified_wrong": "verified_right",
+            "lied": "verified_wrong"
+          }
+        }
+      },
+      "lines": {
+        "trusted": "Last time you trusted me regarding {last_asset_label}.",
+        "ignored": "Last time you set aside my report on {last_asset_label}.",
+        "verified_right": "My last report on {last_asset_label} was confirmed.",
+        "verified_wrong": "Last time I was wrong about {last_asset_label} and grew more cautious.",
+        "lied": "Last time you uncovered my manipulation regarding {last_asset_label}.",
+        "expired": "My last report on {last_asset_label} went unanswered."
+      }
+    },
+    "promise": {
+      "enabled": true,
+      "chance": 0.3,
+      "kind": "favor",
+      "amount": 1.0,
+      "due_days": 5,
+      "tones": [
+        "ambitious",
+        "loyal_fearful",
+        "neutral"
+      ],
+      "request_text": "{source} asks that this not go unanswered.",
+      "line": "You promised {source} support on \"{asset_label}\".",
+      "overdue_line": "The promise on \"{asset_label}\" is overdue. {source} remembers.",
+      "fulfilled_line": "The promise on \"{asset_label}\" has been kept. {source} noted it.",
+      "belief": {
+        "predicate": "has_broken_word",
+        "value": 0.7,
+        "confidence": 0.8
+      }
+    },
+    "briefing": {
+      "enabled": true,
+      "trend_days": 30.0,
+      "trend_min_samples": 2,
+      "trend_step": 0.06,
+      "trend_lines": {
+        "up": "{asset_label} is \"{band}\", and has been rising in recent days.",
+        "down": "{asset_label} is \"{band}\", and has been slipping in recent days."
+      },
+      "trend_multi": true,
+      "trend_max_assets": 3,
+      "trend_multi_line": "Over the days: {parts}.",
+      "trend_join": ", ",
+      "trend_short": {
+        "up": "{asset_label} is rising",
+        "down": "{asset_label} is slipping"
+      }
+    },
+    "ai": {
+      "enabled": true,
+      "trust_base": 0.35,
+      "trust_relation": 0.45,
+      "trust_loyalty": 0.2,
+      "trust_history": 0.25,
+      "trust_fear": -0.3,
+      "verify_base": 0.1,
+      "verify_anxiety": 0.35,
+      "verify_discipline": 0.3,
+      "verify_distrust": 0.3,
+      "verify_history": 0.2,
+      "ignore_base": 0.1,
+      "ignore_fear": 0.35,
+      "ignore_distrust": 0.25,
+      "ignore_loyalty": 0.2,
+      "noise": 0.0
+    },
+    "threat": {
+      "enabled": true,
+      "bands": [
+        "critical",
+        "low"
+      ],
+      "predicate": "sees_as_threat",
+      "strength": 0.8,
+      "confidence": 0.7
+    },
+    "news": {
+      "enabled": true,
+      "interval_seconds": 86400.0,
+      "delay_seconds": 21600.0,
+      "max_pending": 8,
+      "title": "News: {faction}",
+      "texts": {
+        "trust": "{faction}: the report on \"{asset_label}\" was believed and acted upon.",
+        "verify": "{faction}: information on \"{asset_label}\" is being verified. The camp is in a stir.",
+        "ignore": "{faction}: the report on \"{asset_label}\" was waved off."
+      },
+      "city": {
+        "enabled": true,
+        "chance": 0.4,
+        "title": "City report",
+        "texts": {
+          "mixed": "The city is uneven: {weak_label} is \"{weak_band}\", while {strong_label} is \"{strong_band}\".",
+          "calm": "The city is steady: {asset_label} is \"{band}\"."
+        }
+      },
+      "prices": {
+        "enabled": true,
+        "chance": 0.35,
+        "title": "Prices",
+        "asset": "supply",
+        "low": "The market is tight: prices are rising.",
+        "high": "The market is busy: prices are falling.",
+        "level": "Market prices are holding."
+      },
+      "street": {
+        "enabled": true,
+        "chance": 0.3,
+        "title": "Street rumors",
+        "texts": {
+          "has_broken_word": "The street remembers: {faction} broke its word.",
+          "sees_as_threat": "The streets whisper: {faction} and {target} are enemies.",
+          "feels_betrayed_by": "The street gossips: {faction} and {target} are no friends.",
+          "trusts": "The street whispers: {faction} and {target} are close.",
+          "quiet": "The streets wonder what {faction} is planning."
+        }
+      }
+    },
+    "interception": {
+      "enabled": true,
+      "chance": 0.4,
+      "influence_weight": 0.3,
+      "delay_seconds": 7200.0,
+      "expire_seconds": 259200.0,
+      "max_pending": 6,
+      "title": "Intercept: {faction}",
+      "open_title": "Intercept broken: {faction}",
+      "sealed_text": "The cipher is unbroken: all that is known is whose transmission it is.",
+      "in_transit_text": "The dispatch is still en route: the cipher will be delivered later.",
+      "open_text": "The cipher is broken. The dispatch has been read.",
+      "source_unknown": "source unknown",
+      "decision_unknown": "the faction's decision is unknown",
+      "countermeasures": [
+        {
+          "id": "warn",
+          "label": "Warn your leader",
+          "benefit": "Your leader will gain a pretext to intensify forceful works against the source faction: the leader's morale rises noticeably and their attitude toward the source falls.",
+          "belief": {
+            "predicate": "sees_as_threat",
+            "target": "origin_faction",
+            "value": 0.7,
+            "confidence": 0.8
+          },
+          "morale": 0.5,
+          "text": "Your leader has been warned of {faction}'s design; the source now looks like a threat."
+        },
+        {
+          "id": "expose",
+          "label": "Undermine trust in the source",
+          "benefit": "The leader of {faction} will gain a pretext to distrust their source: trust and affinity toward it fall, and a rumor of forgery spreads through their circle.",
+          "requires_motive": true,
+          "enemy_belief": {
+            "predicate": "feels_betrayed_by",
+            "target": "source",
+            "value": 0.8,
+            "confidence": 0.75
+          },
+          "relation": {
+            "trust": -0.06,
+            "affinity": -0.04
+          },
+          "text": "The rumor of forgery reached {faction}: trust in the source has been shaken."
+        }
+      ],
+      "counter_used_text": "Countermeasure: {label}.",
+      "counter_disabled_motive": "A revealed motive for the forgery is required.",
+      "counter_already_text": "A countermeasure has already been taken for this intercept.",
+      "retaliation": {
+        "enabled": true,
+        "chance": 0.30,
+        "chances": {
+          "warn": 0.45,
+          "expose": 0.25
+        },
+        "influence_weight": 0.30,
+        "player_influence_weight": 0.30,
+        "relation": {
+          "trust": -0.08,
+          "affinity": -0.05
+        },
+        "belief": {
+          "predicate": "sees_as_threat",
+          "value": 0.70,
+          "confidence": 0.75
+        },
+        "texts": {
+          "warn": "{faction}: the design is exposed. {player} is under suspicion.",
+          "expose": "{faction}: {player} is behind the rumor of forgery."
+        },
+        "fallback_text": "{faction} suspects something."
+      }
+    },
+    "rumor": {
+      "enabled": true,
+      "chance": 0.28,
+      "confidence_scale": 0.6,
+      "noise_scale": 1.6,
+      "source_label": "Rumor",
+      "titles": {
+        "rumor": "Rumor: {asset_label}"
+      },
+      "templates": [
+        "They say in the corridors that {asset_label} is \"{band}\". No one knows who says it.",
+        "It came through third hands: {asset_label} is \"{band}\". I am only repeating what I heard.",
+        "They whisper that {asset_label} is \"{band}\". No one bothered to check the source."
+      ],
+      "follow_up_title": "Rumor check: {asset_label}",
+      "follow_up_text": "Rumor check: {asset_label} is \"{band}\". There is still no hard proof, but people insist more loudly.",
+      "result_texts": {
+        "trust": "You took the rumor on faith. Who started it is unknown.",
+        "verify": "Verification brought no truth: {asset_label} is \"{band}\". It is still someone's retelling.",
+        "ignore": "You waved off the rumor. {asset_label} remains unclear."
+      },
+      "effects": {
+        "rumor_trust": {
+          "morale": 1.0,
+          "needs": {
+            "fear": -0.01
+          },
+          "leader": {
+            "predicate": "trusts",
+            "target": "source",
+            "confidence": 0.3
+          }
+        },
+        "rumor_verify": {
+          "morale": -1.0,
+          "needs": {
+            "anxiety": 0.01
+          },
+          "leader": {
+            "predicate": "distrusts",
+            "target": "source",
+            "confidence": 0.35
+          }
+        },
+        "rumor_ignore": {
+          "morale": -2.0,
+          "needs": {
+            "fear": 0.01
+          },
+          "leader": {
+            "needs": {
+              "anxiety": 0.01
+            },
+            "predicate": "distrusts",
+            "target": "source",
+            "confidence": 0.3
+          }
+        }
+      }
+    },
+    "contradiction": {
+      "enabled": true,
+      "chance": 0.45,
+      "title": "Contradiction: {asset_label}",
+      "text": "{source} insists: {asset_label} is \"{band}\". {counter_source} reported earlier: \"{counter_band}\". Who to believe?",
+      "counter_line": "Earlier {counter_source}: \"{counter_band}\"",
+      "counter_line_late": "Later {counter_source}: \"{counter_band}\"",
+      "result_texts": {
+        "trust": "You took {source}'s side. {counter_source} held their ground and remembered it.",
+        "verify": "Verification settled the dispute: {asset_label} is \"{truth_band}\". Both sources got their answer.",
+        "ignore": "You set the dispute aside. {source} and {counter_source} were left displeased."
+      },
+      "effects": {
+        "contradiction_trust": {
+          "morale": -1.5,
+          "player_trust": -0.04,
+          "source_trust": -0.06,
+          "needs": {
+            "fear": 0.02
+          },
+          "leader": {
+            "predicate": "trusts",
+            "target": "source",
+            "confidence": 0.5
+          }
+        },
+        "contradiction_ignore": {
+          "morale": -2.0,
+          "player_trust": -0.05,
+          "source_trust": -0.04,
+          "needs": {
+            "fear": 0.01
+          },
+          "leader": {
+            "needs": {
+              "anxiety": 0.01
+            },
+            "predicate": "distrusts",
+            "target": "source",
+            "confidence": 0.5
+          }
+        },
+        "contradiction_verify_right": {
+          "morale": 1.0,
+          "player_trust": 0.04,
+          "source_trust": 0.03,
+          "leader": {
+            "predicate": "trusts",
+            "target": "source",
+            "confidence": 0.7
+          }
+        },
+        "contradiction_verify_wrong": {
+          "morale": -2.5,
+          "player_trust": -0.06,
+          "source_trust": -0.04,
+          "needs": {
+            "fear": 0.02
+          },
+          "leader": {
+            "predicate": "distrusts",
+            "target": "source",
+            "confidence": 0.7
+          }
+        }
+      }
+    },
+    "confidence_labels": [
+      {
+        "min": 0.75,
+        "label": "high"
+      },
+      {
+        "min": 0.5,
+        "label": "medium"
+      },
+      {
+        "min": 0.0,
+        "label": "low"
+      }
+    ]
+  },
+  "action_process": {
+    "character_slots": 1,
+    "default_duration": 86400.0,
+    "duration_scale": 3600.0,
+    "duration_unit": 3600.0,
+    "min_duration": 1.0,
+    "recheck_on_finish": true,
+    "refund_on_cancel": true,
+    "route_model": {
+      "executor_weight": 0.5,
+      "supply_shortfall_weight": 0.4,
+      "urgency_weight": 0.2,
+      "default_competence": 0.5,
+      "route_factor": 1.0
+    },
+    "cancel": {
+      "enabled": true,
+      "penalty": 0.5,
+      "reason": "action cancelled by the player"
+    },
+    "log_limit": 60,
+    "effect_initial_share": 0.15,
+    "effect_pulses": 8,
+    "effect_curve_power": 1.5,
+    "effect_window": {
+      "default_scale": 2.0,
+      "by_form": {
+        "information": 3.0,
+        "coercion": 2.0,
+        "provision": 2.5,
+        "meaning": 4.0,
+        "care": 1.0,
+        "exchange": 1.5,
+        "negotiation": 2.0,
+        "recruitment": 2.0,
+        "knowledge": 2.0
+      }
+    },
+    "duration_classes": {
+      "hour": 1.0,
+      "day": 24.0,
+      "week": 168.0,
+      "month": 720.0,
+      "season": 2160.0
+    },
+    "interaction_durations": {
+      "organ": {
+        "reinforce": {"class": "day", "amount": 1.0},
+        "reform": {"class": "week", "amount": 2.0},
+        "purge": {"class": "week", "amount": 1.0},
+        "resupply": {"class": "day", "amount": 2.0}
+      },
+      "automaton": {
+        "coordinate": {"class": "hour", "amount": 6.0},
+        "transfer": {"class": "day", "amount": 1.0},
+        "directive": {"class": "hour", "amount": 12.0},
+        "escalate": {"class": "day", "amount": 1.0}
+      },
+      "character": {
+        "promote": {"class": "week", "amount": 1.0},
+        "reward": {"class": "day", "amount": 1.0},
+        "reassure": {"class": "hour", "amount": 3.0},
+        "interrogate": {"class": "hour", "amount": 6.0},
+        "social_command": {"class": "hour", "amount": 1.0},
+        "social_promise": {"class": "hour", "amount": 1.0},
+        "social_threat": {"class": "hour", "amount": 1.0},
+        "social_offer": {"class": "hour", "amount": 1.0},
+        "social_apology": {"class": "hour", "amount": 1.0}
+      },
+      "transfer": {
+        "transfer": {"class": "day", "amount": 2.0}
+      }
+    },
+    "settlement": {
+      "support_assets": ["legitimacy", "cohesion", "supply"],
+      "obstacle_assets": ["fear"],
+      "obstacle_threshold": 0.72,
+      "obstacle_penalty": 0.6,
+      "organ_weight": 0.35,
+      "defense_weight": 0.3,
+      "min_factor": 0.1,
+      "max_factor": 1.6
+    }
+  },
+  "asset_labels": {
+    "legitimacy": "legitimacy",
+    "influence": "influence",
+    "cohesion": "cohesion",
+    "supply": "supply",
+    "fear": "fear",
+    "morale": "morale",
+    "energy": "energy",
+    "myth": "myth"
+  },
+  "relation_model": {
+    "axes": {
+      "affinity": {"label": "affinity", "short": "aff."},
+      "trust": {"label": "trust", "short": "tr."},
+      "fear": {"label": "fear", "short": "fear"},
+      "respect": {"label": "respect", "short": "resp."}
+    },
+    "neutral": 0.0,
+    "effect_limit": 0.2,
+    "effect_weights": {
+      "force": {
+        "affinity": 0.02,
+        "trust": -0.02,
+        "fear": 0.1,
+        "respect": 0.08
+      },
+      "info": {
+        "affinity": 0.06,
+        "trust": 0.14,
+        "fear": -0.04,
+        "respect": 0.04
+      }
+    },
+    "forms": {
+      "force": "force",
+      "coercion": "force",
+      "provision": "force",
+      "info": "info",
+      "information": "info",
+      "meaning": "info",
+      "care": "info"
+    }
+  },
+  "order_model": {
+    "enabled": true,
+    "interval": 2,
+    "max_per_tick": 1,
+    "cooldown": 2,
+    "recipient": "priority",
+    "orders": [
+      {
+        "id": "hold",
+        "label": "Hold the line",
+        "description": "The commander quells panic and reminds of discipline: fear and anxiety fall, fatigue rises.",
+        "priority": 1.4,
+        "cooldown": 2,
+        "recipient": "priority",
+        "when": [
+          {"kind": "asset", "key": "fear", "op": ">=", "value": 0.45}
+        ],
+        "effects": {
+          "needs": {
+            "fear": -0.05,
+            "anxiety": -0.03,
+            "fatigue": 0.02
+          },
+          "morale": 1.5
+        },
+        "relations": {
+          "source": "faction",
+          "axes": {"fear": 0.03, "trust": 0.02}
+        }
+      },
+      {
+        "id": "reassure",
+        "label": "Support",
+        "description": "The commander's personal involvement lowers loneliness and anxiety, restoring the person's footing.",
+        "priority": 1.2,
+        "cooldown": 2,
+        "recipient": "priority",
+        "when": [
+          {
+            "kind": "asset",
+            "key": "morale",
+            "op": "<=",
+            "value": 0.55
+          }
+        ],
+        "effects": {
+          "needs": {
+            "anxiety": -0.04,
+            "loneliness": -0.06,
+            "fear": -0.03
+          },
+          "morale": 2.0
+        },
+        "relations": {
+          "source": "faction",
+          "axes": {"trust": 0.04, "affinity": 0.03}
+        }
+      },
+      {
+        "id": "advance",
+        "label": "Advance",
+        "description": "A shared task raises spirits and unites people, but demands strength and stocks.",
+        "priority": 1.0,
+        "cooldown": 3,
+        "recipient": "all",
+        "when": [
+          {"kind": "asset", "key": "morale", "op": ">=", "value": 0.55},
+          {"kind": "asset", "key": "supply", "op": ">=", "value": 0.45}
+        ],
+        "effects": {
+          "needs": {
+            "fatigue": 0.04,
+            "fear": -0.02,
+            "status": 0.01
+          },
+          "morale": 1.0
+        },
+        "relations": {
+          "source": "faction",
+          "axes": {"respect": 0.03, "trust": 0.01}
+        }
+      },
+      {
+        "id": "reward",
+        "label": "Reward",
+        "description": "A reward for the most exhausted raises status and morale but spends supply.",
+        "priority": 1.1,
+        "cooldown": 3,
+        "recipient": "lowest_morale",
+        "cost": {"supply": 0.03},
+        "when": [
+          {"kind": "asset", "key": "supply", "op": ">=", "value": 0.5}
+        ],
+        "effects": {
+          "needs": {"status": 0.04, "fatigue": -0.02},
+          "morale": {"amount": 3.0}
+        },
+        "relations": {
+          "source": "faction",
+          "axes": {"affinity": 0.05, "trust": 0.04}
+        }
+      },
+      {
+        "id": "purge",
+        "label": "Purge the ranks",
+        "description": "A harsh purge frightens and disciplines, but undermines trust in the commander.",
+        "priority": 0.8,
+        "cooldown": 4,
+        "recipient": "lowest_morale",
+        "cost": {"influence": 0.03},
+        "when": [
+          {
+            "kind": "asset",
+            "key": "legitimacy",
+            "op": "<=",
+            "value": 0.4
+          }
+        ],
+        "effects": {
+          "needs": {
+            "fear": 0.06,
+            "anxiety": 0.05,
+            "status": -0.03
+          },
+          "morale": {"amount": -2.0}
+        },
+        "relations": {
+          "source": "faction",
+          "axes": {"fear": 0.1, "trust": -0.06, "respect": 0.02}
+        }
+      }
+    ]
+  },
+  "faction_state": {
+    "context_neutral": 0.5,
+    "context_decay": 0.08,
+    "driver_gain": 0.8,
+    "morale_scale": 100.0,
+    "assets": {
+      "legitimacy": [
+        {
+          "metric": "characters.mean:satisfaction.status",
+          "weight": 0.3
+        },
+        {
+          "metric": "characters.mean:satisfaction.spirituality",
+          "weight": 0.12
+        },
+        {
+          "metric": "characters.mean:trait.loyalty",
+          "weight": 0.13
+        },
+        {
+          "metric": "organs.kind:legitimacy",
+          "weight": 0.2
+        },
+        {
+          "metric": "organization.willing_share",
+          "weight": 0.13
+        },
+        {
+          "metric": "context.legitimacy",
+          "weight": 0.12
+        }
+      ],
+      "cohesion": [
+        {
+          "metric": "characters.mean:satisfaction.friendship",
+          "weight": 0.25
+        },
+        {
+          "metric": "characters.mean:satisfaction.loneliness",
+          "weight": 0.15
+        },
+        {
+          "metric": "characters.mean:satisfaction.love",
+          "weight": 0.15
+        },
+        {
+          "metric": "organs.mean",
+          "weight": 0.15
+        },
+        {
+          "metric": "organization.active_share",
+          "weight": 0.15
+        },
+        {
+          "metric": "context.cohesion",
+          "weight": 0.15
+        }
+      ],
+      "supply": [
+        {
+          "metric": "characters.mean:satisfaction.hunger",
+          "weight": 0.35
+        },
+        {
+          "metric": "characters.mean:satisfaction.thirst",
+          "weight": 0.25
+        },
+        {
+          "metric": "organs.kind:maintenance",
+          "weight": 0.2
+        },
+        {
+          "metric": "organization.active_share",
+          "weight": 0.1
+        },
+        {
+          "metric": "context.supply",
+          "weight": 0.1
+        }
+      ],
+      "fear": [
+        {
+          "metric": "characters.mean:need.fear",
+          "weight": 0.4
+        },
+        {
+          "metric": "characters.mean:need.anxiety",
+          "weight": 0.2
+        },
+        {
+          "metric": "organs.kind:coercion",
+          "weight": 0.15
+        },
+        {
+          "metric": "characters.mean:condition.wound",
+          "weight": 0.1
+        },
+        {
+          "metric": "context.fear",
+          "weight": 0.15
+        }
+      ],
+      "morale": [
+        {
+          "metric": "characters.mean:morale",
+          "weight": 0.35
+        },
+        {
+          "metric": "characters.mean:satisfaction.health",
+          "weight": 0.15
+        },
+        {
+          "metric": "characters.mean:satisfaction.fatigue",
+          "weight": 0.15
+        },
+        {
+          "metric": "characters.mean:satisfaction.boredom",
+          "weight": 0.1
+        },
+        {
+          "metric": "organs.mean",
+          "weight": 0.15
+        },
+        {
+          "metric": "context.morale",
+          "weight": 0.1
+        }
+      ],
+      "influence": [
+        {
+          "metric": "characters.mean:force",
+          "weight": 0.22
+        },
+        {
+          "metric": "characters.mean:energy",
+          "weight": 0.18
+        },
+        {
+          "metric": "organs.kind:intelligence",
+          "weight": 0.18
+        },
+        {
+          "metric": "organs.kind:information",
+          "weight": 0.12
+        },
+        {
+          "metric": "organization.willing_share",
+          "weight": 0.15
+        },
+        {
+          "metric": "context.influence",
+          "weight": 0.15
+        }
+      ],
+      "energy": [
+        {
+          "metric": "characters.mean:energy",
+          "weight": 0.35
+        },
+        {
+          "metric": "characters.mean:satisfaction.fatigue",
+          "weight": 0.2
+        },
+        {
+          "metric": "characters.mean:satisfaction.health",
+          "weight": 0.15
+        },
+        {
+          "metric": "organs.mean",
+          "weight": 0.2
+        },
+        {
+          "metric": "context.energy",
+          "weight": 0.1
+        }
+      ]
+    },
+    "drivers": {
+      "legitimacy": [
+        {
+          "target": "characters",
+          "need": "status",
+          "weight": -0.55
+        },
+        {
+          "target": "characters",
+          "trait": "loyalty",
+          "weight": 0.35
+        },
+        {
+          "target": "organs",
+          "kind": "legitimacy",
+          "weight": 0.65
+        }
+      ],
+      "cohesion": [
+        {
+          "target": "characters",
+          "need": "friendship",
+          "weight": -0.5
+        },
+        {
+          "target": "characters",
+          "need": "loneliness",
+          "weight": -0.3
+        },
+        {
+          "target": "characters",
+          "need": "love",
+          "weight": -0.2
+        },
+        {
+          "target": "organs",
+          "kind": "command",
+          "weight": 0.3
+        }
+      ],
+      "supply": [
+        {
+          "target": "characters",
+          "need": "hunger",
+          "weight": -0.5
+        },
+        {
+          "target": "characters",
+          "need": "thirst",
+          "weight": -0.5
+        },
+        {
+          "target": "organs",
+          "kind": "maintenance",
+          "weight": 0.3
+        }
+      ],
+      "fear": [
+        {
+          "target": "characters",
+          "need": "fear",
+          "weight": 0.5
+        },
+        {
+          "target": "characters",
+          "need": "anxiety",
+          "weight": 0.3
+        },
+        {
+          "target": "characters",
+          "condition": "wound",
+          "weight": 0.2
+        }
+      ],
+      "morale": [
+        {
+          "target": "characters",
+          "morale": 1.0
+        },
+        {
+          "target": "characters",
+          "need": "fear",
+          "weight": -0.2
+        },
+        {
+          "target": "characters",
+          "need": "health",
+          "weight": -0.1
+        },
+        {
+          "target": "organs",
+          "kind": "coercion",
+          "weight": 0.2
+        }
+      ],
+      "influence": [
+        {
+          "target": "characters",
+          "force": 0.4
+        },
+        {
+          "target": "characters",
+          "energy": 0.2
+        },
+        {
+          "target": "characters",
+          "need": "status",
+          "weight": -0.25
+        },
+        {
+          "target": "organs",
+          "kind": "intelligence",
+          "weight": 0.4
+        },
+        {
+          "target": "organs",
+          "kind": "information",
+          "weight": 0.3
+        }
+      ],
+      "energy": [
+        {
+          "target": "characters",
+          "energy": 0.5
+        },
+        {
+          "target": "characters",
+          "need": "fatigue",
+          "weight": -0.3
+        },
+        {
+          "target": "organs",
+          "kind": "maintenance",
+          "weight": 0.2
+        }
+      ]
+    }
+  },
+  "ai_model": {
+    "score_floor": 0.01,
+    "works_per_tick": 1,
+    "comeback": {
+      "enabled": true,
+      "threshold": 0.04,
+      "self_weight": 0.6,
+      "attack_weight": 0.3
+    },
+    "npc_policy": {
+      "enabled": true,
+      "backends": {},
+      "timeout_ms": 0,
+      "tick_timeout_ms": 0,
+      "epsilon": 0.0,
+      "learning_rate": 0.05,
+      "checkpoint": "",
+      "weights": {},
+      "agent_pool": {
+        "max_agents": 32,
+        "max_beliefs": 64,
+        "max_intentions": 8
+      },
+      "rl": {
+        "enabled": true,
+        "seed": 0,
+        "train_epsilon": 0.1,
+        "max_episodes": 512,
+        "min_episodes": 20,
+        "coverage_threshold": 0.5,
+        "reward_tolerance": 0.0,
+        "preference_min_visits": 2,
+        "preference_blend": 0.5
+      }
+    },
+    "faction_policy": {
+      "enabled": true,
+      "backends": {},
+      "timeout_ms": 0,
+      "tick_timeout_ms": 0
+    },
+    "reaction_policy": {
+      "enabled": true,
+      "backends": {},
+      "timeout_ms": 0,
+      "tick_timeout_ms": 0
+    },
+    "character_agency": {
+      "enabled": true,
+      "max_characters": 6,
+      "intention_weight": 0.25,
+      "need_weight": 0.2,
+      "urgency_floor": 0.25,
+      "goal_weight": 0.35,
+      "target_weight": 0.2,
+      "trust_weight": 0.25,
+      "grievance_weight": 0.45,
+      "initiative_weight": 0.15,
+      "initiative_gain": 0.2,
+      "sabotage_weight": 0.35,
+      "sabotage_floor": 0.35,
+      "goal_hold_turns": 3,
+      "deliberate_every": 1,
+      "tick_budget_ms": 0,
+      "memory_decay": 0.92,
+      "order_trust": 0.1,
+      "order_grievance": 0.15,
+      "executor_organ_bonus": 0.25,
+      "competence_weight": 0.2,
+      "personal_relations": {
+        "patron": {
+          "trust": 0.2,
+          "respect": 0.2,
+          "affinity": 0.1,
+          "reverse_affinity": 0.1
+        },
+        "rival": {
+          "affinity": -0.2,
+          "fear": 0.05,
+          "reverse_affinity": -0.15
+        },
+        "debt": {
+          "amount": 1.0
+        },
+        "executor": {
+          "patron_bonus": 0.2,
+          "rival_penalty": 0.25,
+          "debt_bonus": 0.15
+        }
+      },
+      "competence_traits": [
+        "discipline",
+        "loyalty",
+        "endurance"
+      ],
+      "executor_effect": {
+        "support_weight": 0.2,
+        "competence_weight": 0.15,
+        "min_factor": 0.7,
+        "max_factor": 1.25
+      },
+      "goals": {
+        "default_kind": "duty",
+        "by_need": {
+          "hunger": "provision",
+          "thirst": "provision",
+          "fatigue": "duty",
+          "health": "safety",
+          "fear": "safety",
+          "anxiety": "order",
+          "loneliness": "patron",
+          "reproduction": "patron",
+          "knowledge": "insight",
+          "creativity": "meaning",
+          "boredom": "mastery",
+          "status": "post",
+          "spirituality": "meaning",
+          "skill": "mastery",
+          "love": "patron",
+          "friendship": "patron"
+        },
+        "kinds": {
+          "post": {
+            "label": "win a post",
+            "needs": ["status", "skill"],
+            "essence": "seek_status",
+            "target": "organ"
+          },
+          "meaning": {
+            "label": "find meaning",
+            "needs": ["spirituality", "creativity"],
+            "essence": "seek_meaning",
+            "target": "faction"
+          },
+          "insight": {
+            "label": "get to the truth",
+            "needs": ["knowledge", "anxiety"],
+            "essence": "inspect",
+            "target": "rival"
+          },
+          "safety": {
+            "label": "secure oneself",
+            "needs": ["fear", "health"],
+            "essence": "seek_safety",
+            "target": "self"
+          },
+          "patron": {
+            "label": "find support",
+            "needs": ["friendship", "love"],
+            "essence": "befriend",
+            "target": "faction"
+          },
+          "provision": {
+            "label": "provide for oneself",
+            "needs": ["hunger", "thirst"],
+            "essence": "eat",
+            "target": "self"
+          },
+          "mastery": {
+            "label": "hone a skill",
+            "needs": ["skill", "boredom"],
+            "essence": "practice",
+            "target": "self"
+          },
+          "order": {
+            "label": "restore order",
+            "needs": ["anxiety", "status"],
+            "essence": "seek_order",
+            "target": "faction"
+          },
+          "duty": {
+            "label": "fulfill a duty",
+            "needs": ["status", "spirituality"],
+            "essence": "seek_order",
+            "target": "faction"
+          }
+        }
+      }
+    },
+    "needs": {
+      "weight": 1.4,
+      "priority_weight": 0.6
+    },
+    "intention": {
+      "essence_weight": 0.6,
+      "focus_weight": 0.4,
+      "target_weight": 0.35,
+      "mismatch_penalty": 0.15
+    },
+    "doctrine": {
+      "form_weight": 1.0,
+      "essence_weight": 1.0
+    },
+    "beliefs": {
+      "rules": [
+        {
+          "predicate": "is_legitimate",
+          "forms": [
+            "information",
+            "meaning"
+          ],
+          "essences": [
+            "legitimize",
+            "ritualize",
+            "crown",
+            "inaugurate"
+          ],
+          "weight": 0.25
+        },
+        {
+          "predicate": "believes_in_own_myth",
+          "forms": [
+            "information",
+            "meaning"
+          ],
+          "essences": [
+            "legitimize",
+            "demonstrate",
+            "ritualize"
+          ],
+          "weight": 0.5
+        },
+        {
+          "predicate": "believes_myth_of",
+          "forms": [
+            "meaning"
+          ],
+          "essences": [
+            "ritualize",
+            "preach",
+            "convert",
+            "pilgrim"
+          ],
+          "weight": 0.4
+        },
+        {
+          "predicate": "considers_illegitimate",
+          "target": "action",
+          "essences": [
+            "delegitimize",
+            "expose",
+            "subvert",
+            "disinform",
+            "deny_recognition",
+            "leak"
+          ],
+          "weight": 0.5
+        },
+        {
+          "predicate": "sees_as_threat",
+          "target": "action",
+          "forms": [
+            "coercion"
+          ],
+          "essences": [
+            "defend",
+            "fortify",
+            "besiege",
+            "raid",
+            "strike",
+            "intercept"
+          ],
+          "weight": 0.35
+        },
+        {
+          "predicate": "sees_as_threat",
+          "forms": [
+            "coercion"
+          ],
+          "essences": [
+            "defend",
+            "fortify",
+            "besiege",
+            "raid",
+            "strike",
+            "intercept"
+          ],
+          "weight": 0.2
+        },
+        {
+          "predicate": "sees_as_enemy",
+          "target": "action",
+          "forms": [
+            "coercion"
+          ],
+          "weight": 0.3
+        },
+        {
+          "predicate": "allied_with",
+          "target": "action",
+          "forms": [
+            "coercion"
+          ],
+          "weight": -0.6
+        },
+        {
+          "predicate": "depends_on",
+          "target": "action",
+          "forms": [
+            "coercion"
+          ],
+          "weight": -0.45
+        },
+        {
+          "predicate": "has_broken_word",
+          "essences": [
+            "reassure",
+            "reward",
+            "repair",
+            "resupply_organ",
+            "social_apology"
+          ],
+          "weight": 0.45
+        }
+      ]
+    },
+    "organs": {
+      "integrity_weight": 0.5,
+      "low_threshold": 0.4,
+      "repair_weight": 0.5,
+      "repair_essences": [
+        "repair",
+        "fortify",
+        "reinforce_organ",
+        "resupply_organ",
+        "reform_organ"
+      ]
+    },
+    "defense": {
+      "weight": 1.0,
+      "reference": 0.5
+    },
+    "relations": {
+      "weight": 1.0
+    }
+  },
+  "realtime": {
+    "cycle_seconds": 86400.0,
+    "ai_interval_seconds": 43200.0,
+    "organization_interval_seconds": 86400.0,
+    "game_seconds_per_real_second": 1.0,
+    "speeds": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "bdi_routine": {
+    "enabled": true,
+    "day_seconds": 86400.0,
+    "needs_unit_seconds": 21600.0,
+    "segment_seconds": 21600.0,
+    "sleep_share": 0.34,
+    "sleep_needs": [
+      "fatigue",
+      "boredom"
+    ],
+    "supply_floor": 0.25,
+    "support_floor": 0.4,
+    "coverage_reference": 0.72,
+    "coverage_buffer": 1.08,
+    "support_relief_scale": 0.22,
+    "morale_stress_scale": 0.6,
+    "morale_drift_scale": 0.5,
+    "morale_bonus": 0.5,
+    "rate": 0.35,
+    "work_energy": 0.04,
+    "energy_recovery": 0.9,
+    "force_recovery": 0.8,
+    "target_ratio": 0.7,
+    "targets": {
+      "hunger": 0.24,
+      "thirst": 0.2,
+      "fatigue": 0.18,
+      "health": 0.12,
+      "fear": 0.5,
+      "anxiety": 0.48,
+      "loneliness": 0.22,
+      "boredom": 0.3
+    },
+    "satisfy": [
+      "hunger",
+      "thirst",
+      "fatigue",
+      "health",
+      "fear",
+      "anxiety",
+      "loneliness",
+      "boredom"
+    ]
+  },
+  "needs_emulation": {
+    "enabled": true,
+    "pause_for_player": true,
+    "pause_for_leader": true,
+    "pause_for_flag": true,
+    "needs": [
+      "hunger",
+      "thirst",
+      "fatigue",
+      "health"
+    ],
+    "hysteresis": 0.08,
+    "grace_hours": 12.0
+  },
+  "automata_model": {
+    "success_base": 0.0,
+    "success_slope": 1.6,
+    "cooldown_turns": 0,
+    "asset_relax": 0.03,
+    "effect_scale": 0.12,
+    "organization_cohesion": 0.06,
+    "organization_legitimacy": 0.04,
+    "organization_supply_drain": 0.006,
+    "organization_fear": 0.03,
+    "organization_morale": 0.002,
+    "collapse_streak": 3,
+    "course_weight_shift": 0.18,
+    "course_cost_discount": 0.12,
+    "course_effect_bonus": 0.10
+  },
+  "organ_model": {
+    "organ_downscale": 0.6,
+    "organ_recovery": 0.12,
+    "organ_upscale": 0.02,
+    "organ_support_decay": 0.01,
+    "organ_action_gain": 0.08,
+    "organ_action_loss": 0.06,
+    "organ_damage": 0.05,
+    "organ_spread": 0.18,
+    "organ_dissolve_rate": 0.05,
+    "organ_effect_floor": 0.55,
+    "organ_parent_pull": 0.35,
+    "organ_child_pull": 0.25,
+    "organ_scale_recovery": 0.12
+  },
+  "organ_kinds": {
+    "command": {
+      "asset": "cohesion",
+      "weight": 1.2
+    },
+    "coercion": {
+      "asset": "morale",
+      "weight": 1.05
+    },
+    "intelligence": {
+      "asset": "influence",
+      "weight": 1.0
+    },
+    "information": {
+      "asset": "influence",
+      "weight": 1.0
+    },
+    "maintenance": {
+      "asset": "supply",
+      "weight": 0.95
+    },
+    "legitimacy": {
+      "asset": "legitimacy",
+      "weight": 1.1
+    },
+    "care": {
+      "asset": "morale",
+      "weight": 0.9
+    },
+    "meaning": {
+      "asset": "morale",
+      "weight": 0.9
+    },
+    "exchange": {
+      "asset": "supply",
+      "weight": 0.95
+    },
+    "support": {
+      "asset": "cohesion",
+      "weight": 1.0
+    }
+  },
+  "organ_status_thresholds": {
+    "active": 0.65,
+    "strained": 0.35,
+    "restoring": 0.15
+  },
+  "organ_target": {
+    "profile_weight": 0.6,
+    "pressure_weight": 0.4,
+    "support_weight": 1.0,
+    "pressure_assets": [
+      "legitimacy",
+      "cohesion",
+      "morale",
+      "supply",
+      "influence"
+    ]
+  },
+  "organ_default_integrity": 0.72,
+  "organ_min_weight": 0.1,
+  "preset_defaults": {
+    "characters_per_faction": 8,
+    "participant_title": "Participant",
+    "faction_leader_title": "nominal leader",
+    "organization_name": "Organization",
+    "organization_leader_title": "nominal chairman",
+    "organization_complete_weight": 0.84,
+    "morale_leader_bonus": 4.0,
+    "morale_player_bonus": 2.0,
+    "morale_max": 100.0,
+    "needs_base": {
+      "hunger": 0.18,
+      "thirst": 0.15,
+      "fatigue": 0.12,
+      "health": 0.05,
+      "fear": 0.1,
+      "anxiety": 0.12,
+      "loneliness": 0.18,
+      "reproduction": 0.1,
+      "knowledge": 0.25,
+      "creativity": 0.22,
+      "boredom": 0.25,
+      "status": 0.35,
+      "spirituality": 0.25,
+      "skill": 0.35,
+      "love": 0.18,
+      "friendship": 0.18
+    },
+    "needs_priority": {
+      "limit": 4,
+      "floor_min": 0.42,
+      "floor_base": 0.8,
+      "floor_step": 0.1,
+      "jitter": 0.16
+    },
+    "organization_runtime": {
+      "satisfaction_per_tick": 0.03,
+      "contribution_cost": 0.08,
+      "coercion_factor": 0.5,
+      "leader_morale_bonus": 10.0,
+      "allow_rejoin": false
+    }
+  },
+  "organ_interactions": [
+    {
+      "id": "reinforce",
+      "label": "Strengthen the organ",
+      "description": "Shift people and resources: the organ's integrity grows.",
+      "cost": {
+        "supply": 0.04
+      },
+      "support": 0.18,
+      "cooldown": 2,
+      "template": {
+        "amount": 0.04,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "reinforce_organ"
+      }
+    },
+    {
+      "id": "reform",
+      "label": "Reform",
+      "description": "Change an organ's operating order at the cost of energy.",
+      "cost": {
+        "energy": 0.035
+      },
+      "support": 0.08,
+      "cooldown": 3,
+      "template": {
+        "amount": 0.035,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "reform_organ"
+      }
+    },
+    {
+      "id": "purge",
+      "label": "Carry out a purge",
+      "description": "Subordinate an organ to the center: fear rises, integrity falls.",
+      "cost": {
+        "influence": 0.05
+      },
+      "support": -0.15,
+      "cooldown": 3,
+      "template": {
+        "amount": 0.05,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "purge_organ"
+      }
+    },
+    {
+      "id": "resupply",
+      "label": "Set up supply",
+      "description": "Pour a reserve into an organ: integrity and morale grow.",
+      "cost": {
+        "supply": 0.06
+      },
+      "support": 0.12,
+      "cooldown": 4,
+      "template": {
+        "amount": 0.06,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "resupply_organ"
+      }
+    }
+  ],
+  "automaton_interactions": [
+    {
+      "id": "coordinate",
+      "label": "Coordinate work",
+      "description": "The source automaton coordinates work with another automaton: the target gains support and the faction gains a little cohesion.",
+      "relation": "any",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "coordinate_automata"
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Transfer a reserve",
+      "description": "The source gives part of its people and supplies to the target automaton. The target grows stronger; the source spends integrity and supply.",
+      "relation": "any",
+      "cost": {
+        "supply": 0.03
+      },
+      "cooldown": 2,
+      "template": {
+        "amount": 0.03,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "transfer_reserve"
+      }
+    },
+    {
+      "id": "directive",
+      "label": "Issue a directive",
+      "description": "A directive to a linked network automaton: joint work strengthens the target and the faction's legitimacy.",
+      "relation": "linked",
+      "cost": {
+        "influence": 0.03
+      },
+      "cooldown": 3,
+      "template": {
+        "amount": 0.03,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "directive"
+      }
+    },
+    {
+      "id": "escalate",
+      "label": "Request support",
+      "description": "The automaton asks a linked network node for support: the source grows stronger and the neighbor spends part of its integrity.",
+      "relation": "linked",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 3,
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "escalate_support"
+      }
+    }
+  ],
+  "character_interactions": [
+    {
+      "id": "promote",
+      "label": "Promote",
+      "description": "A promotion meets the need for status and raises loyalty, but costs influence.",
+      "cost": {
+        "influence": 0.04
+      },
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.08, "affinity": 0.04}
+      },
+      "template": {
+        "amount": 0.04,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "promote"
+      }
+    },
+    {
+      "id": "reward",
+      "label": "Reward",
+      "description": "A reward raises morale and lowers fatigue; the resource is drawn from the faction's stores.",
+      "cost": {
+        "supply": 0.03,
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.05, "affinity": 0.05}
+      },
+      "template": {
+        "amount": 0.05,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "reward"
+      }
+    },
+    {
+      "id": "feed",
+      "label": "Feed",
+      "description": "A ration meets hunger and thirst; the faction's supply is spent.",
+      "cost": {
+        "supply": 0.02
+      },
+      "cooldown": 1,
+      "allow_self": true,
+      "self_only": true,
+      "needs": {
+        "hunger": -0.22,
+        "thirst": -0.18
+      },
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.01, "affinity": 0.02}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 2.0
+      },
+      "hints": {
+        "essence": "maintain"
+      }
+    },
+    {
+      "id": "rest",
+      "label": "Grant rest",
+      "description": "Rest eases fatigue and anxiety.",
+      "cost": {
+        "energy": 0.01
+      },
+      "cooldown": 2,
+      "allow_self": true,
+      "self_only": true,
+      "needs": {
+        "fatigue": -0.25,
+        "anxiety": -0.06
+      },
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.01, "affinity": 0.01}
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 4.0
+      },
+      "hints": {
+        "essence": "rest"
+      }
+    },
+    {
+      "id": "treat",
+      "label": "Care for",
+      "description": "Care meets the need for health and lowers fatigue; it requires supply.",
+      "cost": {
+        "supply": 0.03,
+        "influence": 0.02
+      },
+      "cooldown": 3,
+      "allow_self": true,
+      "self_only": true,
+      "needs": {
+        "health": -0.25,
+        "fatigue": -0.05
+      },
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.03, "affinity": 0.03}
+      },
+      "template": {
+        "amount": 0.03,
+        "duration": 6.0
+      },
+      "hints": {
+        "essence": "repair"
+      }
+    },
+    {
+      "id": "reassure",
+      "label": "Support",
+      "description": "Personal support lowers fear, anxiety and loneliness, restoring the person's footing.",
+      "cost": {
+        "energy": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.04, "fear": -0.05}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "reassure"
+      }
+    },
+    {
+      "id": "interrogate",
+      "label": "Interrogate",
+      "description": "A harsh interrogation raises fear and anxiety and lowers loyalty, but reveals the mood.",
+      "cost": {
+        "influence": 0.03,
+        "energy": 0.02
+      },
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"fear": 0.1, "trust": -0.08, "respect": -0.04}
+      },
+      "template": {
+        "amount": 0.05,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "interrogate"
+      }
+    },
+    {
+      "id": "social_command",
+      "label": "Order",
+      "description": "A direct order raises anxiety and lowers status ambitions, but costs no resources.",
+      "cooldown": 1,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"fear": 0.04, "respect": 0.03}
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_command"
+      }
+    },
+    {
+      "id": "social_promise",
+      "label": "Promise",
+      "description": "A promise raises trust and morale, but binds the speaker to an obligation.",
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.06}
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_promise"
+      }
+    },
+    {
+      "id": "social_threat",
+      "label": "Threat",
+      "description": "A threat raises fear and anxiety and undermines loyalty.",
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"fear": 0.1, "trust": -0.06}
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_threat"
+      }
+    },
+    {
+      "id": "social_offer",
+      "label": "Offer",
+      "description": "A deal offer raises morale and loyalty at the cost of faction influence.",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.04, "affinity": 0.03}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_offer"
+      }
+    },
+    {
+      "id": "social_apology",
+      "label": "Apology",
+      "description": "An apology lowers fear and anxiety and restores loyalty.",
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.06, "fear": -0.04}
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_apology"
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Transfer",
+      "description": "A transfer to another organ takes a slot and days. The old post is freed and the new organ gains a person.",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "target": "organ",
+      "vacate_post": true,
+      "post_after_transfer": "Seconded",
+      "template": {
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "transfer"
+      }
+    },
+    {
+      "id": "court",
+      "label": "Courting",
+      "description": "Personal attention meets the need for love and strengthens attachment; it costs time and influence.",
+      "cost": {
+        "influence": 0.02,
+        "energy": 0.01
+      },
+      "cooldown": 4,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.05, "affinity": 0.08}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "court"
+      }
+    },
+    {
+      "id": "start_family",
+      "label": "Start a family",
+      "description": "A family meets the need for children and gives lasting support, but binds with obligation.",
+      "cost": {
+        "influence": 0.03,
+        "supply": 0.01
+      },
+      "cooldown": 6,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.08, "affinity": 0.06}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "reproduce"
+      }
+    },
+    {
+      "id": "teach",
+      "label": "Mentoring",
+      "description": "Passing on experience meets both participants' need for knowledge and builds trust.",
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.04, "affinity": 0.02}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "learn"
+      }
+    },
+    {
+      "id": "create",
+      "label": "Joint creation",
+      "description": "Working on a shared vision meets the need for creativity and brings people closer.",
+      "cost": {
+        "energy": 0.01
+      },
+      "cooldown": 4,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"affinity": 0.05}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "create"
+      }
+    },
+    {
+      "id": "practice",
+      "label": "Joint training",
+      "description": "Drills meet the need for skill and raise readiness.",
+      "cost": {
+        "energy": 0.01
+      },
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.03}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "practice"
+      }
+    },
+    {
+      "id": "reflect",
+      "label": "Joint rite",
+      "description": "Shared reflection meets the need for spirituality and lowers anxiety.",
+      "cooldown": 4,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.03, "fear": -0.03}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "seek_meaning"
+      }
+    },
+    {
+      "id": "befriend",
+      "label": "Bonding",
+      "description": "Personal conversation meets the need for friendship and lowers loneliness.",
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {"trust": 0.05, "affinity": 0.04}
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "befriend"
+      }
+    }
+  ]
+}

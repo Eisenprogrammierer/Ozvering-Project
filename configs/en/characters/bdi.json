@@ -1,0 +1,1507 @@
+{
+  "schema": 1,
+  "label": "Character BDI",
+  "history": 8,
+  "strict_predicates": false,
+  "death": {
+    "metric": "health",
+    "at_or_below": 0.0,
+    "note": "A character dies when health runs out. Strength, wounds, and sickness are BDI and automaton states, but not a separate death threshold."
+  },
+  "bands": {
+    "calm": {
+      "threshold_ratio": 0.55,
+      "icon": "calm",
+      "label": "normal"
+    },
+    "strained": {
+      "threshold_ratio": 0.85,
+      "icon": "strained",
+      "label": "strained"
+    },
+    "urgent": {
+      "threshold_margin": 0.1,
+      "threshold_floor": 0.88,
+      "icon": "urgent",
+      "label": "urgent"
+    },
+    "critical": {
+      "icon": "critical",
+      "label": "critical"
+    }
+  },
+  "neglect_health": {
+    "per_day": {
+      "hunger": 0.9,
+      "thirst": 1.2,
+      "fatigue": 0.35,
+      "health": 0.5,
+      "fear": 0.15,
+      "anxiety": 0.15
+    },
+    "critical_multiplier": 2.0
+  },
+  "needs": {
+    "hunger": {
+      "label": "hunger",
+      "good": "food",
+      "initial": 0.18,
+      "growth": 0.0038,
+      "threshold": 0.72,
+      "force_drain": 0.06,
+      "energy_drain": 0.03,
+      "spillover": {
+        "fatigue": 0.24,
+        "health": 0.16
+      },
+      "satisfaction": {
+        "force": 0.02,
+        "energy": 0.08
+      }
+    },
+    "thirst": {
+      "label": "thirst",
+      "good": "water",
+      "initial": 0.15,
+      "growth": 0.0052,
+      "threshold": 0.7,
+      "force_drain": 0.08,
+      "energy_drain": 0.04,
+      "spillover": {
+        "fatigue": 0.28,
+        "health": 0.22
+      },
+      "satisfaction": {
+        "force": 0.018,
+        "energy": 0.09
+      }
+    },
+    "fatigue": {
+      "label": "fatigue",
+      "good": "rest",
+      "initial": 0.12,
+      "growth": 0.0042,
+      "threshold": 0.68,
+      "force_drain": 0.05,
+      "energy_drain": 0.07,
+      "spillover": {
+        "health": 0.14,
+        "boredom": 0.1
+      },
+      "satisfaction": {
+        "force": 0.025,
+        "energy": 0.12
+      }
+    },
+    "health": {
+      "label": "health",
+      "good": "treatment",
+      "initial": 0.05,
+      "growth": 0.002,
+      "threshold": 0.65,
+      "force_drain": 0.12,
+      "energy_drain": 0.06,
+      "spillover": {
+        "fatigue": 0.2
+      },
+      "satisfaction": {
+        "force": 0.04,
+        "energy": 0.05
+      }
+    },
+    "fear": {
+      "label": "fear",
+      "good": "safety",
+      "initial": 0.1,
+      "growth": 0.0022,
+      "threshold": 0.66,
+      "force_drain": 0.04,
+      "energy_drain": 0.025,
+      "spillover": {
+        "loneliness": 0.08,
+        "health": 0.08
+      },
+      "satisfaction": {
+        "force": 0.03,
+        "energy": 0.04
+      }
+    },
+    "anxiety": {
+      "label": "anxiety",
+      "good": "order and certainty",
+      "initial": 0.12,
+      "growth": 0.0024,
+      "threshold": 0.68,
+      "force_drain": 0.035,
+      "energy_drain": 0.045,
+      "spillover": {
+        "fatigue": 0.14,
+        "health": 0.1
+      },
+      "satisfaction": {
+        "force": 0.025,
+        "energy": 0.05
+      }
+    },
+    "loneliness": {
+      "label": "loneliness",
+      "good": "company",
+      "initial": 0.18,
+      "growth": 0.0022,
+      "threshold": 0.7,
+      "force_drain": 0.02,
+      "energy_drain": 0.03,
+      "spillover": {
+        "boredom": 0.12,
+        "health": 0.06
+      },
+      "satisfaction": {
+        "force": 0.015,
+        "energy": 0.045
+      }
+    },
+    "reproduction": {
+      "label": "reproduction",
+      "good": "continuing the line",
+      "initial": 0.1,
+      "growth": 0.001,
+      "threshold": 0.78,
+      "force_drain": 0.01,
+      "energy_drain": 0.015,
+      "spillover": {
+        "love": 0.2,
+        "loneliness": 0.16
+      },
+      "satisfaction": {
+        "force": 0.01,
+        "energy": 0.025
+      }
+    },
+    "knowledge": {
+      "label": "knowledge",
+      "good": "knowledge",
+      "initial": 0.25,
+      "growth": 0.0018,
+      "threshold": 0.76,
+      "force_drain": 0.01,
+      "energy_drain": 0.025,
+      "spillover": {
+        "boredom": 0.22,
+        "skill": 0.18
+      },
+      "satisfaction": {
+        "force": 0.008,
+        "energy": 0.035
+      }
+    },
+    "creativity": {
+      "label": "creativity",
+      "good": "creativity",
+      "initial": 0.22,
+      "growth": 0.0018,
+      "threshold": 0.76,
+      "force_drain": 0.01,
+      "energy_drain": 0.03,
+      "spillover": {
+        "boredom": 0.24,
+        "knowledge": 0.14,
+        "status": 0.06
+      },
+      "satisfaction": {
+        "force": 0.008,
+        "energy": 0.04
+      }
+    },
+    "boredom": {
+      "label": "boredom",
+      "good": "entertainment",
+      "initial": 0.25,
+      "growth": 0.0025,
+      "threshold": 0.72,
+      "force_drain": 0.015,
+      "energy_drain": 0.035,
+      "spillover": {
+        "creativity": 0.14,
+        "status": 0.06
+      },
+      "satisfaction": {
+        "force": 0.01,
+        "energy": 0.045
+      }
+    },
+    "status": {
+      "label": "status",
+      "good": "status",
+      "initial": 0.35,
+      "growth": 0.0024,
+      "threshold": 0.74,
+      "force_drain": 0.025,
+      "energy_drain": 0.03,
+      "spillover": {
+        "loneliness": 0.06
+      },
+      "satisfaction": {
+        "force": 0.035,
+        "energy": 0.035
+      }
+    },
+    "spirituality": {
+      "label": "spirituality",
+      "good": "meaning",
+      "initial": 0.25,
+      "growth": 0.0018,
+      "threshold": 0.78,
+      "force_drain": 0.01,
+      "energy_drain": 0.02,
+      "spillover": {
+        "loneliness": 0.08
+      },
+      "satisfaction": {
+        "force": 0.012,
+        "energy": 0.03
+      }
+    },
+    "skill": {
+      "label": "skill",
+      "good": "craftsmanship",
+      "initial": 0.35,
+      "growth": 0.0018,
+      "threshold": 0.76,
+      "force_drain": 0.015,
+      "energy_drain": 0.025,
+      "spillover": {
+        "knowledge": 0.18,
+        "status": 0.12,
+        "boredom": 0.08
+      },
+      "satisfaction": {
+        "force": 0.018,
+        "energy": 0.035
+      }
+    },
+    "love": {
+      "label": "love",
+      "good": "love",
+      "initial": 0.18,
+      "growth": 0.0018,
+      "threshold": 0.74,
+      "force_drain": 0.015,
+      "energy_drain": 0.025,
+      "spillover": {
+        "loneliness": 0.24,
+        "reproduction": 0.16
+      },
+      "satisfaction": {
+        "force": 0.02,
+        "energy": 0.04
+      }
+    },
+    "friendship": {
+      "label": "friendship",
+      "good": "friendship",
+      "initial": 0.18,
+      "growth": 0.0018,
+      "threshold": 0.74,
+      "force_drain": 0.015,
+      "energy_drain": 0.025,
+      "spillover": {
+        "loneliness": 0.22,
+        "love": 0.12
+      },
+      "satisfaction": {
+        "force": 0.018,
+        "energy": 0.04
+      }
+    }
+  },
+  "conditions": {
+    "sickness": {
+      "label": "sickness",
+      "max": 1.0,
+      "progress": 0.004,
+      "rest_recovery": 0.01,
+      "treat_rate": 0.08,
+      "work_penalty": 0.6,
+      "work_floor": 0.4,
+      "force_drain": 0.15,
+      "energy_drain": 0.1,
+      "health_need_growth": 0.008,
+      "contagion_chance": 0.35,
+      "contagion_severity": 0.5
+    },
+    "wound": {
+      "label": "wound",
+      "max": 1.0,
+      "progress": 0.002,
+      "rest_recovery": 0.012,
+      "treat_rate": 0.1,
+      "work_penalty": 0.7,
+      "work_floor": 0.3,
+      "force_drain": 0.12,
+      "energy_drain": 0.06,
+      "health_need_growth": 0.006,
+      "hit_severity": 0.3
+    }
+  },
+  "belief_predicates": {
+    "knows": {
+      "label": "knows",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "trusts": {
+      "label": "trusts",
+      "kind": "relation",
+      "symmetric": false,
+      "inverse": "trusted_by",
+      "object": "required"
+    },
+    "trusted_by": {
+      "label": "is trusted by",
+      "kind": "relation",
+      "symmetric": false,
+      "inverse": "trusts",
+      "object": "required"
+    },
+    "fears": {
+      "label": "fears",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "respects": {
+      "label": "respects",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "loves": {
+      "label": "loves",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "friends_with": {
+      "label": "is friends with",
+      "kind": "relation",
+      "symmetric": true,
+      "object": "required"
+    },
+    "rival_of": {
+      "label": "is a rival of",
+      "kind": "relation",
+      "symmetric": true,
+      "object": "required"
+    },
+    "allied_with": {
+      "label": "is allied with",
+      "kind": "relation",
+      "symmetric": true,
+      "object": "required"
+    },
+    "subordinate_of": {
+      "label": "is subordinate to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required",
+      "inverse": "leads"
+    },
+    "member_of": {
+      "label": "is a member of",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "owns": {
+      "label": "owns",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_force": {
+      "label": "has force",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "has_energy": {
+      "label": "has energy",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "has_need": {
+      "label": "has a need",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "has_intention": {
+      "label": "intends",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_alive": {
+      "label": "is alive",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_dangerous": {
+      "label": "is dangerous",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_ally": {
+      "label": "is an ally",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "considers_legitimate": {
+      "label": "considers legitimate",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "considers_illegitimate": {
+      "label": "considers illegitimate",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "believes_myth_of": {
+      "label": "believes in the myth of",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "sees_as_enemy": {
+      "label": "sees as an enemy",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "sees_as_threat": {
+      "label": "sees as a threat",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "controls": {
+      "label": "controls",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "depends_on": {
+      "label": "depends on",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "infiltrated_by": {
+      "label": "has infiltrated",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "hopes_amnesty_from": {
+      "label": "hopes for amnesty from",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "is_legitimate": {
+      "label": "is legitimate",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "believes_in_own_myth": {
+      "label": "believes in his own myth",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "recognizes": {
+      "label": "recognizes",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required",
+      "inverse": "is_recognized_by"
+    },
+    "is_recognized_by": {
+      "label": "is recognized by",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required",
+      "inverse": "recognizes"
+    },
+    "owes_allegiance_to": {
+      "label": "owes allegiance to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "is_loyal_to": {
+      "label": "is loyal to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required",
+      "inverse": "has_loyal"
+    },
+    "has_claim_on": {
+      "label": "has a claim on",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "at_war_with": {
+      "label": "is at war with",
+      "kind": "relation",
+      "symmetric": true,
+      "object": "required"
+    },
+    "is_at_ceasefire_with": {
+      "label": "is at ceasefire with",
+      "kind": "relation",
+      "symmetric": true,
+      "object": "required"
+    },
+    "occupies": {
+      "label": "occupies",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "besieges": {
+      "label": "besieges",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "is_threat_to": {
+      "label": "is a threat to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "is_deterrent_to": {
+      "label": "is a deterrent to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_superiority_over": {
+      "label": "has superiority over",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "was_defeated_by": {
+      "label": "was defeated by",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "raids": {
+      "label": "raids",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "protects": {
+      "label": "protects",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "sees_enemy_as_evil": {
+      "label": "sees the enemy as evil",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "sees_enemy_as_legitimate": {
+      "label": "sees the enemy as legitimate",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_faith_in_leader": {
+      "label": "has faith in the leader",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "feels_betrayed_by": {
+      "label": "feels betrayed by",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_broken_word": {
+      "label": "broke his word to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "resents": {
+      "label": "resents",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "is_infiltrated_by": {
+      "label": "has infiltrated",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "is_sympathetic_to": {
+      "label": "is sympathetic to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "trades_with": {
+      "label": "trades with",
+      "kind": "relation",
+      "symmetric": true,
+      "object": "required"
+    },
+    "supplies": {
+      "label": "supplies",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "is_indebted_to": {
+      "label": "is indebted to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "sanctions": {
+      "label": "sanctions",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "blackmails": {
+      "label": "blackmails",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "bribes": {
+      "label": "bribes",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "smuggles": {
+      "label": "smuggles to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_access_to": {
+      "label": "has access to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "price_controlled_by": {
+      "label": "is under price pressure from",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "suspects": {
+      "label": "suspects",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_proof_of": {
+      "label": "has proof of",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "spreads_narrative_about": {
+      "label": "spreads a narrative about",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "intercepts": {
+      "label": "intercepts",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_source_in": {
+      "label": "has a source in",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "disinforms": {
+      "label": "disinforms",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "distrusts": {
+      "label": "distrusts",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "hates": {
+      "label": "hates",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "leads": {
+      "label": "leads",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required",
+      "inverse": "subordinate_of"
+    },
+    "serves": {
+      "label": "serves",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "reconciled_with": {
+      "label": "is reconciled with",
+      "kind": "relation",
+      "symmetric": true,
+      "object": "required"
+    },
+    "owes_favor_to": {
+      "label": "owes a favor to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "patron_of": {
+      "label": "is a patron of",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required",
+      "inverse": "client_of"
+    },
+    "client_of": {
+      "label": "is a client of",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required",
+      "inverse": "patron_of"
+    },
+    "is_subordinated_to": {
+      "label": "is subordinate to",
+      "kind": "relation",
+      "symmetric": false,
+      "object": "required"
+    },
+    "has_loyal": {
+      "label": "has the loyalty of",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "has_monopoly_on_legitimacy": {
+      "label": "claims a monopoly on legitimacy",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_usurper": {
+      "label": "is a usurper",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "has_mandate": {
+      "label": "has a mandate",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_sovereign": {
+      "label": "is sovereign",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_in_revolt": {
+      "label": "is in revolt",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "grants_amnesty": {
+      "label": "grants amnesty",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_purged": {
+      "label": "has been purged",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_outlaw": {
+      "label": "is an outlaw",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_martyr": {
+      "label": "is a martyr",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_heretic": {
+      "label": "is a heretic",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_saint": {
+      "label": "is a saint",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_corrupt": {
+      "label": "is corrupt",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_competent": {
+      "label": "is competent",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_popular": {
+      "label": "is popular",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_despised": {
+      "label": "is despised",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_compromised": {
+      "label": "is compromised",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "defeated": {
+      "label": "is defeated",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_mobilized": {
+      "label": "is mobilized",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_overstretched": {
+      "label": "is overstretched",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "has_reserves": {
+      "label": "has reserves",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_blockaded": {
+      "label": "is blockaded",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_fortified": {
+      "label": "is fortified",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "has_initiative": {
+      "label": "has the initiative",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "believes_in_myth": {
+      "label": "believes in the myth of",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "doubts_myth": {
+      "label": "doubts the myth",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "believes_in_cause": {
+      "label": "believes in the cause",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "trusts_propaganda": {
+      "label": "trusts the propaganda",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_disillusioned": {
+      "label": "is disillusioned",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "expects_victory": {
+      "label": "expects victory",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "expects_defeat": {
+      "label": "expects defeat",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "fears_punishment": {
+      "label": "fears punishment",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "hopes_for_amnesty": {
+      "label": "hopes for amnesty",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_radicalized": {
+      "label": "is radicalized",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_apocalyptic": {
+      "label": "is apocalyptic",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "controls_channel": {
+      "label": "controls a channel",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_nationalized": {
+      "label": "is nationalized",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "leaked": {
+      "label": "has leaked",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_secret": {
+      "label": "is secret",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_exposed": {
+      "label": "is exposed",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "fabricated": {
+      "label": "is fabricated",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "betrayed": {
+      "label": "was betrayed",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_functional": {
+      "label": "is functional",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_disbanded": {
+      "label": "is disbanded",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_underground": {
+      "label": "is underground",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_overloaded": {
+      "label": "is overloaded",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_reformed": {
+      "label": "is reformed",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_autonomous": {
+      "label": "is autonomous",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_wounded": {
+      "label": "is wounded",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_sick": {
+      "label": "is sick",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_exhausted": {
+      "label": "is exhausted",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_panicked": {
+      "label": "is panicked",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_confident": {
+      "label": "is confident",
+      "kind": "property",
+      "object": "forbidden"
+    },
+    "is_isolated": {
+      "label": "is isolated",
+      "kind": "property",
+      "object": "forbidden"
+    }
+  },
+  "intention_essences": {
+    "eat": {
+      "label": "satisfy hunger",
+      "need": "hunger"
+    },
+    "drink": {
+      "label": "satisfy thirst",
+      "need": "thirst"
+    },
+    "rest": {
+      "label": "rest",
+      "need": "fatigue"
+    },
+    "heal": {
+      "label": "recover health",
+      "need": "health"
+    },
+    "seek_safety": {
+      "label": "seek safety",
+      "need": "fear"
+    },
+    "seek_order": {
+      "label": "seek order",
+      "need": "anxiety"
+    },
+    "socialize": {
+      "label": "find company",
+      "need": "loneliness"
+    },
+    "reproduce": {
+      "label": "continue the line",
+      "need": "reproduction"
+    },
+    "learn": {
+      "label": "learn",
+      "need": "knowledge"
+    },
+    "create": {
+      "label": "create",
+      "need": "creativity"
+    },
+    "entertain": {
+      "label": "entertain oneself",
+      "need": "boredom"
+    },
+    "seek_status": {
+      "label": "pursue status",
+      "need": "status"
+    },
+    "seek_meaning": {
+      "label": "seek meaning",
+      "need": "spirituality"
+    },
+    "practice": {
+      "label": "hone a skill",
+      "need": "skill"
+    },
+    "court": {
+      "label": "court love",
+      "need": "love"
+    },
+    "befriend": {
+      "label": "seek friendship",
+      "need": "friendship"
+    },
+    "help": {
+      "label": "help",
+      "need": "friendship"
+    },
+    "attack": {
+      "label": "attack",
+      "need": "fear"
+    },
+    "defend": {
+      "label": "defend",
+      "need": "fear"
+    },
+    "trade": {
+      "label": "trade",
+      "need": "hunger"
+    },
+    "inspect": {
+      "label": "investigate",
+      "need": "knowledge"
+    },
+    "build_network": {
+      "label": "build connections",
+      "need": "status"
+    },
+    "reconcile": {
+      "label": "reconcile",
+      "need": "friendship"
+    },
+    "probe": {
+      "label": "probe",
+      "need": "anxiety"
+    },
+    "retreat": {
+      "label": "retreat",
+      "need": "fear"
+    },
+    "coerce": {
+      "label": "coerce",
+      "need": "fear"
+    },
+    "delegitimize": {
+      "label": "undermine legitimacy",
+      "need": "knowledge"
+    },
+    "legitimize": {
+      "label": "affirm legitimacy",
+      "need": "spirituality"
+    },
+    "preach": {
+      "label": "preach",
+      "need": "spirituality"
+    },
+    "subvert": {
+      "label": "subvert from within",
+      "need": "knowledge"
+    },
+    "negotiate": {
+      "label": "negotiate",
+      "need": "friendship"
+    },
+    "supply": {
+      "label": "supply",
+      "need": "hunger"
+    },
+    "infiltrate": {
+      "label": "infiltrate",
+      "need": "knowledge"
+    },
+    "demonstrate": {
+      "label": "demonstrate strength",
+      "need": "status"
+    },
+    "terrorize": {
+      "label": "terrorize",
+      "need": "fear"
+    },
+    "purge": {
+      "label": "purge",
+      "need": "anxiety"
+    },
+    "repress": {
+      "label": "suppress",
+      "need": "anxiety"
+    },
+    "besiege": {
+      "label": "besiege",
+      "need": "fear"
+    },
+    "raid": {
+      "label": "raid",
+      "need": "hunger"
+    },
+    "blockade": {
+      "label": "blockade",
+      "need": "hunger"
+    },
+    "mobilize": {
+      "label": "mobilize",
+      "need": "anxiety"
+    },
+    "occupy": {
+      "label": "occupy",
+      "need": "status"
+    },
+    "withdraw": {
+      "label": "withdraw",
+      "need": "fear"
+    },
+    "fortify": {
+      "label": "fortify",
+      "need": "fear"
+    },
+    "retaliate": {
+      "label": "retaliate",
+      "need": "status"
+    },
+    "deter": {
+      "label": "deter",
+      "need": "fear"
+    },
+    "suppress": {
+      "label": "suppress with fire",
+      "need": "anxiety"
+    },
+    "strike": {
+      "label": "strike",
+      "need": "status"
+    },
+    "recognize": {
+      "label": "recognize",
+      "need": "friendship"
+    },
+    "deny_recognition": {
+      "label": "deny recognition",
+      "need": "status"
+    },
+    "reform": {
+      "label": "reform",
+      "need": "anxiety"
+    },
+    "preserve": {
+      "label": "preserve order",
+      "need": "anxiety"
+    },
+    "coup": {
+      "label": "stage a coup",
+      "need": "status"
+    },
+    "amnesty": {
+      "label": "grant amnesty",
+      "need": "love"
+    },
+    "sanction": {
+      "label": "impose sanctions",
+      "need": "hunger"
+    },
+    "crown": {
+      "label": "crown",
+      "need": "spirituality"
+    },
+    "inaugurate": {
+      "label": "inaugurate",
+      "need": "status"
+    },
+    "martyrize": {
+      "label": "make a martyr",
+      "need": "spirituality"
+    },
+    "judge": {
+      "label": "judge",
+      "need": "anxiety"
+    },
+    "excommunicate": {
+      "label": "excommunicate",
+      "need": "spirituality"
+    },
+    "analyze": {
+      "label": "analyze",
+      "need": "knowledge"
+    },
+    "intercept": {
+      "label": "intercept",
+      "need": "knowledge"
+    },
+    "encrypt": {
+      "label": "encrypt",
+      "need": "anxiety"
+    },
+    "deceive": {
+      "label": "deceive",
+      "need": "knowledge"
+    },
+    "expose": {
+      "label": "expose",
+      "need": "knowledge"
+    },
+    "leak": {
+      "label": "leak",
+      "need": "knowledge"
+    },
+    "fabricate": {
+      "label": "fabricate",
+      "need": "creativity"
+    },
+    "blackmail": {
+      "label": "blackmail",
+      "need": "status"
+    },
+    "recruit": {
+      "label": "recruit",
+      "need": "friendship"
+    },
+    "turn": {
+      "label": "turn",
+      "need": "status"
+    },
+    "invest": {
+      "label": "invest",
+      "need": "creativity"
+    },
+    "hoard": {
+      "label": "hoard",
+      "need": "hunger"
+    },
+    "distribute": {
+      "label": "distribute",
+      "need": "love"
+    },
+    "tax": {
+      "label": "tax",
+      "need": "hunger"
+    },
+    "smuggle": {
+      "label": "smuggle",
+      "need": "hunger"
+    },
+    "sponsor": {
+      "label": "sponsor",
+      "need": "status"
+    },
+    "bribe": {
+      "label": "bribe",
+      "need": "status"
+    },
+    "price_war": {
+      "label": "crash prices",
+      "need": "hunger"
+    },
+    "nationalize": {
+      "label": "nationalize",
+      "need": "anxiety"
+    },
+    "insure": {
+      "label": "insure",
+      "need": "anxiety"
+    },
+    "convert": {
+      "label": "convert",
+      "need": "spirituality"
+    },
+    "shelter": {
+      "label": "shelter",
+      "need": "love"
+    },
+    "charity": {
+      "label": "show mercy",
+      "need": "love"
+    },
+    "educate": {
+      "label": "educate",
+      "need": "knowledge"
+    },
+    "ritualize": {
+      "label": "perform a ritual",
+      "need": "spirituality"
+    },
+    "pilgrim": {
+      "label": "go on a pilgrimage",
+      "need": "spirituality"
+    },
+    "sacrifice": {
+      "label": "make a sacrifice",
+      "need": "spirituality"
+    },
+    "mourn": {
+      "label": "mourn",
+      "need": "love"
+    },
+    "train": {
+      "label": "train a skill",
+      "need": "skill"
+    },
+    "repair": {
+      "label": "repair",
+      "need": "health"
+    },
+    "evacuate": {
+      "label": "evacuate",
+      "need": "health"
+    },
+    "centralize": {
+      "label": "centralize",
+      "need": "anxiety"
+    },
+    "decentralize": {
+      "label": "decentralize",
+      "need": "fear"
+    },
+    "administer": {
+      "label": "administer",
+      "need": "anxiety"
+    },
+    "coordinate": {
+      "label": "coordinate",
+      "need": "knowledge"
+    },
+    "celebrate": {
+      "label": "celebrate",
+      "need": "status"
+    },
+    "disinform": {
+      "label": "disinform",
+      "need": "knowledge"
+    },
+    "radicalize": {
+      "label": "radicalize",
+      "need": "fear"
+    },
+    "protect": {
+      "label": "defend",
+      "need": "health"
+    }
+  },
+  "decision": {
+    "need_weight": 1.0,
+    "belief_weight": 0.18,
+    "intention_weight": 0.22,
+    "novelty": 0.04,
+    "trait_center": 0.5,
+    "predicate_weights": {
+      "trusts": 0.3,
+      "fears": 0.35,
+      "respects": 0.2,
+      "loves": 0.25,
+      "friends_with": 0.25,
+      "rival_of": 0.35,
+      "allied_with": 0.3,
+      "is_dangerous": 0.4,
+      "is_ally": 0.3,
+      "considers_legitimate": 0.25,
+      "considers_illegitimate": 0.25,
+      "is_legitimate": 0.25,
+      "believes_myth_of": 0.3,
+      "believes_in_own_myth": 0.3,
+      "sees_as_enemy": 0.35,
+      "sees_as_threat": 0.3,
+      "controls": 0.2,
+      "depends_on": 0.2,
+      "infiltrated_by": 0.3,
+      "hopes_amnesty_from": 0.25
+    }
+  }
+}

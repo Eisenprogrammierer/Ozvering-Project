@@ -161,7 +161,7 @@ venv/bin/python main.py
 | «Хочу добавить механику» | §5.5 | слой по §3.2 | профильные тесты |
 | «Хочу понять сейвы» | §5.7 | `view/support/save_system.py` | `tests/test_save_system.py` |
 | «Хочу понять диалог с агентами» | §5.9 | `campaign/dialogue/`, `configs/dialogue/` | `tests/test_d0*.py` … `tests/test_d5_*.py` |
-| «Хочу понять план перехода ИИ на Soar + RiveScript» | [`SOAR_RIVESCRIPT_MIGRATION.md`](SOAR_RIVESCRIPT_MIGRATION.md) | `campaign/cognition/` (фасад, компиляторы, `RiveNlu`, `SoarNpcPolicy`, `SoarNpcPool`, `SoarIntentionPool`, `SoarRlTrainer`, macros, `corpus_builder`; legacy `ChartParser`/`InferenceEngine`/`NeedPolicy` — явный fallback с `LEGACY_ROLE`), `campaign/npc_decisions.py`, `configs/rive/`, `configs/soar/` и `configs/cognition/golden_corpus.json` | `tests/test_cognition_*.py`, `tests/test_soar_full_runs.py`, `tests/test_npc_decisions.py`, `tests/test_soar_bridge.py`; `python -m campaign.cognition.rive_compiler --check`; `python -m campaign.cognition.nlu_lint`; `python -m campaign.cognition.corpus_builder --check`; `python -m campaign.cognition.soar_compiler --check`; `python -m campaign.cognition.intention_compiler --check`; `python -m campaign.cognition.faction_compiler --check`; `python -m campaign.cognition.reaction_compiler --check`; `python -m campaign.cognition.rl_compiler --check` |
+| «Хочу понять план перехода ИИ на Soar + RiveScript» | [`SOAR_RIVESCRIPT_MIGRATION.md`](history/SOAR_RIVESCRIPT_MIGRATION.md) | `campaign/cognition/` (фасад, компиляторы, `RiveNlu`, `SoarNpcPolicy`, `SoarNpcPool`, `SoarIntentionPool`, `SoarRlTrainer`, macros, `corpus_builder`; legacy `ChartParser`/`InferenceEngine`/`NeedPolicy` — явный fallback с `LEGACY_ROLE`), `campaign/npc_decisions.py`, `configs/rive/`, `configs/soar/` и `configs/cognition/golden_corpus.json` | `tests/test_cognition_*.py`, `tests/test_soar_full_runs.py`, `tests/test_npc_decisions.py`, `tests/test_soar_bridge.py`; `python -m campaign.cognition.rive_compiler --check`; `python -m campaign.cognition.nlu_lint`; `python -m campaign.cognition.corpus_builder --check`; `python -m campaign.cognition.soar_compiler --check`; `python -m campaign.cognition.intention_compiler --check`; `python -m campaign.cognition.faction_compiler --check`; `python -m campaign.cognition.reaction_compiler --check`; `python -m campaign.cognition.rl_compiler --check` |
 | «Хочу проверить, что ничего не сломал» | §5.10 | `tests/` | `pytest -q` |
 
 ---
@@ -611,7 +611,7 @@ venv/bin/python -m agents.train --episodes 2000 --seed 0 \
 ### 5.9. «Хочу понять диалог с агентами»
 
 Читайте [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md) и
-[`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md). Кратко:
+[`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md). Кратко:
 
 * диалог — read-only слой над BDI и кампанией, без LLM и статистики;
 * диалог полностью Data-Driven: онтология, лексикон, грамматика, правила
@@ -716,7 +716,7 @@ venv/bin/python -m agents.train --episodes 2000 --seed 0 \
 [`TODO.md`](TODO.md), архитектура —
 [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md) (история фаз D0–D7 —
 [`history/DIALOGUE_NLG_PHASES.md`](history/DIALOGUE_NLG_PHASES.md)),
-стилевой слой — [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md).
+стилевой слой — [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md).
 
 ### 5.10. «Хочу проверить, что ничего не сломал»
 
@@ -812,15 +812,15 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 | [`history/UI.md`](history/UI.md) | исторический легаси-клиент `ui/`, сцены, сейвы, RTS |
 | [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) | кампании четырёх фракций-автоматов, конвейер работы и правила обработчика |
 | [`history/WORK_MECHANIC_GAP.md`](history/WORK_MECHANIC_GAP.md) | исходный GAP-анализ работы как сообщения и статус закрытия (§0.1) |
-| [`WORK_MECHANIC_PLAN.md`](WORK_MECHANIC_PLAN.md) | статус и остаток миграции работы |
+| [`WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) | статус и остаток миграции работы |
 | [`AUTOMATA_GEOMETRY.md`](AUTOMATA_GEOMETRY.md) | семантическая геометрия: метрический граф, локальные углы, пути |
 | [`CONTENT.md`](CONTENT.md) | JSON-контент, загрузчики, добавление/правка |
 | [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) | BDI, 15 делений, события и производные активы фракции |
-| [`DATA_DRIVEN_CORE_GAPS.md`](DATA_DRIVEN_CORE_GAPS.md) | только открытые GAP-пункты; полный аудит — в `history/` |
-| [`DATA_DRIVEN_CORE_PLAN.md`](DATA_DRIVEN_CORE_PLAN.md) | только открытые фазы; полный план — в `history/` |
+| [`DATA_DRIVEN_CORE_GAPS.md`](history/DATA_DRIVEN_CORE_GAPS.md) | только открытые GAP-пункты; полный аудит — в `history/` |
+| [`DATA_DRIVEN_CORE_PLAN.md`](history/DATA_DRIVEN_CORE_PLAN.md) | только открытые фазы; полный план — в `history/` |
 | [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md) | диалог без LLM: архитектура, разбор, синтез, эпистемика |
-| [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md) | стилевой слой: регистровый профиль, автовыбор, дискурс |
-| [`CONTENT_PLAN_LORE.md`](CONTENT_PLAN_LORE.md) | контент-план по `лор.pdf`: предикаты, сути, работы, автоматы |
+| [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md) | стилевой слой: регистровый профиль, автовыбор, дискурс |
+| [`CONTENT_PLAN_LORE.md`](history/CONTENT_PLAN_LORE.md) | контент-план по `лор.pdf`: предикаты, сути, работы, автоматы |
 | [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) | политики, обучение, формулы, чекпойнты |
 | [`AUTOMATA.md`](AUTOMATA.md) | редактор автоматов |
 | [`ORGANIZATIONS.md`](ORGANIZATIONS.md), [`NAMING.md`](NAMING.md), [`SYSTEMS.md`](SYSTEMS.md), [`INTERACTION.md`](INTERACTION.md) | профильные инструменты и слои |

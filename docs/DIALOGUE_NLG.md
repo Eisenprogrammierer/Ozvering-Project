@@ -6,11 +6,11 @@
 >
 > **Связанные документы:** [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md),
 > [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md),
-> [`DATA_DRIVEN_CORE_PLAN.md`](DATA_DRIVEN_CORE_PLAN.md),
+> [`DATA_DRIVEN_CORE_PLAN.md`](history/DATA_DRIVEN_CORE_PLAN.md),
 > [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md),
 > [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md),
-> [`DATA_DRIVEN_CORE_GAPS.md`](DATA_DRIVEN_CORE_GAPS.md),
-> [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md).
+> [`DATA_DRIVEN_CORE_GAPS.md`](history/DATA_DRIVEN_CORE_GAPS.md),
+> [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md).
 >
 > **Дата:** 2026-11-14.
 >
@@ -18,7 +18,7 @@
 > ядро — Soar. Фасад `campaign/cognition/` уже даёт read-only
 > `understand()`/`decide()`, `UtteranceFrame` и теневой
 > `nlu_backend=shadow`; JSON компилируется в `configs/rive/`. План и
-> метрики — [`SOAR_RIVESCRIPT_MIGRATION.md`](SOAR_RIVESCRIPT_MIGRATION.md).
+> метрики — [`SOAR_RIVESCRIPT_MIGRATION.md`](history/SOAR_RIVESCRIPT_MIGRATION.md).
 > С Phase 3a план ответа и раскрытие D6.3 считает Soar в режиме
 > `dialogue_backend=shadow`; с Phase 3b там же строится логический
 > вывод и трассировка доказательства (`inference_backend=soar`).
@@ -39,7 +39,7 @@
 > и отдаёт кадр-кандидата (`frame`, `rule`, `evidence`); Soar выбирает
 > смысл, разрешает неоднозначность и строит план; Python нормализует,
 > связывает сущности, хранит состояние и исполняет команды. Подробнее —
-> §4.8 [`SOAR_RIVESCRIPT_MIGRATION.md`](SOAR_RIVESCRIPT_MIGRATION.md).
+> §4.8 [`SOAR_RIVESCRIPT_MIGRATION.md`](history/SOAR_RIVESCRIPT_MIGRATION.md).
 
 ---
 
@@ -55,7 +55,7 @@
    правила вывода, политики ответа и конструкции синтеза — данные. Python
    знает только контракты и алгоритмы интерпретации. Любое расширение,
    требующее правки Python, — архитектурный разрыв, который фиксируется в
-   [`DATA_DRIVEN_CORE_GAPS.md`](DATA_DRIVEN_CORE_GAPS.md), а не обходится
+   [`DATA_DRIVEN_CORE_GAPS.md`](history/DATA_DRIVEN_CORE_GAPS.md), а не обходится
    молча.
 2. **Без LLM и нейросетей.** Никаких языковых моделей, эмбеддингов,
    обученных ранжировщиков и внешних API.
@@ -642,7 +642,7 @@ venv/bin/python -m campaign.dialogue.repl --debug \
 style_context.json` (автовыбор).
 
 Подробности архитектуры, диагноз отвергнутого первого подхода и
-прогресс D5.1–D5.4 и D3.2 — в [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md).
+прогресс D5.1–D5.4 и D3.2 — в [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md).
 
 ---
 

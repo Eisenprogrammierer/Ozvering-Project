@@ -1,5 +1,6 @@
 # campaign/preset.py
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 import hashlib
@@ -62,7 +63,7 @@ from .preset_support import (
 
 
 def default_root():
-    return Path(__file__).resolve().parents[1] / "configs" / "campaigns"
+    return config_root() / "campaigns"
 
 
 def list_templates(directory=None):

@@ -1,0 +1,185 @@
+{
+  "schema": 2,
+  "id": "organ.coercion",
+  "kind": "organ",
+  "name": "Coercive organ",
+  "description": "Troops: garrison, mobilization, offensive, attrition, replenishment.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "garrison",
+          "event": "order received",
+          "guard": "units assembled",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.2
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "garrison": {
+      "label": "Garrison",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "mobilized",
+          "event": "mobilization",
+          "guard": "fear and order aligned",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "fear",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "mobilized": {
+      "label": "Mobilization",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "offensive",
+          "event": "offensive",
+          "guard": "superiority achieved",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "fear",
+              "op": ">=",
+              "value": 0.5
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "offensive": {
+      "label": "Offensive",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "attrition",
+          "event": "depletion",
+          "guard": "supply is running out",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "attrition": {
+      "label": "Attrition",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "replenishment",
+          "event": "replenishment",
+          "guard": "the rear restored the stock",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        },
+        {
+          "to": "disbanded",
+          "event": "disbanding",
+          "guard": "resistance broken",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    "replenishment": {
+      "label": "Replenishment",
+      "x": 530,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "mobilized",
+          "event": "return to the ranks",
+          "guard": "energy restored",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "energy",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

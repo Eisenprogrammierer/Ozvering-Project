@@ -1,0 +1,7285 @@
+{
+  "id": "agora_world",
+  "title": "Agora: A World in Motion",
+  "subtitle": "Seven spheres, several powers and churches. You are an official.",
+  "actions_per_day": 3,
+  "action_catalogs": [
+    "configs/worlds/actions/agora_actions.json",
+    "configs/worlds/actions/agora_primitives.json",
+    "configs/worlds/actions/agora_items.json"
+  ],
+  "scene_catalog": "configs/worlds/scenes/agora_scenes.json",
+  "sandbox": true,
+  "realtime": true,
+  "seconds_per_day": 86400,
+  "time_speeds": [1, 2, 4, 8],
+  "bdi_routine": {
+    "enabled": true
+  },
+  "obligations": {
+    "overdue": {
+      "enabled": true,
+      "relation": {
+        "trust": -0.08,
+        "affinity": -0.05
+      },
+      "negotiation_penalty": 0.18,
+      "max_stack": 3
+    }
+  },
+  "coalitions": {
+    "enabled": false,
+    "obligation_bonus": 0.06,
+    "overdue_penalty": 0.08
+  },
+  "relation_axes": {
+    "affinity": {
+      "label": "affinity",
+      "short": "aff."
+    },
+    "trust": {
+      "label": "trust",
+      "short": "tru."
+    },
+    "fear": {
+      "label": "fear",
+      "short": "fear"
+    },
+    "respect": {
+      "label": "respect",
+      "short": "resp."
+    },
+    "romance": {
+      "label": "romance",
+      "short": "rom."
+    },
+    "family": {
+      "label": "kinship",
+      "short": "kin."
+    },
+    "ritual": {
+      "label": "ritual bond",
+      "short": "ritual"
+    },
+    "vassalage": {
+      "label": "vassal loyalty",
+      "short": "vass."
+    }
+  },
+  "relation_effect_weights": {
+    "force": {
+      "affinity": 0.02,
+      "trust": -0.02,
+      "fear": 0.1,
+      "respect": 0.08
+    },
+    "info": {
+      "affinity": 0.06,
+      "trust": 0.14,
+      "fear": -0.04,
+      "respect": 0.04
+    },
+    "contact": {
+      "affinity": 0.1,
+      "trust": 0.06,
+      "fear": -0.02,
+      "romance": 0.12
+    },
+    "care": {
+      "affinity": 0.08,
+      "trust": 0.08,
+      "fear": -0.03,
+      "family": 0.06
+    },
+    "personal_care": {
+      "affinity": 0.06,
+      "trust": 0.1,
+      "fear": -0.05,
+      "family": 0.05
+    },
+    "ritual": {
+      "trust": 0.03,
+      "respect": 0.06,
+      "ritual": 0.12
+    },
+    "law": {
+      "trust": 0.03,
+      "respect": 0.1,
+      "vassalage": 0.06
+    },
+    "education": {
+      "trust": 0.06,
+      "respect": 0.1,
+      "vassalage": 0.03
+    },
+    "art": {
+      "affinity": 0.06,
+      "trust": 0.03,
+      "respect": 0.05
+    },
+    "exchange": {
+      "affinity": 0.05,
+      "trust": 0.05,
+      "romance": 0.02
+    },
+    "negotiation": {
+      "trust": 0.08,
+      "respect": 0.04,
+      "vassalage": 0.02
+    },
+    "coercion": {
+      "trust": -0.06,
+      "fear": 0.08,
+      "respect": 0.04
+    },
+    "meaning": {
+      "respect": 0.04,
+      "ritual": 0.08
+    },
+    "knowledge": {
+      "trust": 0.06,
+      "respect": 0.06
+    },
+    "provision": {
+      "trust": 0.05,
+      "family": 0.04
+    },
+    "recruitment": {
+      "trust": 0.04,
+      "fear": 0.02,
+      "vassalage": 0.06
+    },
+    "character_interaction": {
+      "affinity": 0.04,
+      "trust": 0.04
+    },
+    "organ_interaction": {
+      "trust": 0.02,
+      "respect": 0.04
+    },
+    "automaton_interaction": {
+      "trust": 0.04,
+      "respect": 0.04
+    }
+  },
+  "strategies_path": "configs/worlds/agora_strategies.json",
+  "labor_market": {
+    "rivals": 2,
+    "refresh_days": 3,
+    "structure_quota": 1,
+    "weights": {
+      "skill": 0.4,
+      "standing": 0.6,
+      "connection": 0.1
+    },
+    "quota": {
+      "order": 3
+    }
+  },
+  "skill_labels": {
+    "administration": "administration",
+    "diplomacy": "diplomacy",
+    "command": "command",
+    "faith": "faith",
+    "trade": "trade",
+    "scholarship": "knowledge",
+    "care": "care",
+    "intrigue": "intrigue",
+    "media": "publicity"
+  },
+  "stat_labels": {
+    "power": "power",
+    "wealth": "treasury",
+    "legitimacy": "legitimacy",
+    "cohesion": "cohesion",
+    "reach": "reach",
+    "capacity": "capacity",
+    "influence": "influence",
+    "favor": "connections",
+    "evidence": "evidence",
+    "standing": "reputation"
+  },
+  "domains": [
+    {
+      "id": "order",
+      "label": "Order",
+      "function": "order",
+      "levels": [
+        {
+          "id": "government",
+          "label": "Government",
+          "rank": 1
+        },
+        {
+          "id": "ministry",
+          "label": "Ministry",
+          "rank": 2
+        },
+        {
+          "id": "agency",
+          "label": "Agency",
+          "rank": 3
+        },
+        {
+          "id": "precinct",
+          "label": "Local Post",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "label": "Meaning",
+      "function": "meaning",
+      "levels": [
+        {
+          "id": "patriarchate",
+          "label": "Patriarchate",
+          "rank": 1
+        },
+        {
+          "id": "diocese",
+          "label": "Diocese",
+          "rank": 2
+        },
+        {
+          "id": "parish",
+          "label": "Parish",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "provision",
+      "label": "Supply",
+      "function": "provision",
+      "levels": [
+        {
+          "id": "syndicate",
+          "label": "Syndicate",
+          "rank": 1
+        },
+        {
+          "id": "guild",
+          "label": "Guild",
+          "rank": 2
+        },
+        {
+          "id": "workshop",
+          "label": "Workshop",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "function": "status",
+      "levels": [
+        {
+          "id": "house",
+          "label": "House",
+          "rank": 1
+        },
+        {
+          "id": "court",
+          "label": "Court",
+          "rank": 2
+        },
+        {
+          "id": "retinue",
+          "label": "Retinue",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "label": "Knowledge",
+      "function": "knowledge",
+      "levels": [
+        {
+          "id": "academy",
+          "label": "Academy",
+          "rank": 1
+        },
+        {
+          "id": "faculty",
+          "label": "Faculty",
+          "rank": 2
+        },
+        {
+          "id": "department",
+          "label": "Department",
+          "rank": 3
+        },
+        {
+          "id": "workshop",
+          "label": "Workshop",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "function": "care",
+      "levels": [
+        {
+          "id": "order",
+          "label": "Order",
+          "rank": 1
+        },
+        {
+          "id": "hospital",
+          "label": "Hospital",
+          "rank": 2
+        },
+        {
+          "id": "clinic",
+          "label": "Clinic",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "label": "Exchange",
+      "function": "exchange",
+      "levels": [
+        {
+          "id": "league",
+          "label": "League",
+          "rank": 1
+        },
+        {
+          "id": "house",
+          "label": "Trading House",
+          "rank": 2
+        },
+        {
+          "id": "shop",
+          "label": "Shop",
+          "rank": 3
+        }
+      ]
+    }
+  ],
+  "polities": [
+    {
+      "id": "agora",
+      "label": "Republic of Agora",
+      "kind": "state"
+    },
+    {
+      "id": "veren",
+      "label": "Kingdom of Veren",
+      "kind": "state"
+    },
+    {
+      "id": "lumen",
+      "label": "Church of Light",
+      "kind": "church"
+    },
+    {
+      "id": "ash",
+      "label": "Church of the Ashen Dawn",
+      "kind": "church"
+    },
+    {
+      "id": "league",
+      "label": "Free Trade League",
+      "kind": "trade"
+    },
+    {
+      "id": "academy",
+      "label": "Academy of Agora",
+      "kind": "knowledge"
+    },
+    {
+      "id": "care_order",
+      "label": "Order of Mercy",
+      "kind": "care"
+    },
+    {
+      "id": "houses",
+      "label": "Houses and Clans",
+      "kind": "status"
+    },
+    {
+      "id": "press",
+      "label": "Word of Agora",
+      "kind": "media"
+    },
+    {
+      "id": "underworld",
+      "label": "Night Houses",
+      "kind": "crime"
+    }
+  ],
+  "offices": [
+    {
+      "id": "head_of_government",
+      "label": "Head of Government",
+      "domain": "order",
+      "levels": [
+        "government"
+      ],
+      "rank": 1,
+      "authority": 0.92,
+      "skill": "administration",
+      "requires": {
+        "skills": {
+          "administration": 0.42,
+          "diplomacy": 0.25
+        }
+      },
+      "connection_kinds": [
+        "government"
+      ]
+    },
+    {
+      "id": "state_advisor",
+      "label": "State Counselor",
+      "domain": "order",
+      "levels": [
+        "government"
+      ],
+      "rank": 2,
+      "authority": 0.72,
+      "skill": "administration",
+      "requires": {
+        "skills": {
+          "administration": 0.28
+        }
+      }
+    },
+    {
+      "id": "state_secretary",
+      "label": "State Secretary",
+      "domain": "order",
+      "levels": [
+        "government"
+      ],
+      "rank": 3,
+      "authority": 0.38,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "minister",
+      "label": "Minister",
+      "domain": "order",
+      "levels": [
+        "ministry"
+      ],
+      "rank": 2,
+      "authority": 0.78,
+      "skill": "administration",
+      "requires": {
+        "skills": {
+          "administration": 0.32
+        }
+      },
+      "connection_kinds": [
+        "government"
+      ]
+    },
+    {
+      "id": "deputy_minister",
+      "label": "Deputy Minister",
+      "domain": "order",
+      "levels": [
+        "ministry"
+      ],
+      "rank": 3,
+      "authority": 0.6,
+      "skill": "administration",
+      "requires": {
+        "skills": {
+          "administration": 0.22
+        }
+      }
+    },
+    {
+      "id": "ministry_official",
+      "label": "Ministry Official",
+      "domain": "order",
+      "levels": [
+        "ministry"
+      ],
+      "rank": 4,
+      "authority": 0.34,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "agency_head",
+      "label": "Agency Head",
+      "domain": "order",
+      "levels": [
+        "agency"
+      ],
+      "rank": 3,
+      "authority": 0.66,
+      "skill": "administration",
+      "requires": {
+        "skills": {
+          "administration": 0.22
+        }
+      }
+    },
+    {
+      "id": "inspector",
+      "label": "Inspector",
+      "domain": "order",
+      "levels": [
+        "agency"
+      ],
+      "rank": 4,
+      "authority": 0.48,
+      "skill": "command",
+      "requires": {
+        "skills": {
+          "command": 0.16
+        }
+      }
+    },
+    {
+      "id": "clerk",
+      "label": "Clerk",
+      "domain": "order",
+      "levels": [
+        "agency"
+      ],
+      "rank": 5,
+      "authority": 0.22,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "precinct_chief",
+      "label": "Post Commander",
+      "domain": "order",
+      "levels": [
+        "precinct"
+      ],
+      "rank": 4,
+      "authority": 0.58,
+      "skill": "command",
+      "requires": {
+        "skills": {
+          "command": 0.18
+        }
+      }
+    },
+    {
+      "id": "watch_officer",
+      "label": "Guard Officer",
+      "domain": "order",
+      "levels": [
+        "precinct"
+      ],
+      "rank": 5,
+      "authority": 0.42,
+      "skill": "command",
+      "requires": {
+        "skills": {
+          "command": 0.12
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "label": "Guard",
+      "domain": "order",
+      "levels": [
+        "precinct"
+      ],
+      "rank": 6,
+      "authority": 0.18,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "patriarch",
+      "label": "Patriarch",
+      "domain": "meaning",
+      "levels": [
+        "patriarchate"
+      ],
+      "rank": 1,
+      "authority": 0.95,
+      "skill": "faith",
+      "requires": {
+        "skills": {
+          "faith": 0.48,
+          "diplomacy": 0.28
+        }
+      },
+      "connection_kinds": [
+        "church"
+      ]
+    },
+    {
+      "id": "synod_member",
+      "label": "Synod Member",
+      "domain": "meaning",
+      "levels": [
+        "patriarchate"
+      ],
+      "rank": 2,
+      "authority": 0.75,
+      "skill": "faith",
+      "requires": {
+        "skills": {
+          "faith": 0.32
+        }
+      }
+    },
+    {
+      "id": "chancery_clerk",
+      "label": "Chancery Clerk",
+      "domain": "meaning",
+      "levels": [
+        "patriarchate"
+      ],
+      "rank": 4,
+      "authority": 0.28,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "bishop",
+      "label": "Bishop",
+      "domain": "meaning",
+      "levels": [
+        "diocese"
+      ],
+      "rank": 2,
+      "authority": 0.82,
+      "skill": "faith",
+      "requires": {
+        "skills": {
+          "faith": 0.4,
+          "diplomacy": 0.22
+        }
+      },
+      "connection_kinds": [
+        "church"
+      ]
+    },
+    {
+      "id": "diocesan_chancellor",
+      "label": "Diocesan Chancellor",
+      "domain": "meaning",
+      "levels": [
+        "diocese"
+      ],
+      "rank": 3,
+      "authority": 0.56,
+      "skill": "faith",
+      "requires": {
+        "skills": {
+          "faith": 0.22,
+          "administration": 0.18
+        }
+      }
+    },
+    {
+      "id": "priest",
+      "label": "Priest",
+      "domain": "meaning",
+      "levels": [
+        "diocese"
+      ],
+      "rank": 4,
+      "authority": 0.46,
+      "skill": "faith",
+      "requires": {
+        "skills": {
+          "faith": 0.2
+        }
+      }
+    },
+    {
+      "id": "parish_priest",
+      "label": "Parish Rector",
+      "domain": "meaning",
+      "levels": [
+        "parish"
+      ],
+      "rank": 3,
+      "authority": 0.55,
+      "skill": "faith",
+      "requires": {
+        "skills": {
+          "faith": 0.24
+        }
+      }
+    },
+    {
+      "id": "deacon",
+      "label": "Deacon",
+      "domain": "meaning",
+      "levels": [
+        "parish"
+      ],
+      "rank": 4,
+      "authority": 0.36,
+      "skill": "faith",
+      "requires": {
+        "skills": {
+          "faith": 0.14
+        }
+      }
+    },
+    {
+      "id": "reader",
+      "label": "Reader",
+      "domain": "meaning",
+      "levels": [
+        "parish"
+      ],
+      "rank": 5,
+      "authority": 0.2,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "syndic",
+      "label": "Syndic",
+      "domain": "provision",
+      "levels": [
+        "syndicate"
+      ],
+      "rank": 1,
+      "authority": 0.88,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.4
+        }
+      },
+      "connection_kinds": [
+        "trade"
+      ]
+    },
+    {
+      "id": "board_member",
+      "label": "Board Member",
+      "domain": "provision",
+      "levels": [
+        "syndicate"
+      ],
+      "rank": 2,
+      "authority": 0.68,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.28
+        }
+      }
+    },
+    {
+      "id": "syndicate_clerk",
+      "label": "Syndicate Clerk",
+      "domain": "provision",
+      "levels": [
+        "syndicate"
+      ],
+      "rank": 4,
+      "authority": 0.28,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "guildmaster",
+      "label": "Guildmaster",
+      "domain": "provision",
+      "levels": [
+        "guild"
+      ],
+      "rank": 2,
+      "authority": 0.76,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.3
+        }
+      },
+      "connection_kinds": [
+        "trade"
+      ]
+    },
+    {
+      "id": "warden",
+      "label": "Workshop Overseer",
+      "domain": "provision",
+      "levels": [
+        "guild"
+      ],
+      "rank": 3,
+      "authority": 0.54,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.2
+        }
+      }
+    },
+    {
+      "id": "guild_apprentice",
+      "label": "Journeyman",
+      "domain": "provision",
+      "levels": [
+        "guild"
+      ],
+      "rank": 5,
+      "authority": 0.18,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "domain": "provision",
+      "levels": [
+        "workshop"
+      ],
+      "rank": 3,
+      "authority": 0.62,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.24
+        }
+      }
+    },
+    {
+      "id": "journeyman",
+      "label": "Worker",
+      "domain": "provision",
+      "levels": [
+        "workshop"
+      ],
+      "rank": 4,
+      "authority": 0.38,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.14
+        }
+      }
+    },
+    {
+      "id": "workshop_apprentice",
+      "label": "Apprentice",
+      "domain": "provision",
+      "levels": [
+        "workshop"
+      ],
+      "rank": 5,
+      "authority": 0.18,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "house_head",
+      "label": "House Head",
+      "domain": "status",
+      "levels": [
+        "house"
+      ],
+      "rank": 1,
+      "authority": 0.9,
+      "skill": "diplomacy",
+      "requires": {
+        "skills": {
+          "diplomacy": 0.4
+        }
+      },
+      "connection_kinds": [
+        "noble"
+      ]
+    },
+    {
+      "id": "steward",
+      "label": "Steward",
+      "domain": "status",
+      "levels": [
+        "house"
+      ],
+      "rank": 2,
+      "authority": 0.66,
+      "skill": "administration",
+      "requires": {
+        "skills": {
+          "administration": 0.24,
+          "diplomacy": 0.18
+        }
+      }
+    },
+    {
+      "id": "retainer",
+      "label": "Household Servant",
+      "domain": "status",
+      "levels": [
+        "house"
+      ],
+      "rank": 4,
+      "authority": 0.3,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "courtier",
+      "label": "Courtier",
+      "domain": "status",
+      "levels": [
+        "court"
+      ],
+      "rank": 2,
+      "authority": 0.72,
+      "skill": "diplomacy",
+      "requires": {
+        "skills": {
+          "diplomacy": 0.3,
+          "intrigue": 0.18
+        }
+      },
+      "connection_kinds": [
+        "court"
+      ]
+    },
+    {
+      "id": "agent",
+      "label": "Secret Agent",
+      "domain": "status",
+      "levels": [
+        "court"
+      ],
+      "rank": 3,
+      "authority": 0.55,
+      "skill": "intrigue",
+      "requires": {
+        "skills": {
+          "intrigue": 0.24
+        }
+      }
+    },
+    {
+      "id": "servant",
+      "label": "Servant",
+      "domain": "status",
+      "levels": [
+        "court"
+      ],
+      "rank": 5,
+      "authority": 0.2,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "captain",
+      "label": "Retinue Captain",
+      "domain": "status",
+      "levels": [
+        "retinue"
+      ],
+      "rank": 3,
+      "authority": 0.65,
+      "skill": "command",
+      "requires": {
+        "skills": {
+          "command": 0.24
+        }
+      }
+    },
+    {
+      "id": "sworn_man",
+      "label": "Loyal Man",
+      "domain": "status",
+      "levels": [
+        "retinue"
+      ],
+      "rank": 4,
+      "authority": 0.42,
+      "skill": "command",
+      "requires": {
+        "skills": {
+          "command": 0.14
+        }
+      }
+    },
+    {
+      "id": "client",
+      "label": "Client",
+      "domain": "status",
+      "levels": [
+        "retinue"
+      ],
+      "rank": 5,
+      "authority": 0.22,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "rector",
+      "label": "Rector",
+      "domain": "knowledge",
+      "levels": [
+        "academy"
+      ],
+      "rank": 1,
+      "authority": 0.86,
+      "skill": "scholarship",
+      "requires": {
+        "skills": {
+          "scholarship": 0.4
+        }
+      },
+      "connection_kinds": [
+        "academy"
+      ]
+    },
+    {
+      "id": "professor",
+      "label": "Professor",
+      "domain": "knowledge",
+      "levels": [
+        "academy"
+      ],
+      "rank": 2,
+      "authority": 0.7,
+      "skill": "scholarship",
+      "requires": {
+        "skills": {
+          "scholarship": 0.3
+        }
+      }
+    },
+    {
+      "id": "scholar",
+      "label": "Scholar",
+      "domain": "knowledge",
+      "levels": [
+        "academy"
+      ],
+      "rank": 4,
+      "authority": 0.38,
+      "skill": "scholarship",
+      "requires": {
+        "skills": {
+          "scholarship": 0.18
+        }
+      }
+    },
+    {
+      "id": "dean",
+      "label": "Dean",
+      "domain": "knowledge",
+      "levels": [
+        "faculty"
+      ],
+      "rank": 2,
+      "authority": 0.74,
+      "skill": "scholarship",
+      "requires": {
+        "skills": {
+          "scholarship": 0.3,
+          "administration": 0.18
+        }
+      }
+    },
+    {
+      "id": "lecturer",
+      "label": "Lecturer",
+      "domain": "knowledge",
+      "levels": [
+        "faculty"
+      ],
+      "rank": 3,
+      "authority": 0.54,
+      "skill": "scholarship",
+      "requires": {
+        "skills": {
+          "scholarship": 0.24
+        }
+      }
+    },
+    {
+      "id": "student",
+      "label": "Student",
+      "domain": "knowledge",
+      "levels": [
+        "faculty"
+      ],
+      "rank": 5,
+      "authority": 0.18,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "chair",
+      "label": "Department Head",
+      "domain": "knowledge",
+      "levels": [
+        "department"
+      ],
+      "rank": 3,
+      "authority": 0.66,
+      "skill": "scholarship",
+      "requires": {
+        "skills": {
+          "scholarship": 0.26
+        }
+      }
+    },
+    {
+      "id": "researcher",
+      "label": "Researcher",
+      "domain": "knowledge",
+      "levels": [
+        "department"
+      ],
+      "rank": 4,
+      "authority": 0.45,
+      "skill": "scholarship",
+      "requires": {
+        "skills": {
+          "scholarship": 0.2
+        }
+      }
+    },
+    {
+      "id": "assistant",
+      "label": "Assistant",
+      "domain": "knowledge",
+      "levels": [
+        "department"
+      ],
+      "rank": 5,
+      "authority": 0.22,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "editor",
+      "label": "Editor",
+      "domain": "knowledge",
+      "levels": [
+        "workshop"
+      ],
+      "rank": 3,
+      "authority": 0.7,
+      "skill": "media",
+      "requires": {
+        "skills": {
+          "media": 0.3,
+          "scholarship": 0.18
+        }
+      }
+    },
+    {
+      "id": "printer",
+      "label": "Printer",
+      "domain": "knowledge",
+      "levels": [
+        "workshop"
+      ],
+      "rank": 4,
+      "authority": 0.45,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.18,
+          "media": 0.12
+        }
+      }
+    },
+    {
+      "id": "press_apprentice",
+      "label": "Printing Apprentice",
+      "domain": "knowledge",
+      "levels": [
+        "workshop"
+      ],
+      "rank": 5,
+      "authority": 0.18,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "care_director",
+      "label": "Order Director",
+      "domain": "care",
+      "levels": [
+        "order"
+      ],
+      "rank": 1,
+      "authority": 0.86,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.4
+        }
+      },
+      "connection_kinds": [
+        "care"
+      ]
+    },
+    {
+      "id": "physician",
+      "label": "Order Physician",
+      "domain": "care",
+      "levels": [
+        "order"
+      ],
+      "rank": 2,
+      "authority": 0.68,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.3
+        }
+      }
+    },
+    {
+      "id": "warden_care",
+      "label": "Warden",
+      "domain": "care",
+      "levels": [
+        "order"
+      ],
+      "rank": 4,
+      "authority": 0.3,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.14
+        }
+      }
+    },
+    {
+      "id": "hospital_head",
+      "label": "Hospital Head",
+      "domain": "care",
+      "levels": [
+        "hospital"
+      ],
+      "rank": 2,
+      "authority": 0.72,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.3,
+          "administration": 0.18
+        }
+      }
+    },
+    {
+      "id": "doctor",
+      "label": "Doctor",
+      "domain": "care",
+      "levels": [
+        "hospital"
+      ],
+      "rank": 3,
+      "authority": 0.6,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.28
+        }
+      }
+    },
+    {
+      "id": "nurse",
+      "label": "Sister of Mercy",
+      "domain": "care",
+      "levels": [
+        "hospital"
+      ],
+      "rank": 4,
+      "authority": 0.36,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.16
+        }
+      }
+    },
+    {
+      "id": "clinic_head",
+      "label": "Clinic Head",
+      "domain": "care",
+      "levels": [
+        "clinic"
+      ],
+      "rank": 3,
+      "authority": 0.58,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.24
+        }
+      }
+    },
+    {
+      "id": "medic",
+      "label": "Healer",
+      "domain": "care",
+      "levels": [
+        "clinic"
+      ],
+      "rank": 4,
+      "authority": 0.42,
+      "skill": "care",
+      "requires": {
+        "skills": {
+          "care": 0.2
+        }
+      }
+    },
+    {
+      "id": "orderly",
+      "label": "Orderly",
+      "domain": "care",
+      "levels": [
+        "clinic"
+      ],
+      "rank": 5,
+      "authority": 0.2,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "exchange_head",
+      "label": "League Head",
+      "domain": "exchange",
+      "levels": [
+        "league"
+      ],
+      "rank": 1,
+      "authority": 0.87,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.4
+        }
+      },
+      "connection_kinds": [
+        "trade"
+      ]
+    },
+    {
+      "id": "broker",
+      "label": "Broker",
+      "domain": "exchange",
+      "levels": [
+        "league"
+      ],
+      "rank": 2,
+      "authority": 0.68,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.3,
+          "intrigue": 0.16
+        }
+      }
+    },
+    {
+      "id": "exchange_clerk",
+      "label": "League Clerk",
+      "domain": "exchange",
+      "levels": [
+        "league"
+      ],
+      "rank": 4,
+      "authority": 0.3,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "merchant",
+      "label": "Merchant",
+      "domain": "exchange",
+      "levels": [
+        "house"
+      ],
+      "rank": 2,
+      "authority": 0.72,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.3
+        }
+      }
+    },
+    {
+      "id": "factor",
+      "label": "Factor",
+      "domain": "exchange",
+      "levels": [
+        "house"
+      ],
+      "rank": 3,
+      "authority": 0.5,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.22
+        }
+      }
+    },
+    {
+      "id": "house_clerk",
+      "label": "Office Clerk",
+      "domain": "exchange",
+      "levels": [
+        "house"
+      ],
+      "rank": 5,
+      "authority": 0.22,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "shopkeeper",
+      "label": "Shopkeeper",
+      "domain": "exchange",
+      "levels": [
+        "shop"
+      ],
+      "rank": 3,
+      "authority": 0.6,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.26
+        }
+      }
+    },
+    {
+      "id": "shop_clerk",
+      "label": "Shop Clerk",
+      "domain": "exchange",
+      "levels": [
+        "shop"
+      ],
+      "rank": 4,
+      "authority": 0.38,
+      "skill": "trade",
+      "requires": {
+        "skills": {
+          "trade": 0.14
+        }
+      }
+    },
+    {
+      "id": "porter",
+      "label": "Porter",
+      "domain": "exchange",
+      "levels": [
+        "shop"
+      ],
+      "rank": 5,
+      "authority": 0.18,
+      "skill": "",
+      "requires": {}
+    },
+    {
+      "id": "street_musician",
+      "label": "Street Musician",
+      "domain": "status",
+      "levels": [
+        "house"
+      ],
+      "rank": 7,
+      "authority": 0.08,
+      "skill": "media",
+      "requires": {}
+    },
+    {
+      "id": "market_vendor",
+      "label": "Peddler",
+      "domain": "exchange",
+      "levels": [
+        "shop"
+      ],
+      "rank": 7,
+      "authority": 0.1,
+      "skill": "trade",
+      "requires": {}
+    },
+    {
+      "id": "house_scion",
+      "label": "Junior of the House",
+      "domain": "status",
+      "levels": [
+        "house"
+      ],
+      "rank": 7,
+      "authority": 0.12,
+      "skill": "diplomacy",
+      "requires": {}
+    }
+  ],
+  "nodes": [
+    {
+      "id": "agora_government",
+      "name": "Government of Agora",
+      "domain": "order",
+      "level": "government",
+      "parent": null,
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "capital",
+        "government"
+      ],
+      "description": "The Council of Ministers and the chancery of the Republic of Agora.",
+      "stats": {
+        "power": 0.82,
+        "wealth": 0.66,
+        "legitimacy": 0.72,
+        "cohesion": 0.62,
+        "reach": 0.8,
+        "capacity": 0.7
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "agora_ministry_interior",
+      "name": "Ministry of Internal Affairs",
+      "domain": "order",
+      "level": "ministry",
+      "parent": "agora_government",
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "government",
+        "security"
+      ],
+      "description": "Police, oversight, and the city guard.",
+      "stats": {
+        "power": 0.64,
+        "wealth": 0.58,
+        "legitimacy": 0.6,
+        "cohesion": 0.55,
+        "reach": 0.62,
+        "capacity": 0.58
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "agora_watch",
+      "name": "City Guard",
+      "domain": "order",
+      "level": "agency",
+      "parent": "agora_ministry_interior",
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "security"
+      ],
+      "description": "Patrols, posts, and order in the streets.",
+      "stats": {
+        "power": 0.45,
+        "wealth": 0.42,
+        "legitimacy": 0.45,
+        "cohesion": 0.48,
+        "reach": 0.48,
+        "capacity": 0.46
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "agora_precinct_port",
+      "name": "Harbor Guard",
+      "domain": "order",
+      "level": "precinct",
+      "parent": "agora_watch",
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "port"
+      ],
+      "description": "A post by the harbor warehouses; customs, trade, and rumors meet here.",
+      "stats": {
+        "power": 0.32,
+        "wealth": 0.32,
+        "legitimacy": 0.34,
+        "cohesion": 0.4,
+        "reach": 0.34,
+        "capacity": 0.38
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "agora_ministry_finance",
+      "name": "Ministry of the Treasury",
+      "domain": "order",
+      "level": "ministry",
+      "parent": "agora_government",
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "government",
+        "finance"
+      ],
+      "description": "Levies, duties, and the republic's treasury.",
+      "stats": {
+        "power": 0.64,
+        "wealth": 0.58,
+        "legitimacy": 0.6,
+        "cohesion": 0.55,
+        "reach": 0.62,
+        "capacity": 0.58
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "agora_tax_office",
+      "name": "Tax Office",
+      "domain": "order",
+      "level": "agency",
+      "parent": "agora_ministry_finance",
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "finance"
+      ],
+      "description": "Taxes, arrears, and the accounting of city revenues.",
+      "stats": {
+        "power": 0.45,
+        "wealth": 0.42,
+        "legitimacy": 0.45,
+        "cohesion": 0.48,
+        "reach": 0.48,
+        "capacity": 0.46
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "agora_army_command",
+      "name": "War Council",
+      "domain": "order",
+      "level": "ministry",
+      "parent": "agora_government",
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "government",
+        "military"
+      ],
+      "description": "Garrisons, recruitment, and the defense of Agora.",
+      "stats": {
+        "power": 0.64,
+        "wealth": 0.58,
+        "legitimacy": 0.6,
+        "cohesion": 0.55,
+        "reach": 0.62,
+        "capacity": 0.58
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "agora_garrison",
+      "name": "City Garrison",
+      "domain": "order",
+      "level": "agency",
+      "parent": "agora_army_command",
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "military"
+      ],
+      "description": "Soldiers, arsenals, and patrols on the walls.",
+      "stats": {
+        "power": 0.45,
+        "wealth": 0.42,
+        "legitimacy": 0.45,
+        "cohesion": 0.48,
+        "reach": 0.48,
+        "capacity": 0.46
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "veren_crown",
+      "name": "Crown of Veren",
+      "domain": "order",
+      "level": "government",
+      "parent": null,
+      "polity": "veren",
+      "kind": "institution",
+      "tags": [
+        "capital",
+        "government"
+      ],
+      "description": "The royal court and the crown of Veren.",
+      "stats": {
+        "power": 0.82,
+        "wealth": 0.66,
+        "legitimacy": 0.72,
+        "cohesion": 0.62,
+        "reach": 0.8,
+        "capacity": 0.7
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "veren_royal_army",
+      "name": "Royal Army",
+      "domain": "order",
+      "level": "ministry",
+      "parent": "veren_crown",
+      "polity": "veren",
+      "kind": "institution",
+      "tags": [
+        "government",
+        "military"
+      ],
+      "description": "Regiments, officers, and royal recruitment.",
+      "stats": {
+        "power": 0.64,
+        "wealth": 0.58,
+        "legitimacy": 0.6,
+        "cohesion": 0.55,
+        "reach": 0.62,
+        "capacity": 0.58
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "veren_frontier",
+      "name": "Border Outpost",
+      "domain": "order",
+      "level": "agency",
+      "parent": "veren_royal_army",
+      "polity": "veren",
+      "kind": "institution",
+      "tags": [
+        "military",
+        "frontier"
+      ],
+      "description": "An outpost on the road where the crown's power ends.",
+      "stats": {
+        "power": 0.45,
+        "wealth": 0.42,
+        "legitimacy": 0.45,
+        "cohesion": 0.48,
+        "reach": 0.48,
+        "capacity": 0.46
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "veren_treasury",
+      "name": "Royal Treasury",
+      "domain": "order",
+      "level": "ministry",
+      "parent": "veren_crown",
+      "polity": "veren",
+      "kind": "institution",
+      "tags": [
+        "government",
+        "finance"
+      ],
+      "description": "Ledgers, loans, and royal expenditures.",
+      "stats": {
+        "power": 0.64,
+        "wealth": 0.58,
+        "legitimacy": 0.6,
+        "cohesion": 0.55,
+        "reach": 0.62,
+        "capacity": 0.58
+      },
+      "interests": {
+        "order": 0.86,
+        "status": 0.36,
+        "provision": 0.28
+      }
+    },
+    {
+      "id": "lumen_patriarchate",
+      "name": "Patriarchate of Light",
+      "domain": "meaning",
+      "level": "patriarchate",
+      "parent": null,
+      "polity": "lumen",
+      "kind": "institution",
+      "tags": [
+        "church",
+        "capital"
+      ],
+      "description": "The cathedral, synod, and chancery of the Church of Light.",
+      "stats": {
+        "power": 0.7,
+        "wealth": 0.72,
+        "legitimacy": 0.86,
+        "cohesion": 0.72,
+        "reach": 0.82,
+        "capacity": 0.64
+      },
+      "interests": {
+        "meaning": 0.9,
+        "care": 0.42,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "lumen_diocese_agora",
+      "name": "Diocese of Agora",
+      "domain": "meaning",
+      "level": "diocese",
+      "parent": "lumen_patriarchate",
+      "polity": "lumen",
+      "kind": "institution",
+      "tags": [
+        "church"
+      ],
+      "description": "The bishop's seat of Agora and its parishes.",
+      "stats": {
+        "power": 0.5,
+        "wealth": 0.52,
+        "legitimacy": 0.72,
+        "cohesion": 0.64,
+        "reach": 0.62,
+        "capacity": 0.54
+      },
+      "interests": {
+        "meaning": 0.9,
+        "care": 0.42,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "lumen_parish_square",
+      "name": "Cathedral Square Parish",
+      "domain": "meaning",
+      "level": "parish",
+      "parent": "lumen_diocese_agora",
+      "polity": "lumen",
+      "kind": "institution",
+      "tags": [
+        "church"
+      ],
+      "description": "The parish by the cathedral, where faith and city affairs are debated.",
+      "stats": {
+        "power": 0.28,
+        "wealth": 0.3,
+        "legitimacy": 0.58,
+        "cohesion": 0.56,
+        "reach": 0.36,
+        "capacity": 0.42
+      },
+      "interests": {
+        "meaning": 0.9,
+        "care": 0.42,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "lumen_parish_port",
+      "name": "Harbor Parish",
+      "domain": "meaning",
+      "level": "parish",
+      "parent": "lumen_diocese_agora",
+      "polity": "lumen",
+      "kind": "institution",
+      "tags": [
+        "church",
+        "port"
+      ],
+      "description": "A parish among sailors, dockworkers, and harbor widows.",
+      "stats": {
+        "power": 0.28,
+        "wealth": 0.3,
+        "legitimacy": 0.58,
+        "cohesion": 0.56,
+        "reach": 0.36,
+        "capacity": 0.42
+      },
+      "interests": {
+        "meaning": 0.9,
+        "care": 0.42,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "ash_patriarchate",
+      "name": "Patriarchate of the Ashen Dawn",
+      "domain": "meaning",
+      "level": "patriarchate",
+      "parent": null,
+      "polity": "ash",
+      "kind": "institution",
+      "tags": [
+        "church",
+        "capital"
+      ],
+      "description": "An old church that remembers the fire and the schism.",
+      "stats": {
+        "power": 0.7,
+        "wealth": 0.72,
+        "legitimacy": 0.86,
+        "cohesion": 0.72,
+        "reach": 0.82,
+        "capacity": 0.64
+      },
+      "interests": {
+        "meaning": 0.9,
+        "care": 0.42,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "ash_diocese_agora",
+      "name": "Diocese of the Ashen Dawn",
+      "domain": "meaning",
+      "level": "diocese",
+      "parent": "ash_patriarchate",
+      "polity": "ash",
+      "kind": "institution",
+      "tags": [
+        "church"
+      ],
+      "description": "A diocese that contests neighborhoods with the Church of Light.",
+      "stats": {
+        "power": 0.5,
+        "wealth": 0.52,
+        "legitimacy": 0.72,
+        "cohesion": 0.64,
+        "reach": 0.62,
+        "capacity": 0.54
+      },
+      "interests": {
+        "meaning": 0.9,
+        "care": 0.42,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "ash_parish_docks",
+      "name": "Dockside Parish",
+      "domain": "meaning",
+      "level": "parish",
+      "parent": "ash_diocese_agora",
+      "polity": "ash",
+      "kind": "institution",
+      "tags": [
+        "church",
+        "port"
+      ],
+      "description": "A parish of dockers and old craftsmen.",
+      "stats": {
+        "power": 0.28,
+        "wealth": 0.3,
+        "legitimacy": 0.58,
+        "cohesion": 0.56,
+        "reach": 0.36,
+        "capacity": 0.42
+      },
+      "interests": {
+        "meaning": 0.9,
+        "care": 0.42,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "provision_league",
+      "name": "Supply League",
+      "domain": "provision",
+      "level": "syndicate",
+      "parent": null,
+      "polity": "league",
+      "kind": "institution",
+      "tags": [
+        "trade",
+        "food"
+      ],
+      "description": "A network of warehouses, suppliers, and food contracts.",
+      "stats": {
+        "power": 0.66,
+        "wealth": 0.82,
+        "legitimacy": 0.54,
+        "cohesion": 0.6,
+        "reach": 0.7,
+        "capacity": 0.62
+      },
+      "interests": {
+        "provision": 0.86,
+        "exchange": 0.5,
+        "care": 0.22
+      }
+    },
+    {
+      "id": "provision_grain_guild",
+      "name": "Bread Guild",
+      "domain": "provision",
+      "level": "guild",
+      "parent": "provision_league",
+      "polity": "league",
+      "kind": "institution",
+      "tags": [
+        "trade",
+        "food"
+      ],
+      "description": "Bakeries, grain, and the queue at the city ovens.",
+      "stats": {
+        "power": 0.48,
+        "wealth": 0.68,
+        "legitimacy": 0.46,
+        "cohesion": 0.56,
+        "reach": 0.52,
+        "capacity": 0.56
+      },
+      "interests": {
+        "provision": 0.86,
+        "exchange": 0.5,
+        "care": 0.22
+      }
+    },
+    {
+      "id": "provision_bakery",
+      "name": "\"Warm Bread\" Bakery",
+      "domain": "provision",
+      "level": "workshop",
+      "parent": "provision_grain_guild",
+      "polity": "league",
+      "kind": "institution",
+      "tags": [
+        "trade",
+        "food"
+      ],
+      "description": "A small bakery where bread becomes politics.",
+      "stats": {
+        "power": 0.28,
+        "wealth": 0.46,
+        "legitimacy": 0.36,
+        "cohesion": 0.48,
+        "reach": 0.34,
+        "capacity": 0.46
+      },
+      "interests": {
+        "provision": 0.86,
+        "exchange": 0.5,
+        "care": 0.22
+      }
+    },
+    {
+      "id": "status_house_agora",
+      "name": "House Agora",
+      "domain": "status",
+      "level": "house",
+      "parent": null,
+      "polity": "houses",
+      "kind": "institution",
+      "tags": [
+        "noble",
+        "capital"
+      ],
+      "description": "An old city house bound up with offices and debts.",
+      "stats": {
+        "power": 0.7,
+        "wealth": 0.7,
+        "legitimacy": 0.66,
+        "cohesion": 0.58,
+        "reach": 0.64,
+        "capacity": 0.54
+      },
+      "interests": {
+        "status": 0.86,
+        "order": 0.42,
+        "exchange": 0.32
+      }
+    },
+    {
+      "id": "status_house_veren",
+      "name": "House Dalen",
+      "domain": "status",
+      "level": "house",
+      "parent": null,
+      "polity": "houses",
+      "kind": "institution",
+      "tags": [
+        "noble",
+        "veren"
+      ],
+      "description": "A house at the royal court that trades in influence.",
+      "stats": {
+        "power": 0.7,
+        "wealth": 0.7,
+        "legitimacy": 0.66,
+        "cohesion": 0.58,
+        "reach": 0.64,
+        "capacity": 0.54
+      },
+      "interests": {
+        "status": 0.86,
+        "order": 0.42,
+        "exchange": 0.32
+      }
+    },
+    {
+      "id": "status_retinue",
+      "name": "Retinue of House Agora",
+      "domain": "status",
+      "level": "retinue",
+      "parent": "status_house_agora",
+      "polity": "houses",
+      "kind": "institution",
+      "tags": [
+        "noble"
+      ],
+      "description": "Clients, bodyguards, and people who know how to be useful.",
+      "stats": {
+        "power": 0.4,
+        "wealth": 0.34,
+        "legitimacy": 0.42,
+        "cohesion": 0.5,
+        "reach": 0.34,
+        "capacity": 0.4
+      },
+      "interests": {
+        "status": 0.86,
+        "order": 0.42,
+        "exchange": 0.32
+      }
+    },
+    {
+      "id": "status_court_veren",
+      "name": "Court Dalen",
+      "domain": "status",
+      "level": "court",
+      "parent": "status_house_veren",
+      "polity": "houses",
+      "kind": "institution",
+      "tags": [
+        "noble",
+        "court"
+      ],
+      "description": "Reception halls, intrigues, and royal favors.",
+      "stats": {
+        "power": 0.56,
+        "wealth": 0.58,
+        "legitimacy": 0.58,
+        "cohesion": 0.52,
+        "reach": 0.56,
+        "capacity": 0.48
+      },
+      "interests": {
+        "status": 0.86,
+        "order": 0.42,
+        "exchange": 0.32
+      }
+    },
+    {
+      "id": "knowledge_academy",
+      "name": "Academy of Agora",
+      "domain": "knowledge",
+      "level": "academy",
+      "parent": null,
+      "polity": "academy",
+      "kind": "institution",
+      "tags": [
+        "academy",
+        "capital"
+      ],
+      "description": "A library, lecture halls, and people who argue about the future.",
+      "stats": {
+        "power": 0.48,
+        "wealth": 0.54,
+        "legitimacy": 0.64,
+        "cohesion": 0.56,
+        "reach": 0.68,
+        "capacity": 0.62
+      },
+      "interests": {
+        "knowledge": 0.86,
+        "meaning": 0.3,
+        "exchange": 0.26
+      }
+    },
+    {
+      "id": "knowledge_faculty_law",
+      "name": "Faculty of Law",
+      "domain": "knowledge",
+      "level": "faculty",
+      "parent": "knowledge_academy",
+      "polity": "academy",
+      "kind": "institution",
+      "tags": [
+        "academy"
+      ],
+      "description": "Interpreters of laws and suppliers of officials.",
+      "stats": {
+        "power": 0.36,
+        "wealth": 0.42,
+        "legitimacy": 0.5,
+        "cohesion": 0.5,
+        "reach": 0.52,
+        "capacity": 0.52
+      },
+      "interests": {
+        "knowledge": 0.86,
+        "meaning": 0.3,
+        "exchange": 0.26
+      }
+    },
+    {
+      "id": "knowledge_department_letters",
+      "name": "Department of Letters",
+      "domain": "knowledge",
+      "level": "department",
+      "parent": "knowledge_faculty_law",
+      "polity": "academy",
+      "kind": "institution",
+      "tags": [
+        "academy"
+      ],
+      "description": "Texts, archives, and the slow work of meaning.",
+      "stats": {
+        "power": 0.24,
+        "wealth": 0.3,
+        "legitimacy": 0.38,
+        "cohesion": 0.46,
+        "reach": 0.34,
+        "capacity": 0.44
+      },
+      "interests": {
+        "knowledge": 0.86,
+        "meaning": 0.3,
+        "exchange": 0.26
+      }
+    },
+    {
+      "id": "knowledge_press",
+      "name": "\"Word\" Printing Press",
+      "domain": "knowledge",
+      "level": "workshop",
+      "parent": "knowledge_department_letters",
+      "polity": "press",
+      "kind": "asset",
+      "tags": [
+        "asset",
+        "media"
+      ],
+      "description": "A press that turns words into print runs. Reforms are not made here—here they are printed.",
+      "stats": {
+        "power": 0.10000000000000003,
+        "wealth": 0.46,
+        "legitimacy": 0.18,
+        "cohesion": 0.48,
+        "reach": 0.16000000000000003,
+        "capacity": 0.46
+      },
+      "interests": {
+        "knowledge": 0.86,
+        "meaning": 0.3,
+        "exchange": 0.26
+      }
+    },
+    {
+      "id": "knowledge_archive",
+      "name": "City Archive",
+      "domain": "knowledge",
+      "level": "department",
+      "parent": "knowledge_academy",
+      "polity": "academy",
+      "kind": "asset",
+      "tags": [
+        "asset",
+        "archive"
+      ],
+      "description": "Documents, seals, and memory that can be used.",
+      "stats": {
+        "power": 0.1,
+        "wealth": 0.3,
+        "legitimacy": 0.2,
+        "cohesion": 0.46,
+        "reach": 0.16000000000000003,
+        "capacity": 0.44
+      },
+      "interests": {
+        "knowledge": 0.86,
+        "meaning": 0.3,
+        "exchange": 0.26
+      }
+    },
+    {
+      "id": "knowledge_gazette",
+      "name": "\"Word of Agora\" Newspaper",
+      "domain": "knowledge",
+      "level": "workshop",
+      "parent": null,
+      "polity": "press",
+      "kind": "asset",
+      "tags": [
+        "asset",
+        "media"
+      ],
+      "description": "An editorial office that decides what the city reads in the morning.",
+      "stats": {
+        "power": 0.10000000000000003,
+        "wealth": 0.46,
+        "legitimacy": 0.18,
+        "cohesion": 0.48,
+        "reach": 0.16000000000000003,
+        "capacity": 0.46
+      },
+      "interests": {
+        "knowledge": 0.86,
+        "meaning": 0.3,
+        "exchange": 0.26
+      }
+    },
+    {
+      "id": "care_order_core",
+      "name": "Order of Mercy",
+      "domain": "care",
+      "level": "order",
+      "parent": null,
+      "polity": "care_order",
+      "kind": "institution",
+      "tags": [
+        "care",
+        "capital"
+      ],
+      "description": "Hospitals, shelters, and people noticed only in trouble.",
+      "stats": {
+        "power": 0.48,
+        "wealth": 0.58,
+        "legitimacy": 0.7,
+        "cohesion": 0.66,
+        "reach": 0.66,
+        "capacity": 0.58
+      },
+      "interests": {
+        "care": 0.9,
+        "meaning": 0.42,
+        "provision": 0.26
+      }
+    },
+    {
+      "id": "care_hospital",
+      "name": "City Hospital",
+      "domain": "care",
+      "level": "hospital",
+      "parent": "care_order_core",
+      "polity": "care_order",
+      "kind": "institution",
+      "tags": [
+        "care"
+      ],
+      "description": "Wards, doctors, and the queue at the emergency room.",
+      "stats": {
+        "power": 0.36,
+        "wealth": 0.46,
+        "legitimacy": 0.54,
+        "cohesion": 0.58,
+        "reach": 0.48,
+        "capacity": 0.52
+      },
+      "interests": {
+        "care": 0.9,
+        "meaning": 0.42,
+        "provision": 0.26
+      }
+    },
+    {
+      "id": "care_clinic_port",
+      "name": "Harbor Clinic",
+      "domain": "care",
+      "level": "clinic",
+      "parent": "care_hospital",
+      "polity": "care_order",
+      "kind": "institution",
+      "tags": [
+        "care",
+        "port"
+      ],
+      "description": "A clinic for dockers, sailors, and those who cannot pay.",
+      "stats": {
+        "power": 0.24,
+        "wealth": 0.32,
+        "legitimacy": 0.4,
+        "cohesion": 0.48,
+        "reach": 0.32,
+        "capacity": 0.42
+      },
+      "interests": {
+        "care": 0.9,
+        "meaning": 0.42,
+        "provision": 0.26
+      }
+    },
+    {
+      "id": "exchange_league",
+      "name": "Trade League of Agora",
+      "domain": "exchange",
+      "level": "league",
+      "parent": null,
+      "polity": "league",
+      "kind": "institution",
+      "tags": [
+        "trade",
+        "capital"
+      ],
+      "description": "Contracts, ships, and prices heard in every street.",
+      "stats": {
+        "power": 0.62,
+        "wealth": 0.82,
+        "legitimacy": 0.52,
+        "cohesion": 0.58,
+        "reach": 0.76,
+        "capacity": 0.64
+      },
+      "interests": {
+        "exchange": 0.9,
+        "provision": 0.5,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "exchange_house",
+      "name": "House Moren",
+      "domain": "exchange",
+      "level": "house",
+      "parent": "exchange_league",
+      "polity": "league",
+      "kind": "institution",
+      "tags": [
+        "trade"
+      ],
+      "description": "A trading house with strong connections and a long memory.",
+      "stats": {
+        "power": 0.7,
+        "wealth": 0.7,
+        "legitimacy": 0.66,
+        "cohesion": 0.58,
+        "reach": 0.64,
+        "capacity": 0.54
+      },
+      "interests": {
+        "exchange": 0.9,
+        "provision": 0.5,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "exchange_shop",
+      "name": "Moren's Shop",
+      "domain": "exchange",
+      "level": "shop",
+      "parent": "exchange_house",
+      "polity": "league",
+      "kind": "institution",
+      "tags": [
+        "trade"
+      ],
+      "description": "A shop where buyer, rumor, and price meet.",
+      "stats": {
+        "power": 0.26,
+        "wealth": 0.44,
+        "legitimacy": 0.34,
+        "cohesion": 0.46,
+        "reach": 0.34,
+        "capacity": 0.42
+      },
+      "interests": {
+        "exchange": 0.9,
+        "provision": 0.5,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "exchange_brokerage",
+      "name": "Broker's Office",
+      "domain": "exchange",
+      "level": "house",
+      "parent": "exchange_league",
+      "polity": "league",
+      "kind": "institution",
+      "tags": [
+        "trade"
+      ],
+      "description": "A place where people make deals about things that do not yet exist.",
+      "stats": {
+        "power": 0.7,
+        "wealth": 0.7,
+        "legitimacy": 0.66,
+        "cohesion": 0.58,
+        "reach": 0.64,
+        "capacity": 0.54
+      },
+      "interests": {
+        "exchange": 0.9,
+        "provision": 0.5,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "underworld_house",
+      "name": "Night Houses",
+      "domain": "status",
+      "level": "house",
+      "parent": null,
+      "polity": "underworld",
+      "kind": "institution",
+      "tags": [
+        "crime"
+      ],
+      "description": "Shadow patrons, smuggling, and debts that are never written down.",
+      "stats": {
+        "power": 0.7,
+        "wealth": 0.7,
+        "legitimacy": 0.66,
+        "cohesion": 0.58,
+        "reach": 0.64,
+        "capacity": 0.54
+      },
+      "interests": {
+        "status": 0.86,
+        "order": 0.42,
+        "exchange": 0.32
+      }
+    },
+    {
+      "id": "underworld_retinue",
+      "name": "Night Retinue",
+      "domain": "status",
+      "level": "retinue",
+      "parent": "underworld_house",
+      "polity": "underworld",
+      "kind": "institution",
+      "tags": [
+        "crime"
+      ],
+      "description": "People who arrive after closing and leave before the guard.",
+      "stats": {
+        "power": 0.4,
+        "wealth": 0.34,
+        "legitimacy": 0.42,
+        "cohesion": 0.5,
+        "reach": 0.34,
+        "capacity": 0.4
+      },
+      "interests": {
+        "status": 0.86,
+        "order": 0.42,
+        "exchange": 0.32
+      }
+    },
+    {
+      "id": "agora_port",
+      "name": "Port of Agora",
+      "domain": "exchange",
+      "level": "shop",
+      "parent": "exchange_house",
+      "polity": "agora",
+      "kind": "asset",
+      "tags": [
+        "asset",
+        "port"
+      ],
+      "description": "Docks, warehouses, and gates through which the world enters the city.",
+      "stats": {
+        "power": 0.1,
+        "wealth": 0.44,
+        "legitimacy": 0.16000000000000003,
+        "cohesion": 0.46,
+        "reach": 0.16000000000000003,
+        "capacity": 0.42
+      },
+      "interests": {
+        "exchange": 0.9,
+        "provision": 0.5,
+        "status": 0.3
+      }
+    },
+    {
+      "id": "agora_radio",
+      "name": "Agora Radio Station",
+      "domain": "knowledge",
+      "level": "workshop",
+      "parent": "knowledge_gazette",
+      "polity": "press",
+      "kind": "asset",
+      "tags": [
+        "asset",
+        "media"
+      ],
+      "description": "A voice you can hear before an order.",
+      "stats": {
+        "power": 0.10000000000000003,
+        "wealth": 0.46,
+        "legitimacy": 0.18,
+        "cohesion": 0.48,
+        "reach": 0.16000000000000003,
+        "capacity": 0.46
+      },
+      "interests": {
+        "knowledge": 0.86,
+        "meaning": 0.3,
+        "exchange": 0.26
+      }
+    },
+    {
+      "id": "agora_street",
+      "name": "Street of Agora",
+      "domain": "status",
+      "level": "house",
+      "parent": null,
+      "polity": "agora",
+      "kind": "institution",
+      "tags": [
+        "street",
+        "market",
+        "music",
+        "public"
+      ],
+      "description": "A pavement where craftsmen, beggars, visitors, and those who can turn attention into bread meet.",
+      "stats": {
+        "power": 0.14,
+        "wealth": 0.18,
+        "legitimacy": 0.35,
+        "cohesion": 0.3,
+        "reach": 0.55,
+        "capacity": 0.2
+      },
+      "interests": {
+        "status": 0.7,
+        "exchange": 0.4,
+        "provision": 0.3,
+        "meaning": 0.2
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "inspect",
+      "label": "Gather Information",
+      "category": "General Actions",
+      "description": "Observe a structure, its people, and the rumors to obtain evidence.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.03
+        }
+      },
+      "requires": {
+        "skills": {
+          "intrigue": 0.1
+        }
+      },
+      "success": {
+        "chance": 0.78,
+        "text": "Information gathered: you can see where the structure holds and where it cracks.",
+        "effects": {
+          "player": {
+            "evidence": 0.14,
+            "standing": 0.01
+          },
+          "relation": 0.02
+        }
+      },
+      "failure": {
+        "chance": 0.22,
+        "text": "Your observation was noticed; trust did not grow.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          },
+          "relation": -0.04
+        }
+      },
+      "success_chance": 0.78,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.25,
+        "status": 0.25,
+        "knowledge": 0.25,
+        "exchange": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "negotiate",
+      "label": "Hold Negotiations",
+      "category": "General Actions",
+      "description": "Sit down with another structure and try to turn interest into agreement.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {
+        "skills": {
+          "diplomacy": 0.15
+        }
+      },
+      "success": {
+        "chance": 0.62,
+        "text": "The conversation ended in mutual concession.",
+        "effects": {
+          "player": {
+            "favor": 0.05,
+            "standing": 0.02
+          },
+          "target": {
+            "legitimacy": 0.01
+          },
+          "relation": 0.12
+        }
+      },
+      "failure": {
+        "chance": 0.38,
+        "text": "The parties parted without hearing each other.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          },
+          "relation": -0.06
+        }
+      },
+      "success_chance": 0.62,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.35,
+        "meaning": 0.35,
+        "provision": 0.35,
+        "status": 0.4,
+        "knowledge": 0.3,
+        "care": 0.35,
+        "exchange": 0.45
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "audience",
+      "label": "Request an Audience",
+      "category": "General Actions",
+      "description": "Secure a meeting with a higher structure and remind them you exist.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true,
+        "lineage": [
+          "parent",
+          "ancestor"
+        ]
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.7,
+        "text": "You were heard and remembered.",
+        "effects": {
+          "player": {
+            "favor": 0.04,
+            "standing": 0.01
+          },
+          "relation": 0.08
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "The audience was short and cold.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          },
+          "relation": -0.02
+        }
+      },
+      "success_chance": 0.7,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.3,
+        "meaning": 0.3,
+        "status": 0.4,
+        "provision": 0.25,
+        "knowledge": 0.25,
+        "care": 0.25,
+        "exchange": 0.35
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "build_network",
+      "label": "Bind Allies",
+      "category": "General Actions",
+      "description": "Gather people and structures willing to support your line.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "favor": 0.05,
+          "influence": 0.04
+        }
+      },
+      "requires": {
+        "player": {
+          "standing": 0.15
+        }
+      },
+      "success": {
+        "chance": 0.66,
+        "text": "The network has grown: now you have someone to call.",
+        "effects": {
+          "player": {
+            "favor": 0.06,
+            "standing": 0.02
+          },
+          "relation": 0.1
+        }
+      },
+      "failure": {
+        "chance": 0.34,
+        "text": "The talk of an alliance remained just talk.",
+        "effects": {
+          "player": {
+            "favor": -0.03
+          },
+          "relation": -0.02
+        }
+      },
+      "success_chance": 0.66,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.45,
+        "order": 0.25,
+        "meaning": 0.25,
+        "exchange": 0.25,
+        "provision": 0.25,
+        "knowledge": 0.2,
+        "care": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "denounce",
+      "label": "Accuse Publicly",
+      "category": "General Actions",
+      "description": "Bring someone else's weakness to the square, the newspaper, or the pulpit.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "evidence": 0.1,
+          "influence": 0.04
+        }
+      },
+      "requires": {
+        "player": {
+          "evidence": 0.08
+        },
+        "skills": {
+          "media": 0.12
+        }
+      },
+      "success": {
+        "chance": 0.56,
+        "text": "The accusation was heard; the target's reputation has been shaken.",
+        "effects": {
+          "target": {
+            "legitimacy": -0.08,
+            "capacity": -0.03
+          },
+          "player": {
+            "standing": 0.02
+          },
+          "relation": -0.2
+        }
+      },
+      "failure": {
+        "chance": 0.44,
+        "text": "The accusation turned against you: there was not enough evidence.",
+        "effects": {
+          "player": {
+            "standing": -0.04
+          },
+          "relation": -0.1
+        }
+      },
+      "success_chance": 0.56,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.3,
+        "knowledge": 0.3,
+        "meaning": 0.2,
+        "order": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "sabotage",
+      "label": "Undermine the Work",
+      "category": "General Actions",
+      "description": "Sabotage someone else's machine, document, or deal so that no culprit is found.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.08,
+          "favor": 0.05
+        }
+      },
+      "requires": {
+        "skills": {
+          "intrigue": 0.28
+        }
+      },
+      "success": {
+        "chance": 0.48,
+        "text": "The target's work has faltered; there are almost no traces.",
+        "effects": {
+          "target": {
+            "capacity": -0.12,
+            "legitimacy": -0.04
+          },
+          "player": {
+            "evidence": 0.05
+          },
+          "relation": -0.1
+        }
+      },
+      "failure": {
+        "chance": 0.52,
+        "text": "The trail led to you before it led to results.",
+        "effects": {
+          "player": {
+            "standing": -0.06
+          },
+          "relation": -0.15
+        }
+      },
+      "success_chance": 0.48,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.35,
+        "underworld": 0.4,
+        "exchange": 0.2,
+        "order": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "seek_promotion",
+      "label": "Request Promotion",
+      "category": "Career",
+      "description": "Approach a higher structure for a more senior office.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "exclude_self": true,
+        "lineage": [
+          "parent",
+          "ancestor"
+        ]
+      },
+      "cost": {
+        "player": {
+          "influence": 0.1,
+          "favor": 0.08
+        }
+      },
+      "requires": {
+        "player": {
+          "standing": 0.3
+        },
+        "skills": {
+          "administration": 0.18
+        }
+      },
+      "success": {
+        "chance": 0.55,
+        "text": "They agreed to consider you for a higher office.",
+        "effects": {
+          "player": {
+            "standing": 0.03
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.45,
+        "text": "The promotion was refused—for now.",
+        "effects": {
+          "player": {
+            "standing": -0.02
+          }
+        }
+      },
+      "success_chance": 0.55,
+      "ai": false,
+      "ai_weight": {},
+      "career": "promote",
+      "cooldown_days": 0,
+      "once": true
+    },
+    {
+      "id": "request_transfer",
+      "label": "Request Transfer",
+      "category": "Career",
+      "description": "Move to another structure while preserving face and connections.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.06,
+          "favor": 0.04
+        }
+      },
+      "requires": {
+        "player": {
+          "standing": 0.25
+        }
+      },
+      "success": {
+        "chance": 0.6,
+        "text": "The transfer is approved.",
+        "effects": {
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.4,
+        "text": "The transfer was rejected.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.6,
+      "ai": false,
+      "ai_weight": {},
+      "career": "transfer",
+      "cooldown_days": 0,
+      "once": true
+    },
+    {
+      "id": "resign",
+      "label": "Leave Office",
+      "category": "Career",
+      "description": "Leave the structure and end this line of your career.",
+      "actor": {
+        "domains": [
+          "order",
+          "meaning",
+          "provision",
+          "status",
+          "knowledge",
+          "care",
+          "exchange"
+        ]
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {},
+      "requires": {},
+      "success": {
+        "chance": 1.0,
+        "text": "You have left the office.",
+        "effects": {}
+      },
+      "failure": {
+        "chance": 0.0,
+        "text": "",
+        "effects": {}
+      },
+      "success_chance": 1.0,
+      "ai": false,
+      "ai_weight": {},
+      "career": "resign",
+      "cooldown_days": 0,
+      "once": true
+    },
+    {
+      "id": "reform",
+      "label": "Carry Out a Reform",
+      "category": "Order",
+      "description": "Restructure a subordinate institution: rules, reporting, authority.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "head_of_government",
+          "state_advisor",
+          "minister",
+          "deputy_minister"
+        ],
+        "min_authority": 0.52
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "ministry",
+          "agency",
+          "precinct"
+        ],
+        "lineage": [
+          "child",
+          "descendant"
+        ],
+        "exclude_self": true,
+        "invalid_kind_reason": "Reform applies to institutions, not to property or a printing press."
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.06
+        },
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {
+        "skills": {
+          "administration": 0.24
+        },
+        "node": {
+          "legitimacy": 0.25
+        }
+      },
+      "success": {
+        "chance": 0.6,
+        "text": "The reform is adopted: the structure works differently, but not everyone is pleased.",
+        "effects": {
+          "node": {
+            "capacity": 0.04
+          },
+          "target": {
+            "capacity": 0.12,
+            "cohesion": -0.03
+          },
+          "player": {
+            "standing": 0.04
+          },
+          "relation": 0.02
+        }
+      },
+      "failure": {
+        "chance": 0.4,
+        "text": "The reform bogged down in approvals and resentments.",
+        "effects": {
+          "target": {
+            "capacity": -0.03,
+            "cohesion": -0.04
+          },
+          "player": {
+            "standing": -0.02
+          },
+          "relation": -0.04
+        }
+      },
+      "success_chance": 0.6,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.9,
+        "status": 0.25
+      },
+      "career": "",
+      "cooldown_days": 2,
+      "once": false
+    },
+    {
+      "id": "appoint",
+      "label": "Appoint an Official",
+      "category": "Order",
+      "description": "Place your own person in a subordinate structure.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "head_of_government",
+          "state_advisor",
+          "minister",
+          "deputy_minister"
+        ],
+        "min_authority": 0.48
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "domains": [
+          "order"
+        ],
+        "lineage": [
+          "child",
+          "descendant"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.05
+        },
+        "node": {
+          "wealth": 0.03
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.7,
+        "text": "The appointment is made; the structure has grown closer to you.",
+        "effects": {
+          "target": {
+            "capacity": 0.08,
+            "cohesion": 0.02
+          },
+          "player": {
+            "favor": 0.04
+          },
+          "relation": 0.06
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "The candidate was rejected or quietly sidelined.",
+        "effects": {
+          "target": {
+            "cohesion": -0.03
+          },
+          "player": {
+            "standing": -0.02
+          }
+        }
+      },
+      "success_chance": 0.7,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.7,
+        "status": 0.4
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "dismiss_official",
+      "label": "Dismiss an Official",
+      "category": "Order",
+      "description": "Remove someone else's person from their post, without necessarily explaining why.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "head_of_government",
+          "state_advisor",
+          "minister",
+          "deputy_minister"
+        ],
+        "min_authority": 0.52
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "domains": [
+          "order"
+        ],
+        "lineage": [
+          "child",
+          "descendant"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.06
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.62,
+        "text": "The person is dismissed; another takes their place.",
+        "effects": {
+          "target": {
+            "capacity": -0.04,
+            "cohesion": -0.04
+          },
+          "node": {
+            "power": 0.02
+          },
+          "relation": -0.08
+        }
+      },
+      "failure": {
+        "chance": 0.38,
+        "text": "The dismissal was not approved, but the question was remembered.",
+        "effects": {
+          "player": {
+            "standing": -0.03
+          },
+          "relation": -0.05
+        }
+      },
+      "success_chance": 0.62,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.55,
+        "status": 0.45
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "enforce_order",
+      "label": "Restore Order",
+      "category": "Order",
+      "description": "Send patrols, conduct an inspection, or otherwise display the force of law.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "ministry",
+          "agency",
+          "precinct"
+        ],
+        "offices": [
+          "minister",
+          "deputy_minister",
+          "agency_head",
+          "inspector",
+          "precinct_chief",
+          "watch_officer"
+        ],
+        "min_authority": 0.3
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "same_polity": true,
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "power": 0.07
+        }
+      },
+      "requires": {
+        "node": {
+          "power": 0.2
+        }
+      },
+      "success": {
+        "chance": 0.65,
+        "text": "Order is restored, but the street remembers the price.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.04,
+            "capacity": 0.04
+          },
+          "relation": -0.04
+        }
+      },
+      "failure": {
+        "chance": 0.35,
+        "text": "Force did not replace order.",
+        "effects": {
+          "target": {
+            "legitimacy": -0.05
+          },
+          "player": {
+            "standing": -0.03
+          },
+          "relation": -0.08
+        }
+      },
+      "success_chance": 0.65,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.8,
+        "status": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "mobilize",
+      "label": "Mobilize",
+      "category": "Order",
+      "description": "Gather people under banners or into service without asking everyone.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "head_of_government",
+          "minister",
+          "deputy_minister"
+        ],
+        "min_authority": 0.5
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "domains": [
+          "order"
+        ],
+        "lineage": [
+          "child",
+          "descendant"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.1
+        },
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.58,
+        "text": "The mobilization produced people—and discontent.",
+        "effects": {
+          "target": {
+            "power": 0.13,
+            "cohesion": -0.04
+          },
+          "node": {
+            "power": 0.03
+          },
+          "relation": -0.06
+        }
+      },
+      "failure": {
+        "chance": 0.42,
+        "text": "The mobilization failed: there were not enough people.",
+        "effects": {
+          "node": {
+            "legitimacy": -0.04
+          },
+          "player": {
+            "standing": -0.03
+          }
+        }
+      },
+      "success_chance": 0.58,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.8,
+        "status": 0.3
+      },
+      "career": "",
+      "cooldown_days": 2,
+      "once": false
+    },
+    {
+      "id": "tax",
+      "label": "Levy a Tax",
+      "category": "Order",
+      "description": "Take more from trade or a workshop than they are ready to give.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "head_of_government",
+          "minister",
+          "deputy_minister"
+        ],
+        "min_authority": 0.45
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "domains": [
+          "provision",
+          "exchange"
+        ],
+        "same_polity": true,
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "legitimacy": 0.04
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.62,
+        "text": "The levy went through; the treasury grew, and the market frowned.",
+        "effects": {
+          "node": {
+            "wealth": 0.1
+          },
+          "target": {
+            "wealth": -0.08
+          },
+          "relation": -0.1,
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.38,
+        "text": "The levy met resistance and faded away.",
+        "effects": {
+          "node": {
+            "legitimacy": -0.04
+          },
+          "player": {
+            "standing": -0.02
+          },
+          "relation": -0.08
+        }
+      },
+      "success_chance": 0.62,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.5,
+        "provision": 0.25,
+        "exchange": 0.35
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "amnesty",
+      "label": "Declare an Amnesty",
+      "category": "Order",
+      "description": "Lift some guilt and tension to restore trust.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "head_of_government",
+          "minister",
+          "deputy_minister"
+        ],
+        "min_authority": 0.45
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "domains": [
+          "order"
+        ],
+        "lineage": [
+          "child",
+          "descendant"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.04
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.7,
+        "text": "The amnesty restored some trust.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.06,
+            "capacity": 0.04
+          },
+          "node": {
+            "cohesion": 0.04
+          },
+          "relation": 0.06
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "The amnesty was taken for weakness.",
+        "effects": {
+          "target": {
+            "legitimacy": -0.02
+          },
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.7,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.4,
+        "meaning": 0.4,
+        "care": 0.35
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "garrison",
+      "label": "Station a Garrison",
+      "category": "Order",
+      "description": "Bring armed people into someone else's space and call it protection.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "ministry",
+          "agency",
+          "precinct"
+        ],
+        "offices": [
+          "minister",
+          "deputy_minister",
+          "agency_head",
+          "inspector",
+          "precinct_chief"
+        ],
+        "min_authority": 0.38
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "same_polity": true,
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "power": 0.09
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.6,
+        "text": "The garrison is stationed; order rests on bayonets.",
+        "effects": {
+          "target": {
+            "power": 0.06,
+            "legitimacy": 0.02,
+            "cohesion": -0.03
+          },
+          "relation": -0.05
+        }
+      },
+      "failure": {
+        "chance": 0.4,
+        "text": "The deployment failed; the street saw weakness.",
+        "effects": {
+          "node": {
+            "legitimacy": -0.03
+          },
+          "player": {
+            "standing": -0.02
+          }
+        }
+      },
+      "success_chance": 0.6,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.75,
+        "status": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "martial_law",
+      "label": "Declare a State of Emergency",
+      "category": "Order",
+      "description": "Subject the city or structure to direct orders and a curfew.",
+      "actor": {
+        "domains": [
+          "order"
+        ],
+        "levels": [
+          "government"
+        ],
+        "offices": [
+          "head_of_government",
+          "state_advisor"
+        ],
+        "min_authority": 0.65
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "same_polity": true,
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "legitimacy": 0.07
+        },
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.5,
+        "text": "The state of emergency is declared; resistance has gone underground.",
+        "effects": {
+          "node": {
+            "power": 0.14
+          },
+          "target": {
+            "capacity": 0.08,
+            "legitimacy": -0.08,
+            "cohesion": -0.05
+          },
+          "relation": -0.15
+        }
+      },
+      "failure": {
+        "chance": 0.5,
+        "text": "The state of emergency could not be held; the authorities lost face.",
+        "effects": {
+          "node": {
+            "legitimacy": -0.08
+          },
+          "player": {
+            "standing": -0.05
+          }
+        }
+      },
+      "success_chance": 0.5,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.85,
+        "status": 0.3
+      },
+      "career": "",
+      "cooldown_days": 4,
+      "once": false
+    },
+    {
+      "id": "preach",
+      "label": "Deliver a Sermon",
+      "category": "Meaning",
+      "description": "Address the community so that words become deeds.",
+      "actor": {
+        "domains": [
+          "meaning"
+        ],
+        "levels": [
+          "diocese",
+          "parish"
+        ],
+        "offices": [
+          "bishop",
+          "diocesan_chancellor",
+          "priest",
+          "parish_priest",
+          "deacon"
+        ],
+        "min_authority": 0.25
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "requires": {
+        "skills": {
+          "faith": 0.18
+        }
+      },
+      "success": {
+        "chance": 0.72,
+        "text": "The sermon was heard and passed on.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.03
+          },
+          "player": {
+            "standing": 0.02
+          },
+          "relation": 0.05
+        }
+      },
+      "failure": {
+        "chance": 0.28,
+        "text": "The words remained words.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          },
+          "relation": -0.01
+        }
+      },
+      "success_chance": 0.72,
+      "ai": true,
+      "ai_weight": {
+        "meaning": 0.8,
+        "care": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "charity",
+      "label": "Organize Charity",
+      "category": "Meaning",
+      "description": "Hand out food, shelter, or aid where it will be noticed.",
+      "actor": {
+        "domains": [
+          "meaning",
+          "care"
+        ],
+        "levels": [
+          "patriarchate",
+          "diocese",
+          "parish",
+          "order",
+          "hospital",
+          "clinic"
+        ],
+        "offices": [
+          "patriarch",
+          "synod_member",
+          "bishop",
+          "diocesan_chancellor",
+          "priest",
+          "parish_priest",
+          "deacon",
+          "care_director",
+          "physician",
+          "hospital_head",
+          "doctor",
+          "clinic_head",
+          "medic"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.05
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.75,
+        "text": "The aid arrived; your name was spoken with gratitude.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.04
+          },
+          "player": {
+            "standing": 0.03
+          },
+          "relation": 0.08
+        }
+      },
+      "failure": {
+        "chance": 0.25,
+        "text": "The aid was distributed badly; it turned out worse than silence.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          },
+          "relation": -0.02
+        }
+      },
+      "success_chance": 0.75,
+      "ai": true,
+      "ai_weight": {
+        "meaning": 0.6,
+        "care": 0.8
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "consecrate",
+      "label": "Bless an Undertaking",
+      "category": "Meaning",
+      "description": "Give someone else's cause religious legitimacy—or deny it.",
+      "actor": {
+        "domains": [
+          "meaning"
+        ],
+        "levels": [
+          "patriarchate",
+          "diocese"
+        ],
+        "offices": [
+          "patriarch",
+          "synod_member",
+          "bishop",
+          "diocesan_chancellor"
+        ],
+        "min_authority": 0.42
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.03
+        }
+      },
+      "requires": {
+        "skills": {
+          "faith": 0.22
+        }
+      },
+      "success": {
+        "chance": 0.7,
+        "text": "The undertaking received a blessing.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.07
+          },
+          "relation": 0.06
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "The blessing was withheld; the question remained open.",
+        "effects": {
+          "relation": -0.03,
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.7,
+      "ai": true,
+      "ai_weight": {
+        "meaning": 0.7,
+        "status": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "schism",
+      "label": "Engineer a Schism",
+      "category": "Meaning",
+      "description": "Divide a community or structure to take part of its strength.",
+      "actor": {
+        "domains": [
+          "meaning"
+        ],
+        "levels": [
+          "patriarchate",
+          "diocese"
+        ],
+        "offices": [
+          "patriarch",
+          "synod_member",
+          "bishop"
+        ],
+        "min_authority": 0.5
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "domains": [
+          "meaning"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "cohesion": 0.07
+        },
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.42,
+        "text": "The schism happened; part of the community followed you.",
+        "effects": {
+          "target": {
+            "cohesion": -0.12,
+            "legitimacy": -0.05
+          },
+          "node": {
+            "reach": 0.04
+          },
+          "relation": -0.2
+        }
+      },
+      "failure": {
+        "chance": 0.58,
+        "text": "The schism was not supported; you were called a troublemaker.",
+        "effects": {
+          "player": {
+            "standing": -0.05
+          },
+          "relation": -0.15
+        }
+      },
+      "success_chance": 0.42,
+      "ai": true,
+      "ai_weight": {
+        "meaning": 0.25,
+        "status": 0.4
+      },
+      "career": "",
+      "cooldown_days": 3,
+      "once": false
+    },
+    {
+      "id": "excommunicate",
+      "label": "Excommunicate",
+      "category": "Meaning",
+      "description": "Deprive a person or structure of church recognition.",
+      "actor": {
+        "domains": [
+          "meaning"
+        ],
+        "levels": [
+          "patriarchate",
+          "diocese"
+        ],
+        "offices": [
+          "patriarch",
+          "synod_member",
+          "bishop"
+        ],
+        "min_authority": 0.48
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.06
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.55,
+        "text": "The excommunication is announced; the target has lost part of its support.",
+        "effects": {
+          "target": {
+            "legitimacy": -0.08
+          },
+          "player": {
+            "standing": 0.01
+          },
+          "relation": -0.2
+        }
+      },
+      "failure": {
+        "chance": 0.45,
+        "text": "The excommunication was not accepted; your authority suffered.",
+        "effects": {
+          "player": {
+            "standing": -0.03
+          },
+          "relation": -0.08
+        }
+      },
+      "success_chance": 0.55,
+      "ai": true,
+      "ai_weight": {
+        "meaning": 0.35,
+        "status": 0.35
+      },
+      "career": "",
+      "cooldown_days": 2,
+      "once": false
+    },
+    {
+      "id": "pilgrimage",
+      "label": "Organize a Pilgrimage",
+      "category": "Meaning",
+      "description": "Gather people in a common movement that strengthens both the faith and your reputation.",
+      "actor": {
+        "domains": [
+          "meaning"
+        ],
+        "levels": [
+          "patriarchate",
+          "diocese",
+          "parish"
+        ],
+        "offices": [
+          "patriarch",
+          "synod_member",
+          "bishop",
+          "diocesan_chancellor",
+          "priest",
+          "parish_priest",
+          "deacon"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.04
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.72,
+        "text": "The pilgrimage gathered people and strengthened the community.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.03
+          },
+          "node": {
+            "cohesion": 0.04
+          },
+          "player": {
+            "standing": 0.03
+          },
+          "relation": 0.07
+        }
+      },
+      "failure": {
+        "chance": 0.28,
+        "text": "The pilgrimage drew few people.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.72,
+      "ai": true,
+      "ai_weight": {
+        "meaning": 0.45,
+        "care": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "invest",
+      "label": "Invest Resources",
+      "category": "Supply and Exchange",
+      "description": "Give a structure money, warehouses, or people in exchange for a share of influence.",
+      "actor": {
+        "domains": [
+          "provision",
+          "exchange"
+        ],
+        "levels": [
+          "syndicate",
+          "guild",
+          "workshop",
+          "league",
+          "house",
+          "shop"
+        ],
+        "offices": [
+          "syndic",
+          "board_member",
+          "guildmaster",
+          "warden",
+          "master",
+          "exchange_head",
+          "broker",
+          "merchant",
+          "factor",
+          "shopkeeper"
+        ],
+        "min_authority": 0.22
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.08
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.68,
+        "text": "The resources are invested; the structure has become stronger and closer.",
+        "effects": {
+          "target": {
+            "capacity": 0.1,
+            "wealth": 0.04
+          },
+          "relation": 0.06,
+          "player": {
+            "favor": 0.03
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.32,
+        "text": "The investment yielded no return.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          },
+          "relation": -0.02
+        }
+      },
+      "success_chance": 0.68,
+      "ai": true,
+      "ai_weight": {
+        "provision": 0.7,
+        "exchange": 0.8
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "strike",
+      "label": "Organize a Strike",
+      "category": "Supply and Exchange",
+      "description": "Stop work to show who really holds the city.",
+      "actor": {
+        "domains": [
+          "provision",
+          "exchange"
+        ],
+        "levels": [
+          "guild",
+          "workshop",
+          "house",
+          "shop"
+        ],
+        "offices": [
+          "guildmaster",
+          "warden",
+          "master",
+          "journeyman",
+          "merchant",
+          "factor",
+          "shopkeeper",
+          "shop_clerk"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "domains": [
+          "provision",
+          "exchange"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "cohesion": 0.06
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.58,
+        "text": "Work stopped; the city felt the price of bread.",
+        "effects": {
+          "target": {
+            "wealth": -0.1,
+            "capacity": -0.06
+          },
+          "player": {
+            "standing": 0.02
+          },
+          "relation": -0.1
+        }
+      },
+      "failure": {
+        "chance": 0.42,
+        "text": "The strike failed; the organizers lost face.",
+        "effects": {
+          "player": {
+            "standing": -0.04
+          },
+          "node": {
+            "cohesion": -0.04
+          }
+        }
+      },
+      "success_chance": 0.58,
+      "ai": true,
+      "ai_weight": {
+        "provision": 0.6,
+        "exchange": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "embargo",
+      "label": "Impose an Embargo",
+      "category": "Supply and Exchange",
+      "description": "Cut off someone else's trade and force them to reckon with your price.",
+      "actor": {
+        "domains": [
+          "exchange",
+          "order"
+        ],
+        "levels": [
+          "league",
+          "house",
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "exchange_head",
+          "broker",
+          "merchant",
+          "head_of_government",
+          "minister"
+        ],
+        "min_authority": 0.45
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "other_polity": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.06
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.55,
+        "text": "The embargo struck someone else's purse.",
+        "effects": {
+          "target": {
+            "wealth": -0.1
+          },
+          "node": {
+            "wealth": 0.03
+          },
+          "relation": -0.15
+        }
+      },
+      "failure": {
+        "chance": 0.45,
+        "text": "The embargo was circumvented; your reputation suffered.",
+        "effects": {
+          "player": {
+            "standing": -0.03
+          },
+          "node": {
+            "wealth": -0.03
+          }
+        }
+      },
+      "success_chance": 0.55,
+      "ai": true,
+      "ai_weight": {
+        "exchange": 0.6,
+        "order": 0.3
+      },
+      "career": "",
+      "cooldown_days": 2,
+      "once": false
+    },
+    {
+      "id": "smuggle",
+      "label": "Run a Shadow Shipment",
+      "category": "Supply and Exchange",
+      "description": "Transport, sell, or hide what should not pass through the gates.",
+      "actor": {
+        "domains": [
+          "exchange",
+          "provision",
+          "status"
+        ],
+        "levels": [
+          "league",
+          "house",
+          "shop",
+          "guild",
+          "workshop",
+          "house",
+          "retinue"
+        ],
+        "offices": [
+          "broker",
+          "merchant",
+          "factor",
+          "shopkeeper",
+          "guildmaster",
+          "warden",
+          "house_head",
+          "steward",
+          "captain",
+          "sworn_man"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.03
+        }
+      },
+      "requires": {
+        "skills": {
+          "intrigue": 0.22
+        }
+      },
+      "success": {
+        "chance": 0.62,
+        "text": "The shadow shipment got through; the money and information stayed with you.",
+        "effects": {
+          "node": {
+            "wealth": 0.08
+          },
+          "player": {
+            "favor": 0.04,
+            "evidence": 0.05
+          },
+          "target": {
+            "wealth": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.38,
+        "text": "The shadow shipment was noticed; you had to pay for silence.",
+        "effects": {
+          "player": {
+            "standing": -0.05
+          },
+          "node": {
+            "legitimacy": -0.04
+          },
+          "relation": -0.05
+        }
+      },
+      "success_chance": 0.62,
+      "ai": true,
+      "ai_weight": {
+        "exchange": 0.5,
+        "status": 0.35,
+        "provision": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "contract",
+      "label": "Sign a Contract",
+      "category": "Supply and Exchange",
+      "description": "Bind structures with an obligation that benefits both sides.",
+      "actor": {
+        "domains": [
+          "provision",
+          "exchange"
+        ],
+        "levels": [
+          "syndicate",
+          "guild",
+          "workshop",
+          "league",
+          "house",
+          "shop"
+        ],
+        "offices": [
+          "syndic",
+          "board_member",
+          "guildmaster",
+          "warden",
+          "master",
+          "exchange_head",
+          "broker",
+          "merchant",
+          "factor",
+          "shopkeeper"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.04
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.7,
+        "text": "The contract is signed; you now have an obligation and a lever.",
+        "effects": {
+          "node": {
+            "wealth": 0.05
+          },
+          "target": {
+            "wealth": 0.02
+          },
+          "relation": 0.1,
+          "player": {
+            "favor": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "The contract did not come together.",
+        "effects": {
+          "relation": -0.05
+        }
+      },
+      "success_chance": 0.7,
+      "ai": true,
+      "ai_weight": {
+        "exchange": 0.8,
+        "provision": 0.7
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "price_fix",
+      "label": "Fix Prices",
+      "category": "Supply and Exchange",
+      "description": "Set a price above or below which the market will not go.",
+      "actor": {
+        "domains": [
+          "exchange",
+          "order"
+        ],
+        "levels": [
+          "league",
+          "house",
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "exchange_head",
+          "broker",
+          "merchant",
+          "head_of_government",
+          "minister",
+          "deputy_minister"
+        ],
+        "min_authority": 0.35
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "domains": [
+          "provision",
+          "exchange"
+        ],
+        "same_polity": true,
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "legitimacy": 0.03
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.6,
+        "text": "The price is fixed; the market obeyed, but remembered.",
+        "effects": {
+          "target": {
+            "wealth": -0.05,
+            "capacity": 0.04
+          },
+          "node": {
+            "legitimacy": 0.02
+          },
+          "relation": -0.05
+        }
+      },
+      "failure": {
+        "chance": 0.4,
+        "text": "Price fixing produced shortages and rumors.",
+        "effects": {
+          "target": {
+            "cohesion": -0.04
+          },
+          "player": {
+            "standing": -0.02
+          }
+        }
+      },
+      "success_chance": 0.6,
+      "ai": true,
+      "ai_weight": {
+        "exchange": 0.5,
+        "order": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "fund_works",
+      "label": "Pay for Works",
+      "category": "Supply and Exchange",
+      "description": "Build, repair, or expand someone else's structure at your own expense.",
+      "actor": {
+        "domains": [
+          "provision",
+          "exchange"
+        ],
+        "levels": [
+          "syndicate",
+          "guild",
+          "workshop",
+          "league",
+          "house",
+          "shop"
+        ],
+        "offices": [
+          "syndic",
+          "board_member",
+          "guildmaster",
+          "warden",
+          "master",
+          "exchange_head",
+          "broker",
+          "merchant",
+          "factor",
+          "shopkeeper"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.1
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.72,
+        "text": "The works are paid for; the structure has become stronger.",
+        "effects": {
+          "target": {
+            "capacity": 0.12
+          },
+          "relation": 0.06,
+          "player": {
+            "standing": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.28,
+        "text": "The money is gone, but the work is not done.",
+        "effects": {
+          "player": {
+            "standing": -0.02
+          },
+          "relation": -0.03
+        }
+      },
+      "success_chance": 0.72,
+      "ai": true,
+      "ai_weight": {
+        "provision": 0.55,
+        "exchange": 0.55
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "hoard",
+      "label": "Create a Reserve",
+      "category": "Supply and Exchange",
+      "description": "Build up a reserve that will give your structure time in a crisis.",
+      "actor": {
+        "domains": [
+          "provision"
+        ],
+        "levels": [
+          "syndicate",
+          "guild",
+          "workshop"
+        ],
+        "offices": [
+          "syndic",
+          "board_member",
+          "guildmaster",
+          "warden",
+          "master"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.04
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.8,
+        "text": "The reserve is created; now you have something to weather a bad day.",
+        "effects": {
+          "node": {
+            "capacity": 0.06,
+            "wealth": 0.03,
+            "cohesion": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "The reserve ran out faster than expected.",
+        "effects": {
+          "node": {
+            "wealth": -0.02
+          }
+        }
+      },
+      "success_chance": 0.8,
+      "ai": true,
+      "ai_weight": {
+        "provision": 0.7,
+        "care": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "patronize",
+      "label": "Take Under Patronage",
+      "category": "Status",
+      "description": "Promise protection and connections in exchange for loyalty.",
+      "actor": {
+        "domains": [
+          "status"
+        ],
+        "levels": [
+          "house",
+          "court",
+          "retinue"
+        ],
+        "offices": [
+          "house_head",
+          "steward",
+          "courtier",
+          "agent",
+          "captain",
+          "sworn_man"
+        ],
+        "min_authority": 0.25
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.05
+        },
+        "player": {
+          "influence": 0.03
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.7,
+        "text": "The patronage is accepted; you now have a client.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.02
+          },
+          "relation": 0.12,
+          "player": {
+            "favor": 0.05
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "Patronage was declined.",
+        "effects": {
+          "relation": -0.03,
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.7,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.8,
+        "order": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "court_intrigue",
+      "label": "Weave an Intrigue",
+      "category": "Status",
+      "description": "Set others' interests against each other and step out of the shadows with a profit.",
+      "actor": {
+        "domains": [
+          "status"
+        ],
+        "levels": [
+          "house",
+          "court",
+          "retinue"
+        ],
+        "offices": [
+          "house_head",
+          "steward",
+          "courtier",
+          "agent",
+          "captain",
+          "sworn_man",
+          "client"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.04
+        }
+      },
+      "requires": {
+        "skills": {
+          "intrigue": 0.22
+        }
+      },
+      "success": {
+        "chance": 0.55,
+        "text": "The intrigue worked; someone else's support has been shaken.",
+        "effects": {
+          "target": {
+            "capacity": -0.06,
+            "legitimacy": -0.03
+          },
+          "player": {
+            "evidence": 0.08
+          },
+          "relation": -0.08
+        }
+      },
+      "failure": {
+        "chance": 0.45,
+        "text": "The intrigue was exposed; you became a suspect.",
+        "effects": {
+          "player": {
+            "standing": -0.04
+          },
+          "relation": -0.1
+        }
+      },
+      "success_chance": 0.55,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.75,
+        "order": 0.25
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "duel",
+      "label": "Challenge to a Duel",
+      "category": "Status",
+      "description": "Settle a dispute with honor, weapons, or what people call honor.",
+      "actor": {
+        "domains": [
+          "status"
+        ],
+        "levels": [
+          "house",
+          "court",
+          "retinue"
+        ],
+        "offices": [
+          "house_head",
+          "courtier",
+          "agent",
+          "captain",
+          "sworn_man"
+        ],
+        "min_authority": 0.3
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.03
+        }
+      },
+      "requires": {
+        "skills": {
+          "command": 0.18
+        }
+      },
+      "success": {
+        "chance": 0.52,
+        "text": "The duel is won; your status has risen.",
+        "effects": {
+          "target": {
+            "legitimacy": -0.03
+          },
+          "player": {
+            "standing": 0.04
+          },
+          "relation": -0.15
+        }
+      },
+      "failure": {
+        "chance": 0.48,
+        "text": "The duel is lost; you had to yield.",
+        "effects": {
+          "player": {
+            "standing": -0.08
+          },
+          "relation": -0.1
+        }
+      },
+      "success_chance": 0.52,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.6,
+        "order": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "feast",
+      "label": "Hold a Feast",
+      "category": "Status",
+      "description": "Gather the right people around a table where it is easier to talk and promise.",
+      "actor": {
+        "domains": [
+          "status"
+        ],
+        "levels": [
+          "house",
+          "court",
+          "retinue"
+        ],
+        "offices": [
+          "house_head",
+          "steward",
+          "courtier",
+          "captain"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.05
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.75,
+        "text": "The feast succeeded; connections grew warmer.",
+        "effects": {
+          "relation": 0.1,
+          "node": {
+            "legitimacy": 0.02
+          },
+          "player": {
+            "standing": 0.02,
+            "favor": 0.03
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.25,
+        "text": "The feast turned out empty and expensive.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.75,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.75,
+        "exchange": 0.3
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "marriage",
+      "label": "Seal an Alliance by Marriage",
+      "category": "Status",
+      "description": "Bind two houses with an obligation that will outlast the conversation.",
+      "actor": {
+        "domains": [
+          "status"
+        ],
+        "levels": [
+          "house"
+        ],
+        "offices": [
+          "house_head",
+          "steward"
+        ],
+        "min_authority": 0.5
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution"
+        ],
+        "domains": [
+          "status"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.03
+        },
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.6,
+        "text": "The alliance is sealed; the two houses are now bound.",
+        "effects": {
+          "relation": 0.2,
+          "player": {
+            "favor": 0.06
+          },
+          "node": {
+            "legitimacy": 0.03
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.4,
+        "text": "The marriage did not come together; both sides harbor a grudge.",
+        "effects": {
+          "relation": -0.05,
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.6,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.8,
+        "order": 0.25
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": true
+    },
+    {
+      "id": "research",
+      "label": "Conduct Research",
+      "category": "Knowledge",
+      "description": "Spend time and resources on knowledge that can later be used.",
+      "actor": {
+        "domains": [
+          "knowledge"
+        ],
+        "levels": [
+          "academy",
+          "faculty",
+          "department",
+          "workshop"
+        ],
+        "offices": [
+          "rector",
+          "professor",
+          "scholar",
+          "dean",
+          "lecturer",
+          "chair",
+          "researcher",
+          "editor",
+          "printer"
+        ],
+        "min_authority": 0.18
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.03
+        }
+      },
+      "requires": {
+        "skills": {
+          "scholarship": 0.18
+        }
+      },
+      "success": {
+        "chance": 0.78,
+        "text": "The research produced a result.",
+        "effects": {
+          "node": {
+            "capacity": 0.08
+          },
+          "player": {
+            "evidence": 0.05,
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.22,
+        "text": "The research reached a dead end.",
+        "effects": {
+          "node": {
+            "capacity": -0.02
+          }
+        }
+      },
+      "success_chance": 0.78,
+      "ai": true,
+      "ai_weight": {
+        "knowledge": 0.7
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "publish",
+      "label": "Publish Material",
+      "category": "Knowledge",
+      "description": "Make a text, image, or rumor part of the city's agenda.",
+      "actor": {
+        "domains": [
+          "knowledge"
+        ],
+        "levels": [
+          "academy",
+          "faculty",
+          "department",
+          "workshop"
+        ],
+        "offices": [
+          "rector",
+          "professor",
+          "scholar",
+          "dean",
+          "lecturer",
+          "chair",
+          "researcher",
+          "editor",
+          "printer"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.03
+        },
+        "player": {
+          "influence": 0.03
+        }
+      },
+      "requires": {
+        "skills": {
+          "media": 0.18
+        }
+      },
+      "success": {
+        "chance": 0.7,
+        "text": "The material is out; people are discussing it.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.03
+          },
+          "player": {
+            "standing": 0.02
+          },
+          "relation": 0.05
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "The material went unnoticed or was distorted.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.7,
+      "ai": true,
+      "ai_weight": {
+        "knowledge": 0.6,
+        "status": 0.3
+      },
+      "career": "",
+      "cooldown_days": 1,
+      "once": false
+    },
+    {
+      "id": "investigate",
+      "label": "Conduct an Investigation",
+      "category": "Knowledge",
+      "description": "Gather and print what others would rather keep hidden.",
+      "actor": {
+        "domains": [
+          "knowledge"
+        ],
+        "levels": [
+          "academy",
+          "faculty",
+          "department",
+          "workshop"
+        ],
+        "offices": [
+          "professor",
+          "scholar",
+          "dean",
+          "lecturer",
+          "chair",
+          "researcher",
+          "editor",
+          "printer"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {
+        "skills": {
+          "media": 0.2
+        }
+      },
+      "success": {
+        "chance": 0.6,
+        "text": "The investigation produced material and evidence.",
+        "effects": {
+          "player": {
+            "evidence": 0.15,
+            "standing": 0.02
+          },
+          "target": {
+            "legitimacy": -0.03
+          },
+          "relation": -0.03
+        }
+      },
+      "failure": {
+        "chance": 0.4,
+        "text": "The investigation hit a wall.",
+        "effects": {
+          "player": {
+            "standing": -0.03
+          },
+          "relation": -0.05
+        }
+      },
+      "success_chance": 0.6,
+      "ai": true,
+      "ai_weight": {
+        "knowledge": 0.5,
+        "status": 0.3
+      },
+      "career": "",
+      "cooldown_days": 2,
+      "once": false
+    },
+    {
+      "id": "censor",
+      "label": "Close a Publication",
+      "category": "Knowledge",
+      "description": "Stop someone else's text, play, or radio broadcast.",
+      "actor": {
+        "domains": [
+          "order",
+          "knowledge"
+        ],
+        "levels": [
+          "government",
+          "ministry",
+          "academy",
+          "faculty"
+        ],
+        "offices": [
+          "head_of_government",
+          "state_advisor",
+          "minister",
+          "deputy_minister",
+          "rector",
+          "dean",
+          "professor"
+        ],
+        "min_authority": 0.45
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "domains": [
+          "knowledge"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "legitimacy": 0.03
+        },
+        "player": {
+          "influence": 0.04
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.58,
+        "text": "The publication is closed; the silence costs trust.",
+        "effects": {
+          "target": {
+            "capacity": -0.1,
+            "legitimacy": -0.04
+          },
+          "node": {
+            "power": 0.04
+          },
+          "relation": -0.1
+        }
+      },
+      "failure": {
+        "chance": 0.42,
+        "text": "The ban had the opposite effect.",
+        "effects": {
+          "player": {
+            "standing": -0.03
+          },
+          "target": {
+            "legitimacy": 0.04
+          },
+          "relation": -0.08
+        }
+      },
+      "success_chance": 0.58,
+      "ai": true,
+      "ai_weight": {
+        "order": 0.55,
+        "knowledge": 0.25
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "teach",
+      "label": "Train Staff",
+      "category": "Knowledge",
+      "description": "Pass on a skill that will remain within the structure.",
+      "actor": {
+        "domains": [
+          "knowledge"
+        ],
+        "levels": [
+          "academy",
+          "faculty",
+          "department",
+          "workshop"
+        ],
+        "offices": [
+          "rector",
+          "professor",
+          "scholar",
+          "dean",
+          "lecturer",
+          "chair",
+          "researcher",
+          "editor"
+        ],
+        "min_authority": 0.18
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.03
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.78,
+        "text": "The training took place; the structure has become more competent.",
+        "effects": {
+          "target": {
+            "capacity": 0.08
+          },
+          "node": {
+            "capacity": 0.02
+          },
+          "relation": 0.03
+        }
+      },
+      "failure": {
+        "chance": 0.22,
+        "text": "The lesson was not learned.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.78,
+      "ai": true,
+      "ai_weight": {
+        "knowledge": 0.65,
+        "care": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "archive",
+      "label": "Build an Archive",
+      "category": "Knowledge",
+      "description": "Preserve documents that may one day become evidence.",
+      "actor": {
+        "domains": [
+          "knowledge"
+        ],
+        "levels": [
+          "academy",
+          "faculty",
+          "department",
+          "workshop"
+        ],
+        "offices": [
+          "rector",
+          "professor",
+          "scholar",
+          "dean",
+          "lecturer",
+          "chair",
+          "researcher",
+          "editor",
+          "printer"
+        ],
+        "min_authority": 0.15
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.02
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.82,
+        "text": "The archive is expanded; memory has become a weapon.",
+        "effects": {
+          "player": {
+            "evidence": 0.08
+          },
+          "node": {
+            "capacity": 0.03
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.18,
+        "text": "Some of the documents were lost.",
+        "effects": {
+          "node": {
+            "capacity": -0.01
+          }
+        }
+      },
+      "success_chance": 0.82,
+      "ai": true,
+      "ai_weight": {
+        "knowledge": 0.4,
+        "status": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "treat",
+      "label": "Provide Aid",
+      "category": "Care",
+      "description": "Treat, feed, or support those the structure needs.",
+      "actor": {
+        "domains": [
+          "care"
+        ],
+        "levels": [
+          "order",
+          "hospital",
+          "clinic"
+        ],
+        "offices": [
+          "care_director",
+          "physician",
+          "warden_care",
+          "hospital_head",
+          "doctor",
+          "nurse",
+          "clinic_head",
+          "medic",
+          "orderly"
+        ],
+        "min_authority": 0.15
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.03
+        }
+      },
+      "requires": {
+        "skills": {
+          "care": 0.15
+        }
+      },
+      "success": {
+        "chance": 0.8,
+        "text": "The aid is given; people remember it.",
+        "effects": {
+          "target": {
+            "capacity": 0.05,
+            "legitimacy": 0.03
+          },
+          "relation": 0.06,
+          "player": {
+            "standing": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "The aid came too late.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.8,
+      "ai": true,
+      "ai_weight": {
+        "care": 0.85,
+        "meaning": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "quarantine",
+      "label": "Introduce a Quarantine",
+      "category": "Care",
+      "description": "Close the structure's borders to stop a disaster at the cost of discontent.",
+      "actor": {
+        "domains": [
+          "care",
+          "order"
+        ],
+        "levels": [
+          "order",
+          "hospital",
+          "clinic",
+          "government",
+          "ministry"
+        ],
+        "offices": [
+          "care_director",
+          "physician",
+          "hospital_head",
+          "doctor",
+          "clinic_head",
+          "head_of_government",
+          "minister"
+        ],
+        "min_authority": 0.35
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "same_polity": true,
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.04,
+          "legitimacy": 0.02
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.65,
+        "text": "The quarantine contained the disaster, but discontent remained.",
+        "effects": {
+          "target": {
+            "capacity": 0.04,
+            "legitimacy": -0.03
+          },
+          "relation": -0.05
+        }
+      },
+      "failure": {
+        "chance": 0.35,
+        "text": "The quarantine did not help and embittered people.",
+        "effects": {
+          "player": {
+            "standing": -0.02
+          },
+          "target": {
+            "cohesion": -0.04
+          }
+        }
+      },
+      "success_chance": 0.65,
+      "ai": true,
+      "ai_weight": {
+        "care": 0.6,
+        "order": 0.5
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "relieve",
+      "label": "Organize Relief",
+      "category": "Care",
+      "description": "Gather funds and people for those hit hardest by the crisis.",
+      "actor": {
+        "domains": [
+          "care",
+          "meaning"
+        ],
+        "levels": [
+          "order",
+          "hospital",
+          "clinic",
+          "patriarchate",
+          "diocese",
+          "parish"
+        ],
+        "offices": [
+          "care_director",
+          "physician",
+          "hospital_head",
+          "doctor",
+          "clinic_head",
+          "medic",
+          "patriarch",
+          "synod_member",
+          "bishop",
+          "diocesan_chancellor",
+          "priest",
+          "parish_priest",
+          "deacon"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "required": true,
+        "kinds": [
+          "institution",
+          "asset"
+        ],
+        "exclude_self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.06
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.72,
+        "text": "The aid arrived; you became more visible.",
+        "effects": {
+          "target": {
+            "legitimacy": 0.06
+          },
+          "relation": 0.08,
+          "player": {
+            "standing": 0.03
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.28,
+        "text": "The aid was distributed badly.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.72,
+      "ai": true,
+      "ai_weight": {
+        "care": 0.75,
+        "meaning": 0.5
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "recruit_medics",
+      "label": "Recruit Medics",
+      "category": "Care",
+      "description": "Recruit and train the people without whom the structure cannot survive a crisis.",
+      "actor": {
+        "domains": [
+          "care"
+        ],
+        "levels": [
+          "order",
+          "hospital",
+          "clinic"
+        ],
+        "offices": [
+          "care_director",
+          "physician",
+          "hospital_head",
+          "doctor",
+          "clinic_head"
+        ],
+        "min_authority": 0.2
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.04
+        }
+      },
+      "requires": {},
+      "success": {
+        "chance": 0.75,
+        "text": "The medics are assembled; the structure now has a reserve.",
+        "effects": {
+          "node": {
+            "capacity": 0.07,
+            "cohesion": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.25,
+        "text": "The recruitment did not produce the needed people.",
+        "effects": {
+          "node": {
+            "capacity": -0.01
+          }
+        }
+      },
+      "success_chance": 0.75,
+      "ai": true,
+      "ai_weight": {
+        "care": 0.7
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "perform",
+      "label": "Perform on the Street",
+      "category": "Street",
+      "description": "Play for passersby: attention, coins, and rumors return to you not at once, but they do return.",
+      "actor": {
+        "domains": [
+          "status"
+        ]
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {},
+      "requires": {
+        "skills": {
+          "media": 0.05
+        }
+      },
+      "success": {
+        "chance": 0.72,
+        "text": "The street falls quiet for a few bars, then pays in attention.",
+        "effects": {
+          "node": {
+            "reach": 0.04,
+            "legitimacy": 0.01
+          },
+          "player": {
+            "standing": 0.015,
+            "favor": 0.02,
+            "influence": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.28,
+        "text": "Passersby walk on; someone tosses a coin, someone a jeer.",
+        "effects": {
+          "player": {
+            "standing": -0.005
+          }
+        }
+      },
+      "success_chance": 0.72,
+      "ai": true,
+      "ai_weight": {
+        "status": 0.6,
+        "exchange": 0.2
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "study",
+      "label": "Study",
+      "category": "Knowledge",
+      "description": "Spend a day over books, lectures, and other people's mistakes. Knowledge rarely puts bread on the table right away.",
+      "actor": {
+        "domains": [
+          "knowledge"
+        ]
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {},
+      "requires": {
+        "skills": {
+          "scholarship": 0.08
+        }
+      },
+      "success": {
+        "chance": 0.8,
+        "text": "Your head grows crowded with questions, and your notes gain one more entry.",
+        "effects": {
+          "node": {
+            "capacity": 0.03
+          },
+          "player": {
+            "evidence": 0.03,
+            "standing": 0.005
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "The page remains blank; the day goes into finding a beginning.",
+        "effects": {}
+      },
+      "success_chance": 0.8,
+      "ai": true,
+      "ai_weight": {
+        "knowledge": 0.25
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    },
+    {
+      "id": "craft",
+      "label": "Work with Your Hands",
+      "category": "Craft",
+      "description": "Make something that can be sold, given away, or kept as proof of skill.",
+      "actor": {
+        "domains": [
+          "provision"
+        ]
+      },
+      "target": {
+        "self": true
+      },
+      "cost": {
+        "node": {
+          "wealth": 0.01
+        }
+      },
+      "requires": {
+        "skills": {
+          "trade": 0.06
+        }
+      },
+      "success": {
+        "chance": 0.76,
+        "text": "The work came out well; the craftsmen's street remembers another pair of hands.",
+        "effects": {
+          "node": {
+            "capacity": 0.05,
+            "wealth": 0.01
+          },
+          "player": {
+            "standing": 0.01,
+            "favor": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.24,
+        "text": "The material is ruined; you have to start over.",
+        "effects": {
+          "node": {
+            "wealth": -0.01
+          }
+        }
+      },
+      "success_chance": 0.76,
+      "ai": true,
+      "ai_weight": {
+        "provision": 0.55
+      },
+      "career": "",
+      "cooldown_days": 0,
+      "once": false
+    }
+  ],
+  "opening_log": [
+    "Agora wakes after the fire in the port. The old agreements no longer hold.",
+    "In the streets people argue about bread, faith, and who has the right to speak for the city.",
+    "In neighboring Veren, regiments are being raised. The Churches of Light and the Ashen Dawn divide the neighborhoods."
+  ],
+  "daily": {
+    "node": {
+      "wealth": -0.002
+    },
+    "player": {
+      "influence": 0.004,
+      "standing": 0.001
+    }
+  },
+  "norms": [
+    {
+      "id": "agora_charter",
+      "label": "Charter of Agora",
+      "domain": "order",
+      "status": "active",
+      "scope": "agora",
+      "description": "A body of rules that can be cited in a dispute over office, property, and city order."
+    }
+  ],
+  "default_profile": {
+    "name": "New Hero",
+    "skills": {
+      "administration": 0.12,
+      "diplomacy": 0.12,
+      "command": 0.12,
+      "faith": 0.12,
+      "trade": 0.12,
+      "scholarship": 0.12,
+      "care": 0.12,
+      "intrigue": 0.12,
+      "media": 0.12
+    },
+    "traits": [
+      "unremarkable"
+    ],
+    "values": [
+      "dignity"
+    ],
+    "connections": [],
+    "biography": []
+  },
+  "characters": [
+    {
+      "id": "mira_svet",
+      "name": "Mira Svet",
+      "role": "sister · harbor accountant",
+      "circle": "close",
+      "affinity": 0.84,
+      "trust": 0.78,
+      "romance": 0.0,
+      "family": 0.9,
+      "ritual": 0.15,
+      "vassalage": 0.0,
+      "node_id": "agora_ministry_finance",
+      "tags": [
+        "family",
+        "friend"
+      ],
+      "description": "She keeps the accounts of the harbor crews and knows where the numbers in the treasury do not add up."
+    },
+    {
+      "id": "arsen_svet",
+      "name": "Arsen Svet",
+      "role": "father · senior scribe",
+      "circle": "close",
+      "affinity": 0.73,
+      "trust": 0.69,
+      "romance": 0.0,
+      "family": 0.86,
+      "ritual": 0.1,
+      "vassalage": 0.2,
+      "node_id": "agora_government",
+      "tags": [
+        "family"
+      ],
+      "description": "For thirty years he has copied chancery documents and dislikes loud promises."
+    },
+    {
+      "id": "lidia_kor",
+      "name": "Lidia Kor",
+      "role": "friend · teacher",
+      "circle": "close",
+      "affinity": 0.76,
+      "trust": 0.72,
+      "romance": 0.02,
+      "family": 0.12,
+      "ritual": 0.15,
+      "vassalage": 0.0,
+      "node_id": "knowledge_department_letters",
+      "tags": [
+        "friend"
+      ],
+      "description": "She teaches the port's children to read and collects rumors before they are printed."
+    },
+    {
+      "id": "tomas_grim",
+      "name": "Thomas Grim",
+      "role": "old comrade · guard sergeant",
+      "circle": "close",
+      "affinity": 0.68,
+      "trust": 0.63,
+      "romance": 0.0,
+      "family": 0.05,
+      "ritual": 0.05,
+      "vassalage": 0.45,
+      "node_id": "agora_watch",
+      "tags": [
+        "friend"
+      ],
+      "description": "He serves in the night patrols and remembers old debts better than regulations."
+    },
+    {
+      "id": "vera_lan",
+      "name": "Vera Lan",
+      "role": "mentor · archivist",
+      "circle": "close",
+      "affinity": 0.64,
+      "trust": 0.61,
+      "romance": 0.0,
+      "family": 0.08,
+      "ritual": 0.3,
+      "vassalage": 0.15,
+      "node_id": "knowledge_archive",
+      "tags": [
+        "mentor"
+      ],
+      "description": "She found you your first post and can tell a useful document from a handsome one."
+    },
+    {
+      "id": "sol_kim",
+      "name": "Sol Kim",
+      "role": "cousin · harbor pilot",
+      "circle": "close",
+      "affinity": 0.59,
+      "trust": 0.54,
+      "romance": 0.0,
+      "family": 0.7,
+      "ritual": 0.2,
+      "vassalage": 0.0,
+      "node_id": "agora_port",
+      "tags": [
+        "family"
+      ],
+      "description": "He guides ships through the shallows and brings news from foreign harbors."
+    },
+    {
+      "id": "ian_vest",
+      "name": "Ian West",
+      "role": "rival · chancery secretary",
+      "circle": "companion",
+      "affinity": -0.18,
+      "trust": -0.08,
+      "romance": -0.05,
+      "family": 0.0,
+      "ritual": 0.0,
+      "vassalage": 0.5,
+      "node_id": "agora_government",
+      "tags": [
+        "rival"
+      ],
+      "description": "He waits for your mistake as diligently as he writes other people's letters."
+    },
+    {
+      "id": "elena_vir",
+      "name": "Elena Vir",
+      "role": "rival · department head",
+      "circle": "companion",
+      "affinity": -0.24,
+      "trust": -0.18,
+      "romance": 0.0,
+      "family": 0.0,
+      "ritual": 0.05,
+      "vassalage": 0.35,
+      "node_id": "agora_ministry_interior",
+      "tags": [
+        "rival"
+      ],
+      "description": "She holds the city lists and dislikes it when people read them without permission."
+    },
+    {
+      "id": "marta_rey",
+      "name": "Marta Rey",
+      "role": "acquaintance · journalist",
+      "circle": "companion",
+      "affinity": 0.07,
+      "trust": 0.09,
+      "romance": 0.05,
+      "family": 0.0,
+      "ritual": 0.05,
+      "vassalage": 0.0,
+      "node_id": "knowledge_gazette",
+      "tags": [
+        "acquaintance",
+        "press"
+      ],
+      "description": "She turns words into print runs and always checks what can substantiate a rumor."
+    },
+    {
+      "id": "kasper_dors",
+      "name": "Kasper Dors",
+      "role": "night broker",
+      "circle": "companion",
+      "affinity": -0.37,
+      "trust": -0.31,
+      "romance": 0.0,
+      "family": 0.0,
+      "ritual": 0.0,
+      "vassalage": 0.1,
+      "node_id": "underworld_house",
+      "tags": [
+        "enemy",
+        "shadow"
+      ],
+      "description": "He knows who pays whom and offers help only with a double bottom."
+    },
+    {
+      "id": "bruno_holt",
+      "name": "Bruno Holt",
+      "role": "competitor · trade agent",
+      "circle": "companion",
+      "affinity": -0.13,
+      "trust": 0.0,
+      "node_id": "exchange_house",
+      "tags": [
+        "competitor"
+      ],
+      "description": "He counts your connections as his future losses and haggles to the last."
+    },
+    {
+      "id": "oskar_ren",
+      "name": "Oskar Ren",
+      "role": "foe · garrison officer",
+      "circle": "companion",
+      "affinity": -0.29,
+      "trust": -0.25,
+      "node_id": "agora_garrison",
+      "tags": [
+        "foe"
+      ],
+      "description": "He remembers a refusal you never gave and repeats it at every opportunity."
+    },
+    {
+      "id": "sara_mel",
+      "name": "Sara Mel",
+      "role": "chancery courier",
+      "circle": "acquaintance",
+      "affinity": 0.12,
+      "trust": 0.16,
+      "node_id": "agora_government",
+      "tags": [
+        "acquaintance"
+      ],
+      "description": "She carries packets faster than officials can sign them."
+    },
+    {
+      "id": "dorian_falk",
+      "name": "Dorian Falk",
+      "role": "tax office clerk",
+      "circle": "acquaintance",
+      "affinity": 0.08,
+      "trust": 0.12,
+      "node_id": "agora_tax_office",
+      "tags": [
+        "acquaintance"
+      ],
+      "description": "He knows arrears by name and will discuss them only in a whisper."
+    },
+    {
+      "id": "nora_lin",
+      "name": "Nora Lin",
+      "role": "city hospital doctor",
+      "circle": "acquaintance",
+      "affinity": 0.16,
+      "trust": 0.21,
+      "node_id": "care_hospital",
+      "tags": [
+        "acquaintance",
+        "medic"
+      ],
+      "description": "She sees the consequences of decisions before the newspapers write about them."
+    },
+    {
+      "id": "gideon_ash",
+      "name": "Gideon Ash",
+      "role": "preacher at the docks",
+      "circle": "acquaintance",
+      "affinity": 0.05,
+      "trust": 0.06,
+      "node_id": "ash_parish_docks",
+      "tags": [
+        "acquaintance",
+        "church"
+      ],
+      "description": "He gathers those with nothing to lose and knows how to speak at the right moment."
+    },
+    {
+      "id": "lukas_bor",
+      "name": "Lucas Bor",
+      "role": "dockworkers' leader",
+      "circle": "acquaintance",
+      "affinity": 0.11,
+      "trust": 0.09,
+      "node_id": "provision_league",
+      "tags": [
+        "acquaintance",
+        "guild"
+      ],
+      "description": "He keeps the docks working and remembers who promised bread and who only talked."
+    },
+    {
+      "id": "isolda_ven",
+      "name": "Isolda Ven",
+      "role": "aristocrat · salon hostess",
+      "circle": "acquaintance",
+      "affinity": 0.06,
+      "trust": 0.03,
+      "node_id": "status_house_agora",
+      "tags": [
+        "acquaintance",
+        "status"
+      ],
+      "description": "She invites the right people to her table and judges them by whom they arrive with."
+    },
+    {
+      "id": "pavel_krug",
+      "name": "Pavel Krug",
+      "role": "printer · typesetter",
+      "circle": "acquaintance",
+      "affinity": 0.19,
+      "trust": 0.13,
+      "node_id": "knowledge_press",
+      "tags": [
+        "acquaintance",
+        "print"
+      ],
+      "description": "He can delay a print run, speed it up, or make sure no one notices it."
+    },
+    {
+      "id": "rut_ada",
+      "name": "Ruth Ada",
+      "role": "city station radio operator",
+      "circle": "acquaintance",
+      "affinity": 0.1,
+      "trust": 0.11,
+      "node_id": "agora_radio",
+      "tags": [
+        "acquaintance",
+        "communications"
+      ],
+      "description": "She hears other people's conversations and knows the price of silence on the air."
+    }
+  ],
+  "character_actions": [
+    {
+      "id": "heart_to_heart",
+      "label": "Have a Heart-to-Heart",
+      "description": "Listen to a person and remind them that behind the office stands a living interlocutor.",
+      "circles": [
+        "close",
+        "companion",
+        "acquaintance"
+      ],
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "requires": {},
+      "cooldown_days": 0,
+      "once": false,
+      "success": {
+        "chance": 0.82,
+        "text": "The conversation turned warmer than you expected.",
+        "effects": {
+          "affinity": 0.07,
+          "trust": 0.05,
+          "romance": 0.03,
+          "family": 0.01
+        }
+      },
+      "failure": {
+        "chance": 0.18,
+        "text": "The words came at the wrong time, and the conversation quickly faded.",
+        "effects": {
+          "affinity": -0.02,
+          "trust": -0.01
+        }
+      },
+      "success_chance": 0.82
+    },
+    {
+      "id": "offer_help",
+      "label": "Offer Help",
+      "description": "Spend your time and connections on someone else's difficulty without demanding immediate profit.",
+      "circles": [
+        "close",
+        "companion",
+        "acquaintance"
+      ],
+      "cost": {
+        "player": {
+          "favor": 0.02
+        }
+      },
+      "requires": {},
+      "cooldown_days": 0,
+      "once": false,
+      "success": {
+        "chance": 0.72,
+        "text": "The help was accepted and remembered.",
+        "effects": {
+          "affinity": 0.05,
+          "trust": 0.09,
+          "family": 0.01,
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.28,
+        "text": "The help looked like a favor, and it offended the other person.",
+        "effects": {
+          "affinity": -0.01,
+          "trust": -0.03
+        }
+      },
+      "success_chance": 0.72
+    },
+    {
+      "id": "ask_favor",
+      "label": "Ask for a Favor",
+      "description": "Make a personal request based on trust already accumulated.",
+      "circles": [
+        "close",
+        "companion",
+        "acquaintance"
+      ],
+      "cost": {
+        "player": {
+          "favor": 0.03
+        }
+      },
+      "requires": {
+        "character": {
+          "trust": 0.25
+        }
+      },
+      "cooldown_days": 0,
+      "once": false,
+      "success": {
+        "chance": 0.58,
+        "text": "They promised to do the favor, though not immediately.",
+        "effects": {
+          "affinity": -0.01,
+          "trust": -0.04,
+          "player": {
+            "favor": 0.07
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.42,
+        "text": "The request proved too heavy for this connection.",
+        "effects": {
+          "affinity": -0.06,
+          "trust": -0.05,
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "success_chance": 0.58
+    },
+    {
+      "id": "share_news",
+      "label": "Share Information",
+      "description": "Trade the evidence you gathered for affinity and a useful rumor.",
+      "circles": [
+        "close",
+        "companion",
+        "acquaintance"
+      ],
+      "cost": {
+        "player": {
+          "evidence": 0.04
+        }
+      },
+      "requires": {},
+      "cooldown_days": 0,
+      "once": false,
+      "success": {
+        "chance": 0.7,
+        "text": "The information was timely, and the other person became more agreeable.",
+        "effects": {
+          "affinity": 0.04,
+          "trust": 0.02,
+          "player": {
+            "favor": 0.05
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.3,
+        "text": "They already knew the news, and they found your awareness inconvenient.",
+        "effects": {
+          "affinity": -0.03,
+          "player": {
+            "standing": -0.02
+          }
+        }
+      },
+      "success_chance": 0.7
+    },
+    {
+      "id": "lean_on",
+      "label": "Apply Pressure",
+      "description": "Use your office as a lever where persuasion no longer works.",
+      "circles": [
+        "companion",
+        "acquaintance"
+      ],
+      "cost": {
+        "player": {
+          "influence": 0.05
+        }
+      },
+      "requires": {},
+      "cooldown_days": 0,
+      "once": false,
+      "success": {
+        "chance": 0.46,
+        "text": "The other person yielded but remembered the price of yielding.",
+        "effects": {
+          "affinity": -0.1,
+          "trust": -0.08,
+          "vassalage": 0.02,
+          "player": {
+            "favor": 0.09,
+            "evidence": 0.04
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.54,
+        "text": "The pressure met stubbornness, and the conversation went beyond the bounds of decency.",
+        "effects": {
+          "affinity": -0.14,
+          "trust": -0.1,
+          "player": {
+            "standing": -0.04
+          }
+        }
+      },
+      "success_chance": 0.46
+    },
+    {
+      "id": "support_ambition",
+      "label": "Support an Undertaking",
+      "description": "Invest connections in someone else's ambition to gain an ally for the future.",
+      "circles": [
+        "close",
+        "companion"
+      ],
+      "cost": {
+        "player": {
+          "favor": 0.04
+        }
+      },
+      "requires": {
+        "character": {
+          "affinity": 0.4
+        }
+      },
+      "cooldown_days": 0,
+      "once": false,
+      "success": {
+        "chance": 0.65,
+        "text": "The undertaking gained support, and you gained another debtor.",
+        "effects": {
+          "affinity": 0.09,
+          "trust": 0.07,
+          "vassalage": 0.02,
+          "player": {
+            "standing": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.35,
+        "text": "The support sank into the sand; the other person chose not to take the risk.",
+        "effects": {
+          "affinity": -0.03,
+          "trust": -0.02
+        }
+      },
+      "success_chance": 0.65
+    }
+  ],
+  "items": [
+    {
+      "id": "personal_seal",
+      "label": "Personal Seal",
+      "icon": "items/trade_seal",
+      "always": true,
+      "description": "A small seal bearing your mark. It turns words into a document, and on a hard day it can become an offering.",
+      "automaton": {
+        "inputs": ["info"],
+        "outputs": ["order"],
+        "default_handler": "seal",
+        "handlers": {
+          "seal": {
+            "label": "Certify",
+            "energy": 0.5,
+            "state": {"ink": -0.2},
+            "effects": {
+              "node": {"legitimacy": 0.01}
+            }
+          },
+          "offer": {
+            "label": "Leave as an offering",
+            "energy": 1.0,
+            "state": {"ink": -0.1},
+            "effects": {
+              "node": {"cohesion": 0.01},
+              "relation_axes": {"ritual": 0.01}
+            }
+          }
+        },
+        "state": {"ink": 3.0},
+        "force": 4.0,
+        "max_force": 4.0,
+        "energy": 6.0,
+        "max_energy": 6.0
+      }
+    },
+    {
+      "id": "sealed_orders",
+      "label": "Sealed Packet",
+      "icon": "items/folder_closed",
+      "domains": [
+        "order",
+        "status"
+      ],
+      "description": "An order that can be opened only in the right room and before the right witnesses.",
+      "automaton": {
+        "inputs": ["info", "force"],
+        "outputs": ["order"],
+        "default_handler": "open",
+        "handlers": {
+          "open": {
+            "label": "Open",
+            "energy": 0.3,
+            "state": {"seals": -1.0},
+            "effects": {
+              "node": {"legitimacy": 0.005}
+            }
+          },
+          "deliver": {
+            "label": "Deliver",
+            "energy": 0.5,
+            "force": 0.05,
+            "state": {"seals": -1.0},
+            "consume": true,
+            "effects": {
+              "node": {"capacity": 0.01},
+              "player": {"standing": 0.01}
+            }
+          }
+        },
+        "state": {"seals": 1.0},
+        "force": 2.0,
+        "max_force": 2.0,
+        "energy": 3.0,
+        "max_energy": 3.0
+      }
+    },
+    {
+      "id": "open_ledger",
+      "label": "Open Ledger",
+      "icon": "items/notebook_open",
+      "domains": [
+        "provision",
+        "exchange"
+      ],
+      "description": "Invoices, waybills, and marginal notes that are sometimes more important than the final sum.",
+      "automaton": {
+        "inputs": ["info"],
+        "outputs": ["info"],
+        "default_handler": "audit",
+        "handlers": {
+          "audit": {
+            "label": "Reconcile the Accounts",
+            "energy": 0.2,
+            "state": {"pages": -1.0},
+            "effects": {
+              "node": {"legitimacy": 0.003}
+            }
+          }
+        },
+        "state": {"pages": 10.0},
+        "force": 3.0,
+        "max_force": 3.0,
+        "energy": 5.0,
+        "max_energy": 5.0
+      }
+    },
+    {
+      "id": "press_folder",
+      "label": "Editorial Folder",
+      "icon": "items/folder_open",
+      "domains": [
+        "knowledge"
+      ],
+      "description": "Drafts, proofs, and a list of topics that are not yet being printed.",
+      "automaton": {
+        "inputs": ["info"],
+        "outputs": ["info"],
+        "default_handler": "publish",
+        "handlers": {
+          "publish": {
+            "label": "Publish",
+            "energy": 0.5,
+            "state": {"drafts": -1.0},
+            "effects": {
+              "node": {"reach": 0.01}
+            }
+          },
+          "edit": {
+            "label": "Edit",
+            "energy": 0.2,
+            "state": {"drafts": 1.0}
+          }
+        },
+        "state": {"drafts": 2.0},
+        "force": 3.0,
+        "max_force": 3.0,
+        "energy": 4.0,
+        "max_energy": 4.0
+      }
+    },
+    {
+      "id": "medical_bag",
+      "label": "Medical Bag",
+      "icon": "items/medical_bag",
+      "domains": [
+        "care"
+      ],
+      "description": "Bandages, tinctures, and a few instruments for an emergency.",
+      "automaton": {
+        "inputs": ["force", "info"],
+        "outputs": ["force"],
+        "default_handler": "treat",
+        "handlers": {
+          "treat": {
+            "label": "Bandage",
+            "energy": 0.5,
+            "force": 0.1,
+            "state": {"supplies": -1.0},
+            "effects": {
+              "node": {"cohesion": 0.005}
+            }
+          }
+        },
+        "state": {"supplies": 3.0},
+        "force": 3.0,
+        "max_force": 3.0,
+        "energy": 4.0,
+        "max_energy": 4.0
+      }
+    },
+    {
+      "id": "prayer_book",
+      "label": "Prayer Book",
+      "icon": "items/prayer_book",
+      "domains": [
+        "meaning"
+      ],
+      "description": "A book with bookmarks at the places where it is easier to speak with people than with heaven.",
+      "automaton": {
+        "inputs": ["info"],
+        "outputs": ["info"],
+        "default_handler": "read",
+        "handlers": {
+          "read": {
+            "label": "Read",
+            "energy": 0.2,
+            "state": {"bookmarks": -1.0},
+            "effects": {
+              "node": {"legitimacy": 0.004},
+              "player": {"standing": 0.002}
+            }
+          }
+        },
+        "state": {"bookmarks": 5.0},
+        "force": 2.0,
+        "max_force": 2.0,
+        "energy": 3.0,
+        "max_energy": 3.0
+      }
+    },
+    {
+      "id": "street_lute",
+      "label": "Street Lute",
+      "icon": "items/lute",
+      "domains": [
+        "status",
+        "knowledge"
+      ],
+      "description": "An instrument that feeds the musician and gathers people around them.",
+      "automaton": {
+        "inputs": ["info", "force"],
+        "outputs": ["info"],
+        "default_handler": "play",
+        "handlers": {
+          "play": {
+            "label": "Play",
+            "energy": 1.0,
+            "force": 0.05,
+            "state": {"wear": 0.03, "tuning": -0.02},
+            "effects": {
+              "node": {"cohesion": 0.015},
+              "player": {"standing": 0.004}
+            }
+          },
+          "tune": {
+            "label": "Tune",
+            "energy": 0.2,
+            "state": {"wear": -0.02, "tuning": 0.05}
+          }
+        },
+        "state": {"wear": 0.0, "tuning": 1.0},
+        "force": 6.0,
+        "max_force": 6.0,
+        "energy": 8.0,
+        "max_energy": 8.0
+      }
+    },
+    {
+      "id": "charter_draft",
+      "label": "Draft Charter",
+      "icon": "items/folder_open",
+      "domains": [
+        "order"
+      ],
+      "min_skills": {
+        "administration": 0.3
+      },
+      "description": "Not yet law: sheets of wording waiting for printing and consent.",
+      "automaton": {
+        "inputs": ["info", "force"],
+        "outputs": ["order"],
+        "default_handler": "seal",
+        "handlers": {
+          "seal": {
+            "label": "Certify the Charter",
+            "energy": 2.0,
+            "force": 0.2,
+            "state": {"clauses": -1.0},
+            "consume": true,
+            "effects": {
+              "node": {"legitimacy": 0.015},
+              "norm": {
+                "id": "sealed_charter",
+                "label": "Certified Charter",
+                "domain": "order",
+                "status": "active",
+                "description": "A charter that can be cited until it is revoked."
+              }
+            }
+          },
+          "amend": {
+            "label": "Amend",
+            "energy": 0.5,
+            "state": {"clauses": 1.0},
+            "effects": {
+              "player": {"standing": 0.002}
+            }
+          }
+        },
+        "state": {"clauses": 3.0},
+        "force": 3.0,
+        "max_force": 3.0,
+        "energy": 5.0,
+        "max_energy": 5.0
+      }
+    }
+  ],
+  "skill_tree": {
+    "branches": [
+      {
+        "id": "power",
+        "label": "Authority",
+        "description": "Lead people, orders, and others' expectations.",
+        "skills": [
+          "administration",
+          "command",
+          "diplomacy"
+        ]
+      },
+      {
+        "id": "word",
+        "label": "Word",
+        "description": "Persuade, explain, and leave a mark in someone else's memory.",
+        "skills": [
+          "scholarship",
+          "media",
+          "faith"
+        ]
+      },
+      {
+        "id": "craft",
+        "label": "Deed",
+        "description": "Count, nurse, and discern hidden motives.",
+        "skills": [
+          "trade",
+          "care",
+          "intrigue"
+        ]
+      }
+    ],
+    "descriptions": {
+      "administration": "Papers, deadlines, and order, without which a structure loses its shape.",
+      "command": "The ability to give an order so that it is carried out.",
+      "diplomacy": "A conversation after which neither side considers itself the loser.",
+      "scholarship": "Reading sources and the ability to notice a contradiction.",
+      "media": "Publicity, rumors, print runs, and the ability to speak for the city.",
+      "faith": "Meaning, ritual, and the trust of those who seek support above office.",
+      "trade": "Price, exchange, and understanding of who benefits from what.",
+      "care": "Attention to the weak spots of people and structures.",
+      "intrigue": "Secret connections, pressure, and the ability to leave no traces."
+    }
+  },
+  "max_items": 6
+}

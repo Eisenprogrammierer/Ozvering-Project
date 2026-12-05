@@ -1,0 +1,28 @@
+{
+  "storyline_id": "republic_campaign",
+  "title": "Republic: Freedom Against Tyranny",
+  "description": "A campaign for the Republic: destroy the myth of the Empire while preserving procedure and your own face.",
+  "storyline_tags": [
+    "lore",
+    "republic",
+    "leader",
+    "court",
+    "order"
+  ],
+  "campaign_template": "configs/campaigns/republic_campaign.json",
+  "campaign_seed": 23,
+  "identity_editor": true,
+  "scenes": "republic_campaign_scenes",
+  "win_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "win"
+    }
+  ],
+  "lose_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "lose"
+    }
+  ]
+}

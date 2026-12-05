@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import pygame
 
+from ozvering_i18n import translate_text
+
 
 def wrap_text(font, text, max_width):
-    text = str(text).replace("\\n", "\n")
+    text = translate_text(str(text)).replace("\\n", "\n")
     width = max(1, int(max_width))
     lines = []
     for paragraph in text.split("\n"):
@@ -37,7 +39,7 @@ def wrap_text(font, text, max_width):
 
 def fit_line(font, text, max_width):
     """Обрезать строку по ширине, поставив «…», а не резать по краю."""
-    text = str(text or "")
+    text = translate_text(str(text or ""))
     width = max(1, int(max_width))
     if font.size(text)[0] <= width:
         return text

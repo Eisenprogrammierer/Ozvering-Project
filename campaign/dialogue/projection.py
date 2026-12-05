@@ -13,6 +13,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 from dataclasses import dataclass
@@ -22,7 +23,7 @@ from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple
 from campaign.actions import ActionError, normalize_action
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_WORLD_ACTIONS = ROOT / "configs" / "worlds" / "actions"
+DEFAULT_WORLD_ACTIONS = config_root() / "worlds" / "actions"
 
 
 def _text(value: Any, default: str = "") -> str:

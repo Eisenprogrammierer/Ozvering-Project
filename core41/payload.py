@@ -28,6 +28,7 @@ Payload хранится как неизменяемый кортеж пар `(�
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 import logging
@@ -43,8 +44,7 @@ PAYLOAD_STRING_LIMIT = 240
 
 PAYLOAD_REGISTRY_ENV = "OZVERING_PAYLOAD_KINDS"
 PAYLOAD_REGISTRY_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "configs"
+    config_root()
     / "content"
     / "payload_kinds.json"
 )

@@ -1,5 +1,6 @@
 # campaign/preset.py
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 import hashlib
@@ -187,7 +188,7 @@ def _layout_for(side, count):
 
 
 def default_root():
-    return Path(__file__).resolve().parents[1] / "configs" / "campaigns"
+    return config_root() / "campaigns"
 
 
 def default_template_path():

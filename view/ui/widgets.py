@@ -111,6 +111,75 @@ class Button:
         return False
 
 
+class FlagButton(Button):
+    """Кнопка-флаг для выбора языка: флаг рисуется примитивами pygame."""
+
+    def __init__(self, rect, flag, text, font, callback=None, selected=False):
+        super().__init__(rect, text, font, callback)
+        self.flag = str(flag)
+        self.selected = bool(selected)
+
+    def _draw_flag(self, screen, rect):
+        x, y, w, h = rect
+        if self.flag == "ru":
+            colors = ((255, 255, 255), (0, 57, 166), (213, 43, 30))
+            band = max(1, h // 3)
+            for index, color in enumerate(colors):
+                pygame.draw.rect(
+                    screen, color, (x, y + index * band, w, band)
+                )
+        else:
+            stripe = max(1, h // 13)
+            for index in range(13):
+                color = (191, 10, 48) if index % 2 == 0 else (255, 255, 255)
+                pygame.draw.rect(
+                    screen, color, (x, y + index * stripe, w, stripe)
+                )
+            canton_w = int(w * 0.42)
+            canton_h = stripe * 7
+            pygame.draw.rect(
+                screen, (0, 40, 104), (x, y, canton_w, canton_h)
+            )
+            star_r = max(1, min(canton_w, canton_h) // 12)
+            step_x = max(1, canton_w // 5)
+            step_y = max(1, canton_h // 4)
+            for row in range(4):
+                for col in range(5):
+                    cx = x + step_x // 2 + col * step_x
+                    cy = y + step_y // 2 + row * step_y
+                    pygame.draw.circle(
+                        screen, (255, 255, 255), (cx, cy), star_r
+                    )
+
+    def draw(self, screen):
+        border = COLOR_ACCENT if self.selected else COLOR_BORDER
+        if self.hovered:
+            border = (120, 180, 255)
+        pygame.draw.rect(screen, (18, 20, 34), self.rect, border_radius=6)
+        flag_rect = (
+            self.rect.x + 6,
+            self.rect.y + 7,
+            42,
+            self.rect.height - 14,
+        )
+        self._draw_flag(screen, flag_rect)
+        pygame.draw.rect(screen, border, self.rect, 2, border_radius=6)
+        surf = self.font.render(self.text, True, COLOR_TEXT)
+        label_x = flag_rect[0] + flag_rect[2] + 6
+        if surf.get_width() > self.rect.right - label_x - 4:
+            surf = pygame.transform.smoothscale(
+                surf,
+                (
+                    max(1, self.rect.right - label_x - 4),
+                    max(1, surf.get_height()),
+                ),
+            )
+        screen.blit(
+            surf,
+            surf.get_rect(midleft=(label_x, self.rect.centery)),
+        )
+
+
 class Panel:
 
     def __init__(self, rect):

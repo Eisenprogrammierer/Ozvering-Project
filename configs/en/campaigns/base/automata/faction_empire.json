@@ -1,0 +1,292 @@
+{
+  "schema": 2,
+  "id": "faction.empire",
+  "kind": "faction",
+  "name": "Empire: Myth and Hierarchy",
+  "description": "The Empire's cycle: latency, mobilization, campaign, overstretch, legitimacy crisis, restoration or dissolution.",
+  "initial": "latent",
+  "states": {
+    "latent": {
+      "label": "Latency",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "mobilization",
+          "event": "the threat is recognized",
+          "guard": "the hierarchy withstands the blow",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.28
+            }
+          ]
+        }
+      ],
+      "initial": true,
+      "on_enter": [
+        {
+          "flags": {
+            "faction_latent": true,
+            "faction_mobilizing": false
+          }
+        }
+      ]
+    },
+    "mobilization": {
+      "label": "Mobilization",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "campaign",
+          "event": "the armies are ready",
+          "guard": "legitimacy and supply above norm",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.5
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "legitimacy_crisis",
+          "event": "mobilization is disrupted",
+          "guard": "the myth cracks",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": "<",
+              "value": 0.32
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "flags": {
+            "faction_latent": false,
+            "faction_mobilizing": true
+          }
+        }
+      ]
+    },
+    "campaign": {
+      "label": "Campaign",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "overstretch",
+          "event": "the front is overstretched",
+          "guard": "supply is running out",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.3
+            }
+          ]
+        },
+        {
+          "to": "legitimacy_crisis",
+          "event": "losses strike the myth",
+          "guard": "legitimacy falls",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "flags": {
+            "faction_campaign": true,
+            "faction_crisis": false
+          }
+        }
+      ]
+    },
+    "overstretch": {
+      "label": "Overstretch",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "legitimacy_crisis",
+          "event": "the rear cannot hold",
+          "guard": "supply falls",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.25
+            }
+          ]
+        },
+        {
+          "to": "campaign",
+          "event": "the offensive ran out of steam",
+          "guard": "reserves returned",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.5
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    "legitimacy_crisis": {
+      "label": "Legitimacy crisis",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "dissolution",
+          "event": "the empire dissolved",
+          "guard": "the hierarchy could not hold its people",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.17
+            }
+          ]
+        },
+        {
+          "to": "restoration",
+          "event": "restoration",
+          "guard": "the cathedral and the guard restored the myth",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.52
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "flags": {
+            "faction_crisis": true,
+            "faction_campaign": false
+          }
+        }
+      ]
+    },
+    "restoration": {
+      "label": "Restoration",
+      "x": 530,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "campaign",
+          "event": "new march",
+          "guard": "the myth leads the armies again",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.55
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "dissolution": {
+      "label": "Dissolution",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true,
+      "on_enter": [
+        {
+          "flags": {
+            "faction_dissolved": true,
+            "faction_campaign": false
+          }
+        }
+      ]
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset",
+      "flag"
+    ],
+    "authority": "faction assets and flags"
+  }
+}

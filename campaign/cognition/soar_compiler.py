@@ -18,6 +18,7 @@ Soar воспроизводит tie-break легаси (``max((score, option_id)
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 from dataclasses import dataclass
@@ -30,7 +31,7 @@ from .serialization import canonical_digest
 
 COMPILER_VERSION = 1
 MODEL_VERSION = 1
-DEFAULT_SOAR_DIR = Path(__file__).resolve().parents[2] / "configs" / "soar"
+DEFAULT_SOAR_DIR = config_root() / "soar"
 DECISION_NAME = "decision.json"
 POLICY_NAME = "npc_policy.soar"
 DIGEST_PREFIX = "// source_digest: "

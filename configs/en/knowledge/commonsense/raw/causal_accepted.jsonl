@@ -1,0 +1,163 @@
+{"s": "dissatisfaction", "r": "Causes", "o": "disappointment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "wish", "r": "Causes", "o": "hope", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "misunderstanding", "r": "Causes", "o": "irritation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "help", "r": "Causes", "o": "gratitude", "weight": 0.82, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "covenant", "r": "Causes", "o": "adoration", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "threat", "r": "Causes", "o": "fear", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "respect", "r": "Causes", "o": "respect", "weight": 0.7999999999999999, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "neglect", "r": "Causes", "o": "insult", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "support", "r": "Causes", "o": "trust", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "promise", "r": "Causes", "o": "expectation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "envy", "r": "Causes", "o": "dissatisfaction", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 0}}
+{"s": "failure", "r": "Causes", "o": "disappointment", "weight": 0.8833333333333333, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "support", "r": "Provides", "o": "strength", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "respect", "r": "Gives", "o": "confidence", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "upset", "r": "LeadsTo", "o": "inability to work", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "praises", "r": "Causes", "o": "trust", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "idleness", "r": "LeadsTo", "o": "discontent", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "reward", "r": "Influences", "o": "enthusiasm", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "insult", "r": "Causes", "o": "irritation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "help", "r": "Provides", "o": "solving the problem", "weight": 0.8500000000000001, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 1}}
+{"s": "offer", "r": "Makes", "o": "confidence", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "praise", "r": "Causes", "o": "contentment", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "prohibition", "r": "Prevents", "o": "violation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "lack of sleep", "r": "Causes", "o": "tiredness", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "giving up", "r": "ResultsIn", "o": "in failure", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "offer", "r": "Makes", "o": "with displeasure", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "lack of money", "r": "Causes", "o": "poverty", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "employment", "r": "Prevents", "o": "moth collecting", "weight": 0.6, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "walk", "r": "Causes", "o": "joy", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "dissatisfaction", "r": "ResultsIn", "o": "disrespect", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 2}}
+{"s": "dissatisfaction", "r": "Causes", "o": "discomfort", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "self-doubt", "r": "Causes", "o": "mistakes", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "social support", "r": "Provides", "o": "confidence", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "hobby", "r": "Causes", "o": "distraction", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "upset", "r": "Causes", "o": "sadness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "achieving a goal", "r": "Causes", "o": "joy", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "unemployment", "r": "Causes", "o": "loneliness", "weight": 0.8666666666666667, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "luck", "r": "Causes", "o": "joy", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "overload", "r": "Causes", "o": "self-doubt", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "competition", "r": "Causes", "o": "fierce competition", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 3}}
+{"s": "happiness", "r": "Causes", "o": "joy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "betrayal", "r": "Causes", "o": "distrust", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "wedding", "r": "Causes", "o": "merriment", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "illness", "r": "Causes", "o": "alarm", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "parting", "r": "Causes", "o": "sadness", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "confession", "r": "Causes", "o": "trust", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "indignation", "r": "Causes", "o": "heart attack", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "praise", "r": "Causes", "o": "confidence", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 4}}
+{"s": "dissatisfaction", "r": "Causes", "o": "anger", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "upset", "r": "Causes", "o": "tightness", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "inequality", "r": "Causes", "o": "injustice", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "help", "r": "Causes", "o": "confidence", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "mutual understanding", "r": "Causes", "o": "trust", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "idleness", "r": "Causes", "o": "sadness", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "respect", "r": "Causes", "o": "self-respect", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "hobby", "r": "Causes", "o": "joy", "weight": 0.8833333333333333, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "reconciliation", "r": "Causes", "o": "peace", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "deception", "r": "Causes", "o": "disappointment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "efforts", "r": "Causes", "o": "success", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 5}}
+{"s": "misunderstanding", "r": "Causes", "o": "disappointment", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "help", "r": "Causes", "o": "respect", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "problems", "r": "Causes", "o": "alarm", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "success", "r": "Causes", "o": "joy", "weight": 0.8375, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "betrayal", "r": "Causes", "o": "falling out", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "hobby", "r": "Causes", "o": "merriment", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "disappointment", "r": "Causes", "o": "sadness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "respect", "r": "Causes", "o": "trust", "weight": 0.8099999999999999, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "promise", "r": "Causes", "o": "hope", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 6}}
+{"s": "distrust", "r": "Causes", "o": "obstacle", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 7}}
+{"s": "negligent lifestyle", "r": "Causes", "o": "obesity", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 7}}
+{"s": "help", "r": "Causes", "o": "improvement of status", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 7}}
+{"s": "prudence", "r": "Causes", "o": "distrust", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 7}}
+{"s": "disappointment", "r": "Causes", "o": "discomfort", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 7}}
+{"s": "decision making", "r": "Causes", "o": "change of situation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 7}}
+{"s": "neglect", "r": "Causes", "o": "deterioration of relations", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 7}}
+{"s": "distrust", "r": "Causes", "o": "feeling of alienation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "parting", "r": "Causes", "o": "difficulty in communication", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "interlocutor", "r": "ListensTo", "o": "the speaker", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "hobby", "r": "Causes", "o": "enthusiasm", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "anxiety", "r": "Causes", "o": "disquiet", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "gifts", "r": "Expresses", "o": "attachment", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "disappointment", "r": "Causes", "o": "dissatisfaction", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "fondness", "r": "Causes", "o": "goodwill", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 8}}
+{"s": "victory", "r": "Causes", "o": "pride", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "defeat", "r": "Causes", "o": "disappointment", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "friend", "r": "HasProperty", "o": "support", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "enemy", "r": "HasProperty", "o": "enmity", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "love", "r": "Causes", "o": "happiness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "hatred", "r": "Causes", "o": "misfortune", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "conscience", "r": "Prevents", "o": "abuse", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "censure", "r": "Prevents", "o": "crimes", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 9}}
+{"s": "fondness", "r": "Causes", "o": "trust", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 10}}
+{"s": "anxiety", "r": "Causes", "o": "unease", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 10}}
+{"s": "justice", "r": "Causes", "o": "respect", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 10}}
+{"s": "tiredness", "r": "Causes", "o": "fatigue", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 10}}
+{"s": "help", "r": "Causes", "o": "success", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 10}}
+{"s": "victory", "r": "Causes", "o": "joy", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 10}}
+{"s": "dissatisfaction", "r": "Causes", "o": "disappointment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "betrayal", "r": "Causes", "o": "character assassination", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "trust", "r": "Causes", "o": "openness", "weight": 0.8500000000000001, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "efforts", "r": "Causes", "o": "progress", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "mutual understanding", "r": "Causes", "o": "cooperation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "neglect", "r": "Causes", "o": "feeling of loneliness", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "support", "r": "Causes", "o": "confidence", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "reliability", "r": "Causes", "o": "believe", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "insult", "r": "Causes", "o": "disappointment", "weight": 0.6, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 11}}
+{"s": "discontent", "r": "Causes", "o": "disappointment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "envy", "r": "Causes", "o": "negative mood", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "betrayal", "r": "Causes", "o": "disappointment", "weight": 0.8500000000000001, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "defeat", "r": "Causes", "o": "depression", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "teaching", "r": "Causes", "o": "mind", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "care", "r": "Causes", "o": "sense of security", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "neglect", "r": "Causes", "o": "disappointment", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "denial", "r": "Causes", "o": "reproach", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 12}}
+{"s": "praise", "r": "Causes", "o": "confidence", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 13}}
+{"s": "offer", "r": "Causes", "o": "reflection", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 13}}
+{"s": "deception", "r": "Causes", "o": "distrust", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 13}}
+{"s": "fear", "r": "Causes", "o": "avoidance", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 13}}
+{"s": "love", "r": "Causes", "o": "joy", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 13}}
+{"s": "emotional experience", "r": "Causes", "o": "alarm", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 13}}
+{"s": "high level of education", "r": "Causes", "o": "intellectual debate", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "lack of drowsiness", "r": "Causes", "o": "inability to concentrate", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "envy", "r": "Causes", "o": "behavior change", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "experience", "r": "Causes", "o": "self-confidence", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "heightened pity", "r": "Causes", "o": "self-sacrifice", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "hobby", "r": "Causes", "o": "adoration", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "fear", "r": "Causes", "o": "avoidance of action", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "reward", "r": "Causes", "o": "motivation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "self-doubt", "r": "Causes", "o": "anxiety", "weight": 0.8333333333333334, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 14}}
+{"s": "lack of sleep time", "r": "Causes", "o": "weakened concentration", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 15}}
+{"s": "support", "r": "Causes", "o": "strong bond", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 15}}
+{"s": "climate aggravation", "r": "Causes", "o": "temperature increase", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 15}}
+{"s": "dislike", "r": "Causes", "o": "unforgivability", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 15}}
+{"s": "care", "r": "Causes", "o": "improvement of mental state", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 15}}
+{"s": "lack of physical activity", "r": "Causes", "o": "weight gain", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 15}}
+{"s": "bad choice", "r": "Causes", "o": "loss of money", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 15}}
+{"s": "help", "r": "Reduces", "o": "anxiety", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 16}}
+{"s": "confidence", "r": "Reduces", "o": "anxiety", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 16}}
+{"s": "unpleasant event", "r": "Causes", "o": "anxiety", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 16}}
+{"s": "socialization", "r": "Reduces", "o": "loneliness", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 16}}
+{"s": "social ostracism", "r": "Causes", "o": "loneliness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 16}}
+{"s": "trust", "r": "Causes", "o": "cooperation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 16}}
+{"s": "distrust", "r": "Reduces", "o": "cooperation", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 16}}
+{"s": "dissatisfaction", "r": "Causes", "o": "disrespect", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "disrespect", "r": "Causes", "o": "insult", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "cooperation", "r": "Causes", "o": "success", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "joy", "r": "Causes", "o": "happiness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "insult", "r": "Causes", "o": "anger", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "anger", "r": "Causes", "o": "severing of ties", "weight": 0.6, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "severing of ties", "r": "Causes", "o": "callousness", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "callousness", "r": "Causes", "o": "loneliness", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 17}}
+{"s": "distrust", "r": "Causes", "o": "stress", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 18}}
+{"s": "gifts", "r": "Causes", "o": "joy", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 18}}
+{"s": "failure", "r": "Causes", "o": "depression", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 18}}
+{"s": "refusal", "r": "Causes", "o": "joylessness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 18}}
+{"s": "betrayal", "r": "Causes", "o": "anger", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 18}}
+{"s": "respect", "r": "Causes", "o": "confidence", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 18}}
+{"s": "discontent", "r": "Causes", "o": "anger", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 19}}
+{"s": "disfavor", "r": "Causes", "o": "cooling of relations", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 19}}
+{"s": "gifts", "r": "Express", "o": "great affection", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 19}}
+{"s": "trust", "r": "Enables", "o": "openness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 19}}
+{"s": "anxiety", "r": "Causes", "o": "alarm", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 19}}
+{"s": "misdeeds", "r": "Causes", "o": "accusations", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "causal", "run": 19}}

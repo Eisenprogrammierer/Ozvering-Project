@@ -1,4 +1,5 @@
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -467,7 +468,7 @@ class NamingCatalog:
 
 
 def default_root():
-    return Path(__file__).resolve().parents[1] / "configs" / "naming"
+    return config_root() / "naming"
 
 
 @lru_cache(maxsize=1)

@@ -10,6 +10,7 @@ include pyproject.toml
 include main.py
 include information.py
 include observability.py
+include ozvering_i18n.py
 
 recursive-include agents *.py
 recursive-include automata *.py

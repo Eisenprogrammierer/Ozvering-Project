@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "type": "exchange",
+  "label": "Exchange",
+  "description": "Voluntary or forced transfer of goods, services or rights; the sides bargain, conclude a contract and bear the risk of non-performance.",
+  "quintuple": {
+    "recipient_input": {
+      "label": "exchange offer",
+      "kind": "signal",
+      "keywords": [
+        "товар",
+        "услуга",
+        "цена",
+        "срок",
+        "условие",
+        "выгода",
+        "слово",
+        "договор"
+      ]
+    },
+    "sender_output": {
+      "label": "transferred resource",
+      "kind": "resource",
+      "keywords": [
+        "товар",
+        "плата",
+        "услуга",
+        "кредит",
+        "доля",
+        "золото",
+        "обещание",
+        "печать"
+      ]
+    },
+    "handlers": {
+      "sender": [
+        {
+          "label": "mediator",
+          "kind": "nested_automaton",
+          "keywords": [
+            "цена",
+            "слово",
+            "слух",
+            "связь",
+            "выгода",
+            "риск",
+            "доверие",
+            "тайна"
+          ]
+        },
+        {
+          "label": "contract scheme",
+          "kind": "scheme",
+          "keywords": [
+            "условие",
+            "срок",
+            "залог",
+            "свидетель",
+            "печать",
+            "исключение",
+            "спор",
+            "цена"
+          ]
+        }
+      ],
+      "recipient": [
+        {
+          "label": "scribe",
+          "kind": "nested_automaton",
+          "keywords": [
+            "счёт",
+            "печать",
+            "список",
+            "долг",
+            "срок",
+            "копия",
+            "подпись",
+            "архив"
+          ]
+        },
+        {
+          "label": "price scheme",
+          "kind": "scheme",
+          "keywords": [
+            "спрос",
+            "запас",
+            "цена",
+            "наценка",
+            "риск",
+            "срок",
+            "слух",
+            "порог"
+          ]
+        }
+      ]
+    },
+    "states": {
+      "sender": [
+        {
+          "label": "bargaining",
+          "kind": "state",
+          "keywords": [
+            "цена",
+            "слово",
+            "пауза",
+            "взгляд",
+            "уступка",
+            "риск",
+            "выгода",
+            "обман"
+          ]
+        },
+        {
+          "label": "contract",
+          "kind": "state",
+          "keywords": [
+            "печать",
+            "подпись",
+            "свидетель",
+            "срок",
+            "слово",
+            "копия",
+            "залог",
+            "рука"
+          ]
+        },
+        {
+          "label": "delivery",
+          "kind": "state",
+          "keywords": [
+            "дорога",
+            "караван",
+            "груз",
+            "охрана",
+            "срок",
+            "порт",
+            "таможня",
+            "риск"
+          ]
+        },
+        {
+          "label": "non-performance",
+          "kind": "state",
+          "keywords": [
+            "долг",
+            "позор",
+            "суд",
+            "угроза",
+            "потеря",
+            "слух",
+            "граница",
+            "разрыв"
+          ]
+        }
+      ],
+      "recipient": [
+        {
+          "label": "assessment",
+          "kind": "state",
+          "keywords": [
+            "цена",
+            "качество",
+            "слух",
+            "взгляд",
+            "расчёт",
+            "сомнение",
+            "выгода",
+            "риск"
+          ]
+        },
+        {
+          "label": "bargaining",
+          "kind": "state",
+          "keywords": [
+            "слово",
+            "пауза",
+            "уступка",
+            "цена",
+            "взгляд",
+            "обман",
+            "выгода",
+            "рука"
+          ]
+        },
+        {
+          "label": "consent",
+          "kind": "state",
+          "keywords": [
+            "слово",
+            "печать",
+            "рука",
+            "договор",
+            "доверие",
+            "срок",
+            "цена",
+            "облегчение"
+          ]
+        },
+        {
+          "label": "refusal",
+          "kind": "state",
+          "keywords": [
+            "молчание",
+            "слово",
+            "цена",
+            "страх",
+            "гордость",
+            "риск",
+            "уход",
+            "тень"
+          ]
+        },
+        {
+          "label": "revival",
+          "kind": "state",
+          "keywords": [
+            "шум",
+            "цена",
+            "поток",
+            "удача",
+            "толпа",
+            "золото",
+            "слух",
+            "праздник"
+          ]
+        }
+      ]
+    },
+    "surrounding_influence": {
+      "label": "influence of surrounding automata",
+      "sources": [
+        {
+          "label": "competitors",
+          "kind": "actor",
+          "keywords": [
+            "цена",
+            "перехват",
+            "слух",
+            "товар",
+            "демпинг",
+            "союз",
+            "удар",
+            "тайна"
+          ]
+        },
+        {
+          "label": "power",
+          "kind": "actor",
+          "keywords": [
+            "налог",
+            "пошлина",
+            "разрешение",
+            "проверка",
+            "запрет",
+            "суд",
+            "печать",
+            "охрана"
+          ]
+        },
+        {
+          "label": "bankers",
+          "kind": "actor",
+          "keywords": [
+            "кредит",
+            "процент",
+            "долг",
+            "залог",
+            "риск",
+            "доверие",
+            "золото",
+            "слух"
+          ]
+        },
+        {
+          "label": "road and customs",
+          "kind": "environment",
+          "keywords": [
+            "караван",
+            "порт",
+            "граница",
+            "пошлина",
+            "разбой",
+            "погода",
+            "срок",
+            "склад"
+          ]
+        }
+      ]
+    }
+  },
+  "naming": {
+    "heads": [
+      "obmen",
+      "torg",
+      "sdelka",
+      "dogovor",
+      "kontrakt",
+      "soglashenie",
+      "kompromiss",
+      "uslovie",
+      "ustupka",
+      "predlozhenie",
+      "otvet",
+      "operatsiya",
+      "bank",
+      "birzha",
+      "rynok",
+      "karavan"
+    ],
+    "adjectives": [
+      "torgovy",
+      "rynochny",
+      "birzhevoy",
+      "bankovskiy",
+      "finansovy",
+      "denezhny",
+      "obmenny",
+      "dogovornoy",
+      "dobrovolny",
+      "ravnyy",
+      "vzaimny",
+      "otkryty",
+      "zakryty",
+      "chestny",
+      "khitriy",
+      "bystry",
+      "dlitelnyy",
+      "kratkiy",
+      "uspeshnyy",
+      "riskovannyy",
+      "ekonomicheskiy",
+      "politicheskiy",
+      "sotsialnyy",
+      "informatsionnyy",
+      "sluzhebnyy",
+      "yavnyy",
+      "tayny",
+      "sekretny",
+      "lokalnyy",
+      "masshtabnyy"
+    ],
+    "dependents": [
+      "tovar",
+      "usluga",
+      "sdelka",
+      "dogovor",
+      "kontrakt",
+      "obmen",
+      "torg",
+      "rynok",
+      "tsena",
+      "dengi",
+      "zoloto",
+      "serebro",
+      "moneta",
+      "dolg",
+      "kredit",
+      "protsent",
+      "pribyl",
+      "nalog",
+      "poshlina",
+      "partiya",
+      "lot",
+      "auktsion",
+      "karavan",
+      "port",
+      "sklad",
+      "vygoda",
+      "interes",
+      "doverie",
+      "garant",
+      "posrednik",
+      "svidetel",
+      "protokol",
+      "pechat",
+      "podpis",
+      "uslovie",
+      "ustupka",
+      "predlozhenie",
+      "otvet",
+      "soglashenie",
+      "kompromiss",
+      "mandat",
+      "reglament",
+      "risk",
+      "uspekh",
+      "proval"
+    ],
+    "dependent_adjectives": [
+      "torgovy",
+      "rynochny",
+      "birzhevoy",
+      "bankovskiy",
+      "finansovy",
+      "denezhny",
+      "obmenny",
+      "dogovornoy",
+      "dobrovolny",
+      "ravnyy",
+      "vzaimny",
+      "otkryty",
+      "zakryty",
+      "chestny",
+      "khitriy",
+      "bystry",
+      "dlitelnyy",
+      "kratkiy",
+      "uspeshnyy",
+      "riskovannyy",
+      "ekonomicheskiy",
+      "politicheskiy",
+      "sotsialnyy",
+      "informatsionnyy",
+      "sluzhebnyy",
+      "yavnyy",
+      "tayny",
+      "sekretny",
+      "lokalnyy",
+      "masshtabnyy"
+    ],
+    "extensions": [
+      "po_pervomu_trebovaniyu",
+      "bez_lishnikh_slov",
+      "po_pravu_silnogo",
+      "v_teni_zakona",
+      "radi_obshchego_blaga",
+      "dlya_obshchego_blaga",
+      "na_krayu_propasti",
+      "do_poslednego_rubezha"
+    ]
+  }
+}

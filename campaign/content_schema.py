@@ -13,6 +13,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 import pathlib
@@ -21,7 +22,7 @@ from functools import lru_cache
 from typing import Any, List, Mapping
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCHEMA_DIR = ROOT / "configs" / "schemas"
+SCHEMA_DIR = config_root() / "schemas"
 
 SCHEMA_FILES = {
     "effects": "effects.schema.json",

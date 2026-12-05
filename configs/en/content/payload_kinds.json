@@ -1,0 +1,65 @@
+{
+  "description": "Registry of typed work payloads. A new kind is added through this file; fields are validated by core41.payload without editing a Python list.",
+  "schema": 1,
+  "kinds": {
+    "item": {
+      "label": "item",
+      "describe": "item {item_id} ×{quantity:g}",
+      "required": ["item_id"],
+      "defaults": {
+        "quantity": 1.0,
+        "quality": 1.0,
+        "label": ""
+      },
+      "numeric": ["quantity", "quality"]
+    },
+    "evidence": {
+      "label": "evidence",
+      "describe": "evidence: {claim}",
+      "required": ["claim"],
+      "defaults": {
+        "strength": 0.5,
+        "subject": "",
+        "source": ""
+      },
+      "numeric": ["strength"]
+    },
+    "order": {
+      "label": "order",
+      "describe": "order: {action} → {target}",
+      "required": ["action"],
+      "defaults": {
+        "target": "",
+        "deadline_day": 0,
+        "priority": 0.5
+      },
+      "describe_defaults": {
+        "target": "self"
+      },
+      "numeric": ["deadline_day", "priority"]
+    },
+    "info": {
+      "label": "information",
+      "describe": "information: {topic} ({confidence:.2f})",
+      "required": ["topic"],
+      "defaults": {
+        "confidence": 0.5,
+        "source": ""
+      },
+      "numeric": ["confidence"]
+    },
+    "force": {
+      "label": "coercion",
+      "describe": "coercion: {intent}",
+      "required": [],
+      "defaults": {
+        "intent": "",
+        "severity": 0.5
+      },
+      "describe_defaults": {
+        "intent": "no intent"
+      },
+      "numeric": ["severity"]
+    }
+  }
+}

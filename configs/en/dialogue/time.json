@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "description": "D7.3: time through text. Durations, times of day, pace, and messages are data; only TimeGuide advances the campaign when allow_actions=True.",
+  "wait_seconds": 240,
+  "cycle_seconds": 86400,
+  "phases": {
+    "noun:morning": {"hour": 6, "label": "morning"},
+    "noun:evening": {"hour": 18, "label": "evening"},
+    "noun:night": {"hour": 22, "label": "night"}
+  },
+  "speeds": {
+    "up": {
+      "label": "speed up",
+      "done": "Pace increased: %s.",
+      "limit": "It cannot go any faster: %s."
+    },
+    "down": {
+      "label": "slow down",
+      "done": "Pace decreased: %s.",
+      "limit": "It cannot go any slower: %s."
+    },
+    "reset": {
+      "label": "reset pace",
+      "done": "Pace reset: %s.",
+      "limit": "The pace is already at minimum: %s."
+    }
+  },
+  "messages": {
+    "waited": "You waited %s. It is now %s, pace %s.",
+    "planned_wait": "You could wait %s. It is now %s, pace %s.",
+    "arrived": "You waited until: %s. It is now %s.",
+    "planned_phase": "You could wait until: %s. It is now %s.",
+    "unknown_phase": "I don't know that phase: %s.",
+    "speed_done": "%s It is now %s, pace %s.",
+    "speed_planned": "You could change the pace: %s. It is now %s.",
+    "speed_limit": "%s It is now %s, pace %s.",
+    "no_campaign": "No campaign: time does not pass.",
+    "finished": "The campaign is over: time stands still.",
+    "finished_during": "Time passed, but the campaign ended: %s.",
+    "not_time": "That is not a time command."
+  }
+}

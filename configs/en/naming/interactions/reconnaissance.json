@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "type": "reconnaissance",
+  "label": "Reconnaissance",
+  "description": "The sender gathers hidden information, the recipient analyzes it and makes a decision.",
+  "quintuple": {
+    "recipient_input": {
+      "label": "signal and shadow",
+      "kind": "signal",
+      "keywords": [
+        "след",
+        "шум",
+        "тень",
+        "слух",
+        "свет",
+        "запись",
+        "карта",
+        "молчание"
+      ]
+    },
+    "sender_output": {
+      "label": "dispatch and map",
+      "kind": "information",
+      "keywords": [
+        "донесение",
+        "карта",
+        "запись",
+        "сводка",
+        "доклад",
+        "след",
+        "тайна",
+        "ошибка"
+      ]
+    },
+    "handlers": {
+      "sender": [
+        {
+          "label": "scout",
+          "kind": "nested_automaton",
+          "keywords": [
+            "след",
+            "тень",
+            "взгляд",
+            "слух",
+            "тишина",
+            "дорога",
+            "риск",
+            "доклад"
+          ]
+        },
+        {
+          "label": "observation scheme",
+          "kind": "scheme",
+          "keywords": [
+            "точка",
+            "время",
+            "след",
+            "шум",
+            "свет",
+            "тень",
+            "запись",
+            "уход"
+          ]
+        }
+      ],
+      "recipient": [
+        {
+          "label": "analyst",
+          "kind": "nested_automaton",
+          "keywords": [
+            "сводка",
+            "карта",
+            "вопрос",
+            "ошибка",
+            "вывод",
+            "риск",
+            "память",
+            "слово"
+          ]
+        },
+        {
+          "label": "check scheme",
+          "kind": "scheme",
+          "keywords": [
+            "критерий",
+            "ответ",
+            "ошибка",
+            "свидетель",
+            "риск",
+            "повтор",
+            "вывод",
+            "печать"
+          ]
+        }
+      ]
+    },
+    "states": {
+      "sender": [
+        {
+          "label": "search",
+          "kind": "state",
+          "keywords": [
+            "след",
+            "тень",
+            "слух",
+            "дорога",
+            "взгляд",
+            "время",
+            "риск",
+            "тишина"
+          ]
+        },
+        {
+          "label": "surveillance",
+          "kind": "state",
+          "keywords": [
+            "тень",
+            "шаг",
+            "пауза",
+            "взгляд",
+            "шум",
+            "риск",
+            "терпение",
+            "молчание"
+          ]
+        },
+        {
+          "label": "fixation",
+          "kind": "state",
+          "keywords": [
+            "запись",
+            "карта",
+            "знак",
+            "свет",
+            "слух",
+            "точка",
+            "печать",
+            "тишина"
+          ]
+        },
+        {
+          "label": "care",
+          "kind": "state",
+          "keywords": [
+            "тень",
+            "шаг",
+            "дорога",
+            "молчание",
+            "риск",
+            "след",
+            "ночь",
+            "граница"
+          ]
+        }
+      ],
+      "recipient": [
+        {
+          "label": "expectation",
+          "kind": "state",
+          "keywords": [
+            "тишина",
+            "время",
+            "взгляд",
+            "слух",
+            "свет",
+            "надежда",
+            "страх",
+            "риск"
+          ]
+        },
+        {
+          "label": "analysis",
+          "kind": "state",
+          "keywords": [
+            "карта",
+            "сводка",
+            "вопрос",
+            "ошибка",
+            "вывод",
+            "риск",
+            "память",
+            "слово"
+          ]
+        },
+        {
+          "label": "doubt",
+          "kind": "state",
+          "keywords": [
+            "ошибка",
+            "слух",
+            "тень",
+            "вопрос",
+            "риск",
+            "молчание",
+            "пауза",
+            "страх"
+          ]
+        },
+        {
+          "label": "decision",
+          "kind": "state",
+          "keywords": [
+            "вывод",
+            "печать",
+            "слово",
+            "приказ",
+            "риск",
+            "цель",
+            "рука",
+            "тишина"
+          ]
+        }
+      ]
+    },
+    "surrounding_influence": {
+      "label": "influence of surrounding automata",
+      "sources": [
+        {
+          "label": "opponent",
+          "kind": "actor",
+          "keywords": [
+            "охрана",
+            "патруль",
+            "след",
+            "шум",
+            "свет",
+            "обман",
+            "удар",
+            "тайна"
+          ]
+        },
+        {
+          "label": "weather",
+          "kind": "environment",
+          "keywords": [
+            "дождь",
+            "снег",
+            "туман",
+            "ночь",
+            "ветер",
+            "грязь",
+            "холод",
+            "свет"
+          ]
+        },
+        {
+          "label": "power",
+          "kind": "actor",
+          "keywords": [
+            "приказ",
+            "запрет",
+            "печать",
+            "срок",
+            "страх",
+            "награда",
+            "граница",
+            "суд"
+          ]
+        },
+        {
+          "label": "rumor",
+          "kind": "environment",
+          "keywords": [
+            "молва",
+            "ложь",
+            "страх",
+            "имя",
+            "тень",
+            "шум",
+            "слово",
+            "хаос"
+          ]
+        }
+      ]
+    }
+  },
+  "naming": {
+    "heads": [
+      "razvedka",
+      "nablyudenie",
+      "vyslezhivanie",
+      "slezhka",
+      "perekhvat",
+      "donos",
+      "svodka",
+      "doklad",
+      "operatsiya",
+      "aktsiya",
+      "zadacha",
+      "programma",
+      "strategiya",
+      "taktika",
+      "model",
+      "protsedura",
+      "protokol",
+      "risk"
+    ],
+    "adjectives": [
+      "tayny",
+      "sekretny",
+      "yavnyy",
+      "skrytyy",
+      "vnezapnyy",
+      "bystry",
+      "kratkiy",
+      "dlitelnyy",
+      "lokalnyy",
+      "masshtabnyy",
+      "informatsionnyy",
+      "psikhologicheskiy",
+      "sotsialnyy",
+      "politicheskiy",
+      "voenny",
+      "sluzhebnyy",
+      "riskovannyy",
+      "uspeshnyy",
+      "pokaznoy",
+      "zhestkiy",
+      "myagkiy",
+      "nochnoy"
+    ],
+    "dependents": [
+      "agent",
+      "informator",
+      "nablyudatel",
+      "sled",
+      "tayna",
+      "donos",
+      "svodka",
+      "doklad",
+      "protokol",
+      "zakladka",
+      "perekhvat",
+      "informatsiya",
+      "znanie",
+      "doverie",
+      "interes",
+      "risk",
+      "oshibka",
+      "proval",
+      "uspekh",
+      "granitsa",
+      "perimetr",
+      "okhrana",
+      "karavan",
+      "port",
+      "sklad",
+      "doroga",
+      "marshrut",
+      "tsel",
+      "zadacha",
+      "konflikt",
+      "storona",
+      "sluzhba"
+    ],
+    "dependent_adjectives": [
+      "tayny",
+      "sekretny",
+      "yavnyy",
+      "skrytyy",
+      "vnezapnyy",
+      "bystry",
+      "kratkiy",
+      "dlitelnyy",
+      "lokalnyy",
+      "masshtabnyy",
+      "informatsionnyy",
+      "psikhologicheskiy",
+      "sotsialnyy",
+      "politicheskiy",
+      "voenny",
+      "sluzhebnyy",
+      "riskovannyy",
+      "uspeshnyy",
+      "pokaznoy",
+      "zhestkiy",
+      "myagkiy",
+      "nochnoy"
+    ],
+    "extensions": [
+      "v_teni_zakona",
+      "bez_lishnikh_slov",
+      "po_pervomu_trebovaniyu",
+      "na_krayu_propasti",
+      "do_poslednego_rubezha",
+      "v_chas_trevogi",
+      "radi_obshchego_blaga"
+    ]
+  }
+}

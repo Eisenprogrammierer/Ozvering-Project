@@ -46,6 +46,10 @@ class App(
         from view.support.settings_store import load_settings
 
         self.settings = load_settings()
+        from ozvering_i18n import set_language
+
+        set_language(self.settings.get("language", "ru"))
+        self.restart_requested = False
         self.fullscreen = False
         self.checkpoint = str(checkpoint or "")
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -141,7 +145,20 @@ def main(argv=None):
     app = App(checkpoint=checkpoint)
     if fullscreen:
         app.toggle_fullscreen()
-    return app.run()
+    code = app.run()
+    if app.restart_requested:
+        return _restart_process(argv)
+    return code
+
+
+def _restart_process(argv):
+    """Перезапустить игру после смены языка."""
+    import os
+
+    logger.info("Перезапуск приложения для применения языка")
+    executable = sys.executable or "python"
+    os.execv(executable, [executable, *sys.argv[:1], *argv])
+    return 0
 
 
 if __name__ == "__main__":

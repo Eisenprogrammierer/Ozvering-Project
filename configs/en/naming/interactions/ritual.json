@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "type": "ritual",
+  "label": "Ritual",
+  "description": "The sender performs a rite or oath, the recipient accepts the sign and confirms belonging.",
+  "quintuple": {
+    "recipient_input": {
+      "label": "sign and call",
+      "kind": "signal",
+      "keywords": [
+        "знак",
+        "слово",
+        "звук",
+        "свет",
+        "огонь",
+        "тишина",
+        "присяга",
+        "имя"
+      ]
+    },
+    "sender_output": {
+      "label": "rite and oath",
+      "kind": "meaning",
+      "keywords": [
+        "обряд",
+        "ритуал",
+        "присяга",
+        "благословение",
+        "слово",
+        "знак",
+        "память",
+        "жертва"
+      ]
+    },
+    "handlers": {
+      "sender": [
+        {
+          "label": "priest",
+          "kind": "nested_automaton",
+          "keywords": [
+            "слово",
+            "обряд",
+            "огонь",
+            "тишина",
+            "знак",
+            "память",
+            "голос",
+            "вера"
+          ]
+        },
+        {
+          "label": "rite scheme",
+          "kind": "scheme",
+          "keywords": [
+            "шаг",
+            "слово",
+            "знак",
+            "время",
+            "место",
+            "тишина",
+            "присяга",
+            "печать"
+          ]
+        }
+      ],
+      "recipient": [
+        {
+          "label": "community",
+          "kind": "nested_automaton",
+          "keywords": [
+            "круг",
+            "слово",
+            "память",
+            "вера",
+            "надежда",
+            "тишина",
+            "знак",
+            "огонь"
+          ]
+        },
+        {
+          "label": "participation scheme",
+          "kind": "scheme",
+          "keywords": [
+            "место",
+            "шаг",
+            "слово",
+            "знак",
+            "тишина",
+            "присяга",
+            "имя",
+            "память"
+          ]
+        }
+      ]
+    },
+    "states": {
+      "sender": [
+        {
+          "label": "preparation",
+          "kind": "state",
+          "keywords": [
+            "тишина",
+            "свет",
+            "огонь",
+            "знак",
+            "слово",
+            "место",
+            "время",
+            "память"
+          ]
+        },
+        {
+          "label": "performance",
+          "kind": "state",
+          "keywords": [
+            "голос",
+            "огонь",
+            "слово",
+            "знак",
+            "круг",
+            "тишина",
+            "присяга",
+            "трепет"
+          ]
+        },
+        {
+          "label": "silence",
+          "kind": "state",
+          "keywords": [
+            "молчание",
+            "свет",
+            "память",
+            "знак",
+            "взгляд",
+            "огонь",
+            "время",
+            "трепет"
+          ]
+        },
+        {
+          "label": "completion",
+          "kind": "state",
+          "keywords": [
+            "слово",
+            "печать",
+            "имя",
+            "знак",
+            "память",
+            "тепло",
+            "тишина",
+            "покой"
+          ]
+        }
+      ],
+      "recipient": [
+        {
+          "label": "expectation",
+          "kind": "state",
+          "keywords": [
+            "тишина",
+            "взгляд",
+            "слово",
+            "знак",
+            "время",
+            "трепет",
+            "надежда",
+            "страх"
+          ]
+        },
+        {
+          "label": "involvement",
+          "kind": "state",
+          "keywords": [
+            "круг",
+            "слово",
+            "память",
+            "вера",
+            "тепло",
+            "знак",
+            "имя",
+            "радость"
+          ]
+        },
+        {
+          "label": "awe",
+          "kind": "state",
+          "keywords": [
+            "страх",
+            "тишина",
+            "свет",
+            "огонь",
+            "дрожь",
+            "слово",
+            "знак",
+            "молчание"
+          ]
+        },
+        {
+          "label": "disappointment",
+          "kind": "state",
+          "keywords": [
+            "пустота",
+            "молчание",
+            "тень",
+            "сомнение",
+            "уход",
+            "холод",
+            "память",
+            "слеза"
+          ]
+        }
+      ]
+    },
+    "surrounding_influence": {
+      "label": "influence of surrounding automata",
+      "sources": [
+        {
+          "label": "tradition",
+          "kind": "environment",
+          "keywords": [
+            "канон",
+            "память",
+            "слово",
+            "обряд",
+            "знак",
+            "имя",
+            "граница",
+            "спор"
+          ]
+        },
+        {
+          "label": "power",
+          "kind": "actor",
+          "keywords": [
+            "печать",
+            "приказ",
+            "запрет",
+            "суд",
+            "страх",
+            "награда",
+            "граница",
+            "слово"
+          ]
+        },
+        {
+          "label": "community",
+          "kind": "actor",
+          "keywords": [
+            "круг",
+            "поддержка",
+            "слух",
+            "доля",
+            "сосед",
+            "доверие",
+            "граница",
+            "молчание"
+          ]
+        },
+        {
+          "label": "unbelief",
+          "kind": "environment",
+          "keywords": [
+            "сомнение",
+            "насмешка",
+            "молчание",
+            "тьма",
+            "слух",
+            "спор",
+            "тень",
+            "хаос"
+          ]
+        }
+      ]
+    }
+  },
+  "naming": {
+    "heads": [
+      "ritual",
+      "obryad",
+      "prisyaga",
+      "propoved",
+      "traditsiya",
+      "pamyat",
+      "znak",
+      "simvol",
+      "pesn",
+      "molitva",
+      "prazdnik",
+      "sluzhba",
+      "obet"
+    ],
+    "adjectives": [
+      "torzhestvenny",
+      "svyashchenny",
+      "dukhovny",
+      "vechny",
+      "tayny",
+      "drevniy",
+      "strogi",
+      "verny",
+      "krotkiy",
+      "svetly",
+      "zolotoy",
+      "serebryany",
+      "nochnoy",
+      "obshchinny",
+      "bratskiy",
+      "sestrinskiy",
+      "semeyny",
+      "rodovoy",
+      "kulturnyy",
+      "sotsialnyy",
+      "politicheskiy",
+      "psikhologicheskiy",
+      "masshtabnyy",
+      "lokalnyy",
+      "yavnyy",
+      "sekretny",
+      "pokaznoy"
+    ],
+    "dependents": [
+      "prisyaga",
+      "obet",
+      "molitva",
+      "vera",
+      "nadezhda",
+      "lyubov",
+      "pamyat",
+      "traditsiya",
+      "obryad",
+      "ritual",
+      "zhertva",
+      "slovo",
+      "znak",
+      "simvol",
+      "imya",
+      "semya",
+      "rod",
+      "obshchina",
+      "bratya",
+      "sestry",
+      "zhizn",
+      "smert",
+      "ogon",
+      "zemlya",
+      "nebo",
+      "solntse",
+      "luna",
+      "blagoslovenie"
+    ],
+    "dependent_adjectives": [
+      "torzhestvenny",
+      "svyashchenny",
+      "dukhovny",
+      "vechny",
+      "tayny",
+      "drevniy",
+      "strogi",
+      "verny",
+      "krotkiy",
+      "svetly",
+      "zolotoy",
+      "serebryany",
+      "nochnoy",
+      "obshchinny",
+      "bratskiy",
+      "sestrinskiy",
+      "semeyny",
+      "rodovoy",
+      "kulturnyy",
+      "sotsialnyy",
+      "politicheskiy",
+      "psikhologicheskiy",
+      "masshtabnyy",
+      "lokalnyy",
+      "yavnyy",
+      "sekretny",
+      "pokaznoy"
+    ],
+    "extensions": [
+      "radi_vechnosti",
+      "radi_obshchego_blaga",
+      "dlya_obshchego_blaga",
+      "po_zovu_dolga",
+      "v_chas_trevogi",
+      "na_krayu_propasti",
+      "do_poslednego_rubezha",
+      "bez_lishnikh_slov"
+    ]
+  }
+}

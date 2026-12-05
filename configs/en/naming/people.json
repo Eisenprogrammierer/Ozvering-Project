@@ -1,0 +1,2992 @@
+{
+  "schema": 1,
+  "default_culture": "russian",
+  "cultures": {
+    "russian": {
+      "label": "Russian",
+      "description": "East Slavic given names and surnames.",
+      "given": {
+        "m": [
+          "Ivan",
+          "Pyotr",
+          "Alexei",
+          "Dmitri",
+          "Sergei",
+          "Nikolai",
+          "Fyodor",
+          "Mikhail",
+          "Andrei",
+          "Yaroslav",
+          "Svyatoslav",
+          "Timofei",
+          "Grigori",
+          "Yegor",
+          "Makar",
+          "Lev"
+        ],
+        "f": [
+          "Anna",
+          "Maria",
+          "Elena",
+          "Olga",
+          "Natalia",
+          "Sofia",
+          "Vera",
+          "Nadezhda",
+          "Lyubov",
+          "Daria",
+          "Ksenia",
+          "Polina",
+          "Arina",
+          "Milana",
+          "Evdokia",
+          "Zoya"
+        ]
+      },
+      "family": {
+        "m": [
+          "Ivanov",
+          "Petrov",
+          "Smirnov",
+          "Kuznetsov",
+          "Sokolov",
+          "Morozov",
+          "Volkov",
+          "Lebedev",
+          "Novikov",
+          "Orlov",
+          "Kovalyov",
+          "Zakharov",
+          "Belyaev",
+          "Tarasov",
+          "Komarov",
+          "Gordeev"
+        ],
+        "f": [
+          "Ivanova",
+          "Petrova",
+          "Smirnova",
+          "Kuznetsova",
+          "Sokolova",
+          "Morozova",
+          "Volkova",
+          "Lebedeva",
+          "Novikova",
+          "Orlova",
+          "Kovalyova",
+          "Zakharova",
+          "Belyaeva",
+          "Tarasova",
+          "Komarova",
+          "Gordeeva"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "germanic": {
+      "label": "Germanic",
+      "description": "German, Austrian and Swiss names.",
+      "given": {
+        "m": [
+          "Wolfgang",
+          "Klaus",
+          "Otto",
+          "Hans",
+          "Friedrich",
+          "Ludwig",
+          "Konrad",
+          "Dieter",
+          "Ulrich",
+          "Maximilian",
+          "Lorenz",
+          "Emil",
+          "Albrecht",
+          "Armin",
+          "Bernd",
+          "Bernhard",
+          "Bruno",
+          "Werner",
+          "Wilhelm",
+          "Helmut",
+          "Heinrich",
+          "Herbert",
+          "Hermann",
+          "Gottfried",
+          "Gustav",
+          "Günther",
+          "Siegfried",
+          "Joachim",
+          "Josef",
+          "Johann",
+          "Karl",
+          "Kurt",
+          "Leopold",
+          "Manfred",
+          "Martin",
+          "Matthias",
+          "Nikolaus",
+          "Paul",
+          "Peter",
+          "Rainer",
+          "Reinhard",
+          "Ralf",
+          "Richard",
+          "Robert",
+          "Rudolf",
+          "Sebastian",
+          "Theodor",
+          "Ferdinand",
+          "Franz",
+          "Heinz",
+          "Hartmut",
+          "Horst",
+          "Stefan",
+          "Eberhard",
+          "Edgar",
+          "Ernst",
+          "Erich",
+          "Jürgen",
+          "Julius"
+        ],
+        "f": [
+          "Greta",
+          "Helga",
+          "Ingrid",
+          "Klara",
+          "Marlene",
+          "Elsa",
+          "Hanna",
+          "Liselotte",
+          "Magda",
+          "Ursula",
+          "Anneliese",
+          "Frieda",
+          "Agnes",
+          "Adelheid",
+          "Angelika",
+          "Annette",
+          "Beata",
+          "Bertha",
+          "Brigitta",
+          "Waltraud",
+          "Wilma",
+          "Gerda",
+          "Gertrud",
+          "Gisela",
+          "Dorothea",
+          "Eva",
+          "Irma",
+          "Johanna",
+          "Karoline",
+          "Katharina",
+          "Kornelia",
+          "Christina",
+          "Lea",
+          "Lena",
+          "Lisbeth",
+          "Lotte",
+          "Maria",
+          "Monika",
+          "Regina",
+          "Renata",
+          "Rosina",
+          "Sabine",
+          "Sylvia",
+          "Sophie",
+          "Susanna",
+          "Therese",
+          "Trudi",
+          "Ute",
+          "Haidemarie",
+          "Hedwig",
+          "Charlotte",
+          "Edith",
+          "Erika",
+          "Emma"
+        ]
+      },
+      "family": {
+        "m": [
+          "Müller",
+          "Schmidt",
+          "Schneider",
+          "Fischer",
+          "Weber",
+          "Maier",
+          "Wagner",
+          "Becker",
+          "Hofmann",
+          "Schulz",
+          "Köhler",
+          "Richter",
+          "Bauer",
+          "Braun",
+          "Wolf",
+          "Huber",
+          "Dietrich",
+          "Seidel",
+          "Kaiser",
+          "Klein",
+          "Koch",
+          "Krause",
+          "Krüger",
+          "Lange",
+          "Lechmann",
+          "Metzger",
+          "Neumann",
+          "Neubauer",
+          "Ott",
+          "Peters",
+          "Pfeifer",
+          "Reich",
+          "Rauch",
+          "Rosenberg",
+          "Schwarz",
+          "Scher",
+          "Schmitz",
+          "Steiner",
+          "Stolz",
+          "Thomas",
+          "Vogel",
+          "Frank",
+          "Fuchs",
+          "Hartmann",
+          "Herrmann",
+          "Horn",
+          "Zimmermann",
+          "Schuster",
+          "Ebert",
+          "Jung",
+          "Baumann",
+          "Berger",
+          "Brandt",
+          "Weiß",
+          "Winkler",
+          "Gross",
+          "König",
+          "Lehmann",
+          "Moser",
+          "Roth",
+          "Sommer",
+          "Feld",
+          "Heid"
+        ],
+        "f": [
+          "Müller",
+          "Schmidt",
+          "Schneider",
+          "Fischer",
+          "Weber",
+          "Maier",
+          "Wagner",
+          "Becker",
+          "Hofmann",
+          "Schulz",
+          "Köhler",
+          "Richter",
+          "Bauer",
+          "Braun",
+          "Wolf",
+          "Huber",
+          "Dietrich",
+          "Seidel",
+          "Kaiser",
+          "Klein",
+          "Koch",
+          "Krause",
+          "Krüger",
+          "Lange",
+          "Lechmann",
+          "Metzger",
+          "Neumann",
+          "Neubauer",
+          "Ott",
+          "Peters",
+          "Pfeifer",
+          "Reich",
+          "Rauch",
+          "Rosenberg",
+          "Schwarz",
+          "Scher",
+          "Schmitz",
+          "Steiner",
+          "Stolz",
+          "Thomas",
+          "Vogel",
+          "Frank",
+          "Fuchs",
+          "Hartmann",
+          "Herrmann",
+          "Horn",
+          "Zimmermann",
+          "Schuster",
+          "Ebert",
+          "Jung",
+          "Baumann",
+          "Berger",
+          "Brandt",
+          "Weiß",
+          "Winkler",
+          "Gross",
+          "König",
+          "Lehmann",
+          "Moser",
+          "Roth",
+          "Sommer",
+          "Feld",
+          "Heid"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "nordic": {
+      "label": "Nordic",
+      "description": "Northern names with patronymic bynames.",
+      "given": {
+        "m": [
+          "Ivar",
+          "Björn",
+          "Ragnar",
+          "Sigurd",
+          "Halvar",
+          "Eirik",
+          "Leif",
+          "Harald",
+          "Svein",
+          "Thorvald",
+          "Aslak",
+          "Ketil"
+        ],
+        "f": [
+          "Astrid",
+          "Freyja",
+          "Signy",
+          "Helga",
+          "Ingrid",
+          "Tyra",
+          "Gunnhild",
+          "Ragnhild",
+          "Solveig",
+          "Thordis",
+          "Liv",
+          "Brynhild"
+        ]
+      },
+      "family": {
+        "m": [
+          "Sturluson",
+          "Haraldsson",
+          "Eiriksson",
+          "Björnsson",
+          "Sigurdsson",
+          "Leifsson",
+          "Thorvaldsson",
+          "Aslaksson",
+          "Ketilsson",
+          "Sveinsson"
+        ],
+        "f": [
+          "Sturludóttir",
+          "Haraldsdóttir",
+          "Eiriksdóttir",
+          "Björnsdóttir",
+          "Sigurdsdóttir",
+          "Leifsdóttir",
+          "Thorvaldsdóttir",
+          "Aslaksdóttir",
+          "Ketilsdóttir",
+          "Sveinsdóttir"
+        ]
+      },
+      "patterns": [
+        "{given} {family}",
+        "{given} {family}"
+      ]
+    },
+    "anglo": {
+      "label": "English",
+      "description": "English and Scottish names.",
+      "given": {
+        "m": [
+          "Edward",
+          "Henry",
+          "Thomas",
+          "Oliver",
+          "James",
+          "Arthur",
+          "Richard",
+          "William",
+          "George",
+          "Charles",
+          "Edmund",
+          "Robert"
+        ],
+        "f": [
+          "Eleanor",
+          "Margaret",
+          "Elizabeth",
+          "Charlotte",
+          "Alice",
+          "Mary",
+          "Jane",
+          "Victoria",
+          "Agnes",
+          "Beatrice",
+          "Catherine",
+          "Rosamund"
+        ]
+      },
+      "family": {
+        "m": [
+          "Smith",
+          "Johnson",
+          "Williams",
+          "Brown",
+          "Taylor",
+          "Morgan",
+          "Clark",
+          "Harris",
+          "Bennett",
+          "Wallace",
+          "Campbell",
+          "Douglas"
+        ],
+        "f": [
+          "Smith",
+          "Johnson",
+          "Williams",
+          "Brown",
+          "Taylor",
+          "Morgan",
+          "Clark",
+          "Harris",
+          "Bennett",
+          "Wallace",
+          "Campbell",
+          "Douglas"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "french": {
+      "label": "French",
+      "description": "French given names and surnames.",
+      "given": {
+        "m": [
+          "Jean",
+          "Pierre",
+          "Louis",
+          "Henri",
+          "Étienne",
+          "Guillaume",
+          "Philippe",
+          "Marcel",
+          "Raymond",
+          "Auguste",
+          "Léon",
+          "Armand"
+        ],
+        "f": [
+          "Marie",
+          "Jeanne",
+          "Élisabeth",
+          "Catherine",
+          "Margot",
+          "Céline",
+          "Antoinette",
+          "Louise",
+          "Clémence",
+          "Odette",
+          "Yvette",
+          "Florence"
+        ]
+      },
+      "family": {
+        "m": [
+          "Dupont",
+          "Lafontaine",
+          "Moreau",
+          "Lefebvre",
+          "Bernard",
+          "Dubois",
+          "Rousseau",
+          "Marchand",
+          "Leroy",
+          "Gauthier",
+          "Chevalier",
+          "Bonnet"
+        ],
+        "f": [
+          "Dupont",
+          "Lafontaine",
+          "Moreau",
+          "Lefebvre",
+          "Bernard",
+          "Dubois",
+          "Rousseau",
+          "Marchand",
+          "Leroy",
+          "Gauthier",
+          "Chevalier",
+          "Bonnet"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "italian": {
+      "label": "Italian",
+      "description": "Italian given names and surnames.",
+      "given": {
+        "m": [
+          "Lorenzo",
+          "Marco",
+          "Alessandro",
+          "Giovanni",
+          "Matteo",
+          "Luca",
+          "Francesco",
+          "Antonio",
+          "Pietro",
+          "Stefano",
+          "Nicolò",
+          "Dario"
+        ],
+        "f": [
+          "Giulia",
+          "Sofia",
+          "Francesca",
+          "Anna",
+          "Chiara",
+          "Valentina",
+          "Laura",
+          "Beatrice",
+          "Isabella",
+          "Rosa",
+          "Lucia",
+          "Ornella"
+        ]
+      },
+      "family": {
+        "m": [
+          "Rossi",
+          "Bianchi",
+          "Ferrari",
+          "Romano",
+          "Colombo",
+          "Rizzi",
+          "Marino",
+          "Greco",
+          "Lombardi",
+          "Conti",
+          "De Luca",
+          "Mancini"
+        ],
+        "f": [
+          "Rossi",
+          "Bianchi",
+          "Ferrari",
+          "Romano",
+          "Colombo",
+          "Rizzi",
+          "Marino",
+          "Greco",
+          "Lombardi",
+          "Conti",
+          "De Luca",
+          "Mancini"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "iberian": {
+      "label": "Iberian",
+      "description": "Spanish and Portuguese names.",
+      "given": {
+        "m": [
+          "Diego",
+          "Juan",
+          "Miguel",
+          "Alonso",
+          "Rodrigo",
+          "Fernando",
+          "Santiago",
+          "Enrique",
+          "Rafael",
+          "Andrés",
+          "Joaquín",
+          "Tomás"
+        ],
+        "f": [
+          "Isabel",
+          "Carmen",
+          "Lucía",
+          "María",
+          "Elena",
+          "Pilar",
+          "Rosa",
+          "Ana",
+          "Mireya",
+          "Catalina",
+          "Beatriz",
+          "Inés"
+        ]
+      },
+      "family": {
+        "m": [
+          "García",
+          "Fernández",
+          "López",
+          "Martínez",
+          "Sánchez",
+          "Pérez",
+          "Gómez",
+          "Ruiz",
+          "Díaz",
+          "Álvarez",
+          "Silva",
+          "Costa"
+        ],
+        "f": [
+          "García",
+          "Fernández",
+          "López",
+          "Martínez",
+          "Sánchez",
+          "Pérez",
+          "Gómez",
+          "Ruiz",
+          "Díaz",
+          "Álvarez",
+          "Silva",
+          "Costa"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "celtic": {
+      "label": "Celtic",
+      "description": "Irish, Welsh and Scottish names.",
+      "given": {
+        "m": [
+          "Brendan",
+          "Cormac",
+          "Declan",
+          "Finn",
+          "Cillian",
+          "Owen",
+          "Rian",
+          "Tarlach",
+          "Connal",
+          "Aidan",
+          "Mel",
+          "Gwydion"
+        ],
+        "f": [
+          "Brigid",
+          "Morrigan",
+          "Eirin",
+          "Maeve",
+          "Niamh",
+          "Orla",
+          "Ronan",
+          "Sinéad",
+          "Gwyneth",
+          "Bronwyn",
+          "Cailin",
+          "Deirdre"
+        ]
+      },
+      "family": {
+        "m": [
+          "O'Brien",
+          "MacCormack",
+          "O'Connor",
+          "MacLear",
+          "O'Neill",
+          "MacGregor",
+          "O'Shea",
+          "MacKenzie",
+          "O'Reilly",
+          "Llewellyn",
+          "Murphy",
+          "Carey"
+        ],
+        "f": [
+          "O'Brien",
+          "MacCormack",
+          "O'Connor",
+          "MacLear",
+          "O'Neill",
+          "MacGregor",
+          "O'Shea",
+          "MacKenzie",
+          "O'Reilly",
+          "Llewellyn",
+          "Murphy",
+          "Carey"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "greek": {
+      "label": "Greek",
+      "description": "Greek given names and surnames.",
+      "given": {
+        "m": [
+          "Alexandros",
+          "Nikos",
+          "Dimitrios",
+          "Konstantinos",
+          "Yannis",
+          "Spyridon",
+          "Theodoros",
+          "Andreas",
+          "Stavros",
+          "Pavlos",
+          "Odysseus",
+          "Hector"
+        ],
+        "f": [
+          "Elena",
+          "Athena",
+          "Sofia",
+          "Maria",
+          "Irene",
+          "Calliope",
+          "Penelope",
+          "Ariadne",
+          "Despina",
+          "Evangelia",
+          "Fotini",
+          "Zoe"
+        ]
+      },
+      "family": {
+        "m": [
+          "Papadopoulos",
+          "Karamanis",
+          "Nikolaidis",
+          "Stavridis",
+          "Antonopoulos",
+          "Vlachos",
+          "Dimitriadis",
+          "Mavridis",
+          "Petridis",
+          "Sotiriou",
+          "Yannopoulos",
+          "Kosmopoulos"
+        ],
+        "f": [
+          "Papadopoulou",
+          "Karamani",
+          "Nikolaidou",
+          "Stavridi",
+          "Antonopoulou",
+          "Vlachou",
+          "Dimitriadou",
+          "Mavridi",
+          "Petridou",
+          "Sotiriou",
+          "Yannopoulou",
+          "Kosmopoulou"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "arabic": {
+      "label": "Arabic",
+      "description": "Arabic names with patronymic bynames.",
+      "given": {
+        "m": [
+          "Ahmad",
+          "Muhammad",
+          "Ali",
+          "Hassan",
+          "Hussein",
+          "Omar",
+          "Khalid",
+          "Yusuf",
+          "Ibrahim",
+          "Tariq",
+          "Salim",
+          "Zayd"
+        ],
+        "f": [
+          "Aisha",
+          "Fatima",
+          "Layla",
+          "Zaynab",
+          "Maryam",
+          "Khadija",
+          "Safiya",
+          "Amira",
+          "Nur",
+          "Salma",
+          "Rufayda",
+          "Jamila"
+        ]
+      },
+      "family": {
+        "m": [
+          "al-Rashid",
+          "ibn Hassan",
+          "al-Mansur",
+          "al-Faruq",
+          "ibn Yusuf",
+          "al-Hakim",
+          "al-Jabiri",
+          "ibn Tariq",
+          "al-Nasr",
+          "al-Kindi",
+          "al-Bakri",
+          "ibn Omar"
+        ],
+        "f": [
+          "al-Rashid",
+          "al-Mansur",
+          "al-Faruq",
+          "al-Hakim",
+          "al-Jabiri",
+          "al-Nasr",
+          "al-Kindi",
+          "al-Bakri",
+          "al-Zahra",
+          "al-Sabr",
+          "al-Amal",
+          "al-Nur"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "persian": {
+      "label": "Persian",
+      "description": "Persian given names and bynames.",
+      "given": {
+        "m": [
+          "Ardashir",
+          "Kurosh",
+          "Darius",
+          "Farhad",
+          "Reza",
+          "Khosrow",
+          "Bahram",
+          "Siavash",
+          "Parviz",
+          "Amir",
+          "Shahin",
+          "Navid"
+        ],
+        "f": [
+          "Scheherazade",
+          "Parvana",
+          "Leila",
+          "Shirin",
+          "Azadeh",
+          "Farideh",
+          "Nazanin",
+          "Gulnara",
+          "Roxana",
+          "Afsaneh",
+          "Mina",
+          "Simin"
+        ]
+      },
+      "family": {
+        "m": [
+          "Khorasani",
+          "Shirazi",
+          "Tehrani",
+          "Isfahani",
+          "Parsi",
+          "Sassani",
+          "Achaemenid",
+          "Zand",
+          "Kayani",
+          "Bakhtiari",
+          "Luri",
+          "Tabari"
+        ],
+        "f": [
+          "Khorasani",
+          "Shirazi",
+          "Tehrani",
+          "Isfahani",
+          "Parsi",
+          "Sassani",
+          "Achaemenid",
+          "Zand",
+          "Kayani",
+          "Bakhtiari",
+          "Luri",
+          "Tabari"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "turkic": {
+      "label": "Turkic",
+      "description": "Turkic given names and clan names.",
+      "given": {
+        "m": [
+          "Timur",
+          "Bayezid",
+          "Orhan",
+          "Kemal",
+          "Aslan",
+          "Murad",
+          "Suleiman",
+          "Ertuğrul",
+          "Batu",
+          "Kunak",
+          "Aibek",
+          "Daniyar"
+        ],
+        "f": [
+          "Aygül",
+          "Gulnara",
+          "Zarina",
+          "Altın",
+          "Sevil",
+          "Leyla",
+          "Aysel",
+          "Tomiris",
+          "Hatice",
+          "Meryem",
+          "Ayzhan",
+          "Gülsüm"
+        ]
+      },
+      "family": {
+        "m": [
+          "Osmanoğlu",
+          "Bayezidov",
+          "Timurid",
+          "Seljuk",
+          "Aslanov",
+          "Muradov",
+          "Kemalov",
+          "Orkhanov",
+          "Batuev",
+          "Aibekov",
+          "Daniyarov",
+          "Kunakov"
+        ],
+        "f": [
+          "Osmanoğlu",
+          "Bayezidova",
+          "Timurid",
+          "Seljuk",
+          "Aslanova",
+          "Muradova",
+          "Kemalova",
+          "Orkhanova",
+          "Batueva",
+          "Aibekova",
+          "Daniyarova",
+          "Kunakova"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "hebrew": {
+      "label": "Hebrew",
+      "description": "Biblical and modern Hebrew names.",
+      "given": {
+        "m": [
+          "Abraham",
+          "Yitzhak",
+          "Yaakov",
+          "Moshe",
+          "David",
+          "Shlomo",
+          "Yosef",
+          "Eliezer",
+          "Natan",
+          "Aryeh",
+          "Benjamin",
+          "Gideon"
+        ],
+        "f": [
+          "Sarah",
+          "Rivka",
+          "Rachel",
+          "Leah",
+          "Miriam",
+          "Deborah",
+          "Tamar",
+          "Yona",
+          "Hannah",
+          "Esther",
+          "Noa",
+          "Shira"
+        ]
+      },
+      "family": {
+        "m": [
+          "ben-Avraham",
+          "ben-Yitzhak",
+          "ben-David",
+          "Levi",
+          "Cohen",
+          "Mizrahi",
+          "Ashkenazi",
+          "Sephardi",
+          "Shapiro",
+          "Goldberg",
+          "Rosen",
+          "Katz"
+        ],
+        "f": [
+          "bat-Avraham",
+          "bat-Yitzhak",
+          "bat-David",
+          "Levi",
+          "Cohen",
+          "Mizrahi",
+          "Ashkenazi",
+          "Sephardi",
+          "Shapiro",
+          "Goldberg",
+          "Rosen",
+          "Katz"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "indian": {
+      "label": "Indian",
+      "description": "Names from North and South India.",
+      "given": {
+        "m": [
+          "Arjun",
+          "Raja",
+          "Vikram",
+          "Ashoka",
+          "Krishna",
+          "Rama",
+          "Dev",
+          "Nirmal",
+          "Aditya",
+          "Said",
+          "Prasad",
+          "Hari"
+        ],
+        "f": [
+          "Priya",
+          "Lakshmi",
+          "Sita",
+          "Radha",
+          "Mira",
+          "Anjali",
+          "Kavita",
+          "Nila",
+          "Sarita",
+          "Asha",
+          "Devi",
+          "Padma"
+        ]
+      },
+      "family": {
+        "m": [
+          "Sharma",
+          "Verma",
+          "Gupta",
+          "Singh",
+          "Rao",
+          "Nair",
+          "Patel",
+          "Chandra",
+          "Das",
+          "Kumar",
+          "Mehta",
+          "Bhatt"
+        ],
+        "f": [
+          "Sharma",
+          "Verma",
+          "Gupta",
+          "Singh",
+          "Rao",
+          "Nair",
+          "Patel",
+          "Chandra",
+          "Das",
+          "Kumar",
+          "Mehta",
+          "Bhatt"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "chinese": {
+      "label": "Chinese",
+      "description": "Chinese names; the family name precedes the given name.",
+      "given": {
+        "m": [
+          "Wei",
+          "Jian",
+          "Ming",
+          "Long",
+          "Tao",
+          "Hao",
+          "Feng",
+          "Jie",
+          "Bo",
+          "Yang",
+          "Shan",
+          "Guo"
+        ],
+        "f": [
+          "Mei",
+          "Lin",
+          "Xia",
+          "Yu",
+          "Jing",
+          "Hua",
+          "Fang",
+          "Lan",
+          "Xiu",
+          "Yan",
+          "Ning",
+          "Rui"
+        ]
+      },
+      "family": {
+        "m": [
+          "Wang",
+          "Li",
+          "Zhang",
+          "Liu",
+          "Chen",
+          "Yang",
+          "Huang",
+          "Zhao",
+          "Wu",
+          "Zhou",
+          "Xu",
+          "Sun"
+        ],
+        "f": [
+          "Wang",
+          "Li",
+          "Zhang",
+          "Liu",
+          "Chen",
+          "Yang",
+          "Huang",
+          "Zhao",
+          "Wu",
+          "Zhou",
+          "Xu",
+          "Sun"
+        ]
+      },
+      "patterns": [
+        "{family} {given}"
+      ]
+    },
+    "japanese": {
+      "label": "Japanese",
+      "description": "Japanese names; the family name precedes the given name.",
+      "given": {
+        "m": [
+          "Haruki",
+          "Takeshi",
+          "Kenichi",
+          "Hiroshi",
+          "Ryunosuke",
+          "Masaru",
+          "Shinji",
+          "Tatsuya",
+          "Kazuo",
+          "Isamu",
+          "Daisuke",
+          "Yuta"
+        ],
+        "f": [
+          "Sakura",
+          "Yuko",
+          "Akira",
+          "Midori",
+          "Kaori",
+          "Haruko",
+          "Naomi",
+          "Yumi",
+          "Ayaka",
+          "Rin",
+          "Misaki",
+          "Chiyo"
+        ]
+      },
+      "family": {
+        "m": [
+          "Sato",
+          "Suzuki",
+          "Takahashi",
+          "Tanaka",
+          "Ito",
+          "Yamamoto",
+          "Nakamura",
+          "Kobayashi",
+          "Kato",
+          "Yoshida",
+          "Yamada",
+          "Sasaki"
+        ],
+        "f": [
+          "Sato",
+          "Suzuki",
+          "Takahashi",
+          "Tanaka",
+          "Ito",
+          "Yamamoto",
+          "Nakamura",
+          "Kobayashi",
+          "Kato",
+          "Yoshida",
+          "Yamada",
+          "Sasaki"
+        ]
+      },
+      "patterns": [
+        "{family} {given}"
+      ]
+    },
+    "korean": {
+      "label": "Korean",
+      "description": "Korean names; the family name precedes the given name.",
+      "given": {
+        "m": [
+          "Minjun",
+          "Seonho",
+          "Jihun",
+          "Taeyang",
+          "Hyeonu",
+          "Sanjin",
+          "Yeonsu",
+          "Cheol",
+          "Gwanho",
+          "Dohyeon",
+          "Seungmin",
+          "Jaehyeon"
+        ],
+        "f": [
+          "Sojin",
+          "Minseo",
+          "Yuna",
+          "Hanna",
+          "Jiyeon",
+          "Sora",
+          "Eunhae",
+          "Miyeon",
+          "Jin",
+          "Hyejin",
+          "Suyun",
+          "Nayeon"
+        ]
+      },
+      "family": {
+        "m": [
+          "Kim",
+          "Lee",
+          "Park",
+          "Choi",
+          "Jeong",
+          "Kang",
+          "Jo",
+          "Yoon",
+          "Jang",
+          "Lim",
+          "Han",
+          "Oh"
+        ],
+        "f": [
+          "Kim",
+          "Lee",
+          "Park",
+          "Choi",
+          "Jeong",
+          "Kang",
+          "Jo",
+          "Yoon",
+          "Jang",
+          "Lim",
+          "Han",
+          "Oh"
+        ]
+      },
+      "patterns": [
+        "{family} {given}"
+      ]
+    },
+    "swahili": {
+      "label": "Swahili",
+      "description": "East African Swahili names.",
+      "given": {
+        "m": [
+          "Jamal",
+          "Kwame",
+          "Baraka",
+          "Harun",
+          "Said",
+          "Mwangi",
+          "Kimani",
+          "Amani",
+          "Zuberi",
+          "Ngugi",
+          "Kamau",
+          "Otieno"
+        ],
+        "f": [
+          "Amara",
+          "Zuri",
+          "Neila",
+          "Aisha",
+          "Malika",
+          "Nandi",
+          "Wania",
+          "Kezia",
+          "Tula",
+          "Safiri",
+          "Mwana",
+          "Asuba"
+        ]
+      },
+      "family": {
+        "m": [
+          "Mwenye",
+          "Kimbundu",
+          "Nkuru",
+          "Otinde",
+          "Kamau",
+          "Ngoma",
+          "Mwangi",
+          "Okello",
+          "Karim",
+          "Abdulla",
+          "Baraka",
+          "Said"
+        ],
+        "f": [
+          "Mwenye",
+          "Kimbundu",
+          "Nkuru",
+          "Otinde",
+          "Kamau",
+          "Ngoma",
+          "Mwangi",
+          "Okello",
+          "Karim",
+          "Abdulla",
+          "Baraka",
+          "Said"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "yoruba": {
+      "label": "Yoruba",
+      "description": "West African Yoruba names.",
+      "given": {
+        "m": [
+          "Adebayo",
+          "Olusegun",
+          "Tunde",
+          "Femi",
+          "Obafemi",
+          "Kunle",
+          "Seun",
+          "Dada",
+          "Ifeanyi",
+          "Nnamdi",
+          "Chinedu",
+          "Emeka"
+        ],
+        "f": [
+          "Ayodele",
+          "Funmilayo",
+          "Adeola",
+          "Titilayo",
+          "Yemi",
+          "Bisi",
+          "Ngozi",
+          "Adaeze",
+          "Chioma",
+          "Amaka",
+          "Ifeoma",
+          "Zinaka"
+        ]
+      },
+      "family": {
+        "m": [
+          "Adebayo",
+          "Olusun",
+          "Okoye",
+          "Akinola",
+          "Balogun",
+          "Ogundipe",
+          "Falola",
+          "Nwosu",
+          "Okafor",
+          "Eze",
+          "Sanusi",
+          "Abiola"
+        ],
+        "f": [
+          "Adebayo",
+          "Olusun",
+          "Okoye",
+          "Akinola",
+          "Balogun",
+          "Ogundipe",
+          "Falola",
+          "Nwosu",
+          "Okafor",
+          "Eze",
+          "Sanusi",
+          "Abiola"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "mesoamerican": {
+      "label": "Mesoamerican",
+      "description": "Names of the Nahua, Maya and neighbouring cultures.",
+      "given": {
+        "m": [
+          "Itzcoatl",
+          "Cuauhtemoc",
+          "Ahau",
+          "Balam",
+          "Kan",
+          "Chak",
+          "Tezcatl",
+          "Tlaloc",
+          "Xochipilli",
+          "Moctezuma",
+          "Huascar",
+          "Acamapichtli"
+        ],
+        "f": [
+          "Xochitl",
+          "Ixchel",
+          "Tlalli",
+          "Citlali",
+          "Malinalli",
+          "Atena",
+          "Yaqui",
+          "Cuetzalli",
+          "Papanatzin",
+          "Tlazolteotl",
+          "Maya",
+          "Nahuatl"
+        ]
+      },
+      "family": {
+        "m": [
+          "Tlaco",
+          "Acatl",
+          "Cuetlal",
+          "Ocelotl",
+          "Mixcoatl",
+          "Xiucoatl",
+          "Tlaxcala",
+          "Tenoch",
+          "Aztlan",
+          "Mayapan",
+          "Cusco",
+          "Itzamna"
+        ],
+        "f": [
+          "Tlaco",
+          "Acatl",
+          "Cuetlal",
+          "Ocelotl",
+          "Mixcoatl",
+          "Xiucoatl",
+          "Tlaxcala",
+          "Tenoch",
+          "Aztlan",
+          "Mayapan",
+          "Cusco",
+          "Itzamna"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    },
+    "polynesian": {
+      "label": "Polynesian",
+      "description": "Hawaiian, Māori and Samoan names.",
+      "given": {
+        "m": [
+          "Kaleo",
+          "Makani",
+          "Tane",
+          "Rangi",
+          "Maui",
+          "Sione",
+          "Teva",
+          "Api",
+          "Kai",
+          "Lani",
+          "Moana",
+          "Tui"
+        ],
+        "f": [
+          "Leilani",
+          "Moana",
+          "Kaya",
+          "Aloha",
+          "Hina",
+          "Mahina",
+          "Sava",
+          "Tea",
+          "Ani",
+          "Malia",
+          "Kalani",
+          "Vai"
+        ]
+      },
+      "family": {
+        "m": [
+          "Kealoha",
+          "Kahana",
+          "Makemake",
+          "Te Ariki",
+          "Tui",
+          "Sione",
+          "Moana",
+          "Rangatira",
+          "Kaipara",
+          "Api",
+          "Waka",
+          "Lani"
+        ],
+        "f": [
+          "Kealoha",
+          "Kahana",
+          "Makemake",
+          "Te Ariki",
+          "Tui",
+          "Sione",
+          "Moana",
+          "Rangatira",
+          "Kaipara",
+          "Api",
+          "Waka",
+          "Lani"
+        ]
+      },
+      "patterns": [
+        "{given} {family}"
+      ]
+    }
+  },
+  "fantasy_themes": {
+    "high_elf": {
+      "label": "High Elves",
+      "description": "Ancient, bright and haughty names.",
+      "given": {
+        "m": [
+          "Elarion",
+          "Thranduil",
+          "Celeborn",
+          "Finarfin",
+          "Aegnor",
+          "Lindir",
+          "Telperion",
+          "Ilmirin",
+          "Aeron",
+          "Silvanor",
+          "Tirion",
+          "Elendil"
+        ],
+        "f": [
+          "Galadriel",
+          "Arwen",
+          "Lúthien",
+          "Idril",
+          "Elenwë",
+          "Melian",
+          "Aerin",
+          "Sylvia",
+          "Nymphael",
+          "Isildis",
+          "Alariel",
+          "Telperin"
+        ]
+      },
+      "family": {
+        "m": [
+          "Starcrown",
+          "Moonleaf",
+          "Silverwind",
+          "Sun Spear",
+          "White Stone",
+          "Skybridge",
+          "Quiet Spring",
+          "Eternal Dawn",
+          "Emerald Vault",
+          "Last Light"
+        ],
+        "f": [
+          "Starcrown",
+          "Moonleaf",
+          "Silverwind",
+          "Sun Spear",
+          "White Stone",
+          "Skybridge",
+          "Quiet Spring",
+          "Eternal Dawn",
+          "Emerald Vault",
+          "Last Light"
+        ]
+      },
+      "epithets": [
+        "Lightbringer",
+        "Unyielding",
+        "of the House of Dawn",
+        "Keeper of Branches",
+        "Voice of the Leaves",
+        "Son of the Sky"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}",
+        "{given} {family}"
+      ]
+    },
+    "wood_elf": {
+      "label": "Wood Elves",
+      "description": "Wild, swift names close to the forest.",
+      "given": {
+        "m": [
+          "Telrin",
+          "Corvin",
+          "Ashal",
+          "Brek",
+          "Fennar",
+          "Irvin",
+          "Lian",
+          "Morn",
+          "Roan",
+          "Silvan",
+          "Tarin",
+          "Errin"
+        ],
+        "f": [
+          "Lianna",
+          "Sylvana",
+          "Morwen",
+          "Ashlin",
+          "Brielle",
+          "Faylin",
+          "Irriel",
+          "Lira",
+          "Nim",
+          "Rosalyn",
+          "Talia",
+          "Elira"
+        ]
+      },
+      "family": {
+        "m": [
+          "Fox Tail",
+          "Quiet Step",
+          "Oak Root",
+          "Night Wind",
+          "Mossy Stone",
+          "Clear Spring",
+          "Wild Trail",
+          "Owl Cry",
+          "Flexible Branch",
+          "Forest Shadow"
+        ],
+        "f": [
+          "Fox Tail",
+          "Quiet Step",
+          "Oak Root",
+          "Night Wind",
+          "Mossy Stone",
+          "Clear Spring",
+          "Wild Trail",
+          "Owl Cry",
+          "Flexible Branch",
+          "Forest Shadow"
+        ]
+      },
+      "epithets": [
+        "Swiftfoot",
+        "Forestborn",
+        "of the House of Mist",
+        "Pathfinder",
+        "Child of the Thicket",
+        "Green Blade"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "dark_elf": {
+      "label": "Dark Elves",
+      "description": "Subterranean, cruel and aristocratic names.",
+      "given": {
+        "m": [
+          "Drizzt",
+          "Malagar",
+          "Illithir",
+          "Vaelon",
+          "Ksarit",
+          "Zaknafein",
+          "Rylin",
+          "Tsarion",
+          "Ulvar",
+          "Faerin",
+          "Shadar",
+          "Eldrin"
+        ],
+        "f": [
+          "Vicaria",
+          "Quenthel",
+          "Mintholia",
+          "Sharia",
+          "Triel",
+          "Alastra",
+          "Briza",
+          "Driella",
+          "Zara",
+          "Xandra",
+          "Malis",
+          "Silria"
+        ]
+      },
+      "family": {
+        "m": [
+          "House of Night",
+          "Blood Silk",
+          "Dark Blade",
+          "Spider Throne",
+          "Black Candle",
+          "Deepstone",
+          "Poison Bloom",
+          "Silent Shadow",
+          "Mirror Hall",
+          "Last Breath"
+        ],
+        "f": [
+          "House of Night",
+          "Blood Silk",
+          "Dark Blade",
+          "Spider Throne",
+          "Black Candle",
+          "Deepstone",
+          "Poison Bloom",
+          "Silent Shadow",
+          "Mirror Hall",
+          "Last Breath"
+        ]
+      },
+      "epithets": [
+        "Merciless",
+        "Shadowborn",
+        "of the House of the Spider",
+        "Treacherous",
+        "Night Sister",
+        "Cold Gaze"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "dwarf": {
+      "label": "Dwarves",
+      "description": "Stony, craft-bound and clan names.",
+      "given": {
+        "m": [
+          "Thorin",
+          "Balin",
+          "Dwalin",
+          "Gimli",
+          "Bruni",
+          "Darrek",
+          "Hardin",
+          "Mord",
+          "Nali",
+          "Oin",
+          "Regin",
+          "Snorri"
+        ],
+        "f": [
+          "Dis",
+          "Frerin",
+          "Gimla",
+          "Helga",
+          "Krista",
+          "Mirra",
+          "Nali",
+          "Runa",
+          "Signi",
+          "Thorda",
+          "Ulla",
+          "Yarla"
+        ]
+      },
+      "family": {
+        "m": [
+          "Iron Fist",
+          "Stonebeard",
+          "Copper Hammer",
+          "Deep Mine",
+          "Steel Anvil",
+          "Stout Shield",
+          "Gold Vein",
+          "Dark Granite",
+          "Forge of Fire",
+          "Eternal Ledge"
+        ],
+        "f": [
+          "Iron Fist",
+          "Stonebeard",
+          "Copper Hammer",
+          "Deep Mine",
+          "Steel Anvil",
+          "Stout Shield",
+          "Gold Vein",
+          "Dark Granite",
+          "Forge of Fire",
+          "Eternal Ledge"
+        ]
+      },
+      "epithets": [
+        "Stronghand",
+        "Under-Mountain",
+        "of the House of Fire",
+        "Master of the Hammer",
+        "Stoneborn",
+        "Oathkeeper"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "orc": {
+      "label": "Orcs",
+      "description": "Harsh, warlike and clan names.",
+      "given": {
+        "m": [
+          "Grom",
+          "Targ",
+          "Urg",
+          "Morg",
+          "Krash",
+          "Drak",
+          "Zug",
+          "Narg",
+          "Rag",
+          "Torg",
+          "Harg",
+          "Shak"
+        ],
+        "f": [
+          "Grasha",
+          "Urga",
+          "Morga",
+          "Kriga",
+          "Draka",
+          "Zuga",
+          "Narga",
+          "Raga",
+          "Torga",
+          "Harga",
+          "Shaka",
+          "Ghora"
+        ]
+      },
+      "family": {
+        "m": [
+          "Blood Fang",
+          "Shattered Skull",
+          "Iron Maw",
+          "Bone Throne",
+          "Black Pit",
+          "Thunder Axe",
+          "Wild Horde",
+          "Ashen Scar",
+          "Wolf Maw",
+          "Broken Horn"
+        ],
+        "f": [
+          "Blood Fang",
+          "Shattered Skull",
+          "Iron Maw",
+          "Bone Throne",
+          "Black Pit",
+          "Thunder Axe",
+          "Wild Horde",
+          "Ashen Scar",
+          "Wolf Maw",
+          "Broken Horn"
+        ]
+      },
+      "epithets": [
+        "Bloodthirsty",
+        "One-Eyed",
+        "of the Thunder Horde",
+        "Bonebreaker",
+        "Furious",
+        "Fire Eater"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "halfling": {
+      "label": "Halflings",
+      "description": "Cosy, cunning and homely names.",
+      "given": {
+        "m": [
+          "Bilbo",
+          "Frodo",
+          "Merry",
+          "Pippin",
+          "Sam",
+          "Peregrin",
+          "Meriadoc",
+          "Folco",
+          "Odo",
+          "Bandobras",
+          "Tolman",
+          "Hamfast"
+        ],
+        "f": [
+          "Rosie",
+          "Lobelia",
+          "Mirabella",
+          "Primula",
+          "Daisy",
+          "Peony",
+          "Angelica",
+          "Dora",
+          "Esmeralda",
+          "Hannah",
+          "Cornelia",
+          "Tanya"
+        ]
+      },
+      "family": {
+        "m": [
+          "Baggins",
+          "Took",
+          "Brandybuck",
+          "Gamgee",
+          "Underhill",
+          "Croll",
+          "Lakost",
+          "Sackville",
+          "Bolger",
+          "Cotton",
+          "Honeycomb",
+          "Tiss"
+        ],
+        "f": [
+          "Baggins",
+          "Took",
+          "Brandybuck",
+          "Gamgee",
+          "Underhill",
+          "Croll",
+          "Lakost",
+          "Sackville",
+          "Bolger",
+          "Cotton",
+          "Honeycomb",
+          "Tiss"
+        ]
+      },
+      "epithets": [
+        "Lucky",
+        "of the Burrow",
+        "Nimble",
+        "Quiet",
+        "Paunchy",
+        "of the Hill"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "dragonkin": {
+      "label": "Dragonkin",
+      "description": "Scaled, proud and fiery names.",
+      "given": {
+        "m": [
+          "Arkhavir",
+          "Xarthas",
+          "Ignis",
+          "Drakon",
+          "Vermithor",
+          "Sargon",
+          "Tiamat",
+          "Ashran",
+          "Korax",
+          "Flammar",
+          "Onyx",
+          "Pyrite"
+        ],
+        "f": [
+          "Smauga",
+          "Ignira",
+          "Drakena",
+          "Sargona",
+          "Vermitra",
+          "Ashra",
+          "Koraxa",
+          "Flamma",
+          "Onyxia",
+          "Pyrita",
+          "Arkhava",
+          "Tiamara"
+        ]
+      },
+      "family": {
+        "m": [
+          "Fire Wing",
+          "Emerald Scale",
+          "Ashen Line",
+          "Golden Crest",
+          "Thunder Roar",
+          "Blood Claw",
+          "Frozen Flame",
+          "Twilight Flight",
+          "Bone Tail",
+          "Sun Serpent"
+        ],
+        "f": [
+          "Fire Wing",
+          "Emerald Scale",
+          "Ashen Line",
+          "Golden Crest",
+          "Thunder Roar",
+          "Blood Claw",
+          "Frozen Flame",
+          "Twilight Flight",
+          "Bone Tail",
+          "Sun Serpent"
+        ]
+      },
+      "epithets": [
+        "Flameborn",
+        "Scaled",
+        "of the Dragon Line",
+        "Sky Serpent",
+        "Firebreathing",
+        "Treasure Keeper"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "fae": {
+      "label": "Fae",
+      "description": "Whimsical, dangerous and deceptive names.",
+      "given": {
+        "m": [
+          "Oberon",
+          "Puck",
+          "Titania",
+          "Mab",
+          "Finvarra",
+          "Lavaine",
+          "Cornelius",
+          "Bryony",
+          "Elf",
+          "Gwyn",
+          "Tam",
+          "Robin"
+        ],
+        "f": [
+          "Titania",
+          "Mab",
+          "Finvarra",
+          "Lavaine",
+          "Bryony",
+          "Gwyn",
+          "Tam",
+          "Robin",
+          "Aelita",
+          "Morgana",
+          "Nymph",
+          "Sylph"
+        ]
+      },
+      "family": {
+        "m": [
+          "Summer Court",
+          "Winter Court",
+          "Moonlight",
+          "Thorn Crown",
+          "Honey Mist",
+          "Mushroom Ring",
+          "Quiet Laughter",
+          "Silk Web",
+          "Wild Raspberry",
+          "Forgotten Path"
+        ],
+        "f": [
+          "Summer Court",
+          "Winter Court",
+          "Moonlight",
+          "Thorn Crown",
+          "Honey Mist",
+          "Mushroom Ring",
+          "Quiet Laughter",
+          "Silk Web",
+          "Wild Raspberry",
+          "Forgotten Path"
+        ]
+      },
+      "epithets": [
+        "Cunning",
+        "of the Summer Court",
+        "Thornborn",
+        "Sweet-Voiced",
+        "Fickle",
+        "Promise Keeper"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "undead": {
+      "label": "Undead",
+      "description": "Gloomy, ancient and otherworldly names.",
+      "given": {
+        "m": [
+          "Mortis",
+          "Lord",
+          "Crimson",
+          "Necros",
+          "Grave",
+          "Decay",
+          "Bones",
+          "Ghoul",
+          "Skeleton",
+          "Wraith",
+          "Vampire",
+          "Lich"
+        ],
+        "f": [
+          "Mortisha",
+          "Lilith",
+          "Necra",
+          "Tlena",
+          "Kostyana",
+          "Ghoula",
+          "Skeleta",
+          "Wraitha",
+          "Vampiria",
+          "Licha",
+          "Gravemaker",
+          "Mourner"
+        ]
+      },
+      "family": {
+        "m": [
+          "Black Grave",
+          "Bone Throne",
+          "Ashen Crypt",
+          "Cursed Line",
+          "Silent Crypt",
+          "Blood Moon",
+          "Last Breath",
+          "Cold Earth",
+          "Dark Altar",
+          "Forgotten Tomb"
+        ],
+        "f": [
+          "Black Grave",
+          "Bone Throne",
+          "Ashen Crypt",
+          "Cursed Line",
+          "Silent Crypt",
+          "Blood Moon",
+          "Last Breath",
+          "Cold Earth",
+          "Dark Altar",
+          "Forgotten Tomb"
+        ]
+      },
+      "epithets": [
+        "Immortal",
+        "of the Cursed Line",
+        "Boneborn",
+        "Unburied",
+        "Cold",
+        "Whispering"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "tiefling": {
+      "label": "Tieflings",
+      "description": "Demonic, charismatic and rebellious names.",
+      "given": {
+        "m": [
+          "Damaris",
+          "Lucian",
+          "Malchus",
+          "Xanar",
+          "Velsen",
+          "Asmodeus",
+          "Inferno",
+          "Raven",
+          "Thane",
+          "Zarak",
+          "Abaddon",
+          "Morpheus"
+        ],
+        "f": [
+          "Lilith",
+          "Morrigan",
+          "Selene",
+          "Asmodea",
+          "Inferna",
+          "Ravena",
+          "Thaina",
+          "Zara",
+          "Abaddonia",
+          "Morphea",
+          "Xenia",
+          "Velsena"
+        ]
+      },
+      "family": {
+        "m": [
+          "House of Ash",
+          "Horned Clan",
+          "Blood Pact",
+          "Dark Flame",
+          "Whisper of the Abyss",
+          "Golden Chain",
+          "Broken Horn",
+          "Fiery Trail",
+          "Night Pact",
+          "Last Temptation"
+        ],
+        "f": [
+          "House of Ash",
+          "Horned Clan",
+          "Blood Pact",
+          "Dark Flame",
+          "Whisper of the Abyss",
+          "Golden Chain",
+          "Broken Horn",
+          "Fiery Trail",
+          "Night Pact",
+          "Last Temptation"
+        ]
+      },
+      "epithets": [
+        "Horned",
+        "of the House of Ash",
+        "Fiery",
+        "Seducer",
+        "Rebel",
+        "Son of the Abyss"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "celestial": {
+      "label": "Celestials",
+      "description": "Bright, solemn and angelic names.",
+      "given": {
+        "m": [
+          "Gabriel",
+          "Michael",
+          "Raphael",
+          "Uriel",
+          "Seraphim",
+          "Azrael",
+          "Elohim",
+          "Sandalphon",
+          "Metatron",
+          "Lucifer",
+          "Cassiel",
+          "Zadkiel"
+        ],
+        "f": [
+          "Gabriela",
+          "Michaela",
+          "Rafaela",
+          "Uriela",
+          "Seraphina",
+          "Azraela",
+          "Elohima",
+          "Sandalphona",
+          "Metatrona",
+          "Lucifera",
+          "Cassiela",
+          "Zadkiela"
+        ]
+      },
+      "family": {
+        "m": [
+          "Heavenly Choir",
+          "Bright Throne",
+          "Golden Wings",
+          "Morning Star",
+          "Crystal Vault",
+          "Flaming Sword",
+          "Eternal Light",
+          "Quiet Prayer",
+          "Heavenly Seal",
+          "Last Dawn"
+        ],
+        "f": [
+          "Heavenly Choir",
+          "Bright Throne",
+          "Golden Wings",
+          "Morning Star",
+          "Crystal Vault",
+          "Flaming Sword",
+          "Eternal Light",
+          "Quiet Prayer",
+          "Heavenly Seal",
+          "Last Dawn"
+        ]
+      },
+      "epithets": [
+        "Lightbringer",
+        "of the Heavenly Choir",
+        "Winged",
+        "Keeper of the Covenant",
+        "Radiant",
+        "Voice of Dawn"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "steampunk": {
+      "label": "Steampunk",
+      "description": "Victorian, mechanical and inventive names.",
+      "given": {
+        "m": [
+          "Archibald",
+          "Barnaby",
+          "Clarence",
+          "Edward",
+          "Finnegan",
+          "Hector",
+          "Ignatius",
+          "Jasper",
+          "Mortimer",
+          "Oliver",
+          "Percival",
+          "Reginald"
+        ],
+        "f": [
+          "Adelaide",
+          "Beatrice",
+          "Victoria",
+          "Gwendolyn",
+          "Isolde",
+          "Clara",
+          "Maud",
+          "Ophelia",
+          "Penelope",
+          "Rowena",
+          "Cecilia",
+          "Eleanor"
+        ]
+      },
+      "family": {
+        "m": [
+          "Copper Cauldron",
+          "Steam Workshop",
+          "Iron Screw",
+          "Brass Key",
+          "Cog and Key",
+          "Factory Smoke",
+          "Crystal Piston",
+          "Mechanical Nightingale",
+          "Clockmakers' Guild",
+          "Coal Yard"
+        ],
+        "f": [
+          "Copper Cauldron",
+          "Steam Workshop",
+          "Iron Screw",
+          "Brass Key",
+          "Cog and Key",
+          "Factory Smoke",
+          "Crystal Piston",
+          "Mechanical Nightingale",
+          "Clockmakers' Guild",
+          "Coal Yard"
+        ]
+      },
+      "epithets": [
+        "Copper",
+        "of the Clockmakers' Guild",
+        "Steam-powered",
+        "Inventive",
+        "from the Factory",
+        "Brass"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "cyberpunk": {
+      "label": "Cyberpunk",
+      "description": "Streetwise, corporate and cybernetic names.",
+      "given": {
+        "m": [
+          "Ax",
+          "Byte",
+          "Vex",
+          "Glitch",
+          "Drake",
+          "Zero",
+          "Kai",
+          "Laz",
+          "Neuron",
+          "Onyx",
+          "Pixel",
+          "Rave"
+        ],
+        "f": [
+          "Aya",
+          "Bliss",
+          "Wire",
+          "Glitch",
+          "Jinx",
+          "Zara",
+          "Kira",
+          "Luma",
+          "Nova",
+          "Onyx",
+          "Rayna",
+          "Echo"
+        ]
+      },
+      "family": {
+        "m": [
+          "Night Protocol",
+          "Cyber Blade",
+          "Synthetic Paradise",
+          "Zero Sector",
+          "Red Line",
+          "Chrome and Blood",
+          "Glass City",
+          "Quiet Signal",
+          "Black Market",
+          "Last Update"
+        ],
+        "f": [
+          "Night Protocol",
+          "Cyber Blade",
+          "Synthetic Paradise",
+          "Zero Sector",
+          "Red Line",
+          "Chrome and Blood",
+          "Glass City",
+          "Quiet Signal",
+          "Black Market",
+          "Last Update"
+        ]
+      },
+      "epithets": [
+        "Chromed",
+        "from Zero Sector",
+        "Digital",
+        "Ghost of the Net",
+        "Illegal",
+        "Synthetic"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "cosmic": {
+      "label": "Cosmic",
+      "description": "Stellar, void-born and ancient names.",
+      "given": {
+        "m": [
+          "Astralis",
+          "Cosmos",
+          "Nova",
+          "Orion",
+          "Pulsar",
+          "Quasar",
+          "Sirius",
+          "Titan",
+          "Vega",
+          "Zenith",
+          "Eclipse",
+          "Helios"
+        ],
+        "f": [
+          "Astra",
+          "Galatea",
+          "Lyra",
+          "Nova",
+          "Oriana",
+          "Pulsara",
+          "Selene",
+          "Titania",
+          "Vega",
+          "Zenita",
+          "Eclipsa",
+          "Heliosa"
+        ]
+      },
+      "family": {
+        "m": [
+          "Empty Throne",
+          "Stardust",
+          "Black Hole",
+          "Last Horizon",
+          "Spiral of Time",
+          "Cold Light",
+          "Voice of the Void",
+          "Broken Orbit",
+          "Dark Matter",
+          "End of the Universe"
+        ],
+        "f": [
+          "Empty Throne",
+          "Stardust",
+          "Black Hole",
+          "Last Horizon",
+          "Spiral of Time",
+          "Cold Light",
+          "Voice of the Void",
+          "Broken Orbit",
+          "Dark Matter",
+          "End of the Universe"
+        ]
+      },
+      "epithets": [
+        "Starborn",
+        "from the Void",
+        "Luminous",
+        "Keeper of the Orbit",
+        "Infinite",
+        "Child of the Cosmos"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "sea_folk": {
+      "label": "Sea Folk",
+      "description": "Deep, stormy and coral names.",
+      "given": {
+        "m": [
+          "Avalon",
+          "Breeze",
+          "Volan",
+          "Hydron",
+          "Coral",
+          "Lagoon",
+          "Marin",
+          "Neptune",
+          "Ocean",
+          "Surf",
+          "Triton",
+          "Storm"
+        ],
+        "f": [
+          "Aqua",
+          "Breeza",
+          "Wave",
+          "Hydria",
+          "Coralla",
+          "Lagoona",
+          "Marina",
+          "Neptuna",
+          "Oceana",
+          "Tide",
+          "Tritona",
+          "Storma"
+        ]
+      },
+      "family": {
+        "m": [
+          "Deepwater House",
+          "Coral Throne",
+          "Salt Wind",
+          "Pearl Shell",
+          "Dark Hollow",
+          "Foam Crest",
+          "Storm Lighthouse",
+          "Moon Tide",
+          "Sunken City",
+          "Last Wave"
+        ],
+        "f": [
+          "Deepwater House",
+          "Coral Throne",
+          "Salt Wind",
+          "Pearl Shell",
+          "Dark Hollow",
+          "Foam Crest",
+          "Storm Lighthouse",
+          "Moon Tide",
+          "Sunken City",
+          "Last Wave"
+        ]
+      },
+      "epithets": [
+        "Abyssal",
+        "of the Coral Throne",
+        "Foam-born",
+        "Keeper of the Tide",
+        "Salt-born",
+        "Daughter of the Ocean"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "sand_nomad": {
+      "label": "Sand Nomads",
+      "description": "Desert, caravan and star names.",
+      "given": {
+        "m": [
+          "Azhar",
+          "Bahad",
+          "Garun",
+          "Jafar",
+          "Zayd",
+          "Karim",
+          "Malik",
+          "Nadir",
+          "Rashid",
+          "Sabir",
+          "Faruq",
+          "Hakim"
+        ],
+        "f": [
+          "Aisha",
+          "Basma",
+          "Gul",
+          "Jamila",
+          "Zayna",
+          "Layla",
+          "Malika",
+          "Nadira",
+          "Rashida",
+          "Sabira",
+          "Farida",
+          "Khadija"
+        ]
+      },
+      "family": {
+        "m": [
+          "Caravan of Winds",
+          "Salt of the Desert",
+          "House of Sands",
+          "Star of the Samum",
+          "Quiet Oasis",
+          "Red Dune",
+          "Silver Well",
+          "Last Mirage",
+          "Steppe Wind",
+          "Moon Trail"
+        ],
+        "f": [
+          "Caravan of Winds",
+          "Salt of the Desert",
+          "House of Sands",
+          "Star of the Samum",
+          "Quiet Oasis",
+          "Red Dune",
+          "Silver Well",
+          "Last Mirage",
+          "Steppe Wind",
+          "Moon Trail"
+        ]
+      },
+      "epithets": [
+        "Desert-born",
+        "of the House of Sands",
+        "Starborn",
+        "Keeper of the Oasis",
+        "Wanderer",
+        "Daughter of the Wind"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "frost_kin": {
+      "label": "Frost Kin",
+      "description": "Northern, icy and silent names.",
+      "given": {
+        "m": [
+          "Boreas",
+          "Wald",
+          "Grim",
+          "Ingvar",
+          "Cryogen",
+          "Ice",
+          "Moroz",
+          "Nord",
+          "Snezhan",
+          "Thorn",
+          "Frost",
+          "Chill"
+        ],
+        "f": [
+          "Aura",
+          "Walda",
+          "Grima",
+          "Ingrid",
+          "Cryoga",
+          "Leda",
+          "Moroza",
+          "Norda",
+          "Snezana",
+          "Thorna",
+          "Frosta",
+          "Chlada"
+        ]
+      },
+      "family": {
+        "m": [
+          "Ice Throne",
+          "White Waste",
+          "North Wind",
+          "Snow Blade",
+          "Frozen Stone",
+          "Shining Ice",
+          "Long Night",
+          "Quiet Snow",
+          "Cold Flame",
+          "Last Rime"
+        ],
+        "f": [
+          "Ice Throne",
+          "White Waste",
+          "North Wind",
+          "Snow Blade",
+          "Frozen Stone",
+          "Shining Ice",
+          "Long Night",
+          "Quiet Snow",
+          "Cold Flame",
+          "Last Rime"
+        ]
+      },
+      "epithets": [
+        "Icy",
+        "of the White Waste",
+        "Snowborn",
+        "Keeper of Winter",
+        "Frosty",
+        "Daughter of the North"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "shadow": {
+      "label": "Shadows",
+      "description": "Secretive, nocturnal and nameless names.",
+      "given": {
+        "m": [
+          "Ash",
+          "Vale",
+          "Grim",
+          "Drake",
+          "Gloom",
+          "Nox",
+          "Rave",
+          "Dusk",
+          "Shadow",
+          "Umbra",
+          "Shade",
+          "Erebus"
+        ],
+        "f": [
+          "Asha",
+          "Valea",
+          "Grima",
+          "Draka",
+          "Mraka",
+          "Noxa",
+          "Ravea",
+          "Sumraka",
+          "Shadow",
+          "Umbra",
+          "Shadea",
+          "Ereba"
+        ]
+      },
+      "family": {
+        "m": [
+          "Night Whisper",
+          "Quiet Blade",
+          "Black Veil",
+          "Creeping Gloom",
+          "Last Breath",
+          "Blind Shadow",
+          "Silent Street",
+          "Broken Lantern",
+          "Blood Moon",
+          "Forgotten Name"
+        ],
+        "f": [
+          "Night Whisper",
+          "Quiet Blade",
+          "Black Veil",
+          "Creeping Gloom",
+          "Last Breath",
+          "Blind Shadow",
+          "Silent Street",
+          "Broken Lantern",
+          "Blood Moon",
+          "Forgotten Name"
+        ]
+      },
+      "epithets": [
+        "Soundless",
+        "of the Night Whisper",
+        "Shadowborn",
+        "Invisible",
+        "Creeping",
+        "Forgotten"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    },
+    "rune": {
+      "label": "Runic",
+      "description": "Ancient, written and magical names.",
+      "given": {
+        "m": [
+          "Algiz",
+          "Berkano",
+          "Dagaz",
+          "Isa",
+          "Jera",
+          "Kenaz",
+          "Laguz",
+          "Mannaz",
+          "Othala",
+          "Raido",
+          "Sowilo",
+          "Tiwaz"
+        ],
+        "f": [
+          "Algiza",
+          "Berkana",
+          "Dagaza",
+          "Isa",
+          "Jera",
+          "Kenaza",
+          "Laguza",
+          "Mannaza",
+          "Othala",
+          "Raida",
+          "Sowila",
+          "Tiwaza"
+        ]
+      },
+      "family": {
+        "m": [
+          "Stone Rune",
+          "Eternal Sign",
+          "Circle of Wisdom",
+          "Silent Book",
+          "Golden Seal",
+          "Broken Alphabet",
+          "First Symbol",
+          "Secret Word",
+          "Moon Inscription",
+          "Last Verse"
+        ],
+        "f": [
+          "Stone Rune",
+          "Eternal Sign",
+          "Circle of Wisdom",
+          "Silent Book",
+          "Golden Seal",
+          "Broken Alphabet",
+          "First Symbol",
+          "Secret Word",
+          "Moon Inscription",
+          "Last Verse"
+        ]
+      },
+      "epithets": [
+        "Runic",
+        "of the Circle of Wisdom",
+        "Reading",
+        "Keeper of Signs",
+        "Writing",
+        "Silent"
+      ],
+      "patterns": [
+        "{given} {family}",
+        "{given} {epithet}"
+      ]
+    }
+  }
+}

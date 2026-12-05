@@ -6,6 +6,7 @@ legacy-разбора. Это база parity-тестов: изменение �
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 from pathlib import Path
@@ -18,8 +19,7 @@ from .nlu_lint import collect_phrases
 from .parity import result_core
 
 DEFAULT_CORPUS_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "configs"
+    config_root()
     / "cognition"
     / "golden_corpus.json"
 )

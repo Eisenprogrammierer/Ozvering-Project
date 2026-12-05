@@ -1,0 +1,601 @@
+{
+  "description": "P4 primitives: contact, ritual, law, art, education, and personal care. Actions address specific people, places, norms, and objects, not just structures.",
+  "actions": [
+    {
+      "id": "kiss",
+      "label": "Kiss",
+      "aliases": ["act_kiss"],
+      "phrases": ["Kiss him", "Kiss me"],
+      "category": "Contact",
+      "description": "A physical gesture of intimacy. It is available only when the person's affinity and trust are high enough.",
+      "form": "contact",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "character"
+        ],
+        "exclude_self": true
+      },
+      "requires": {
+        "affinity_min": 0.15,
+        "trust_min": 0.1
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0,
+        "payload": {
+          "kind": "info",
+          "topic": "kiss",
+          "confidence": 0.8
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.01
+        }
+      },
+      "success_chance": 0.82,
+      "success": {
+        "chance": 0.82,
+        "text": "The kiss is accepted: the distance between you shrinks by a step.",
+        "effects": {
+          "target": {
+            "affinity": 0.06,
+            "trust": 0.03,
+            "romance": 0.08
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.18,
+        "text": "The person pulls away: the gesture came too early.",
+        "effects": {
+          "target": {
+            "affinity": -0.02,
+            "fear": 0.01,
+            "romance": -0.02
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "embrace",
+      "label": "Embrace",
+      "aliases": ["act_embrace"],
+      "category": "Contact",
+      "description": "A simple embrace without demanding intimacy: support, not a claim.",
+      "form": "contact",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "character"
+        ],
+        "exclude_self": true
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0,
+        "payload": {
+          "kind": "info",
+          "topic": "embrace",
+          "confidence": 0.7
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.01
+        }
+      },
+      "success_chance": 0.86,
+      "success": {
+        "chance": 0.86,
+        "text": "The embrace is brief, but the person does not pull away.",
+        "effects": {
+          "target": {
+            "affinity": 0.03,
+            "trust": 0.04,
+            "family": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.14,
+        "text": "The person politely frees themselves from the embrace.",
+        "effects": {
+          "target": {
+            "affinity": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "offer_sacrifice",
+      "label": "Make an Offering",
+      "aliases": ["act_offer_sacrifice"],
+      "phrases": ["Make an offering"],
+      "category": "Ritual",
+      "description": "Leave a gift to a place or community: not to a god, but to the people and memories that hold this place.",
+      "form": "ritual",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "place",
+          "institution"
+        ]
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "item",
+          "item_id": "personal_seal",
+          "quantity": 1.0
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        },
+        "items": [
+          "personal_seal"
+        ]
+      },
+      "success_chance": 0.8,
+      "success": {
+        "chance": 0.8,
+        "text": "The offering is accepted: the place grows a little warmer toward you, and the community remembers the gesture.",
+        "effects": {
+          "node": {
+            "legitimacy": 0.02,
+            "cohesion": 0.01
+          },
+          "player": {
+            "standing": 0.02
+          },
+          "relation_axes": {
+            "ritual": 0.03
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "The offering is ignored; the object stays where it was placed.",
+        "effects": {
+          "node": {
+            "cohesion": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "accept_law",
+      "label": "Enact Law",
+      "aliases": ["act_accept_law"],
+      "phrases": ["Enact the law"],
+      "category": "Law",
+      "description": "Enact a norm that has already been proposed and give it force in the community. This is not the issuance of a new rule but agreement with what has already been named.",
+      "form": "law",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "norm"
+        ]
+      },
+      "requires": {
+        "target_status": ["active"],
+        "invalid_status_reason": "norm already revoked"
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "order",
+          "action": "accept_law",
+          "target": "",
+          "priority": 0.6
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "success_chance": 0.78,
+      "success": {
+        "chance": 0.78,
+        "text": "The norm is enacted: it can now be cited, and disagreement becomes a dispute about law rather than taste.",
+        "effects": {
+          "node": {
+            "legitimacy": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.22,
+        "text": "The law does not pass: there are enough words, but no consent in the community.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "repeal_law",
+      "label": "Revoke a Norm",
+      "aliases": ["act_repeal_law"],
+      "phrases": ["Revoke the norm", "Revoke the law"],
+      "category": "Law",
+      "description": "Strip a norm of its force: the rule remains in memory, but it can no longer be cited. Revocation is also an act of power, not the disappearance of law.",
+      "form": "law",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "norm"
+        ]
+      },
+      "requires": {
+        "target_status": ["active"],
+        "invalid_status_reason": "norm no longer in force"
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "order",
+          "action": "repeal_law",
+          "target": "",
+          "priority": 0.6
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "success_chance": 0.72,
+      "success": {
+        "chance": 0.72,
+        "text": "The norm is stripped of force: it can no longer be cited, and its supporters will remember who revoked it.",
+        "effects": {
+          "node": {
+            "legitimacy": -0.02
+          },
+          "player": {
+            "standing": -0.01
+          },
+          "norm": {
+            "id": "$target",
+            "status": "repealed"
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.28,
+        "text": "The revocation fails: the norm has defenders, and the conversation returns to procedure.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "propose_law",
+      "label": "Propose a Norm",
+      "aliases": ["act_propose_law"],
+      "category": "Law",
+      "description": "Build a rule from custom and give it the force of a city norm.",
+      "form": "law",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "norm",
+          "institution",
+          "organization"
+        ]
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "order",
+          "action": "propose_law",
+          "target": "agora_charter",
+          "priority": 0.6
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "success_chance": 0.75,
+      "success": {
+        "chance": 0.75,
+        "text": "The norm gains a name and force: it can now be cited.",
+        "effects": {
+          "node": {
+            "legitimacy": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          },
+          "norm": {
+            "id": "street_charter",
+            "label": "Street Charter",
+            "domain": "order",
+            "status": "active",
+            "scope": "agora_street",
+            "description": "A rule recorded after a city assembly."
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.25,
+        "text": "The proposal is shelved: there are enough words, but no force behind them.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "perform_song",
+      "label": "Sing on the Street",
+      "aliases": ["act_perform_song"],
+      "phrases": ["Sing a song", "Play on the street"],
+      "category": "Art",
+      "description": "A public performance for the street: work that changes the mood of the place and your standing.",
+      "form": "art",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "place",
+          "institution"
+        ]
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "info",
+          "topic": "song",
+          "confidence": 0.7
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "success_chance": 0.8,
+      "success": {
+        "chance": 0.8,
+        "text": "The street listens: the song gathers people and leaves your name in the air.",
+        "effects": {
+          "node": {
+            "cohesion": 0.03
+          },
+          "player": {
+            "standing": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "The song is lost in the noise; passersby walk on.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "teach_lesson",
+      "label": "Teach a Lesson",
+      "aliases": ["act_teach_lesson"],
+      "phrases": ["Teach him", "Teach me"],
+      "category": "Education",
+      "description": "Pass proven knowledge to a specific person and check how well it was absorbed.",
+      "form": "education",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "character"
+        ],
+        "exclude_self": true
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "info",
+          "topic": "lesson",
+          "confidence": 0.75
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "success_chance": 0.78,
+      "success": {
+        "chance": 0.78,
+        "text": "The lesson is learned: the person looks at you differently—not as someone talking, but as someone who taught.",
+        "effects": {
+          "target": {
+            "respect": 0.04,
+            "trust": 0.02,
+            "vassalage": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.22,
+        "text": "The explanation does not land: the person nods but does not understand.",
+        "effects": {
+          "target": {
+            "respect": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "comfort_person",
+      "label": "Comfort",
+      "aliases": ["act_comfort_person"],
+      "phrases": ["Comfort him"],
+      "category": "Personal Care",
+      "description": "Stay with someone who is hurting: reduce fear and restore a little strength.",
+      "form": "personal_care",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "character"
+        ],
+        "exclude_self": true
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0,
+        "payload": {
+          "kind": "info",
+          "topic": "comfort",
+          "confidence": 0.7
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.01
+        }
+      },
+      "success_chance": 0.85,
+      "success": {
+        "chance": 0.85,
+        "text": "The person exhales: fear recedes, and strength returns, at least for today.",
+        "effects": {
+          "target": {
+            "fear": -0.03,
+            "trust": 0.02,
+            "health": 0.05,
+            "family": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.15,
+        "text": "Words do not help; the person remains alone with themselves.",
+        "effects": {
+          "target": {
+            "fear": 0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "ask_favor",
+      "label": "Ask for a Favor",
+      "aliases": ["act_ask_favor"],
+      "phrases": ["Ask him"],
+      "category": "Obligation",
+      "description": "Agree on a favor and remember who now owes whom. This is not a debt from the treasury but a personal obligation.",
+      "form": "negotiation",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "character"
+        ],
+        "exclude_self": true
+      },
+      "requires": {
+        "trust_min": 0.1
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0,
+        "payload": {
+          "kind": "order",
+          "action": "ask_favor",
+          "target": "",
+          "priority": 0.5
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.01
+        }
+      },
+      "success_chance": 0.8,
+      "success": {
+        "chance": 0.8,
+        "text": "The person agrees: the favor is promised, and you now hold an obligation.",
+        "effects": {
+          "obligation": {
+            "creditor": "player",
+            "kind": "favor",
+            "amount": 1.0,
+            "note": "promised favor"
+          },
+          "target": {
+            "trust": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "The person avoids an answer: there will be no promise.",
+        "effects": {
+          "target": {
+            "trust": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    }
+  ]
+}

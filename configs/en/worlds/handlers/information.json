@@ -1,0 +1,34 @@
+{
+  "form": "information",
+  "description": "A day-world work handler for the information form. The branch effect is data, not Python code.",
+  "rules": [
+    {
+      "when": {
+        "id": "cite_law"
+      },
+      "receiver": {
+        "effect": {
+          "player": {
+            "evidence": 0.03,
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "player": {
+              "standing": -0.01
+            }
+          }
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

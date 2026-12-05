@@ -1,4 +1,5 @@
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import hashlib
 import json
@@ -8,7 +9,7 @@ from pathlib import Path
 from .errors import CampaignError
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_STRATEGY_PATH = ROOT / "configs" / "strategy" / "agora_charter.json"
+DEFAULT_STRATEGY_PATH = config_root() / "strategy" / "agora_charter.json"
 TYPE_ORDER = ("character", "organization", "asset", "institution")
 TYPE_STATS = {
     "character": {"loyalty": 0.5, "leverage": 0.5},

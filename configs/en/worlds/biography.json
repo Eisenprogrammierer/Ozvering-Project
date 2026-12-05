@@ -1,0 +1,407 @@
+{
+  "default_name": "New Hero",
+  "origins": {
+    "port": {
+      "label": "Port of Agora",
+      "skills": {"trade": 0.12, "intrigue": 0.08, "diplomacy": 0.06},
+      "traits": ["port", "quick-tongued"],
+      "connections": [
+        {"kind": "trade", "label": "Harbor dockworkers and pilots", "strength": 0.32},
+        {"kind": "underworld", "label": "Night brokers", "strength": 0.18}
+      ],
+      "text": "You grew up among cargo, salt wind, and people who calculate profit faster than the law."
+    },
+    "old_quarter": {
+      "label": "Old Quarter",
+      "skills": {"diplomacy": 0.1, "administration": 0.08, "faith": 0.06},
+      "traits": ["local", "stubborn"],
+      "connections": [
+        {"kind": "noble", "label": "Old city families", "strength": 0.28},
+        {"kind": "care", "label": "Neighborhood mutual aid", "strength": 0.18}
+      ],
+      "text": "You remember Agora before the fire: courtyards where everyone knew everyone, and streets where a name mattered more than an office."
+    },
+    "frontier": {
+      "label": "Border Road",
+      "skills": {"command": 0.12, "administration": 0.06, "trade": 0.06},
+      "traits": ["hardened", "distrustful"],
+      "connections": [
+        {"kind": "military", "label": "Border veterans", "strength": 0.32},
+        {"kind": "trade", "label": "Guides and smugglers", "strength": 0.15}
+      ],
+      "text": "You grew up where authority ends at the outpost and an agreement rests on one's word and a weapon."
+    },
+    "church_orphanage": {
+      "label": "Church Orphanage",
+      "skills": {"faith": 0.12, "care": 0.08, "scholarship": 0.06},
+      "traits": ["patient", "merciful"],
+      "connections": [
+        {"kind": "church", "label": "Caretakers and clergy", "strength": 0.34},
+        {"kind": "care", "label": "Former wards", "strength": 0.2}
+      ],
+      "text": "You were raised by prayer, work, and other people's kindness. You know what unnoticed help looks like."
+    },
+    "merchant_house": {
+      "label": "Trading House",
+      "skills": {"trade": 0.12, "administration": 0.08, "diplomacy": 0.06},
+      "traits": ["calculating", "reserved"],
+      "connections": [
+        {"kind": "trade", "label": "Merchant families", "strength": 0.34},
+        {"kind": "government", "label": "Scribes and tax collectors", "strength": 0.16}
+      ],
+      "text": "You grew up among accounts and obligations. To you, a contract is not paper but a way to hold a person."
+    },
+    "army_camp": {
+      "label": "Military Camp",
+      "skills": {"command": 0.12, "care": 0.06, "administration": 0.06},
+      "traits": ["disciplined", "blunt"],
+      "connections": [
+        {"kind": "military", "label": "Officers and veterans", "strength": 0.34},
+        {"kind": "government", "label": "Military chanceries", "strength": 0.16}
+      ],
+      "text": "Your first teachers were the regulations, boots, and people who dislike explaining things twice."
+    }
+  },
+  "families": {
+    "artisan": {
+      "label": "Craftsman's Family",
+      "skills": {"trade": 0.08, "administration": 0.04},
+      "traits": ["practical"],
+      "connections": [{"kind": "trade", "label": "Craft guilds", "strength": 0.2}],
+      "text": "In your home, a finished thing was valued over a loud word."
+    },
+    "clergy": {
+      "label": "Family of Clergy",
+      "skills": {"faith": 0.1, "diplomacy": 0.04},
+      "traits": ["devout"],
+      "connections": [{"kind": "church", "label": "Parish relatives", "strength": 0.24}],
+      "text": "You were taught that every action has a witness—even if it is only conscience."
+    },
+    "officer": {
+      "label": "Family of Officers",
+      "skills": {"command": 0.1, "administration": 0.04},
+      "traits": ["proud"],
+      "connections": [{"kind": "military", "label": "Officers' families", "strength": 0.24}],
+      "text": "In your home, order was valued, but humiliation was never forgiven."
+    },
+    "merchant": {
+      "label": "Merchant Family",
+      "skills": {"trade": 0.1, "diplomacy": 0.04},
+      "traits": ["calculating"],
+      "connections": [{"kind": "trade", "label": "Merchant connections", "strength": 0.24}],
+      "text": "You were taught to count not only money but people."
+    },
+    "clerk": {
+      "label": "Family of Scribes",
+      "skills": {"administration": 0.1, "scholarship": 0.04},
+      "traits": ["meticulous"],
+      "connections": [{"kind": "government", "label": "Chancery connections", "strength": 0.2}],
+      "text": "You understood early: whoever holds the papers holds the memory of power."
+    },
+    "labor": {
+      "label": "Family of Workers",
+      "skills": {"care": 0.06, "trade": 0.06, "intrigue": 0.04},
+      "traits": ["resilient"],
+      "connections": [{"kind": "trade", "label": "Workers' crews", "strength": 0.2}],
+      "text": "In your home, people knew the price of bread and did not believe promises without witnesses."
+    }
+  },
+  "educations": {
+    "parish_school": {
+      "label": "Parish School",
+      "skills": {"faith": 0.1, "scholarship": 0.08, "care": 0.04},
+      "traits": ["literate"],
+      "connections": [{"kind": "church", "label": "Parish teachers", "strength": 0.22}],
+      "text": "You learned to read from Scripture and to argue about the meaning of every word."
+    },
+    "guild_apprenticeship": {
+      "label": "Guild Apprenticeship",
+      "skills": {"trade": 0.12, "administration": 0.04},
+      "traits": ["craft"],
+      "connections": [{"kind": "trade", "label": "Guild masters", "strength": 0.24}],
+      "text": "You know how a thing is made from raw material and how an obligation is made from a thing."
+    },
+    "academy": {
+      "label": "Academy of Agora",
+      "skills": {"scholarship": 0.14, "media": 0.08, "diplomacy": 0.06},
+      "traits": ["educated"],
+      "connections": [{"kind": "academy", "label": "Academic mentors", "strength": 0.26}],
+      "text": "You are used to testing claims and asking questions that authorities dislike."
+    },
+    "military_school": {
+      "label": "Military School",
+      "skills": {"command": 0.14, "administration": 0.06, "care": 0.04},
+      "traits": ["officer"],
+      "connections": [{"kind": "military", "label": "Officer classmates", "strength": 0.26}],
+      "text": "You were given a map, regulations, and the habit of answering for other people's lives."
+    },
+    "seminary": {
+      "label": "Seminary",
+      "skills": {"faith": 0.14, "diplomacy": 0.08, "scholarship": 0.06},
+      "traits": ["church"],
+      "connections": [{"kind": "church", "label": "Seminary mentors", "strength": 0.26}],
+      "text": "You studied dogma but remembered the main thing: people come to faith with their own troubles."
+    },
+    "self_taught": {
+      "label": "Self-Education",
+      "skills": {"knowledge": 0.04, "intrigue": 0.06, "media": 0.08},
+      "traits": ["curious"],
+      "connections": [{"kind": "media", "label": "Bookmen and copyists", "strength": 0.16}],
+      "text": "You gathered knowledge from pages, conversations, and mistakes."
+    }
+  },
+  "formative_events": {
+    "harbor_fire": {
+      "label": "Fire in the Port",
+      "skills": {"care": 0.08, "administration": 0.08, "diplomacy": 0.06},
+      "traits": ["saw disaster"],
+      "connections": [{"kind": "care", "label": "Fire victims", "strength": 0.2}, {"kind": "trade", "label": "Harbor witnesses", "strength": 0.14}],
+      "text": "After the fire you understood that order without help is only smoke."
+    },
+    "border_war": {
+      "label": "Border War",
+      "skills": {"command": 0.1, "intrigue": 0.06, "care": 0.04},
+      "traits": ["knew war"],
+      "connections": [{"kind": "military", "label": "Trench comrades", "strength": 0.24}],
+      "text": "You saw how orders and hunger divide people into those who survived and those who are right."
+    },
+    "schism": {
+      "label": "Church Schism",
+      "skills": {"faith": 0.1, "diplomacy": 0.08, "intrigue": 0.04},
+      "traits": ["argued about faith"],
+      "connections": [{"kind": "church", "label": "Supporters of both churches", "strength": 0.18}],
+      "text": "The schism taught you: a community can be more dangerous than an army if a word leads it."
+    },
+    "bread_riot": {
+      "label": "Bread Riot",
+      "skills": {"care": 0.08, "command": 0.06, "trade": 0.06},
+      "traits": ["remembers hunger"],
+      "connections": [{"kind": "trade", "label": "City crews", "strength": 0.2}],
+      "text": "You saw how the price of bread becomes a political argument."
+    },
+    "trial": {
+      "label": "Political Process",
+      "skills": {"scholarship": 0.08, "diplomacy": 0.08, "intrigue": 0.06},
+      "traits": ["cautious"],
+      "connections": [{"kind": "government", "label": "Court scribes", "strength": 0.18}],
+      "text": "You understood that laws do not work by themselves but through people who know how to read them."
+    },
+    "plague": {
+      "label": "Plague Year",
+      "skills": {"care": 0.1, "administration": 0.06, "faith": 0.04},
+      "traits": ["does not fear disaster"],
+      "connections": [{"kind": "care", "label": "Doctors and orderlies", "strength": 0.22}],
+      "text": "In quarantine you learned that care requires not pity but a schedule."
+    }
+  },
+  "vocations": {
+    "state": {
+      "label": "Civil Service",
+      "skills": {"administration": 0.14, "diplomacy": 0.08, "command": 0.04},
+      "traits": ["civil servant"],
+      "connections": [{"kind": "government", "label": "Colleagues", "strength": 0.22}],
+      "text": "You chose service where decisions are always made in someone's absence."
+    },
+    "church": {
+      "label": "Church Service",
+      "skills": {"faith": 0.14, "care": 0.08, "diplomacy": 0.06},
+      "traits": ["church"],
+      "connections": [{"kind": "church", "label": "Parish and clergy", "strength": 0.24}],
+      "text": "You chose service measured not by office but by the community's trust."
+    },
+    "army": {
+      "label": "Military Service",
+      "skills": {"command": 0.14, "administration": 0.06, "care": 0.04},
+      "traits": ["military"],
+      "connections": [{"kind": "military", "label": "Colleagues", "strength": 0.24}],
+      "text": "You chose service where orders and responsibility almost always pull in different directions."
+    },
+    "trade": {
+      "label": "Trade and Supply",
+      "skills": {"trade": 0.14, "administration": 0.06, "intrigue": 0.04},
+      "traits": ["business-minded"],
+      "connections": [{"kind": "trade", "label": "Partners and debtors", "strength": 0.24}],
+      "text": "You chose a business where a word is worth money and money is worth a word."
+    },
+    "knowledge": {
+      "label": "Knowledge and Word",
+      "skills": {"scholarship": 0.14, "media": 0.08, "administration": 0.04},
+      "traits": ["bookish"],
+      "connections": [{"kind": "academy", "label": "Colleagues and publishers", "strength": 0.22}],
+      "text": "You chose work where someone else's thought can become your weapon."
+    },
+    "care": {
+      "label": "Care and Medicine",
+      "skills": {"care": 0.14, "faith": 0.06, "diplomacy": 0.04},
+      "traits": ["merciful"],
+      "connections": [{"kind": "care", "label": "Doctors and nurses", "strength": 0.24}],
+      "text": "You chose a business where victory is one more day of someone else's life."
+    },
+    "media": {
+      "label": "Public Word",
+      "skills": {"media": 0.14, "diplomacy": 0.06, "intrigue": 0.04},
+      "traits": ["public"],
+      "connections": [{"kind": "media", "label": "Editorial offices and printing houses", "strength": 0.24}],
+      "text": "You chose work where the print run matters more than being right, but being right is still checked."
+    },
+    "underworld": {
+      "label": "Shadow Craft",
+      "skills": {"intrigue": 0.14, "trade": 0.06, "command": 0.04},
+      "traits": ["cautious"],
+      "connections": [{"kind": "underworld", "label": "Night acquaintances", "strength": 0.24}],
+      "text": "You chose a life where no one signs a contract, but everyone remembers a debt."
+    }
+  },
+  "values": {
+    "order": {
+      "label": "Order",
+      "skills": {"administration": 0.06},
+      "traits": ["principled"],
+      "text": "You believe that without order, mercy turns into arbitrariness."
+    },
+    "freedom": {
+      "label": "Freedom",
+      "skills": {"diplomacy": 0.06},
+      "traits": ["freedom-loving"],
+      "text": "You believe a person should not have to ask permission for their own life."
+    },
+    "faith": {
+      "label": "Faith",
+      "skills": {"faith": 0.06},
+      "traits": ["believer"],
+      "text": "You believe that power has a witness to whom it answers."
+    },
+    "knowledge": {
+      "label": "Knowledge",
+      "skills": {"scholarship": 0.06},
+      "traits": ["inquisitive"],
+      "text": "You believe a well-asked question is more dangerous than a ready answer."
+    },
+    "mercy": {
+      "label": "Mercy",
+      "skills": {"care": 0.06},
+      "traits": ["compassionate"],
+      "text": "You believe the price of order is measured by those it did not notice."
+    },
+    "profit": {
+      "label": "Profit",
+      "skills": {"trade": 0.06},
+      "traits": ["pragmatic"],
+      "text": "You believe honest profit holds the world together better than fine words."
+    },
+    "honor": {
+      "label": "Honor",
+      "skills": {"command": 0.06},
+      "traits": ["proud"],
+      "text": "You believe a person without their word is more dangerous than a person without a weapon."
+    }
+  },
+  "flaws": {
+    "ambition": {
+      "label": "Ambition",
+      "skills": {"administration": 0.04, "intrigue": 0.04},
+      "traits": ["ambitious"],
+      "text": "The place you occupy is too small for you."
+    },
+    "doubt": {
+      "label": "Doubt",
+      "skills": {"scholarship": 0.04, "diplomacy": 0.04},
+      "traits": ["doubting"],
+      "text": "You see the price of every decision too clearly."
+    },
+    "greed": {
+      "label": "Greed",
+      "skills": {"trade": 0.06, "intrigue": 0.04},
+      "traits": ["greedy"],
+      "text": "It is hard for you to give away what you could keep."
+    },
+    "zeal": {
+      "label": "Fanaticism",
+      "skills": {"faith": 0.06, "media": 0.04},
+      "traits": ["fanatical"],
+      "text": "You are ready to burn a bridge if it leads the wrong way."
+    },
+    "cruelty": {
+      "label": "Ruthlessness",
+      "skills": {"command": 0.06, "intrigue": 0.04},
+      "traits": ["ruthless"],
+      "text": "You know how to choose whom to sacrifice for the common cause."
+    },
+    "naivety": {
+      "label": "Naivety",
+      "skills": {"care": 0.06, "diplomacy": 0.04},
+      "traits": ["trusting"],
+      "text": "You still believe that people say what they think."
+    }
+  },
+  "patrons": {
+    "minister": {
+      "label": "Patron in the Government",
+      "skills": {"administration": 0.04},
+      "connections": [{"kind": "government", "label": "Ministerial Support", "strength": 0.36}],
+      "text": "One of the ministers knows your name and expects usefulness from you."
+    },
+    "bishop": {
+      "label": "Patron in the Church",
+      "skills": {"faith": 0.04},
+      "connections": [{"kind": "church", "label": "Episcopal Support", "strength": 0.36}],
+      "text": "The bishop gave you advice that sounded like permission."
+    },
+    "guildmaster": {
+      "label": "Patron in the Guild",
+      "skills": {"trade": 0.04},
+      "connections": [{"kind": "trade", "label": "Guild Support", "strength": 0.36}],
+      "text": "The guildmaster is ready to lend you not only money but people."
+    },
+    "officer": {
+      "label": "Patron in the Army",
+      "skills": {"command": 0.04},
+      "connections": [{"kind": "military", "label": "Officer's Support", "strength": 0.36}],
+      "text": "An old officer considers you one of his own and does not hide it."
+    },
+    "editor": {
+      "label": "Patron in the Press",
+      "skills": {"media": 0.04},
+      "connections": [{"kind": "media", "label": "Editorial Support", "strength": 0.36}],
+      "text": "The editor is ready to give you a page if you give him a reason."
+    },
+    "crime_boss": {
+      "label": "Patron in the Shadows",
+      "skills": {"intrigue": 0.04},
+      "connections": [{"kind": "underworld", "label": "Night Support", "strength": 0.36}],
+      "text": "The Night House does not forget services—but it does not forgive refusals either."
+    },
+    "none": {
+      "label": "No Patron",
+      "skills": {"diplomacy": 0.04, "intrigue": 0.04},
+      "traits": ["on your own"],
+      "text": "You have no influential patron. That is both freedom and vulnerability."
+    }
+  },
+  "reputations": {
+    "respectable": {
+      "label": "Respected",
+      "skills": {"diplomacy": 0.04, "administration": 0.02},
+      "traits": ["respected"],
+      "text": "You are known as a person who keeps their word."
+    },
+    "controversial": {
+      "label": "Controversial",
+      "skills": {"media": 0.04, "intrigue": 0.04},
+      "traits": ["controversial"],
+      "text": "People say different things about you, but they do not pass you by."
+    },
+    "unknown": {
+      "label": "Unknown",
+      "skills": {"intrigue": 0.04},
+      "traits": ["unremarkable"],
+      "text": "Your name promises nothing and threatens nothing yet."
+    },
+    "notorious": {
+      "label": "Scandalous",
+      "skills": {"media": 0.06, "intrigue": 0.06},
+      "traits": ["scandalous"],
+      "text": "A story trails behind you that some call courage and others call trouble."
+    }
+  }
+}

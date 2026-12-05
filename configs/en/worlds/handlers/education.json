@@ -1,0 +1,38 @@
+{
+  "form": "education",
+  "description": "A day-world work handler for the education form. The branch effect is data, not Python code.",
+  "rules": [
+    {
+      "when": {
+        "id": "teach_lesson"
+      },
+      "receiver": {
+        "effect": {
+          "target": {
+            "respect": 0.04,
+            "trust": 0.02,
+            "vassalage": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "target": {
+              "respect": -0.01
+            }
+          }
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

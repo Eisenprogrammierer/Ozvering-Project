@@ -1,0 +1,39 @@
+{
+  "form": "negotiation",
+  "description": "A day-world work handler for the negotiation form. The branch effect is data, not Python code.",
+  "rules": [
+    {
+      "when": {
+        "id": "ask_favor"
+      },
+      "receiver": {
+        "effect": {
+          "obligation": {
+            "creditor": "player",
+            "kind": "favor",
+            "amount": 1.0,
+            "note": "promised favor"
+          },
+          "target": {
+            "trust": 0.02
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "target": {
+              "trust": -0.01
+            }
+          }
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

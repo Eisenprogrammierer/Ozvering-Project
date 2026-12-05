@@ -18,6 +18,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -26,8 +27,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Tuple
 
 DEFAULT_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "configs"
+    config_root()
     / "characters"
     / "divisions.json"
 )

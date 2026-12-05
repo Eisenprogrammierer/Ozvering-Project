@@ -21,6 +21,7 @@ Soar строит прямое замыкание правил над факта
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 from dataclasses import dataclass
@@ -39,7 +40,7 @@ POLICY_NAME = "inference.soar"
 RULES_NAME = "rules.json"
 ONTOLOGY_NAME = "ontology.json"
 DEFAULT_DIALOGUE_DIR = (
-    Path(__file__).resolve().parents[2] / "configs" / "dialogue"
+    config_root() / "dialogue"
 )
 DEFAULT_MAX_DEPTH = 32
 MIN_RUN_CYCLES = 2

@@ -12,6 +12,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 from dataclasses import dataclass, field
@@ -301,8 +302,7 @@ class SceneCatalog:
     def load(cls, path=None):
         if path is None:
             path = (
-                Path(__file__).resolve().parents[1]
-                / "configs"
+                config_root()
                 / "worlds"
                 / "scenes"
             )

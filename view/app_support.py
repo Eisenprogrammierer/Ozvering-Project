@@ -11,6 +11,7 @@ import sys
 import time
 import pygame
 
+from ozvering_i18n import translate_text
 from .support.log_journal import get_logger
 
 SCREEN_WIDTH = 1280
@@ -71,6 +72,27 @@ def _find_first_valid_ttf():
 
 pygame.font.init()
 
+
+class _LocalizedFont(pygame.font.Font):
+    """Шрифт, который переводит готовые подписи перед отрисовкой.
+
+    Централизованный перевод на уровне рендера избавляет экраны от
+    сотен парных вызовов ``tr`` и работает для динамических строк.
+    """
+
+    def render(self, text, antialias, color, background=None):
+        return super().render(
+            translate_text(text), antialias, color, background
+        )
+
+    def size(self, text):
+        """Мерить ту же строку, которая будет нарисована."""
+        return super().size(translate_text(text))
+
+
+# Подменяем фабрику до создания шрифтов приложения: C-тип pygame нельзя
+# патчить по методу, но модульный атрибут ``Font`` заменяется.
+pygame.font.Font = _LocalizedFont
 
 FONT_PATH = _find_first_valid_ttf()
 

@@ -1,0 +1,171 @@
+{
+  "schema": 2,
+  "id": "organ.intelligence",
+  "kind": "organ",
+  "name": "Intelligence organ",
+  "description": "Intelligence: dormancy, collection, operation, exposure, purge.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "dormant",
+          "event": "core assembled",
+          "guard": "the organ is ready for work",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "dormant": {
+      "label": "Dormancy",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "collecting",
+          "event": "intelligence gathering",
+          "guard": "influence allows it",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "influence",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "collecting": {
+      "label": "Collection",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "operation",
+          "event": "operation",
+          "guard": "the intelligence came together",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "influence",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "operation": {
+      "label": "Operation",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "exposed",
+          "event": "exposure",
+          "guard": "legitimacy or supply has sagged",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "collecting",
+          "event": "the operation is wound down",
+          "guard": "the risk is too high",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    "exposed": {
+      "label": "Exposure",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "purge",
+          "event": "purge",
+          "guard": "the organ is purged",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.2
+            }
+          ]
+        },
+        {
+          "to": "collecting",
+          "event": "new network",
+          "guard": "trust restored",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "purge": {
+      "label": "Purge",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 530,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

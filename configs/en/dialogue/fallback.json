@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "description": "A bridge from free wording to the canonical logical form. A rule fires only if the parser and fragments produced no form; it does not guess the meaning but selects an explicitly declared template.",
+  "texts": {
+    "stance_intro": "My opinion of {target}:",
+    "stance_why_intro": "Reason:",
+    "stance_intention": "Intention: {essence}.",
+    "stance_empty": "I have no particular opinion of {target}.",
+    "war_with": "We are at war with {enemies}.",
+    "war_reasons": "Reason: {reasons}",
+    "war_none": "We are not at war with anyone right now.",
+    "attitude": "My attitude toward you: {stance}.",
+    "attitude_positive": "affinity {affinity}, trust {trust}",
+    "attitude_negative": "wariness: affinity {affinity}, fear {fear}",
+    "attitude_neutral": "even, without closeness",
+    "help": "You can ask about the war, alliances, forces, the leader, faction affairs, or my attitude toward you.",
+    "order_help": "I didn't understand the order. Currently you can give these: {actions}.",
+    "order_none": "I didn't understand the order. There are no executable orders right now: the slots are occupied or the state is insufficient."
+  },
+  "intentions": {
+    "coerce": "coerce",
+    "defend": "defend",
+    "contain": "contain",
+    "support": "support"
+  },
+  "addressing": {
+    "description": "The fallback fires only on a question or a request. Declarations without a question mark, a question word, or a request are not intercepted.",
+    "question_words": [
+      "что", "чего", "кто", "кем", "чем", "как", "какой", "какая", "какие",
+      "почему", "зачем", "отчего", "где", "куда", "откуда", "когда",
+      "сколько", "чей", "чья", "чьё", "чьи"
+    ],
+    "request_words": [
+      "расскажи", "расскажите", "рассказывай", "назови", "назовите",
+      "покажи", "покажите", "помоги", "помогите", "скажи", "скажите",
+      "объясни", "объясните", "приведи", "приведите", "дай", "дайте",
+      "подскажи", "подскажите", "можно", "нужен", "нужна", "нужно",
+      "хочу", "хотел", "хотела", "хотелось"
+    ]
+  },
+  "rules": [
+    {
+      "id": "self_intro",
+      "priority": 100,
+      "when": {
+        "all": [
+          ["расскажи", "расскажите", "рассказывай"],
+          ["себе", "себя"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "who",
+        "body": {
+          "kind": "topic",
+          "topic": {"kind": "np", "head": "you_sg"}
+        }
+      }
+    },
+    {
+      "id": "war_status_with",
+      "priority": 95,
+      "when": {
+        "all": [
+          ["с", "кем"],
+          ["воюешь", "воюет", "воюем", "воевать", "воевал", "война", "конфликт", "вражду"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "war", "why": false}
+    },
+    {
+      "id": "war_status_enemy",
+      "priority": 95,
+      "when": {
+        "all": [
+          ["кто", "назови", "есть", "много", "сколько", "у"],
+          ["враг", "враги", "врагом", "врага", "противник", "противники"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "war", "why": false}
+    },
+    {
+      "id": "war_reason",
+      "priority": 96,
+      "when": {
+        "all": [
+          ["почему", "зачем", "отчего", "из-за"],
+          ["война", "воюешь", "воюет", "воюем", "конфликт", "против"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "war", "why": true}
+    },
+    {
+      "id": "strength",
+      "priority": 90,
+      "when": {
+        "all": [
+          ["сколько", "много", "мало"],
+          ["войск", "войска", "сил", "силы", "солдат", "армия", "армии", "органов", "людей", "подразделений"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "which",
+        "body": {
+          "kind": "assert",
+          "have": true,
+          "object": {"head": {"entity": "noun:organ"}},
+          "owner": {
+            "object": {"head": {"entity": "$speaker_faction"}}
+          }
+        }
+      }
+    },
+    {
+      "id": "strength_own",
+      "priority": 88,
+      "when": {
+        "all": [
+          ["сильн", "силён", "силен", "сила", "силу", "силой", "мощн", "могущ"],
+          ["ты", "твой", "твоя", "твои", "тебя", "ваш", "ваша", "ваши", "вас"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "which",
+        "body": {
+          "kind": "assert",
+          "have": true,
+          "object": {"head": {"entity": "noun:organ"}},
+          "owner": {
+            "object": {"head": {"entity": "$speaker_faction"}}
+          }
+        }
+      }
+    },
+    {
+      "id": "allies_own",
+      "priority": 87,
+      "when": {
+        "all": [
+          ["союз", "союзе", "союзник", "союзники", "союзников", "альянс", "альянсе"],
+          ["с", "кем", "кто", "есть", "твои", "твой", "твоя", "у", "тебя", "вас"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "which",
+        "body": {
+          "kind": "assert",
+          "have": true,
+          "object": {"head": {"entity": "noun:ally"}},
+          "owner": {
+            "object": {"head": {"entity": "$speaker_faction"}}
+          }
+        }
+      }
+    },
+    {
+      "id": "attitude_player",
+      "priority": 82,
+      "when": {
+        "all": [
+          ["мне", "меня", "мной", "обо"],
+          ["думаешь", "считаешь", "относишься", "отношение", "мнение", "любишь", "ненавидишь", "уважаешь", "боишься"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "attitude"}
+    },
+    {
+      "id": "goal_own",
+      "priority": 74,
+      "when": {
+        "all": [
+          ["цель", "цели", "планы", "план", "хочешь", "желаешь", "намерен", "намерение", "добиваешься", "стремишься"],
+          ["ты", "твой", "твоя", "твои", "тебя", "ваш", "ваша", "ваши", "вас", "у"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "digest", "target": "$speaker_faction"}
+    },
+    {
+      "id": "forces_show",
+      "priority": 89,
+      "when": {
+        "all": [
+          ["покажи", "покажите", "показывай", "назови", "назовите"],
+          ["силы", "сил", "войска", "войск", "армию", "армия", "армией", "солдат", "подразделения"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "which",
+        "body": {
+          "kind": "assert",
+          "have": true,
+          "object": {"head": {"entity": "noun:organ"}},
+          "owner": {
+            "object": {"head": {"entity": "$speaker_faction"}}
+          }
+        }
+      }
+    },
+    {
+      "id": "organs_show",
+      "priority": 89,
+      "when": {
+        "all": [
+          ["какие", "покажи", "покажите", "назови", "назовите", "перечисли"],
+          ["органы", "орган", "структуры", "подразделения"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "which",
+        "body": {
+          "kind": "assert",
+          "have": true,
+          "object": {"head": {"entity": "noun:organ"}},
+          "owner": {
+            "object": {"head": {"entity": "$speaker_faction"}}
+          }
+        }
+      }
+    },
+    {
+      "id": "army_status",
+      "priority": 86,
+      "when": {
+        "all": [
+          ["что", "как"],
+          ["армия", "армией", "армию", "войска", "войск", "силы"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "which",
+        "body": {
+          "kind": "assert",
+          "have": true,
+          "object": {"head": {"entity": "noun:organ"}},
+          "owner": {
+            "object": {"head": {"entity": "$speaker_faction"}}
+          }
+        }
+      }
+    },
+    {
+      "id": "capabilities",
+      "priority": 90,
+      "when": {
+        "all": [
+          ["что", "чем"],
+          ["можешь", "умеешь", "делаешь", "может", "умеет", "занимаешься"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "which",
+        "body": {
+          "kind": "assert",
+          "have": true,
+          "object": {"head": {"entity": "noun:work"}},
+          "owner": {
+            "object": {"head": {"entity": "$speaker_faction"}}
+          }
+        }
+      }
+    },
+    {
+      "id": "news",
+      "priority": 85,
+      "when": {
+        "all": [
+          ["что", "есть", "какие"],
+          ["нового", "новости", "новое", "происходит", "случилось", "творится", "слышно"]
+        ]
+      },
+      "sem": {
+        "kind": "request",
+        "action": "digest",
+        "target": "$speaker_faction"
+      }
+    },
+    {
+      "id": "digest_target",
+      "priority": 84,
+      "requires_target": true,
+      "use_focus": true,
+      "default_target": "$speaker_faction",
+      "target_types": ["faction"],
+      "when": {
+        "all": [
+          ["как", "что"],
+          ["дела", "жизнь", "происходит", "нового", "случилось"]
+        ]
+      },
+      "sem": {
+        "kind": "request",
+        "action": "digest",
+        "target": "$target"
+      }
+    },
+    {
+      "id": "how_are_you",
+      "priority": 80,
+      "when": {
+        "all": [
+          ["как"],
+          ["жизнь", "сам", "ты", "дела"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "how",
+        "body": {
+          "kind": "topic",
+          "topic": {
+            "kind": "np",
+            "head": {"entity": "concept:affairs"}
+          }
+        }
+      }
+    },
+    {
+      "id": "stance_target",
+      "priority": 78,
+      "requires_target": true,
+      "use_focus": true,
+      "when": {
+        "all": [
+          ["что", "как"],
+          ["думаешь", "считаешь", "мнение", "относишься", "отношение", "скажешь"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "stance", "target": "$target"}
+    },
+    {
+      "id": "leader_own",
+      "priority": 77,
+      "when": {
+        "all": [
+          ["кто"],
+          ["лидер", "правит", "глава", "руководит", "руководитель", "возглавляет", "главный", "командует", "командир", "командующий"],
+          ["у", "вас", "тебя", "твой", "твоя", "ваш", "ваша"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "who",
+        "body": {
+          "kind": "assert",
+          "predicate": "rule",
+          "object": {"head": {"entity": "$speaker_faction"}}
+        }
+      }
+    },
+    {
+      "id": "leader_target",
+      "priority": 76,
+      "requires_target": true,
+      "use_focus": true,
+      "default_target": "$speaker_faction",
+      "when": {
+        "all": [
+          ["кто"],
+          ["лидер", "правит", "глава", "руководит", "руководитель", "возглавляет", "главный", "командует", "командир", "командующий"]
+        ]
+      },
+      "sem": {
+        "kind": "question",
+        "wh": "who",
+        "body": {
+          "kind": "assert",
+          "predicate": "rule",
+          "object": {"head": {"entity": "$target"}}
+        }
+      }
+    },
+    {
+      "id": "about_target",
+      "priority": 70,
+      "requires_target": true,
+      "use_focus": true,
+      "when": {
+        "all": [
+          ["расскажи", "расскажите", "рассказывай", "знаешь", "слышал", "известно"],
+          ["о", "об", "про"]
+        ]
+      },
+      "sem": {
+        "kind": "request",
+        "action": "tell",
+        "topic": {
+          "kind": "pp",
+          "prep": "about",
+          "object": {
+            "kind": "np",
+            "head": {"entity": "$target"}
+          }
+        }
+      }
+    },
+    {
+      "id": "attitude",
+      "priority": 68,
+      "when": {
+        "all": [
+          ["уважаешь", "уважает", "доверяешь", "доверяет", "боишься", "боится", "относишься"],
+          ["меня", "мне", "нас", "вас", "ты", "вы"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "attitude"}
+    },
+    {
+      "id": "help",
+      "priority": 60,
+      "when": {
+        "any": [
+          ["помоги", "помогите", "помощь", "помочь"],
+          ["должность", "должности", "пост", "назначь", "назначение", "совет"]
+        ]
+      },
+      "sem": {"kind": "request", "action": "hint"}
+    },
+    {
+      "id": "generic_target",
+      "priority": 20,
+      "requires_target": true,
+      "use_focus": true,
+      "when": {
+        "all": [
+          ["что", "как", "почему", "где", "когда", "кто", "сколько", "расскажи", "какой", "какая", "какие"]
+        ]
+      },
+      "sem": {
+        "kind": "request",
+        "action": "tell",
+        "topic": {
+          "kind": "pp",
+          "prep": "about",
+          "object": {
+            "kind": "np",
+            "head": {"entity": "$target"}
+          }
+        }
+      }
+    },
+    {
+      "id": "generic_question",
+      "priority": 10,
+      "min_tokens": 2,
+      "when": {
+        "all": [
+          ["что", "чего", "как", "почему", "зачем", "где", "когда", "кто", "сколько", "какой", "какая", "какие", "есть"]
+        ]
+      },
+      "sem": {
+        "kind": "request",
+        "action": "digest",
+        "target": "$speaker_faction"
+      }
+    }
+  ]
+}

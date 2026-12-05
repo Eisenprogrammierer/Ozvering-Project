@@ -12,6 +12,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 import json
@@ -452,8 +453,7 @@ class StateMachineCatalog:
 
 def default_root():
     return (
-        Path(__file__).resolve().parents[1]
-        / "configs"
+        config_root()
         / "campaigns"
         / "base"
         / "automata"

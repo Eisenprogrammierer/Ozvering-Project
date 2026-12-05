@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "roles": [
+    {
+      "id": "empire_leader",
+      "label": "Emperor",
+      "short_label": "Emperor",
+      "description": "The nominal leader of the Empire. You are responsible for the monopoly on legality, the vertical of power, and the myth of invincibility. Defeat hurts you more than it hurts the army.",
+      "storyline_id": "empire_campaign",
+      "sort_order": 0,
+      "grants": {
+        "player_role": "empire_leader",
+        "leadership_mode": "nominal",
+        "faction_control": "automaton"
+      },
+      "tags": [
+        "lore",
+        "empire",
+        "nominal",
+        "leader"
+      ],
+      "entity_kind": "character",
+      "social_layer": "court",
+      "start_offices": [],
+      "start_faction": "faction_empire",
+      "storyline_tags": ["lore", "empire", "leader", "court"],
+      "playable": true,
+      "identity_sections": ["genders", "origins", "vocations", "values", "flaws"],
+      "archetype_id": ""
+    },
+    {
+      "id": "republic_leader",
+      "label": "Speaker of Parliament",
+      "short_label": "Speaker",
+      "description": "The nominal leader of the Republic. Your power rests on procedure and the people, not on fear. You excel at maneuver and information, but every defeat erodes faith in legality faster.",
+      "storyline_id": "republic_campaign",
+      "sort_order": 10,
+      "grants": {
+        "player_role": "republic_leader",
+        "leadership_mode": "nominal",
+        "faction_control": "automaton"
+      },
+      "tags": [
+        "lore",
+        "republic",
+        "nominal",
+        "leader"
+      ],
+      "entity_kind": "character",
+      "social_layer": "court",
+      "start_offices": [],
+      "start_faction": "faction_republic",
+      "storyline_tags": ["lore", "republic", "leader", "court"],
+      "playable": true,
+      "identity_sections": ["genders", "origins", "vocations", "values", "flaws"],
+      "archetype_id": ""
+    },
+    {
+      "id": "cult_leader",
+      "label": "High Priest",
+      "short_label": "High Priest",
+      "description": "The nominal leader of the Cult of Earth. You have no army capable of defeating states in the field. Your weapons are narrative, communities, and the entropy of others' loyalty.",
+      "storyline_id": "cult_campaign",
+      "sort_order": 20,
+      "grants": {
+        "player_role": "cult_leader",
+        "leadership_mode": "nominal",
+        "faction_control": "automaton"
+      },
+      "tags": [
+        "lore",
+        "cult",
+        "nominal",
+        "leader"
+      ],
+      "entity_kind": "character",
+      "social_layer": "temple",
+      "start_offices": [],
+      "start_faction": "faction_cult",
+      "storyline_tags": ["lore", "cult", "leader", "temple"],
+      "playable": true,
+      "identity_sections": ["genders", "origins", "vocations", "values", "flaws"],
+      "archetype_id": ""
+    },
+    {
+      "id": "corporation_leader",
+      "label": "Chief Executive",
+      "short_label": "Chief Executive",
+      "description": "The nominal leader of the Trade Planet. You trade with everyone and belong to no one. Your strength is the channel, infrastructure, and balance; your weakness is the lack of legitimacy.",
+      "storyline_id": "corporation_campaign",
+      "sort_order": 30,
+      "grants": {
+        "player_role": "corporation_leader",
+        "leadership_mode": "nominal",
+        "faction_control": "automaton"
+      },
+      "tags": [
+        "lore",
+        "corporation",
+        "nominal",
+        "leader"
+      ],
+      "entity_kind": "character",
+      "social_layer": "market",
+      "start_offices": [],
+      "start_faction": "faction_corporation",
+      "storyline_tags": ["lore", "corporation", "leader", "market"],
+      "playable": true,
+      "identity_sections": ["genders", "origins", "vocations", "values", "flaws"],
+      "archetype_id": ""
+    },
+    {
+      "id": "free_citizen",
+      "label": "Free Citizen",
+      "short_label": "Free Citizen",
+      "description": "You have no mandate, no faction, and no place in the hierarchy. You have the street, work, acquaintances, and the right to decide who you become in Agora. Start as a musician, a student, a craftsman, or another person from the archetypes.",
+      "leadership": "none",
+      "faction_kind": "none",
+      "faction_slot": "none",
+      "faction_choice": false,
+      "storyline_id": "agora_campaign",
+      "story_mode": "free",
+      "available": true,
+      "sort_order": 40,
+      "grants": {
+        "player_role": "free_citizen",
+        "leadership_mode": "none",
+        "faction_control": "none"
+      },
+      "tags": [
+        "free",
+        "civil",
+        "street",
+        "biography"
+      ],
+      "entity_kind": "character",
+      "social_layer": "free",
+      "start_offices": [],
+      "start_faction": "",
+      "storyline_tags": ["free", "street", "school", "market", "temple", "court", "army"],
+      "playable": true,
+      "identity_sections": ["genders", "origins", "vocations", "values", "flaws"],
+      "archetype_id": "street_musician"
+    }
+  ]
+}

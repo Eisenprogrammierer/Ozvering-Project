@@ -1,0 +1,29 @@
+{
+  "storyline_id": "cult_campaign",
+  "title": "Cult of Earth: Entropy Incarnate",
+  "description": "A campaign for the Cult of Earth: erode the loyalty of states and do not lose the narrative.",
+  "storyline_tags": [
+    "lore",
+    "cult",
+    "leader",
+    "temple",
+    "ritual",
+    "meaning"
+  ],
+  "campaign_template": "configs/campaigns/cult_campaign.json",
+  "campaign_seed": 7,
+  "identity_editor": true,
+  "scenes": "cult_campaign_scenes",
+  "win_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "win"
+    }
+  ],
+  "lose_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "lose"
+    }
+  ]
+}

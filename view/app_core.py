@@ -14,6 +14,25 @@ from .app_support import (
 
 class AppCoreMixin:
 
+    def set_language(self, language):
+        """Сохранить язык и пометить приложение на перезапуск.
+
+        Конфиги читаются при импорте модулей, поэтому мгновенная смена
+        дерева контента невозможна без перезапуска процесса. Настройки
+        уже записаны, и следующий запуск откроется на нужном языке.
+        """
+        from ozvering_i18n import set_language as apply_language
+        from view.support.settings_store import save_settings
+
+        language = apply_language(language)
+        settings = dict(getattr(self, "settings", {}) or {})
+        settings["language"] = language
+        self.settings = save_settings(settings)
+        self.restart_requested = True
+        self.running = False
+        logger.info("Выбран язык игры: %s", language)
+        return language
+
     def toggle_fullscreen(self):
         self.fullscreen = not self.fullscreen
         if self.fullscreen:

@@ -16,6 +16,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import copy
 import json
@@ -66,21 +67,21 @@ from .state_machine import StateMachineDefinition, StateMachineError
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_PATHS = (
-    ROOT / "configs" / "characters" / "bdi.json",
-    ROOT / "configs" / "characters" / "archetypes.json",
-    ROOT / "configs" / "content" / "payload_kinds.json",
-    ROOT / "configs" / "campaigns",
-    ROOT / "configs" / "campaigns" / "base" / "lore_factions.json",
-    ROOT / "configs" / "campaigns" / "base" / "chronicle_phrases.json",
-    ROOT / "configs" / "campaigns" / "base" / "automata_defaults.json",
-    ROOT / "configs" / "campaigns" / "base" / "automata",
-    ROOT / "configs" / "systems" / "events.json",
-    ROOT / "configs" / "systems" / "playwright.json",
-    ROOT / "configs" / "worlds" / "agora_world.json",
-    ROOT / "configs" / "worlds" / "actions",
-    ROOT / "configs" / "worlds" / "handlers",
-    ROOT / "configs" / "worlds" / "scenes",
-    ROOT / "configs" / "storylines",
+    config_root() / "characters" / "bdi.json",
+    config_root() / "characters" / "archetypes.json",
+    config_root() / "content" / "payload_kinds.json",
+    config_root() / "campaigns",
+    config_root() / "campaigns" / "base" / "lore_factions.json",
+    config_root() / "campaigns" / "base" / "chronicle_phrases.json",
+    config_root() / "campaigns" / "base" / "automata_defaults.json",
+    config_root() / "campaigns" / "base" / "automata",
+    config_root() / "systems" / "events.json",
+    config_root() / "systems" / "playwright.json",
+    config_root() / "worlds" / "agora_world.json",
+    config_root() / "worlds" / "actions",
+    config_root() / "worlds" / "handlers",
+    config_root() / "worlds" / "scenes",
+    config_root() / "storylines",
 )
 
 # Списки ключей не дублируются: их задаёт JSON Schema, которую исполняет

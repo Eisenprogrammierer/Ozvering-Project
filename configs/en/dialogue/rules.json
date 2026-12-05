@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "max_depth": 32,
+  "rules": [
+    {
+      "id": "belief_outlaw",
+      "priority": 10,
+      "head": {
+        "rel": "considers_outlaw",
+        "args": [
+          "$faction",
+          "$target"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "considers_illegitimate",
+            "$target"
+          ]
+        }
+      ],
+      "because": "the faction leader considers the target illegitimate"
+    },
+    {
+      "id": "belief_alliance",
+      "priority": 10,
+      "head": {
+        "rel": "allied_with",
+        "args": [
+          "$faction",
+          "$other"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "allied_with",
+            "$other"
+          ]
+        }
+      ],
+      "because": "the faction leader considers this faction an ally"
+    },
+    {
+      "id": "belief_threat",
+      "priority": 10,
+      "head": {
+        "rel": "threatens",
+        "args": [
+          "$faction",
+          "$target"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "sees_as_threat",
+            "$target"
+          ]
+        }
+      ],
+      "because": "the faction leader sees the target as a threat"
+    },
+    {
+      "id": "belief_enemy",
+      "priority": 10,
+      "head": {
+        "rel": "enemy",
+        "args": [
+          "$faction",
+          "$target"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "sees_as_enemy",
+            "$target"
+          ]
+        }
+      ],
+      "because": "the faction leader considers the target an enemy"
+    },
+    {
+      "id": "belief_depends",
+      "priority": 10,
+      "head": {
+        "rel": "depends_on",
+        "args": [
+          "$faction",
+          "$target"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "depends_on",
+            "$target"
+          ]
+        }
+      ],
+      "because": "the faction leader considers itself dependent on the target"
+    },
+    {
+      "id": "belief_protects",
+      "priority": 10,
+      "head": {
+        "rel": "protects",
+        "args": [
+          "$faction",
+          "$target"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "protects",
+            "$target"
+          ]
+        }
+      ],
+      "because": "the faction leader believes it protects the target"
+    },
+    {
+      "id": "belief_legitimate",
+      "priority": 10,
+      "head": {
+        "rel": "legitimate",
+        "args": [
+          "$faction"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "is_legitimate",
+            ""
+          ]
+        }
+      ],
+      "because": "the faction leader considers its own power legitimate"
+    },
+    {
+      "id": "belief_myth",
+      "priority": 10,
+      "head": {
+        "rel": "myth",
+        "args": [
+          "$faction"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "speaks_for",
+          "args": [
+            "$speaker",
+            "$faction"
+          ]
+        },
+        {
+          "rel": "belief",
+          "args": [
+            "$speaker",
+            "$faction",
+            "believes_in_own_myth",
+            ""
+          ]
+        }
+      ],
+      "because": "the faction leader believes in its own myth"
+    },
+    {
+      "id": "war_symmetric",
+      "priority": 5,
+      "head": {
+        "rel": "at_war_with",
+        "args": [
+          "$a",
+          "$b"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "at_war_with",
+          "args": [
+            "$b",
+            "$a"
+          ]
+        }
+      ],
+      "because": "the war is symmetric"
+    },
+    {
+      "id": "war_reason_legitimacy",
+      "priority": 5,
+      "head": {
+        "rel": "war_reason",
+        "args": [
+          "$a",
+          "$b",
+          "asset:legitimacy"
+        ]
+      },
+      "premises": [
+        {
+          "rel": "at_war_with",
+          "args": [
+            "$a",
+            "$b"
+          ]
+        }
+      ],
+      "because": "the war stems from a dispute over legitimacy"
+    }
+  ]
+}

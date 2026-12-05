@@ -1,0 +1,109 @@
+{
+  "schema": 4,
+  "default": "neutral",
+  "auto_label": "auto",
+  "styles": {
+    "neutral": {
+      "id": "neutral",
+      "label": "neutral",
+      "description": "Even businesslike register without stylistic flourishes.",
+      "register": "neutral",
+      "features": {},
+      "selection": {
+        "avoid_recent": 0
+      }
+    },
+    "official": {
+      "id": "official",
+      "label": "bureaucratic",
+      "description": "Official correspondence: high register, distant stance, nominalizations, and indirection.",
+      "extends": "neutral",
+      "register": "official",
+      "features": {
+        "formality": "high",
+        "distance": "far",
+        "directness": "indirect",
+        "nominalization": "high",
+        "address_mode": "post"
+      }
+    },
+    "report": {
+      "id": "report",
+      "label": "report",
+      "description": "Report: concise facts, high formality, and pronounced subordination.",
+      "extends": "neutral",
+      "register": "military",
+      "features": {
+        "formality": "high",
+        "authority": "high",
+        "nominalization": "medium"
+      }
+    },
+    "order": {
+      "id": "order",
+      "label": "order",
+      "description": "Order: an authoritative register, bluntness, and a short execution distance.",
+      "extends": "neutral",
+      "register": "command",
+      "features": {
+        "authority": "high",
+        "affect": "cold"
+      }
+    },
+    "friendly": {
+      "id": "friendly",
+      "label": "friendly",
+      "description": "Friendly conversation: close distance, warm affect, and conversational directness.",
+      "extends": "neutral",
+      "register": "friendly",
+      "features": {
+        "formality": "low",
+        "distance": "near",
+        "affect": "warm",
+        "address_mode": "post"
+      }
+    },
+    "romantic": {
+      "id": "romantic",
+      "label": "romantic",
+      "description": "Romantic conversation: intimate distance, warm affect, and personal forms of address.",
+      "extends": "neutral",
+      "register": "intimate",
+      "features": {
+        "formality": "low",
+        "distance": "intimate",
+        "affect": "intimate",
+        "directness": "indirect",
+        "address_mode": "post"
+      }
+    },
+    "hostile": {
+      "id": "hostile",
+      "label": "hostile",
+      "description": "Hostile conversation: distant stance, cold affect, and sharp directness.",
+      "extends": "neutral",
+      "register": "hostile",
+      "features": {
+        "formality": "low",
+        "distance": "far",
+        "authority": "high",
+        "affect": "cold",
+        "address_mode": "pre"
+      }
+    },
+    "mentor": {
+      "id": "mentor",
+      "label": "mentoring",
+      "description": "Mentoring: authority, warm affect, explanation, and conclusion.",
+      "extends": "neutral",
+      "register": "mentor",
+      "features": {
+        "authority": "high",
+        "affect": "warm",
+        "directness": "indirect",
+        "nominalization": "medium",
+        "address_mode": "pre"
+      }
+    }
+  }
+}

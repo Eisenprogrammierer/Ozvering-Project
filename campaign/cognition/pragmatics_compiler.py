@@ -19,6 +19,7 @@ Soar проходит шаги сам, без внешнего сценария.
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 from dataclasses import dataclass
@@ -39,8 +40,7 @@ MODEL_VERSION = 1
 PRAGMATICS_NAME = "pragmatics.json"
 POLICY_NAME = "pragmatics.soar"
 DEFAULT_DISCLOSURE_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "configs"
+    config_root()
     / "dialogue"
     / "disclosure.json"
 )

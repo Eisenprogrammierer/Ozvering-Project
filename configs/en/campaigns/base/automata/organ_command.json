@@ -1,0 +1,156 @@
+{
+  "schema": 2,
+  "id": "organ.command",
+  "kind": "organ",
+  "name": "Command organ",
+  "description": "Command: formation, staffing, planning, overload, reform.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "staffing",
+          "event": "order received",
+          "guard": "the organ is staffed",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.2
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "staffing": {
+      "label": "Staffing",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "planning",
+          "event": "staff assembled",
+          "guard": "connections and trust hold",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    "planning": {
+      "label": "Planning",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "overloaded",
+          "event": "overload",
+          "guard": "supply cannot keep up",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "overloaded": {
+      "label": "Overload",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "reformed",
+          "event": "staff reform",
+          "guard": "reserves returned",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "to": "disbanded",
+          "event": "disbanding",
+          "guard": "the faction dissolved",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    "reformed": {
+      "label": "Reform",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "staffing",
+          "event": "return to work",
+          "guard": "staff restored",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 530,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

@@ -7,6 +7,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 from pathlib import Path
@@ -43,7 +44,7 @@ from .model import (
     StyleSpec,
 )
 
-DEFAULT_DIR = Path(__file__).resolve().parents[2] / "configs" / "dialogue"
+DEFAULT_DIR = config_root() / "dialogue"
 
 CONTEXT_OPERATORS = frozenset(
     {

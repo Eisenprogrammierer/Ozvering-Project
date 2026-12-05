@@ -1,0 +1,50 @@
+{
+  "description": "Items as I/O/H/S/F/E/W automata: an action triggers the handler declared in the item's data, not a bonus to a stat.",
+  "actions": [
+    {
+      "id": "use_item",
+      "label": "Use Item",
+      "aliases": ["act_use_item"],
+      "phrases": ["Use the item", "Use item"],
+      "category": "Item",
+      "description": "Trigger the item's own handler: the lute plays, the seal certifies, the draft becomes a charter. The cost and consequences are recorded in the item itself.",
+      "form": "exchange",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "item"
+        ]
+      },
+      "requires": {
+        "item_handler": "default"
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "cost": {
+        "player": {
+          "influence": 0.01
+        }
+      },
+      "success_chance": 0.92,
+      "success": {
+        "chance": 0.92,
+        "text": "The item does its work: the action flows into its handler, not into a generic resource stat.",
+        "effects": {
+          "item_work": {
+            "id": "$target"
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.08,
+        "text": "The item does not activate: the conditions are wrong, the hands are wrong, or the thing is no longer what it was.",
+        "effects": {}
+      },
+      "ai": false,
+      "cooldown_days": 0
+    }
+  ]
+}

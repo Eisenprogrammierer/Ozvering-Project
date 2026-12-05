@@ -1,0 +1,45 @@
+{
+  "tabs": [
+    {
+      "id": "situation",
+      "label": "Situation",
+      "lines": [
+        "Enemy: the 12th Mechanized Division of Agora, numerically superior.",
+        "Weather: fog since the second day, visibility limited.",
+        "Mission: hold the Marka River line for 7 days until reinforcements arrive.",
+        "Reconnaissance: the enemy is preparing a frontal attack from the northeast."
+      ]
+    },
+    {
+      "id": "units",
+      "label": "Units",
+      "lines": [
+        "84th Brigade: defense, 4,200 personnel, 30 tanks, 24 artillery pieces.",
+        "42nd Tank Battalion: defense, 35 tanks, 10 self-propelled guns, 5 tank destroyers.",
+        "65th Artillery Battalion: defense, 18 guns, 6 MLRS, 1 tactical missile system, 12 SAM systems.",
+        "127th Infantry Regiment: defense, 1,600 personnel.",
+        "Morale: high. Supply: full. Fatigue: moderate."
+      ]
+    },
+    {
+      "id": "logistics",
+      "label": "Logistics",
+      "lines": [
+        "Forward depot: near the positions, stocks of all classes.",
+        "Supply base: in the rear, resources arrive daily.",
+        "Route: dirt road, moderate wear.",
+        "Transport: 2 jeeps, 1 APC, 2 trucks."
+      ]
+    },
+    {
+      "id": "recon",
+      "label": "Reconnaissance",
+      "lines": [
+        "The enemy has concentrated the 12th Division in the northeast.",
+        "An attack by tank wedges supported by artillery is expected.",
+        "The enemy's 208th Infantry Regiment is on the right flank.",
+        "Agora's supply base is 25 km to the east."
+      ]
+    }
+  ]
+}

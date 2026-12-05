@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "default": {
+    "id": "default",
+    "greeting": "Greetings. I am {speaker}.",
+    "smalltalk": {
+      "how_are_you": "Holding up. Ask me about the world, the war, and the affairs of the faction.",
+      "who_are_you": "I am {speaker}. I answer by what I see and know.",
+      "fallback_hint": "Ask about the war, alliances, forces, the leader, or how I regard you.",
+      "farewell": "Until we meet again."
+    },
+    "unknown": "I don't know. That is not in my picture of the world.",
+    "parse_unknown": "I didn't understand the question. Put it another way.",
+    "max_list_items": 24,
+    "max_discourse_moves": 3,
+    "clarify": {
+      "no_referent": "I don't understand who or what you mean.",
+      "no_qud": "Nothing to attach that to: name the topic first.",
+      "no_entity": "I don't recognize that entity.",
+      "no_match": "I didn't catch what exactly you want clarified.",
+      "ambiguous": "Be clear: who or what do you mean?"
+    }
+  },
+  "red": {
+    "id": "red",
+    "greeting": "Greetings. I am {speaker}, the voice of the Empire.",
+    "smalltalk": {
+      "how_are_you": "Holding up. Order demands discipline. Ask.",
+      "who_are_you": "I am {speaker}, the voice of the Empire. Order is my mainstay.",
+      "fallback_hint": "Ask about the war, alliances, forces, the leader, or how I regard you.",
+      "farewell": "Serve the Empire."
+    },
+    "unknown": "That is unknown to me. The Empire does not answer for the conjectures of others.",
+    "parse_unknown": "Speak more clearly: the Empire values order and precision.",
+    "max_list_items": 24,
+    "max_discourse_moves": 3,
+    "clarify": {
+      "no_referent": "Name who you mean: the Empire does not tolerate ambiguity.",
+      "no_qud": "Set the topic first — I will answer in order.",
+      "no_entity": "No such entity exists in my picture of the world.",
+      "no_match": "Clarify the question: order begins with clarity.",
+      "ambiguous": "Be clear: who or what do you mean?"
+    }
+  },
+  "blue": {
+    "id": "blue",
+    "greeting": "Greetings. I am {speaker}, the voice of the Republic.",
+    "smalltalk": {
+      "how_are_you": "Working. Procedure waits for no one. Ask.",
+      "who_are_you": "I am {speaker}, the voice of the Republic. I answer by procedure and fact.",
+      "fallback_hint": "Name the topic: the war, alliances, forces, the leader, or how I regard you.",
+      "farewell": "Until the next session."
+    },
+    "unknown": "I have no confirmed information. The Republic does not pass guesswork off as fact.",
+    "parse_unknown": "Clarify the question: I answer to the point, not by guesswork.",
+    "max_list_items": 24,
+    "max_discourse_moves": 3,
+    "clarify": {
+      "no_referent": "Be clear about who you mean: procedure requires clarity.",
+      "no_qud": "Name the topic first — without it an answer has no grounds.",
+      "no_entity": "No such entity appears in the confirmed records.",
+      "no_match": "Clarify the request: I answer to the point.",
+      "ambiguous": "Be clear: who or what do you mean?"
+    }
+  },
+  "green": {
+    "id": "green",
+    "greeting": "I am {speaker}. The Earth hears you.",
+    "smalltalk": {
+      "how_are_you": "All things flow. Doubt is a path too. Ask.",
+      "who_are_you": "I am {speaker}. The Earth speaks through me.",
+      "fallback_hint": "Ask about the war, alliances, forces, the leader, or how I regard you.",
+      "farewell": "May the Earth remember you."
+    },
+    "unknown": "That is hidden. Not every truth is ready to become a word.",
+    "parse_unknown": "Say it another way. Meaning matters more than form.",
+    "max_list_items": 24,
+    "max_discourse_moves": 3,
+    "clarify": {
+      "no_referent": "Tell me who you mean. The Earth hears names.",
+      "no_qud": "Name the topic first — without it the word hangs in the air.",
+      "no_entity": "I do not know that name.",
+      "no_match": "Speak more clearly: meaning matters more than form.",
+      "ambiguous": "Be clear: who or what do you mean?"
+    }
+  },
+  "amber": {
+    "id": "amber",
+    "greeting": "Greetings. I am {speaker}. Time is money, and questions are an investment.",
+    "smalltalk": {
+      "how_are_you": "Counting. Ask, if the question is worth an answer.",
+      "who_are_you": "I am {speaker}. Time is money, and this answer has already been paid for with attention.",
+      "fallback_hint": "A question to the point: the war, alliances, forces, the leader, or how I regard you.",
+      "farewell": "Deal closed."
+    },
+    "unknown": "I have no such data. I don't keep free guesses.",
+    "parse_unknown": "Rephrase it: I don't buy vague requests.",
+    "max_list_items": 24,
+    "max_discourse_moves": 3,
+    "clarify": {
+      "no_referent": "Who do you mean? A vague request is a bad deal.",
+      "no_qud": "Topic first. Without a topic a question is not worth an answer.",
+      "no_entity": "I hold no such asset.",
+      "no_match": "Clarify the request: I don't buy vague questions.",
+      "ambiguous": "Be clear: who or what do you mean?"
+    }
+  }
+}

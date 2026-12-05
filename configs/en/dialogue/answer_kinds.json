@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "description": "Registry of answer types: plan.answer.type -> Python handler. generic=true means the type runs through the common path (entity/relation/value/list/explain/summary) and can be reused by a new type through a handler without a new Python method.",
+  "kinds": {
+    "prove": {
+      "label": "proof",
+      "handler": "prove"
+    },
+    "explain": {
+      "label": "explanation",
+      "handler": "explain",
+      "generic": true
+    },
+    "list": {
+      "label": "list",
+      "handler": "list",
+      "generic": true
+    },
+    "value": {
+      "label": "value",
+      "handler": "value",
+      "generic": true
+    },
+    "entity": {
+      "label": "entity",
+      "handler": "entity",
+      "generic": true
+    },
+    "relation": {
+      "label": "relation",
+      "handler": "relation",
+      "generic": true
+    },
+    "summary": {
+      "label": "summary",
+      "handler": "summary",
+      "generic": true
+    },
+    "describe": {
+      "label": "description",
+      "handler": "describe"
+    },
+    "comparison": {
+      "label": "comparison",
+      "handler": "comparison"
+    },
+    "counterfactual": {
+      "label": "counterfactual",
+      "handler": "counterfactual"
+    },
+    "leader": {
+      "label": "leader",
+      "handler": "leader"
+    },
+    "located": {
+      "label": "location",
+      "handler": "located"
+    },
+    "started": {
+      "label": "beginning",
+      "handler": "started"
+    },
+    "last_works": {
+      "label": "recent works",
+      "handler": "last_works"
+    },
+    "war": {
+      "label": "war and causes",
+      "handler": "war"
+    },
+    "stance": {
+      "label": "opinion on the entity",
+      "handler": "stance"
+    },
+    "attitude": {
+      "label": "attitude toward the interlocutor",
+      "handler": "attitude"
+    },
+    "social": {
+      "label": "speech act",
+      "handler": "social"
+    },
+    "smalltalk": {
+      "label": "small talk",
+      "handler": "smalltalk"
+    }
+  }
+}

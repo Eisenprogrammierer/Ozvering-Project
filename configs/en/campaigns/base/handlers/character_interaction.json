@@ -1,0 +1,471 @@
+{
+  "form": "character_interaction",
+  "rules": [
+    {
+      "when": {
+        "id": "promote"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 6.0
+          },
+          "needs": {
+            "status": -0.15,
+            "anxiety": -0.03,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": 0.04,
+            "character_id": "$character_id"
+          },
+          "organs": {
+            "$organ_id": {
+              "integrity": 0.02
+            }
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "promote"
+      }
+    },
+    {
+      "when": {
+        "id": "reward"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 10.0
+          },
+          "needs": {
+            "status": -0.1,
+            "fatigue": -0.05,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": 0.02,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "reward"
+      }
+    },
+    {
+      "when": {
+        "id": "feed"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 2.0
+          },
+          "needs": {
+            "hunger": -0.22,
+            "thirst": -0.18,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "maintain"
+      }
+    },
+    {
+      "when": {
+        "id": "rest"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 2.0
+          },
+          "needs": {
+            "fatigue": -0.25,
+            "anxiety": -0.06,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "rest"
+      }
+    },
+    {
+      "when": {
+        "id": "treat"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 3.0
+          },
+          "needs": {
+            "health": -0.25,
+            "fatigue": -0.05,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "repair"
+      }
+    },
+    {
+      "when": {
+        "id": "reassure"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 8.0
+          },
+          "needs": {
+            "fear": -0.12,
+            "anxiety": -0.15,
+            "loneliness": -0.05,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "reassure"
+      }
+    },
+    {
+      "when": {
+        "id": "interrogate"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": -8.0
+          },
+          "needs": {
+            "fear": 0.12,
+            "anxiety": 0.1,
+            "knowledge": -0.08,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": -0.05,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "interrogate"
+      }
+    },
+    {
+      "when": {
+        "id": "social_command"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": -2.0
+          },
+          "needs": {
+            "anxiety": 0.04,
+            "status": -0.02,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "social_command"
+      }
+    },
+    {
+      "when": {
+        "id": "social_promise"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 4.0
+          },
+          "needs": {
+            "anxiety": -0.04,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": 0.02,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "social_promise"
+      }
+    },
+    {
+      "when": {
+        "id": "social_threat"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": -6.0
+          },
+          "needs": {
+            "fear": 0.15,
+            "anxiety": 0.1,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": -0.04,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "social_threat"
+      }
+    },
+    {
+      "when": {
+        "id": "social_offer"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 5.0
+          },
+          "needs": {
+            "status": -0.05,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": 0.03,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "social_offer"
+      }
+    },
+    {
+      "when": {
+        "id": "social_apology"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 4.0
+          },
+          "needs": {
+            "fear": -0.05,
+            "anxiety": -0.08,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": 0.03,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "social_apology"
+      }
+    },
+    {
+      "when": {
+        "id": "court"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 6.0
+          },
+          "needs": {
+            "love": -0.12,
+            "loneliness": -0.06,
+            "anxiety": -0.04,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": 0.03,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "court"
+      }
+    },
+    {
+      "when": {
+        "id": "start_family"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 10.0
+          },
+          "needs": {
+            "reproduction": -0.14,
+            "love": -0.08,
+            "loneliness": -0.08,
+            "character_id": "$character_id"
+          },
+          "traits": {
+            "loyalty": 0.05,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "reproduce"
+      }
+    },
+    {
+      "when": {
+        "id": "teach"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 4.0
+          },
+          "needs": {
+            "knowledge": -0.12,
+            "status": -0.03,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "learn"
+      }
+    },
+    {
+      "when": {
+        "id": "create"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 5.0
+          },
+          "needs": {
+            "creativity": -0.14,
+            "boredom": -0.05,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "create"
+      }
+    },
+    {
+      "when": {
+        "id": "practice"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 3.0
+          },
+          "needs": {
+            "skill": -0.12,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "practice"
+      }
+    },
+    {
+      "when": {
+        "id": "reflect"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 4.0
+          },
+          "needs": {
+            "spirituality": -0.14,
+            "anxiety": -0.05,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "reflect"
+      }
+    },
+    {
+      "when": {
+        "id": "befriend"
+      },
+      "receiver": {
+        "effect": {
+          "morale": {
+            "character_id": "$character_id",
+            "amount": 6.0
+          },
+          "needs": {
+            "friendship": -0.14,
+            "loneliness": -0.07,
+            "character_id": "$character_id"
+          }
+        }
+      },
+      "sender": {},
+      "trace": {
+        "essence": "befriend"
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

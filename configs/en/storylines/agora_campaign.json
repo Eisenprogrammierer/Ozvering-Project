@@ -1,0 +1,70 @@
+{
+  "storyline_id": "agora_campaign",
+  "mode": "free",
+  "title": "Agora: A Free Life",
+  "description": "You are not a leader or an official. You have no mandate and no faction: only a name, an archetype, and a city that lives by its own rules. Start on the street, at a school, in a workshop, or somewhere else, and see where ordinary life leads.",
+  "storyline_tags": [
+    "free",
+    "street",
+    "school",
+    "market",
+    "temple",
+    "court",
+    "army",
+    "ritual",
+    "music",
+    "study",
+    "care",
+    "order",
+    "exchange",
+    "knowledge",
+    "meaning"
+  ],
+  "world_path": "configs/worlds/agora_world.json",
+  "biography_path": "configs/worlds/biography.json",
+  "campaign_seed": 7,
+  "identity_editor": true,
+  "sandbox": true,
+  "scenes": [
+    {
+      "type": "world_briefing"
+    },
+    {
+      "type": "world"
+    }
+  ],
+  "free_start": {
+    "street_musician": {
+      "node_id": "agora_street",
+      "office_id": "street_musician"
+    },
+    "school_student": {
+      "node_id": "knowledge_faculty_law",
+      "office_id": "student"
+    },
+    "temple_priest": {
+      "node_id": "lumen_parish_square",
+      "office_id": "reader"
+    },
+    "court_official": {
+      "node_id": "agora_watch",
+      "office_id": "clerk"
+    },
+    "artisan": {
+      "node_id": "provision_bakery",
+      "office_id": "workshop_apprentice"
+    },
+    "soldier": {
+      "node_id": "agora_precinct_port",
+      "office_id": "guard"
+    },
+    "merchant": {
+      "node_id": "exchange_shop",
+      "office_id": "market_vendor"
+    },
+    "aristocrat": {
+      "node_id": "status_house_agora",
+      "office_id": "house_scion"
+    }
+  }
+}

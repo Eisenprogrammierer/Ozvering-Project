@@ -17,6 +17,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 import json
@@ -28,12 +29,12 @@ from pathlib import Path
 from typing import Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
-EVENTS_PATH = ROOT / "configs" / "systems" / "events.json"
+EVENTS_PATH = config_root() / "systems" / "events.json"
 DEFAULTS_PATH = (
-    ROOT / "configs" / "campaigns" / "base" / "automata_defaults.json"
+    config_root() / "campaigns" / "base" / "automata_defaults.json"
 )
 FACTIONS_PATH = (
-    ROOT / "configs" / "campaigns" / "base" / "lore_factions.json"
+    config_root() / "campaigns" / "base" / "lore_factions.json"
 )
 
 _SLOT = re.compile(r"\{([a-z][a-z0-9_]*)\}")

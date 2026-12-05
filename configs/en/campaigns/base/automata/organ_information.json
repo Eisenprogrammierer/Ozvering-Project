@@ -1,0 +1,149 @@
+{
+  "schema": 2,
+  "id": "organ.information",
+  "kind": "organ",
+  "name": "Information organ",
+  "description": "Propaganda and communications: silence, narrative, campaign, discrediting.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "silent",
+          "event": "organ assembled",
+          "guard": "the channel is ready",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "silent": {
+      "label": "Silence",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "narrative",
+          "event": "narrative",
+          "guard": "influence allows speech",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "influence",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "narrative": {
+      "label": "Narrative",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "campaign",
+          "event": "campaign",
+          "guard": "legitimacy sustains the word",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "campaign": {
+      "label": "Campaign",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "discredited",
+          "event": "discrediting",
+          "guard": "the word stopped working",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "silent",
+          "event": "the channel fell silent",
+          "guard": "influence fell",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "influence",
+              "op": "<",
+              "value": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    "discredited": {
+      "label": "Discrediting",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "narrative",
+          "event": "new narrative",
+          "guard": "trust returned",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "schema": 2,
+  "id": "subfaction.orthodox",
+  "kind": "subfaction",
+  "name": "Orthodox",
+  "description": "The internal faction of order: tradition, church, discipline.",
+  "initial": "underground",
+  "states": {
+    "underground": {
+      "label": "Underground",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "growth",
+          "event": "the cells grew",
+          "guard": "influence reached the threshold",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": ">=",
+              "value": 0.25
+            }
+          ]
+        }
+      ],
+      "initial": true,
+      "on_enter": [
+        {
+          "subfactions": {
+            "orthodox": {
+              "assets": {
+                "grievance": 0.01
+              }
+            }
+          }
+        }
+      ]
+    },
+    "growth": {
+      "label": "Growth",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "legitimacy",
+          "event": "its own agenda",
+          "guard": "influence and unity grew",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": ">=",
+              "value": 0.4
+            },
+            {
+              "kind": "subfaction",
+              "asset": "cohesion",
+              "op": ">=",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "underground",
+          "event": "repression",
+          "guard": "influence fell",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": "<",
+              "value": 0.2
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "fear": 0.002
+          }
+        }
+      ]
+    },
+    "legitimacy": {
+      "label": "Legitimacy",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "dominance",
+          "event": "the doctrine won",
+          "guard": "influence became decisive",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": ">=",
+              "value": 0.55
+            }
+          ]
+        },
+        {
+          "to": "crackdown",
+          "event": "schism",
+          "guard": "grievance outweighed",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "grievance",
+              "op": ">=",
+              "value": 0.55
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "legitimacy": 0.006
+          }
+        }
+      ]
+    },
+    "dominance": {
+      "label": "Dominance",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "crackdown",
+          "event": "crisis of power",
+          "guard": "grievance accumulated",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "grievance",
+              "op": ">=",
+              "value": 0.55
+            }
+          ]
+        },
+        {
+          "to": "growth",
+          "event": "rollback",
+          "guard": "influence fell",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": "<",
+              "value": 0.4
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "legitimacy": 0.008,
+            "cohesion": 0.003
+          }
+        }
+      ]
+    },
+    "crackdown": {
+      "label": "Repression",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "purge",
+          "event": "purge",
+          "guard": "resistance broken",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "cohesion",
+              "op": "<",
+              "value": 0.2
+            }
+          ]
+        },
+        {
+          "to": "return",
+          "event": "return",
+          "guard": "unity restored",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "cohesion",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "cohesion": -0.008,
+            "fear": 0.005
+          },
+          "subfactions": {
+            "orthodox": {
+              "assets": {
+                "grievance": 0.02
+              }
+            }
+          }
+        }
+      ]
+    },
+    "return": {
+      "label": "Return",
+      "x": 530,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "growth",
+          "event": "new growth",
+          "guard": "influence is growing again",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": ">=",
+              "value": 0.25
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "legitimacy": 0.004,
+            "cohesion": 0.004
+          }
+        }
+      ]
+    },
+    "purge": {
+      "label": "Purge",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true,
+      "on_enter": [
+        {
+          "assets": {
+            "cohesion": -0.006,
+            "influence": -0.004
+          },
+          "subfactions": {
+            "orthodox": {
+              "assets": {
+                "influence": -0.03
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "subfaction"
+    ],
+    "authority": "subfaction assets"
+  }
+}

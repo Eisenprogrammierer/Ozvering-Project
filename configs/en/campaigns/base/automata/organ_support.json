@@ -1,0 +1,208 @@
+{
+  "schema": 2,
+  "id": "organ.support",
+  "kind": "organ",
+  "name": "Support organ",
+  "description": "Supporting one's own: readiness, overload, relief, burnout and recovery.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "ready",
+          "event": "support gathered",
+          "guard": "the organ entered service",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.2
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "ready": {
+      "label": "Readiness",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "overloaded",
+          "event": "overload",
+          "guard": "more requests than strength",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "overloaded": {
+      "label": "Overload",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "relief",
+          "event": "respite",
+          "guard": "part of the load is lifted",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "energy",
+              "op": "<",
+              "value": 0.3
+            }
+          ]
+        },
+        {
+          "to": "ready",
+          "event": "strength returned",
+          "guard": "supply restored",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    "relief": {
+      "label": "Respite",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "burnout",
+          "event": "burnout",
+          "guard": "support is exhausted",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.2
+            }
+          ]
+        },
+        {
+          "to": "ready",
+          "event": "return to support",
+          "guard": "the load subsided",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "energy",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "burnout": {
+      "label": "Burnout",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "restored",
+          "event": "recovery",
+          "guard": "support returned",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        },
+        {
+          "to": "disbanded",
+          "event": "disbanding",
+          "guard": "the organ cannot be restored",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    "restored": {
+      "label": "Recovery",
+      "x": 530,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "ready",
+          "event": "back in service",
+          "guard": "readiness confirmed",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "energy",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

@@ -1,0 +1,1933 @@
+{
+  "schema": 1,
+  "categories": {
+    "life": {
+      "label": "Life and family",
+      "weight": 1.0
+    },
+    "choices": {
+      "label": "Life choices",
+      "weight": 1.0
+    },
+    "society": {
+      "label": "Society and power",
+      "weight": 0.9
+    },
+    "war": {
+      "label": "War",
+      "weight": 1.1
+    },
+    "economy": {
+      "label": "Economy",
+      "weight": 1.0
+    },
+    "disaster": {
+      "label": "Disasters",
+      "weight": 0.8
+    },
+    "crime": {
+      "label": "Crime",
+      "weight": 0.9
+    },
+    "discovery": {
+      "label": "Discovery",
+      "weight": 0.9
+    },
+    "mystery": {
+      "label": "Secrets",
+      "weight": 0.8
+    },
+    "romance": {
+      "label": "Love",
+      "weight": 1.0
+    },
+    "culture": {
+      "label": "Culture",
+      "weight": 0.8
+    },
+    "politics": {
+      "label": "Politics",
+      "weight": 0.9
+    }
+  },
+  "events": [
+    {
+      "id": "birth_child",
+      "category": "life",
+      "title": "Child is born",
+      "tags": [
+        "birth",
+        "family",
+        "joy"
+      ],
+      "severity": 0.35,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{organization} announces the birth of a child: {actor} and {target} have become parents.",
+        "A child, {child}, was born to {actor} and {target}; {organization} promises the newborn its protection."
+      ],
+      "conditions": [
+        {
+          "kind": "pair_alive"
+        },
+        {
+          "kind": "pair_same_faction"
+        },
+        {
+          "kind": "opposite_gender"
+        }
+      ]
+    },
+    {
+      "id": "coming_of_age",
+      "category": "life",
+      "title": "Coming of age",
+      "tags": [
+        "ritual",
+        "family",
+        "status"
+      ],
+      "severity": 0.3,
+      "stakes": 0.65,
+      "weight": 1.0,
+      "templates": [
+        "{actor} comes of age; {organization} presents him with the mark of adulthood.",
+        "At the {organization} festival, {actor} is declared heir to the tradition, and {target} swears the oath."
+      ],
+      "conditions": [
+        {
+          "kind": "pair_alive"
+        }
+      ]
+    },
+    {
+      "id": "marriage",
+      "category": "life",
+      "title": "Wedding",
+      "tags": [
+        "marriage",
+        "family",
+        "alliance"
+      ],
+      "severity": 0.4,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{actor} and {target} announce their engagement; {organization} prepares the wedding.",
+        "The wedding of {actor} and {target} strengthens the alliance between {organization} and {rival_organization}."
+      ],
+      "conditions": [
+        {
+          "kind": "pair_alive"
+        },
+        {
+          "kind": "pair_same_faction"
+        },
+        {
+          "kind": "opposite_gender"
+        }
+      ]
+    },
+    {
+      "id": "parenthood",
+      "category": "life",
+      "title": "Adoption",
+      "tags": [
+        "family",
+        "care",
+        "duty"
+      ],
+      "severity": 0.3,
+      "stakes": 0.6,
+      "weight": 1.0,
+      "templates": [
+        "{actor} and {target} take in {child}; {organization} recognizes the agreement.",
+        "{organization} entrusts {actor} with the care of {child}, and {target} becomes the mentor."
+      ],
+      "conditions": [
+        {
+          "kind": "pair_alive"
+        },
+        {
+          "kind": "pair_same_faction"
+        }
+      ]
+    },
+    {
+      "id": "illness",
+      "category": "life",
+      "title": "Illness",
+      "tags": [
+        "health",
+        "fear",
+        "family"
+      ],
+      "severity": 0.5,
+      "stakes": 0.75,
+      "weight": 1.0,
+      "templates": [
+        "{actor} falls ill; {organization} sends a healer and demands isolation.",
+        "The illness of {actor} threatens {organization}'s plans, and {target} searches for a rare medicine."
+      ],
+      "conditions": [
+        {
+          "kind": "pair_alive"
+        }
+      ]
+    },
+    {
+      "id": "death",
+      "category": "life",
+      "title": "Death",
+      "tags": [
+        "death",
+        "loss",
+        "status"
+      ],
+      "severity": 0.7,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "{fallen} has died; {organization} declares mourning.",
+        "The death of {fallen} shifts the balance of power in {organization}; {target} inherits his place."
+      ],
+      "conditions": [
+        {
+          "kind": "has_dead"
+        }
+      ]
+    },
+    {
+      "id": "funeral",
+      "category": "life",
+      "title": "Funeral",
+      "tags": [
+        "death",
+        "ritual",
+        "memory"
+      ],
+      "severity": 0.6,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{organization} buries {fallen}; {target} gives a speech.",
+        "At the funeral of {fallen}, {target} concludes a secret alliance on behalf of {organization}."
+      ],
+      "conditions": [
+        {
+          "kind": "has_dead"
+        },
+        {
+          "kind": "pair_alive"
+        }
+      ]
+    },
+    {
+      "id": "homecoming",
+      "category": "life",
+      "title": "Return home",
+      "tags": [
+        "family",
+        "return",
+        "memory"
+      ],
+      "severity": 0.35,
+      "stakes": 0.6,
+      "weight": 1.0,
+      "templates": [
+        "{actor} returns home after a long absence; {organization} greets him as a hero.",
+        "The return of {actor} finds {target} in trouble, and {organization} demands an explanation."
+      ]
+    },
+    {
+      "id": "vocation",
+      "category": "choices",
+      "title": "Choosing a calling",
+      "tags": [
+        "choice",
+        "work",
+        "identity"
+      ],
+      "severity": 0.35,
+      "stakes": 0.7,
+      "weight": 1.0,
+      "templates": [
+        "{actor} chooses the path of a craftsman; {organization} offers an apprenticeship.",
+        "{organization} demands that {actor} follow in {target}'s footsteps, but he chooses another path."
+      ]
+    },
+    {
+      "id": "study",
+      "category": "choices",
+      "title": "Training",
+      "tags": [
+        "knowledge",
+        "choice",
+        "mentor"
+      ],
+      "severity": 0.25,
+      "stakes": 0.55,
+      "weight": 1.0,
+      "templates": [
+        "{actor} becomes an apprentice to {target}; {organization} pays for years of study.",
+        "{organization} sends {actor} to a distant school, where {target} becomes his rival."
+      ]
+    },
+    {
+      "id": "friendship",
+      "category": "choices",
+      "title": "Friendship",
+      "tags": [
+        "friendship",
+        "trust",
+        "alliance"
+      ],
+      "severity": 0.25,
+      "stakes": 0.6,
+      "weight": 1.0,
+      "templates": [
+        "{actor} and {target} become friends; {organization} encourages this bond.",
+        "The friendship of {actor} and {target} arouses suspicion in {organization}."
+      ]
+    },
+    {
+      "id": "betrayal",
+      "category": "choices",
+      "title": "Betrayal",
+      "tags": [
+        "betrayal",
+        "trust",
+        "conflict"
+      ],
+      "severity": 0.7,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "{actor} betrays {target} for profit; {organization} pretends not to notice.",
+        "The betrayal by {actor} is exposed, and {organization} demands blood."
+      ]
+    },
+    {
+      "id": "secret",
+      "category": "choices",
+      "title": "Secret",
+      "tags": [
+        "secret",
+        "risk",
+        "knowledge"
+      ],
+      "severity": 0.45,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} learns {target}'s secret; {organization} wants it hidden.",
+        "{organization} orders {actor} to stay silent about what {target} did for {amount}."
+      ]
+    },
+    {
+      "id": "sacrifice",
+      "category": "choices",
+      "title": "Sacrifice",
+      "tags": [
+        "sacrifice",
+        "duty",
+        "loss"
+      ],
+      "severity": 0.8,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "{actor} gives up his place in {organization} to save {target}.",
+        "For the sake of {organization}, {target} renounces love, and {actor} carries away his secret."
+      ]
+    },
+    {
+      "id": "temptation",
+      "category": "choices",
+      "title": "Temptation",
+      "tags": [
+        "temptation",
+        "risk",
+        "desire"
+      ],
+      "severity": 0.55,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{organization} offers {actor} everything he wants if he betrays {target}.",
+        "{actor} faces temptation, while {target} and {organization} await his decision."
+      ]
+    },
+    {
+      "id": "exile_choice",
+      "category": "choices",
+      "title": "Exile by choice",
+      "tags": [
+        "choice",
+        "exile",
+        "loss"
+      ],
+      "severity": 0.6,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} can stay in {organization} or go into exile with {target}.",
+        "{actor}'s choice determines whom {organization} will name a traitor."
+      ]
+    },
+    {
+      "id": "peace_treaty",
+      "category": "society",
+      "title": "Peace treaty",
+      "tags": [
+        "peace",
+        "diplomacy",
+        "alliance"
+      ],
+      "severity": 0.5,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{organization} and {rival_organization} sign peace; {actor} and {target} seal the agreement.",
+        "The peace treaty between {organization} and {rival_organization} saves {place}, but {actor} opposes it."
+      ]
+    },
+    {
+      "id": "rebellion",
+      "category": "society",
+      "title": "Uprising",
+      "tags": [
+        "rebellion",
+        "conflict",
+        "power"
+      ],
+      "severity": 0.8,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "An uprising breaks out in {place}; {organization} demands that {actor} be handed over.",
+        "{actor} leads the discontented against {organization}, while {target} tries to negotiate."
+      ]
+    },
+    {
+      "id": "law_code",
+      "category": "society",
+      "title": "New law",
+      "tags": [
+        "law",
+        "reform",
+        "order"
+      ],
+      "severity": 0.4,
+      "stakes": 0.75,
+      "weight": 1.0,
+      "templates": [
+        "{organization} passes a new law; {actor} and {target} end up on opposite sides.",
+        "{organization}'s new law forbids {target} from practicing his former craft."
+      ]
+    },
+    {
+      "id": "trial",
+      "category": "society",
+      "title": "Trial",
+      "tags": [
+        "law",
+        "trial",
+        "justice"
+      ],
+      "severity": 0.55,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{organization} tries {actor} for a crime against {target}.",
+        "At the {organization} trial, {target} unexpectedly rises to defend {actor}."
+      ]
+    },
+    {
+      "id": "festival",
+      "category": "society",
+      "title": "Festival",
+      "tags": [
+        "festival",
+        "culture",
+        "unity"
+      ],
+      "severity": 0.2,
+      "stakes": 0.5,
+      "weight": 1.0,
+      "templates": [
+        "{organization} holds a festival; {actor} and {target} meet in public for the first time.",
+        "At the {organization} festival, {target} challenges {actor}."
+      ]
+    },
+    {
+      "id": "migration",
+      "category": "society",
+      "title": "Resettlement",
+      "tags": [
+        "migration",
+        "crisis",
+        "home"
+      ],
+      "severity": 0.55,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "The families of {actor} and {target} leave {place}; {organization} promises them new land.",
+        "{organization} closes the borders, and {actor} and {target} are trapped."
+      ]
+    },
+    {
+      "id": "famine",
+      "category": "society",
+      "title": "Famine",
+      "tags": [
+        "famine",
+        "scarcity",
+        "power"
+      ],
+      "severity": 0.8,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "Famine begins in {place}; {organization} distributes the last supplies.",
+        "{actor} steals grain from {target} to feed his family; {organization} is already looking for the culprit."
+      ]
+    },
+    {
+      "id": "plague",
+      "category": "society",
+      "title": "Plague",
+      "tags": [
+        "plague",
+        "health",
+        "fear"
+      ],
+      "severity": 0.9,
+      "stakes": 0.98,
+      "weight": 1.0,
+      "templates": [
+        "Plague comes to {place}; {organization} closes the gates before {actor} and {target}.",
+        "{actor} finds a cure for the plague, but {organization} demands it be given only to its own."
+      ]
+    },
+    {
+      "id": "war_declared",
+      "category": "war",
+      "title": "Outbreak of war",
+      "tags": [
+        "war",
+        "conflict",
+        "politics"
+      ],
+      "severity": 0.9,
+      "stakes": 0.98,
+      "weight": 1.0,
+      "templates": [
+        "{organization} declares war on {rival_organization}; {actor} receives orders to march.",
+        "War between {organization} and {rival_organization} begins over {place}, where {actor} serves."
+      ]
+    },
+    {
+      "id": "siege",
+      "category": "war",
+      "title": "Siege",
+      "tags": [
+        "war",
+        "siege",
+        "endurance"
+      ],
+      "severity": 0.8,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "{organization} besieges {place}; {actor} and {target} hold the defense.",
+        "The siege of {place} drags on, and {organization} demands the impossible from {actor}."
+      ]
+    },
+    {
+      "id": "raid",
+      "category": "war",
+      "title": "Raid",
+      "tags": [
+        "war",
+        "raid",
+        "risk"
+      ],
+      "severity": 0.65,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{actor} leads a detachment of {organization} in a raid on {target}'s lands.",
+        "{organization}'s raid on {place} ends with the capture of {target}."
+      ]
+    },
+    {
+      "id": "truce",
+      "category": "war",
+      "title": "Truce",
+      "tags": [
+        "war",
+        "truce",
+        "diplomacy"
+      ],
+      "severity": 0.45,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{organization} and {rival_organization} conclude a truce; {actor} does not trust {target}.",
+        "The truce saves {place}, but {organization} secretly prepares a new blow."
+      ]
+    },
+    {
+      "id": "desertion",
+      "category": "war",
+      "title": "Desertion",
+      "tags": [
+        "war",
+        "betrayal",
+        "fear"
+      ],
+      "severity": 0.6,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} flees the battlefield; {organization} orders {target} to find him.",
+        "A detachment of {organization} abandons its positions; {actor} chooses a side."
+      ]
+    },
+    {
+      "id": "heroism",
+      "category": "war",
+      "title": "Feat",
+      "tags": [
+        "war",
+        "heroism",
+        "status"
+      ],
+      "severity": 0.55,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{actor} performs a feat at {place}; {organization} rewards him before {target}'s eyes.",
+        "{target}'s feat saves {organization}, but {actor} receives all the glory."
+      ]
+    },
+    {
+      "id": "capture",
+      "category": "war",
+      "title": "Captivity",
+      "tags": [
+        "war",
+        "capture",
+        "choice"
+      ],
+      "severity": 0.7,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{actor} is captured by {rival_organization}; {organization} decides whether he is worth saving.",
+        "In captivity, {actor} meets {target}, and together they plan an escape."
+      ]
+    },
+    {
+      "id": "aftermath",
+      "category": "war",
+      "title": "After the battle",
+      "tags": [
+        "war",
+        "loss",
+        "memory"
+      ],
+      "severity": 0.65,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "After the battle, {organization} counts its losses; {actor} finds {target} among the wounded.",
+        "The field at {place} is strewn with bodies; {organization} demands that {actor} explain the defeat."
+      ]
+    },
+    {
+      "id": "trade_route",
+      "category": "economy",
+      "title": "Trade route",
+      "tags": [
+        "trade",
+        "route",
+        "wealth"
+      ],
+      "severity": 0.35,
+      "stakes": 0.7,
+      "weight": 1.0,
+      "templates": [
+        "{organization} opens a trade route through {place}; {actor} and {target} invest their own funds.",
+        "{organization}'s caravan disappears on the way to {place}, and {actor} blames {target}."
+      ]
+    },
+    {
+      "id": "harvest",
+      "category": "economy",
+      "title": "Harvest",
+      "tags": [
+        "harvest",
+        "food",
+        "prosperity"
+      ],
+      "severity": 0.25,
+      "stakes": 0.55,
+      "weight": 1.0,
+      "templates": [
+        "{organization} brings in a rich harvest; {actor} and {target} divide the land.",
+        "{organization}'s harvest is ruined by {cause}, and {target} demands repayment from {actor}."
+      ]
+    },
+    {
+      "id": "shortage",
+      "category": "economy",
+      "title": "Shortage",
+      "tags": [
+        "scarcity",
+        "trade",
+        "fear"
+      ],
+      "severity": 0.55,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{place} lacks supplies; {organization} raises prices for {actor} and {target}.",
+        "{actor} finds {target}'s warehouse, but {organization} declares it its own."
+      ]
+    },
+    {
+      "id": "debt",
+      "category": "economy",
+      "title": "Debt",
+      "tags": [
+        "debt",
+        "obligation",
+        "power"
+      ],
+      "severity": 0.45,
+      "stakes": 0.75,
+      "weight": 1.0,
+      "templates": [
+        "{actor} borrows a large sum from {organization} for {target}'s sake.",
+        "{target}'s debt to {organization} passes to {actor}, and the deadline is already near."
+      ]
+    },
+    {
+      "id": "inheritance",
+      "category": "economy",
+      "title": "Inheritance",
+      "tags": [
+        "inheritance",
+        "family",
+        "conflict"
+      ],
+      "severity": 0.5,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{actor} receives {target}'s inheritance; {organization} contests the will.",
+        "{organization}'s inheritance should go to {target}, but {actor} finds a second will."
+      ]
+    },
+    {
+      "id": "market_crash",
+      "category": "economy",
+      "title": "Market crash",
+      "tags": [
+        "economy",
+        "crisis",
+        "wealth"
+      ],
+      "severity": 0.6,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "The market in {place} crashes; {organization} loses {actor}'s fortune.",
+        "{target} buys up {actor}'s debts, and {organization} becomes his debtor."
+      ]
+    },
+    {
+      "id": "caravan",
+      "category": "economy",
+      "title": "Caravan",
+      "tags": [
+        "trade",
+        "travel",
+        "risk"
+      ],
+      "severity": 0.35,
+      "stakes": 0.65,
+      "weight": 1.0,
+      "templates": [
+        "{organization}'s caravan passes through {place}; {actor} and {target} guard the cargo.",
+        "{organization}'s caravan is attacked; {actor} decides whom to save."
+      ]
+    },
+    {
+      "id": "mine",
+      "category": "economy",
+      "title": "Mine",
+      "tags": [
+        "resource",
+        "work",
+        "risk"
+      ],
+      "severity": 0.4,
+      "stakes": 0.7,
+      "weight": 1.0,
+      "templates": [
+        "A new vein is found in {organization}'s mine; {actor} and {target} work at the face.",
+        "A collapse in {organization}'s mine takes lives, and {actor} blames {target}."
+      ]
+    },
+    {
+      "id": "flood",
+      "category": "disaster",
+      "title": "Flood",
+      "tags": [
+        "water",
+        "disaster",
+        "loss"
+      ],
+      "severity": 0.8,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "The river bursts its banks and floods {place}; {organization} saves {actor} and {target}.",
+        "The flood destroys {organization}'s supplies; {actor} searches for {target} in a flooded house."
+      ]
+    },
+    {
+      "id": "fire",
+      "category": "disaster",
+      "title": "Fire",
+      "tags": [
+        "fire",
+        "disaster",
+        "loss"
+      ],
+      "severity": 0.8,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "Fire engulfs {place}; {organization} throws people into fighting it.",
+        "{actor} saves {target} from the fire, but {organization} loses its archive."
+      ]
+    },
+    {
+      "id": "earthquake",
+      "category": "disaster",
+      "title": "Earthquake",
+      "tags": [
+        "earthquake",
+        "disaster",
+        "loss"
+      ],
+      "severity": 0.9,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "An earthquake destroys {place}; {organization} searches for survivors under the rubble.",
+        "{actor} and {target} are trapped, and {organization} cannot decide whom to save first."
+      ]
+    },
+    {
+      "id": "epidemic",
+      "category": "disaster",
+      "title": "Epidemic",
+      "tags": [
+        "disease",
+        "disaster",
+        "fear"
+      ],
+      "severity": 0.85,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "An epidemic sweeps {place}; {organization} imposes a quarantine.",
+        "{actor} tries to save {target}, but {organization} closes the district borders."
+      ]
+    },
+    {
+      "id": "landslide",
+      "category": "disaster",
+      "title": "Landslide",
+      "tags": [
+        "earth",
+        "disaster",
+        "loss"
+      ],
+      "severity": 0.7,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "A landslide blocks the road near {place}; {organization} looks for a detour.",
+        "{actor} and {target} are cut off, and {organization} decides whether the risk is worth it."
+      ]
+    },
+    {
+      "id": "shipwreck",
+      "category": "disaster",
+      "title": "Shipwreck",
+      "tags": [
+        "sea",
+        "disaster",
+        "loss"
+      ],
+      "severity": 0.8,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{organization}'s ship wrecks near {place}; {actor} and {target} cling to the wreckage.",
+        "After the shipwreck, {organization} declares {actor} dead, but {target} has seen him."
+      ]
+    },
+    {
+      "id": "wildfire_event",
+      "category": "disaster",
+      "title": "Steppe fire",
+      "tags": [
+        "fire",
+        "disaster",
+        "war"
+      ],
+      "severity": 0.75,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "A steppe fire advances on {place}; {organization} uses the fire against {rival_organization}.",
+        "{actor} and {target} are caught between the fire and {organization}'s troops."
+      ]
+    },
+    {
+      "id": "theft",
+      "category": "crime",
+      "title": "Theft",
+      "tags": [
+        "crime",
+        "theft",
+        "risk"
+      ],
+      "severity": 0.45,
+      "stakes": 0.7,
+      "weight": 1.0,
+      "templates": [
+        "{object} disappears from {organization}'s warehouse; {actor} blames {target}.",
+        "{actor} secretly takes the find—{object}—from {target} to pay off {organization}."
+      ]
+    },
+    {
+      "id": "murder",
+      "category": "crime",
+      "title": "Murder",
+      "tags": [
+        "crime",
+        "death",
+        "conflict"
+      ],
+      "severity": 0.85,
+      "stakes": 0.98,
+      "weight": 1.0,
+      "templates": [
+        "{target} is found dead; {organization} suspects {actor}.",
+        "The murder of {target} shocks {organization}; {actor} knows the killer's name."
+      ]
+    },
+    {
+      "id": "fraud",
+      "category": "crime",
+      "title": "Fraud",
+      "tags": [
+        "crime",
+        "fraud",
+        "wealth"
+      ],
+      "severity": 0.5,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} forges {organization}'s documents to help {target}.",
+        "{target}'s fraud is exposed, but {organization} decides to hush it up."
+      ]
+    },
+    {
+      "id": "punishment",
+      "category": "crime",
+      "title": "Punishment",
+      "tags": [
+        "crime",
+        "justice",
+        "fear"
+      ],
+      "severity": 0.6,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{organization} punishes {actor} for an offense against {target}.",
+        "{target}'s public punishment stirs murmurs against {organization}."
+      ]
+    },
+    {
+      "id": "exile",
+      "category": "crime",
+      "title": "Exile",
+      "tags": [
+        "crime",
+        "exile",
+        "loss"
+      ],
+      "severity": 0.65,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{organization} exiles {actor} for a crime he did not commit.",
+        "{target} goes into exile with {actor}, leaving {organization} without an heir."
+      ]
+    },
+    {
+      "id": "conspiracy",
+      "category": "crime",
+      "title": "Conspiracy",
+      "tags": [
+        "crime",
+        "conspiracy",
+        "power"
+      ],
+      "severity": 0.75,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "A conspiracy is brewing in {organization}; {actor} and {target} are bound by an oath.",
+        "The conspiracy against {organization} is exposed, and {target} demands that {actor} be handed over."
+      ]
+    },
+    {
+      "id": "corruption",
+      "category": "crime",
+      "title": "Corruption",
+      "tags": [
+        "crime",
+        "power",
+        "money"
+      ],
+      "severity": 0.55,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} takes a bribe from {target}, bypassing {organization}.",
+        "Corruption in {organization} surfaces, and {target} points to {actor}."
+      ]
+    },
+    {
+      "id": "smuggling",
+      "category": "crime",
+      "title": "Smuggling",
+      "tags": [
+        "crime",
+        "trade",
+        "risk"
+      ],
+      "severity": 0.5,
+      "stakes": 0.75,
+      "weight": 1.0,
+      "templates": [
+        "{organization} intercepts {target}'s contraband; {actor} turns out to be the middleman.",
+        "{actor} and {target} move valuable cargo—{object}—through {place}, and {organization} is on their trail."
+      ]
+    },
+    {
+      "id": "lost_relic",
+      "category": "discovery",
+      "title": "Lost relic",
+      "tags": [
+        "discovery",
+        "relic",
+        "mystery"
+      ],
+      "severity": 0.6,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "In {place}, {actor} discovers a find—{object}; {organization} declares it a relic.",
+        "{target} claims that {object} belongs to {organization}, but {actor} has doubts."
+      ]
+    },
+    {
+      "id": "new_land",
+      "category": "discovery",
+      "title": "New land",
+      "tags": [
+        "discovery",
+        "travel",
+        "hope"
+      ],
+      "severity": 0.45,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{organization} sends {actor} and {target} to explore the lands beyond {place}.",
+        "Fertile land is found beyond {place}; {organization} decides who will receive it."
+      ]
+    },
+    {
+      "id": "ancient_text",
+      "category": "discovery",
+      "title": "Ancient text",
+      "tags": [
+        "discovery",
+        "knowledge",
+        "secret"
+      ],
+      "severity": 0.5,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{actor} finds an ancient text in {organization}'s archive; {target} demands it be burned.",
+        "The ancient text predicts the fall of {organization}, and {actor} hides this from {target}."
+      ]
+    },
+    {
+      "id": "invention",
+      "category": "discovery",
+      "title": "Invention",
+      "tags": [
+        "discovery",
+        "craft",
+        "progress"
+      ],
+      "severity": 0.4,
+      "stakes": 0.75,
+      "weight": 1.0,
+      "templates": [
+        "{object} appears in {actor}'s workshop; {organization} wants to use it against {target}.",
+        "{target}'s invention changes {organization}'s plans, and {actor} receives an offer of help."
+      ]
+    },
+    {
+      "id": "cure",
+      "category": "discovery",
+      "title": "Medicine",
+      "tags": [
+        "discovery",
+        "health",
+        "hope"
+      ],
+      "severity": 0.55,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{actor} finds a cure for the disease that torments {organization}.",
+        "{target} tests {actor}'s medicine on himself, but {organization} demands it stop."
+      ]
+    },
+    {
+      "id": "hidden_truth",
+      "category": "discovery",
+      "title": "Hidden truth",
+      "tags": [
+        "discovery",
+        "secret",
+        "truth"
+      ],
+      "severity": 0.6,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{actor} uncovers the truth about {organization}'s past; {target} tries to stop him.",
+        "The truth about {target} comes out; {organization} decides whom to believe."
+      ]
+    },
+    {
+      "id": "prophecy",
+      "category": "mystery",
+      "title": "Prophecy",
+      "tags": [
+        "prophecy",
+        "fate",
+        "mystery"
+      ],
+      "severity": 0.6,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "A prophecy names {actor} the savior of {organization}, but {target} sees him as a threat.",
+        "A prophecy about the fall of {organization} is found in {place}; {actor} conceals the last line."
+      ]
+    },
+    {
+      "id": "vision",
+      "category": "mystery",
+      "title": "Vision",
+      "tags": [
+        "vision",
+        "mystery",
+        "fear"
+      ],
+      "severity": 0.5,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} dreams of {target}'s death; {organization} demands an interpretation.",
+        "{target}'s vision points to a traitor in {organization}, and {actor} is afraid to look at anyone."
+      ]
+    },
+    {
+      "id": "disappearance",
+      "category": "mystery",
+      "title": "Disappearance",
+      "tags": [
+        "mystery",
+        "loss",
+        "search"
+      ],
+      "severity": 0.65,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{target} disappears from {place}; {organization} assigns {actor} to the search.",
+        "After {actor}'s disappearance, only his strange note to {target} remains in {organization}."
+      ]
+    },
+    {
+      "id": "curse",
+      "category": "mystery",
+      "title": "Curse",
+      "tags": [
+        "curse",
+        "fear",
+        "mystery"
+      ],
+      "severity": 0.7,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "A curse falls on {organization}; {actor} blames {target}.",
+        "{actor} and {target} find the source of the curse in {place}, but {organization} forbids going there."
+      ]
+    },
+    {
+      "id": "portal",
+      "category": "mystery",
+      "title": "Portal",
+      "tags": [
+        "portal",
+        "mystery",
+        "danger"
+      ],
+      "severity": 0.75,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "A portal opens in {place}; {organization} sends {actor} and {target} inside.",
+        "{actor} returns from the portal with someone else's memories, and {target} does not recognize him."
+      ]
+    },
+    {
+      "id": "cult",
+      "category": "mystery",
+      "title": "Cult",
+      "tags": [
+        "cult",
+        "secret",
+        "power"
+      ],
+      "severity": 0.65,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "A secret cult grows in {organization}; {actor} and {target} turn out to be its priests.",
+        "{organization} outlaws the cult; {actor} decides whether to hand over {target}."
+      ]
+    },
+    {
+      "id": "revelation",
+      "category": "mystery",
+      "title": "Revelation",
+      "tags": [
+        "revelation",
+        "truth",
+        "mystery"
+      ],
+      "severity": 0.7,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "{actor} learns that {target} is not who he claimed to be; {organization} is in danger.",
+        "{target}'s revelation overturns {organization}'s history, and {actor} gets a chance to change everything."
+      ]
+    },
+    {
+      "id": "first_love",
+      "category": "romance",
+      "title": "First love",
+      "tags": [
+        "love",
+        "youth",
+        "hope"
+      ],
+      "severity": 0.3,
+      "stakes": 0.65,
+      "weight": 1.0,
+      "templates": [
+        "{actor} falls in love with {target} for the first time; {organization} notices before they do.",
+        "The first love of {actor} and {target} blossoms at {organization}'s festival."
+      ]
+    },
+    {
+      "id": "forbidden_love",
+      "category": "romance",
+      "title": "Forbidden love",
+      "tags": [
+        "love",
+        "conflict",
+        "secret"
+      ],
+      "severity": 0.6,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{actor} and {target} love each other, but {organization} forbids the union.",
+        "{actor}'s forbidden love threatens to split {organization}, and {target} demands a choice."
+      ]
+    },
+    {
+      "id": "courtship",
+      "category": "romance",
+      "title": "Courtship",
+      "tags": [
+        "love",
+        "courtship",
+        "alliance"
+      ],
+      "severity": 0.35,
+      "stakes": 0.7,
+      "weight": 1.0,
+      "templates": [
+        "{actor} seeks {target}'s hand; {organization} sets the price of consent.",
+        "{target} rejects {actor}'s courtship, but {organization} insists on the union."
+      ]
+    },
+    {
+      "id": "jealousy",
+      "category": "romance",
+      "title": "Jealousy",
+      "tags": [
+        "love",
+        "jealousy",
+        "conflict"
+      ],
+      "severity": 0.55,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} is jealous of {target} over {rival}; {organization} uses it for its own ends.",
+        "{target}'s jealousy leads to a quarrel that {organization} learns of last."
+      ]
+    },
+    {
+      "id": "elopement",
+      "category": "romance",
+      "title": "Elopement",
+      "tags": [
+        "love",
+        "escape",
+        "risk"
+      ],
+      "severity": 0.65,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{actor} and {target} secretly flee {place}; {organization} gives chase.",
+        "The lovers' escape shames {organization}; {actor} is ordered to bring {target} back at any cost."
+      ]
+    },
+    {
+      "id": "heartbreak",
+      "category": "romance",
+      "title": "Breakup",
+      "tags": [
+        "love",
+        "loss",
+        "choice"
+      ],
+      "severity": 0.5,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} breaks off relations with {target}; {organization} is already building an alliance on them.",
+        "The breakup of {target} and {actor} makes room for {rival}, and {organization} is furious."
+      ]
+    },
+    {
+      "id": "old_flame",
+      "category": "romance",
+      "title": "Old love",
+      "tags": [
+        "love",
+        "memory",
+        "return"
+      ],
+      "severity": 0.45,
+      "stakes": 0.75,
+      "weight": 1.0,
+      "templates": [
+        "{actor} meets {target}'s old love; {organization} reminds him of his duty.",
+        "{target}'s old love returns to {place}, and {actor} does not know whom to believe."
+      ]
+    },
+    {
+      "id": "song",
+      "category": "culture",
+      "title": "Song",
+      "tags": [
+        "culture",
+        "art",
+        "memory"
+      ],
+      "severity": 0.25,
+      "stakes": 0.5,
+      "weight": 1.0,
+      "templates": [
+        "{actor} writes a song about {target}; {organization} forbids its performance.",
+        "{target}'s song becomes the anthem of {organization}, but {actor} demands recognition as its author."
+      ]
+    },
+    {
+      "id": "theater",
+      "category": "culture",
+      "title": "Theater",
+      "tags": [
+        "culture",
+        "art",
+        "scandal"
+      ],
+      "severity": 0.3,
+      "stakes": 0.6,
+      "weight": 1.0,
+      "templates": [
+        "{organization} stages a play about {actor}; {target} recognizes himself in it.",
+        "At the premiere in {place}, {actor} boos {target}, and {organization} closes the theater."
+      ]
+    },
+    {
+      "id": "archive",
+      "category": "culture",
+      "title": "Archive",
+      "tags": [
+        "culture",
+        "knowledge",
+        "secret"
+      ],
+      "severity": 0.4,
+      "stakes": 0.75,
+      "weight": 1.0,
+      "templates": [
+        "{actor} gains access to {organization}'s archive; {target} asks him to find one name.",
+        "A document disappears from {organization}'s archive, and {actor} blames {target}."
+      ]
+    },
+    {
+      "id": "heresy",
+      "category": "culture",
+      "title": "Heresy",
+      "tags": [
+        "culture",
+        "religion",
+        "conflict"
+      ],
+      "severity": 0.6,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{actor} preaches heresy against {organization}; {target} listens to him in secret.",
+        "{organization} declares {target}'s teaching heresy; {actor} chooses a side."
+      ]
+    },
+    {
+      "id": "patronage",
+      "category": "culture",
+      "title": "Patronage",
+      "tags": [
+        "culture",
+        "power",
+        "art"
+      ],
+      "severity": 0.35,
+      "stakes": 0.7,
+      "weight": 1.0,
+      "templates": [
+        "{organization} takes {actor} under its patronage; {target} demands the same honor.",
+        "{actor} becomes {target}'s patron, but {organization} wants to control them both."
+      ]
+    },
+    {
+      "id": "legend",
+      "category": "culture",
+      "title": "Legend",
+      "tags": [
+        "culture",
+        "memory",
+        "belief"
+      ],
+      "severity": 0.3,
+      "stakes": 0.6,
+      "weight": 1.0,
+      "templates": [
+        "{actor} tells a legend about {target}; {organization} uses it to gain power.",
+        "The legend of {place} turns out to be true, and {organization} sends {actor} to verify it."
+      ]
+    },
+    {
+      "id": "alliance",
+      "category": "politics",
+      "title": "Alliance",
+      "tags": [
+        "politics",
+        "alliance",
+        "diplomacy"
+      ],
+      "severity": 0.5,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{organization} and {rival_organization} conclude an alliance; {actor} and {target} seal it with marriage.",
+        "{organization}'s alliance with {rival_organization} angers {target}, and {actor} gains power."
+      ]
+    },
+    {
+      "id": "election",
+      "category": "politics",
+      "title": "Elections",
+      "tags": [
+        "politics",
+        "power",
+        "choice"
+      ],
+      "severity": 0.45,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{organization} chooses a new leader; {actor} and {target} compete for votes.",
+        "The elections in {organization} end in scandal, and {target} accuses {actor} of bribery."
+      ]
+    },
+    {
+      "id": "reform",
+      "category": "politics",
+      "title": "Reform",
+      "tags": [
+        "politics",
+        "reform",
+        "conflict"
+      ],
+      "severity": 0.55,
+      "stakes": 0.85,
+      "weight": 1.0,
+      "templates": [
+        "{actor} proposes a reform of {organization}; {target} unites the opponents.",
+        "{organization}'s reform strips {target} of power, and he seeks allies in {rival_organization}."
+      ]
+    },
+    {
+      "id": "ultimatum",
+      "category": "politics",
+      "title": "Ultimatum",
+      "tags": [
+        "politics",
+        "threat",
+        "choice"
+      ],
+      "severity": 0.65,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{rival_organization} presents {organization} with an ultimatum over {place}; {actor} prepares a response.",
+        "{target} demands that {actor} be handed over, or {organization} will go to war."
+      ]
+    },
+    {
+      "id": "coronation",
+      "category": "politics",
+      "title": "Coronation",
+      "tags": [
+        "politics",
+        "ritual",
+        "power"
+      ],
+      "severity": 0.5,
+      "stakes": 0.9,
+      "weight": 1.0,
+      "templates": [
+        "{actor} ascends the throne of {organization}; {target} refuses to swear allegiance.",
+        "At the coronation of {actor}, {target} announces his own claim to the throne."
+      ]
+    },
+    {
+      "id": "succession",
+      "category": "politics",
+      "title": "Succession of power",
+      "tags": [
+        "politics",
+        "succession",
+        "conflict"
+      ],
+      "severity": 0.6,
+      "stakes": 0.95,
+      "weight": 1.0,
+      "templates": [
+        "After the death of {fallen}, {organization} cannot choose an heir; {actor} is the leading claimant.",
+        "The struggle for power in {organization} pits {actor} against {target}, while {rival_organization} waits."
+      ],
+      "conditions": [
+        {
+          "kind": "has_dead"
+        },
+        {
+          "kind": "pair_alive"
+        }
+      ]
+    },
+    {
+      "id": "diplomacy",
+      "category": "politics",
+      "title": "Diplomacy",
+      "tags": [
+        "politics",
+        "diplomacy",
+        "secret"
+      ],
+      "severity": 0.45,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "templates": [
+        "{actor} meets {target} in secret on behalf of {organization}.",
+        "{target}'s diplomatic mission to {place} fails, and {organization} looks for someone to blame."
+      ]
+    },
+    {
+      "id": "hunger_riot",
+      "category": "disaster",
+      "title": "Hungry riot",
+      "tags": [
+        "food",
+        "unrest",
+        "need"
+      ],
+      "severity": 0.6,
+      "stakes": 0.9,
+      "weight": 1.2,
+      "probability": 0.75,
+      "conditions": [
+        {
+          "kind": "need",
+          "key": "hunger",
+          "op": ">=",
+          "value": 0.7
+        },
+        {
+          "kind": "division",
+          "key": "social",
+          "op": "in",
+          "value": [
+            "worker",
+            "peasant",
+            "outcast"
+          ]
+        }
+      ],
+      "visibility": {
+        "scope": "faction",
+        "divisions": [
+          "social:worker",
+          "social:peasant",
+          "social:outcast"
+        ],
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 2.0,
+      "duration": 6.0,
+      "cooldown": 12.0,
+      "templates": [
+        "A crowd at the warehouses demands bread: {actor} tries to speak of order, but {place} is already gripped by a hungry riot.",
+        "A hungry riot breaks out in {place}; {organization} promises rations, and {actor} looks for the culprits."
+      ]
+    },
+    {
+      "id": "field_rumor",
+      "category": "mystery",
+      "title": "Field rumor",
+      "tags": [
+        "rumor",
+        "knowledge",
+        "belief"
+      ],
+      "severity": 0.3,
+      "stakes": 0.6,
+      "weight": 0.9,
+      "probability": 0.5,
+      "conditions": [
+        {
+          "kind": "need",
+          "key": "knowledge",
+          "op": ">=",
+          "value": 0.45
+        }
+      ],
+      "visibility": {
+        "scope": "global",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 1.0,
+      "duration": 4.0,
+      "cooldown": 8.0,
+      "templates": [
+        "A rumor passes through {place}: {actor} supposedly saw what {organization} orders kept silent.",
+        "{target} brings news from {place}; {actor} decides whether to believe it and whom to repeat it to."
+      ]
+    },
+    {
+      "id": "wound_fever",
+      "category": "life",
+      "title": "Wound fever",
+      "tags": [
+        "wound",
+        "sickness",
+        "condition"
+      ],
+      "severity": 0.5,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "probability": 0.6,
+      "conditions": [
+        {
+          "kind": "condition",
+          "key": "wound",
+          "op": ">=",
+          "value": 0.5
+        }
+      ],
+      "visibility": {
+        "scope": "character",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 1.0,
+      "duration": 5.0,
+      "cooldown": 10.0,
+      "templates": [
+        "{actor}'s old wound opens in {place}; the fever will not subside, and {organization} looks for a healer.",
+        "{actor} cannot hide the wound fever: {target} notices the blood and demands an explanation."
+      ]
+    },
+    {
+      "id": "mandate_crisis",
+      "category": "politics",
+      "title": "Mandate crisis",
+      "tags": [
+        "legitimacy",
+        "power",
+        "threshold"
+      ],
+      "severity": 0.7,
+      "stakes": 0.9,
+      "weight": 1.2,
+      "probability": 0.65,
+      "conditions": [
+        {
+          "kind": "asset",
+          "key": "legitimacy",
+          "op": "<=",
+          "value": 0.35
+        }
+      ],
+      "visibility": {
+        "scope": "faction",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 1.0,
+      "duration": 6.0,
+      "cooldown": 12.0,
+      "templates": [
+        "{organization} loses the right to speak for the law: {target} openly asks who gave {actor} the mandate.",
+        "In {place}, {actor}'s oath is met with silence; for the first time {organization} cannot call it treason."
+      ]
+    },
+    {
+      "id": "empty_stores",
+      "category": "economy",
+      "title": "Empty warehouses",
+      "tags": [
+        "supply",
+        "scarcity",
+        "threshold"
+      ],
+      "severity": 0.65,
+      "stakes": 0.85,
+      "weight": 1.2,
+      "probability": 0.65,
+      "conditions": [
+        {
+          "kind": "asset",
+          "key": "supply",
+          "op": "<=",
+          "value": 0.3
+        }
+      ],
+      "visibility": {
+        "scope": "faction",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 1.0,
+      "duration": 6.0,
+      "cooldown": 12.0,
+      "templates": [
+        "{organization}'s warehouses are empty: {actor} counts the rations, while {target} proposes requisitioning from {place}.",
+        "In {place} the last bread is handed out; {organization} knows the next week will begin with debts."
+      ]
+    },
+    {
+      "id": "broken_army",
+      "category": "war",
+      "title": "Army on the edge",
+      "tags": [
+        "morale",
+        "war",
+        "threshold"
+      ],
+      "severity": 0.75,
+      "stakes": 0.95,
+      "weight": 1.2,
+      "probability": 0.65,
+      "conditions": [
+        {
+          "kind": "asset",
+          "key": "morale",
+          "op": "<=",
+          "value": 0.3
+        }
+      ],
+      "visibility": {
+        "scope": "faction",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 1.0,
+      "duration": 6.0,
+      "cooldown": 12.0,
+      "templates": [
+        "The men of {organization} no longer believe in orders: {actor} watches {target} count deserters.",
+        "At the positions near {place}, {organization} holds on only through fear; {actor} promises a retreat that will not happen."
+      ]
+    },
+    {
+      "id": "myth_crack",
+      "category": "mystery",
+      "title": "Crack in the myth",
+      "tags": [
+        "myth",
+        "belief",
+        "threshold"
+      ],
+      "severity": 0.55,
+      "stakes": 0.8,
+      "weight": 1.0,
+      "probability": 0.55,
+      "conditions": [
+        {
+          "kind": "asset",
+          "key": "myth",
+          "op": "<=",
+          "value": 0.3
+        }
+      ],
+      "visibility": {
+        "scope": "global",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 2.0,
+      "duration": 6.0,
+      "cooldown": 14.0,
+      "templates": [
+        "{organization}'s old story no longer convinces: in {place} it is retold as a joke.",
+        "{actor} hears {target} repeating someone else's version of the past and realizes the myth has cracked."
+      ]
+    },
+    {
+      "id": "street_panic",
+      "category": "society",
+      "title": "Panic in the streets",
+      "tags": [
+        "anxiety",
+        "unrest",
+        "threshold"
+      ],
+      "severity": 0.6,
+      "stakes": 0.8,
+      "weight": 1.1,
+      "probability": 0.6,
+      "conditions": [
+        {
+          "kind": "asset",
+          "key": "anxiety",
+          "op": ">=",
+          "value": 0.7
+        }
+      ],
+      "visibility": {
+        "scope": "faction",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 1.0,
+      "duration": 5.0,
+      "cooldown": 10.0,
+      "templates": [
+        "Panic grips the streets of {place}: {actor} looks for someone to blame, and {organization} for at least one piece of solid news.",
+        "{target} brings {actor} a rumor of a new threat; by evening it is repeated without names."
+      ]
+    },
+    {
+      "id": "exposed_network",
+      "category": "crime",
+      "title": "Network under surveillance",
+      "tags": [
+        "compromised",
+        "network",
+        "threshold"
+      ],
+      "severity": 0.7,
+      "stakes": 0.9,
+      "weight": 1.1,
+      "probability": 0.6,
+      "conditions": [
+        {
+          "kind": "asset",
+          "key": "is_compromised",
+          "op": ">=",
+          "value": 0.65
+        }
+      ],
+      "visibility": {
+        "scope": "faction",
+        "min_force": 0.0,
+        "max_force": 1.0
+      },
+      "speed": 1.0,
+      "duration": 5.0,
+      "cooldown": 12.0,
+      "templates": [
+        "{organization}'s couriers have been silent too long: {actor} suspects {target} is already being read by others.",
+        "A meeting fails in {place}; {actor} no longer knows which of their own has become a stranger."
+      ]
+    }
+  ]
+}

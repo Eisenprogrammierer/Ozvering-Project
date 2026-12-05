@@ -1,0 +1,120 @@
+{"s": "bread", "r": "IsA", "o": "food", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "water", "r": "IsA", "o": "drink", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wine", "r": "IsA", "o": "drink", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "grain", "r": "IsA", "o": "supply", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "meat", "r": "IsA", "o": "food", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "cheese", "r": "IsA", "o": "food", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fruit", "r": "IsA", "o": "food", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "coin", "r": "IsA", "o": "money", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "letter", "r": "IsA", "o": "document", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "charter", "r": "IsA", "o": "document", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "scroll", "r": "IsA", "o": "document", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "map", "r": "IsA", "o": "document", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "printing", "r": "IsA", "o": "sign", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "banner", "r": "IsA", "o": "symbol", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "coat of arms", "r": "IsA", "o": "symbol", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "sword", "r": "IsA", "o": "weapon", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "spear", "r": "IsA", "o": "weapon", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "dagger", "r": "IsA", "o": "weapon", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "shield", "r": "IsA", "o": "protection", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "chain mail", "r": "IsA", "o": "armor", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "helmet", "r": "IsA", "o": "armor", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "candle", "r": "IsA", "o": "light fixture", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "torch", "r": "IsA", "o": "light fixture", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "lamp", "r": "IsA", "o": "light fixture", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "book", "r": "IsA", "o": "knowledge bearer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "key", "r": "IsA", "o": "tool", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "knife", "r": "IsA", "o": "tool", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hammer", "r": "IsA", "o": "tool", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "plow", "r": "IsA", "o": "tool", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "needle", "r": "IsA", "o": "tool", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "cart", "r": "IsA", "o": "transport", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "boat", "r": "IsA", "o": "transport", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "horse", "r": "IsA", "o": "animal", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "medicine", "r": "IsA", "o": "potion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bandage", "r": "IsA", "o": "dressing material", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "ring", "r": "IsA", "o": "decoration", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "necklace", "r": "IsA", "o": "decoration", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bracelet", "r": "IsA", "o": "decoration", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "goblet", "r": "IsA", "o": "dishes", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bowl", "r": "IsA", "o": "dishes", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "incense", "r": "IsA", "o": "offering", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wreath", "r": "IsA", "o": "offering", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fabric", "r": "IsA", "o": "material", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "skin", "r": "IsA", "o": "material", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wood", "r": "IsA", "o": "material", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "stone", "r": "IsA", "o": "material", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "iron", "r": "IsA", "o": "metal", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gold", "r": "IsA", "o": "metal", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "silver", "r": "IsA", "o": "metal", "weight": 0.95, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bread", "r": "HasProperty", "o": "filling", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "water", "r": "HasProperty", "o": "quenches thirst", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wine", "r": "HasProperty", "o": "intoxicates", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "coin", "r": "HasProperty", "o": "has value", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "letter", "r": "HasProperty", "o": "contains news", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "charter", "r": "HasProperty", "o": "confirms the right", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "printing", "r": "HasProperty", "o": "certifies", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "sword", "r": "HasProperty", "o": "sharp", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "shield", "r": "HasProperty", "o": "protects", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "chain mail", "r": "HasProperty", "o": "heavy", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "candle", "r": "HasProperty", "o": "burns", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "book", "r": "HasProperty", "o": "stores knowledge", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "key", "r": "HasProperty", "o": "opens the lock", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "knife", "r": "HasProperty", "o": "cuts", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hammer", "r": "HasProperty", "o": "heavy", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "cart", "r": "HasProperty", "o": "carries cargo", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "horse", "r": "HasProperty", "o": "carries a rider", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "medicine", "r": "HasProperty", "o": "heals", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bandage", "r": "HasProperty", "o": "stops bleeding", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "ring", "r": "HasProperty", "o": "sign of engagement", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "incense", "r": "HasProperty", "o": "aromatic", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wreath", "r": "HasProperty", "o": "symbolizes memory", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fabric", "r": "HasProperty", "o": "soft", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "iron", "r": "HasProperty", "o": "durable", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gold", "r": "HasProperty", "o": "expensive", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "silver", "r": "HasProperty", "o": "expensive", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bread", "r": "UsedFor", "o": "satiety", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "water", "r": "UsedFor", "o": "quenching of thirst", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wine", "r": "UsedFor", "o": "feast", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "grain", "r": "UsedFor", "o": "feeding", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "coin", "r": "UsedFor", "o": "payment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "letter", "r": "UsedFor", "o": "message", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "charter", "r": "UsedFor", "o": "confirmation of the right", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "scroll", "r": "UsedFor", "o": "writing", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "map", "r": "UsedFor", "o": "navigation", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "printing", "r": "UsedFor", "o": "certificate", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "banner", "r": "UsedFor", "o": "unity", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "coat of arms", "r": "UsedFor", "o": "genus identification", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "sword", "r": "UsedFor", "o": "combat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "spear", "r": "UsedFor", "o": "combat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "dagger", "r": "UsedFor", "o": "melee combat", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "shield", "r": "UsedFor", "o": "protection", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "chain mail", "r": "UsedFor", "o": "protection", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "helmet", "r": "UsedFor", "o": "head protection", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "candle", "r": "UsedFor", "o": "lighting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "torch", "r": "UsedFor", "o": "lighting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "book", "r": "UsedFor", "o": "studying", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "key", "r": "UsedFor", "o": "access", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "knife", "r": "UsedFor", "o": "slicing", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hammer", "r": "UsedFor", "o": "forging", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "plow", "r": "UsedFor", "o": "plowing", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "needle", "r": "UsedFor", "o": "sewing", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "cart", "r": "UsedFor", "o": "transportation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "boat", "r": "UsedFor", "o": "crossing", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "horse", "r": "UsedFor", "o": "trip", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "medicine", "r": "UsedFor", "o": "treatment", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bandage", "r": "UsedFor", "o": "bandaging", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "ring", "r": "UsedFor", "o": "engagement", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "necklace", "r": "UsedFor", "o": "gift", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bracelet", "r": "UsedFor", "o": "gift", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "goblet", "r": "UsedFor", "o": "feast", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bowl", "r": "UsedFor", "o": "rite", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "incense", "r": "UsedFor", "o": "rite", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wreath", "r": "UsedFor", "o": "burial", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fabric", "r": "UsedFor", "o": "clothing", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "skin", "r": "UsedFor", "o": "clothing", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wood", "r": "UsedFor", "o": "construction", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "stone", "r": "UsedFor", "o": "construction", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "iron", "r": "UsedFor", "o": "forging", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gold", "r": "UsedFor", "o": "decoration", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "silver", "r": "UsedFor", "o": "decoration", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}

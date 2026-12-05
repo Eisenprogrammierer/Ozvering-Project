@@ -1,0 +1,208 @@
+{
+  "schema": 2,
+  "id": "faction.cult",
+  "kind": "faction",
+  "name": "Cult of Earth: Secret and Martyr",
+  "description": "The Cult's cycle: secrecy, recruitment, infiltration, exposure, martyrdom, rebirth or eradication.",
+  "initial": "hidden",
+  "states": {
+    "hidden": {
+      "label": "Secrecy",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "recruitment",
+          "event": "the first community",
+          "guard": "the network withstands pressure",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.25
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "recruitment": {
+      "label": "Recruitment",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "infiltration",
+          "event": "the cells grew",
+          "guard": "influence seeps into institutions",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "influence",
+              "op": ">=",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "hidden",
+          "event": "the community fell apart",
+          "guard": "fear scattered the people",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    "infiltration": {
+      "label": "Infiltration",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "exposure",
+          "event": "the rite was noticed",
+          "guard": "the authorities sensed a threat",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "fear",
+              "op": ">=",
+              "value": 0.5
+            }
+          ]
+        },
+        {
+          "to": "recruitment",
+          "event": "the network expanded",
+          "guard": "recruitment continues",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    "exposure": {
+      "label": "Exposure",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "martyrdom",
+          "event": "martyr",
+          "guard": "the community rallied around the victim",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        },
+        {
+          "to": "eradication",
+          "event": "the cult is eradicated",
+          "guard": "no community remains",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    "martyrdom": {
+      "label": "Martyrdom",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "revival",
+          "event": "rebirth",
+          "guard": "narrative is stronger than fear",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "fear",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "revival": {
+      "label": "Rebirth",
+      "x": 530,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "recruitment",
+          "event": "new recruitment",
+          "guard": "communities grow again",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "eradication": {
+      "label": "Eradication",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

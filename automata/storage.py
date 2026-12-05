@@ -1,4 +1,5 @@
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 import os
@@ -7,7 +8,7 @@ import time
 
 from .model import Automaton, AutomatonError, slugify
 
-ROOT = Path(__file__).resolve().parents[1] / "configs" / "automata"
+ROOT = config_root() / "automata"
 
 
 class StoreError(RuntimeError):

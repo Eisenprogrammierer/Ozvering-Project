@@ -1,0 +1,116 @@
+{
+  "schema": 2,
+  "id": "organ.default",
+  "kind": "organ",
+  "name": "Organ life cycle",
+  "description": "An organ forms, enters service, endures overload, goes into reserve or is disbanded. Transitions read the faction's assets.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "initial": true,
+      "transitions": [
+        {
+          "to": "active",
+          "event": "order received",
+          "guard": "the organ is staffed",
+          "priority": 10,
+          "when": [
+            {"kind": "turn", "op": ">=", "value": 1},
+            {"kind": "asset", "scope": "self", "key": "supply", "op": ">=", "value": 0.20}
+          ]
+        }
+      ]
+    },
+    "active": {
+      "label": "In service",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "strained",
+          "event": "losses and overload",
+          "guard": "resource below norm",
+          "priority": 10,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "supply", "op": "<", "value": 0.35}
+          ]
+        },
+        {
+          "to": "restored",
+          "event": "moved to reserve",
+          "guard": "command grants a respite",
+          "priority": 5,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "energy", "op": "<", "value": 0.25}
+          ]
+        }
+      ]
+    },
+    "strained": {
+      "label": "Strain",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "disbanded",
+          "event": "disbanded",
+          "guard": "the faction dissolved",
+          "priority": 20,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "cohesion", "op": "<", "value": 0.20}
+          ]
+        },
+        {
+          "to": "active",
+          "event": "replenishment",
+          "guard": "the rear restored the stock",
+          "priority": 10,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "supply", "op": ">=", "value": 0.45}
+          ]
+        },
+        {
+          "to": "restored",
+          "event": "moved to reserve",
+          "guard": "a respite is needed",
+          "priority": 5,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "energy", "op": "<", "value": 0.20}
+          ]
+        }
+      ]
+    },
+    "restored": {
+      "label": "Recovery",
+      "x": 530,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "active",
+          "event": "returned to service",
+          "guard": "readiness confirmed",
+          "priority": 10,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "supply", "op": ">=", "value": 0.40},
+            {"kind": "asset", "scope": "self", "key": "energy", "op": ">=", "value": 0.30}
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 300,
+      "y": 300,
+      "final": true,
+      "transitions": []
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": ["turn", "asset"],
+    "authority": "faction assets"
+  }
+}

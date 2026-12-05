@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "template_id": "empire_campaign",
+  "title": "Empire: Order Against Chaos",
+  "description": "You lead the Empire. The Empire cannot recognize the Republic without destroying the foundation of its own power. Your campaign is not a clash of armies but work on legitimacy, fear and hierarchy: every edict and every show of force changes the state of several automata at once.",
+  "factions_path": "base/lore_factions.json",
+  "default_seed": 11,
+  "player_side": "red",
+  "enemy_side": "blue",
+  "faction_slots": {
+    "player": "red",
+    "enemy": "blue"
+  },
+  "scenario": {
+    "mode": "automata",
+    "characters_per_faction": 12,
+    "rivals": {
+      "red": "blue",
+      "blue": "red",
+      "green": "red",
+      "amber": "red"
+    },
+    "model": {
+      "success_base": 0.0,
+      "success_slope": 1.8,
+      "organization_cohesion": 0.05,
+      "organization_legitimacy": 0.035,
+      "organization_supply_drain": 0.006,
+      "organization_fear": 0.025,
+      "collapse_streak": 3,
+      "effect_scale": 0.12,
+      "asset_relax": 0.03
+    },
+    "outcome": {
+      "streak_turns": 3,
+      "defeat": {
+        "red": {
+          "legitimacy": 0.06,
+          "cohesion": 0.05,
+          "myth": 0.3
+        },
+        "blue": {
+          "legitimacy": 0.08
+        }
+      },
+      "score_margin": 0.01,
+      "score_bias": 0.12,
+      "score_basis": "progress",
+      "score_after": 48,
+      "score_streak": 6,
+      "score_window": 16
+    },
+    "upkeep": {
+      "supply": 0.004,
+      "energy": 0.003
+    }
+  },
+  "environment": {
+    "features": [
+      "river",
+      "ruins",
+      "crossroads",
+      "storm",
+      "fog"
+    ],
+    "drift_chance": 0.16
+  },
+  "events": {
+    "categories": [
+      "war",
+      "politics",
+      "society",
+      "economy",
+      "disaster"
+    ],
+    "count": 8,
+    "context": {
+      "place": "\"Communications Hub\"",
+      "object": "an imperial field seal",
+      "cause": "the first salvo on the positions",
+      "consequence": "the front line wavered, but the bulletin still speaks of order",
+      "amount": "three hundred legionaries"
+    }
+  },
+  "playwright": {
+    "max_actors": 8,
+    "turns": 12
+  }
+}

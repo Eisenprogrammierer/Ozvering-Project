@@ -61,7 +61,7 @@
 | Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
 | Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/world.py` (`profile_from_identity`), `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Библиотечная дуэль (арена) | арена | `core41/arena.py` · `configs/content/` · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
-| Говорить с агентом в чате | диалог | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md) |
+| Говорить с агентом в чате | диалог | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md) |
 
 `-m` принимает имя модуля через точку, а не путь. `python3 -m campaign`
 запускает CLI ролей/пресетов, `python3 -m core41` показывает справку и демо
@@ -104,7 +104,7 @@
 | Сеть органов и взаимодействия | кампания | `campaign/fractal.py` · поле `links` в `configs/campaigns/base/lore_factions.json` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) §3.2 |
 | Производные активы фракции | кампания | `campaign/faction_state.py` · `faction_state` в `configs/campaigns/base/automata_defaults.json` · `test_automata_campaign.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §3 |
 | Знания игрока: карта и метрики | кампания | `campaign/intel.py`, `campaign/automata_support.py` (`_build_world_map`), `campaign/automata_reports.py` (`refresh_intel`, `mark_report_read`) · блок `map` в `configs/campaigns/base/lore_factions.json` · `test_intel.py`, `test_campaign_reports_overlay.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) §2, [`AUTOMATA_GEOMETRY.md`](AUTOMATA_GEOMETRY.md) §6.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) |
-| BDI персонажей, полосы, здоровье | кампания | `bdi.py`, `campaign/agent_model.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py` · `configs/characters/bdi.json` (`bands`, `neglect_health`, `death`), `bdi_routine` в мире · `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) |
+| BDI персонажей, полосы, здоровье | кампания | `bdi.py`, `campaign/agent_model.py` (`Character`), `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py` · `configs/characters/bdi.json` (`bands`, `neglect_health`, `death`), `bdi_routine` в мире · `test_bdi.py`, `test_automata_campaign.py`, `test_world_needs.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](history/NEEDS_AND_ACTION_DURATION_PLAN.md) |
 | Политика NPC поверх BDI | кампания | `campaign/npc_policy.py` (`NeedPolicy` — запасное решение, `LEGACY_ROLE = "decision-fallback"`), `campaign/automata_ai.py` (`npc_outcome_report`), `campaign/npc_decisions.py` (`NpcDecisionMonitor`, `job_diversity`) · `ai_model.npc_policy` (`backend`, `backends`, `timeout_ms`, `tick_timeout_ms`) в `configs/campaigns/base/automata_defaults.json` · `test_npc_policy.py`, `test_npc_decisions.py` · — |
 | 16 потребностей и 15 делений | кампания | `organizations/needs.py`, `campaign/divisions.py`, `character_traits.py` · `configs/characters/bdi.json`, `configs/characters/divisions.json`, `configs/characters/traits.json` · `test_organizations.py`, `test_divisions.py`, `test_people.py` · [`ORGANIZATIONS.md`](ORGANIZATIONS.md), [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §1–§2 |
 | События и их условия | кампания | `systems/events.py` · `configs/systems/events.json` · `test_events_runtime.py`, `test_automata_campaign.py` · [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) §4 |
@@ -155,7 +155,7 @@
 | Отношения и эмоциональные оси | `campaign/relations.py`; блоки `relation_axes`/`relation_effect_weights`/`relation_effect_limit` мира; эффекты `target`/`relation_axes` в `configs/worlds/actions/`; `test_relation_axes_config.py` |
 | Факты здравого смысла | `configs/knowledge/commonsense/` (`schema.json` с `style_hints`, `speech_acts.jsonl`, `mode_markers.jsonl`, `social_causes.jsonl`, `entities.jsonl`; `raw/` — исходные LLM-выгрузки); `campaign/commonsense.py`; `python -m campaign.commonsense --check`; команда консоли `/смысл`; runtime-хук стиля в `DialogueSession`; корпус парафраз с `"source": "commonsense"`; `test_commonsense.py`, `test_d5_style_hints.py`, `test_d7_console.py` |
 | Живой мост действий | `campaign/dialogue/bridge.py` (`ActionBridge`, `ActionResult.work`/`.trace`); `campaign/actions.py` (`build_spec_work`, `improvised_work`); `test_d6_bridge.py` |
-| Когнитивный фасад и миграция ИИ | `campaign/cognition/` (`understand`, `decide`, `UtteranceFrame`, `soar_bridge.v1`, `GoldenCorpus`, parity, `rive_compiler` с `grammar_patterns`, `RiveNlu` с `report`, macros, `nlu_lint`, `corpus_builder`, `soar_compiler`, `intention_compiler`, `faction_compiler`, `reaction_compiler`, `pragmatics_compiler`, `inference_compiler`, `SoarNpcPolicy`, `SoarIntention`/`IntentionMonitor`/`SoarIntentionPool`, `SoarFactionPolicy`/`FactionDecisionMonitor`, `SoarReactionPolicy`/`ReactionDecisionMonitor`, `SoarAgent` с `soar_snapshot.v1`/`soar_snapshots.v1`, `soar_npc` (`bdi_memory`, `SoarNpcAgent`, `SoarNpcPool`), `SoarInference`, `NluBackend`, `InferenceBackend.for_knowledge` для контрфактов), `campaign/dialogue/state.py` (`ConversationState.to_dict/restore`) и `campaign/dialogue/stores.py` (`DialogueMemoryStore`, `DialogueStateStore`), `campaign/npc_decisions.py` (`NpcDecisionMonitor`), `mass_npc_report`/`intention_report` в `automata_characters.py`; `configs/cognition/backends.json` (включая `fallback_rate_max`) и `golden_corpus.json`; сгенерированные `configs/rive/` и `configs/soar/`; флаги `ai_backend`/`nlu_backend`/`dialogue_backend`/`inference_backend` и `npc_policy.backend`/`backends`/`agent_pool`, `character_agency.tick_budget_ms`, `faction_policy.backend`/`backends`, `reaction_policy.backend`/`backends`; `test_cognition_*.py`, `test_soar_full_runs.py`, `test_d2_state.py`, `test_soar_snapshot.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`, `test_nlu_backend.py`, `test_npc_decisions.py`, `test_soar_bridge.py`; [`SOAR_RIVESCRIPT_MIGRATION.md`](SOAR_RIVESCRIPT_MIGRATION.md) |
+| Когнитивный фасад и миграция ИИ | `campaign/cognition/` (`understand`, `decide`, `UtteranceFrame`, `soar_bridge.v1`, `GoldenCorpus`, parity, `rive_compiler` с `grammar_patterns`, `RiveNlu` с `report`, macros, `nlu_lint`, `corpus_builder`, `soar_compiler`, `intention_compiler`, `faction_compiler`, `reaction_compiler`, `pragmatics_compiler`, `inference_compiler`, `SoarNpcPolicy`, `SoarIntention`/`IntentionMonitor`/`SoarIntentionPool`, `SoarFactionPolicy`/`FactionDecisionMonitor`, `SoarReactionPolicy`/`ReactionDecisionMonitor`, `SoarAgent` с `soar_snapshot.v1`/`soar_snapshots.v1`, `soar_npc` (`bdi_memory`, `SoarNpcAgent`, `SoarNpcPool`), `SoarInference`, `NluBackend`, `InferenceBackend.for_knowledge` для контрфактов), `campaign/dialogue/state.py` (`ConversationState.to_dict/restore`) и `campaign/dialogue/stores.py` (`DialogueMemoryStore`, `DialogueStateStore`), `campaign/npc_decisions.py` (`NpcDecisionMonitor`), `mass_npc_report`/`intention_report` в `automata_characters.py`; `configs/cognition/backends.json` (включая `fallback_rate_max`) и `golden_corpus.json`; сгенерированные `configs/rive/` и `configs/soar/`; флаги `ai_backend`/`nlu_backend`/`dialogue_backend`/`inference_backend` и `npc_policy.backend`/`backends`/`agent_pool`, `character_agency.tick_budget_ms`, `faction_policy.backend`/`backends`, `reaction_policy.backend`/`backends`; `test_cognition_*.py`, `test_soar_full_runs.py`, `test_d2_state.py`, `test_soar_snapshot.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`, `test_nlu_backend.py`, `test_npc_decisions.py`, `test_soar_bridge.py`; [`SOAR_RIVESCRIPT_MIGRATION.md`](history/SOAR_RIVESCRIPT_MIGRATION.md) |
 | Автоматы редактора | `configs/automata/*.json` (каталог пуст); `automata/storage.py`; `test_automata.py` |
 
 ### 0.8. Изменить имена и политики имён
@@ -242,8 +242,33 @@
 | `configs/automata/` | **пуст** | `automata/storage.py` |
 | `configs/environments/` | **пуст** | `core41/environment.py` |
 | `configs/presets/`, `configs/classes/`, `configs/view/` | **пусты** | соответствующие слои |
+| `configs/en/` | английские копии контента с той же структурой путей; при `language: en` загрузчики читают это дерево | `ozvering_i18n.config_root()`, `config_path()` |
+| `configs/i18n/en.json` | каталог переводов жёстко зашитых строк интерфейса, включая шаблоны с `%s`/`%d` | `ozvering_i18n.translate_text()` |
 | `checkpoints/` | production-чекпойнты | `agents/checkpoints.py` |
 | `tests/fixtures/content/` | тестовый контент, включая мир | тесты |
+
+### 0.13.1. Локализация
+
+- Язык хранится в `settings.json` (`language`: `ru` или `en`) и
+  выбирается флагами РФ/США в главном меню либо строкой «Язык» в
+  настройках.
+- После смены языка клиент сохраняет настройку и перезапускает процесс:
+  пути конфигов вычисляются при импорте модулей.
+- `ozvering_i18n.config_root()` возвращает `configs/` или `configs/en/`;
+  `config_path()` откатывается на русский файл, если английской копии нет.
+- `view/app_support.py` подменяет `pygame.font.Font` на локализованный
+  шрифт: все подписи проходят через `translate_text()`, включая шаблоны
+  вида `"День %d"`.
+- Английская документация — `docs/en/`; русские оригиналы остаются
+  источником истины. SWOT-анализы живут только в корне репозитория,
+  не публикуются и не переводятся.
+- Машинные данные NLU в `configs/en/dialogue/` (`lexicon.json`,
+  `grammar.json`, ключевые слова и паттерны) и морфологический лексикон
+  генератора имён `configs/en/naming/lexicon.json` остаются русскими:
+  это не текст интерфейса, а вход морфологии. Словари имён, подписи
+  культур, реплики, `label`, `description` и шаблоны ответов переведены.
+  Полный английский NLU потребует отдельного лексикона и грамматики, а
+  не перевода токенов.
 
 ### 0.14. Карта тестов
 
@@ -537,8 +562,8 @@ rewind отсутствует.
 | Урон | `health_damage = overflow · 0.25 · множители` | §3.1 |
 | Болезнь | `sickness += 0.004·decay` без отдыха, `H −= 1.5·sickness` | §3.3 |
 | Рана | `H −= 0.60·wound`, заживает отдыхом и `TREAT` | §3.4 |
-| Пренебрежение | `health −= per_day·severity·dt·(critical ? multiplier : 1)`, `severity = (value−threshold)/(1−threshold)` | `configs/characters/bdi.json`, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) §3 |
-| Длительность процесса | `(base + Σ procedures)·route·executor·supply·urgency` | [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) §6 |
+| Пренебрежение | `health −= per_day·severity·dt·(critical ? multiplier : 1)`, `severity = (value−threshold)/(1−threshold)` | `configs/characters/bdi.json`, [`NEEDS_AND_ACTION_DURATION_PLAN.md`](history/NEEDS_AND_ACTION_DURATION_PLAN.md) §3 |
+| Длительность процесса | `(base + Σ procedures)·route·executor·supply·urgency` | [`NEEDS_AND_ACTION_DURATION_PLAN.md`](history/NEEDS_AND_ACTION_DURATION_PLAN.md) §6 |
 | Захват | `dom ≥ 36` при `E ≥ 1.5·E_opp` и `F > F_opp` | §4.2 |
 | Награда арены | потери сторон + цена `E` + терминальный `±1` | §5 |
 | Дрейф организации | `d_cohesion/d_power` от легитимности и казны | §6.2 |
@@ -659,15 +684,12 @@ rewind отсутствует.
 | [`WORLD.md`](WORLD.md) | текущий поток дневного мира `WorldEngine` (`free_citizen`; в фикстурах `world_actor`) | текущая реализация |
 | [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) | кампании автоматов: фракции, органы, темп, исходы, конвейер работы | текущая реализация |
 | [`CAMPAIGN_EVENTS_BDI.md`](CAMPAIGN_EVENTS_BDI.md) | BDI, доклады, слухи, перехваты, контрмеры и лента событий кампании | текущая реализация |
-| [`NEEDS_AND_ACTION_DURATION_PLAN.md`](NEEDS_AND_ACTION_DURATION_PLAN.md) | потребности-иконки, смерть по здоровью, пауза на кризисе, динамическая длительность работ | контракт (реализовано по этапам 1–5) |
-| [`WORK_MECHANIC_PLAN.md`](WORK_MECHANIC_PLAN.md) | действующий конвейер работы и открытый остаток; полный план — в `history/` | статус + остаток |
 | [`AUTOMATA_GEOMETRY.md`](AUTOMATA_GEOMETRY.md) | семантическая геометрия автоматов: расстояния, углы, ориентация из JSON | текущая реализация (этап A) + план |
 | [`AGENTS.md`](AGENTS.md) | слой обучаемых агентов и RL-срез `core41` | текущая реализация |
 | [`ALGORITHMS.md`](ALGORITHMS.md) | точный справочник алгоритмов: такт, формулы, признаки, Duel-MLP, обучение | текущая реализация |
 | [`CONTENT.md`](CONTENT.md) | JSON-контент, папки и загрузчики | руководство |
 | [`CONTENT_BDI_DIVISIONS_EVENTS.md`](CONTENT_BDI_DIVISIONS_EVENTS.md) | BDI, 15 делений, события и производные активы фракции | руководство |
 | [`NARRATIVE_CONTENT_MAP.md`](NARRATIVE_CONTENT_MAP.md) | ручная правка событий, докладов и ленты; карта слотов и категорий | руководство |
-| [`CONTENT_PLAN_LORE.md`](CONTENT_PLAN_LORE.md) | контент-план по лору: предикаты, сути, работы, органы, автоматы | проектный документ + источник контента |
 | [`NAMING.md`](NAMING.md) | имена, культуры, фракционные политики | текущая реализация |
 | [`ORGANIZATIONS.md`](ORGANIZATIONS.md) | организации, 16 потребностей, runtime | текущая реализация |
 | [`SYSTEMS.md`](SYSTEMS.md) | среда, события, драматург | текущая реализация |
@@ -676,10 +698,6 @@ rewind отсутствует.
 | [`history/WARFARE.md`](history/WARFARE.md) | архив: войсковые автоматы, психология отрядов | историческая запись |
 | [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | кампанийный UI `view/` | текущая реализация |
 | [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md) | детерминированный диалог без LLM: архитектура, разбор, синтез, эпистемика | текущая реализация |
-| [`SOAR_RIVESCRIPT_MIGRATION.md`](SOAR_RIVESCRIPT_MIGRATION.md) | переход всего ИИ на Soar + RiveScript: границы, NLU-конвейер, фазы, принятые решения §12 | Phase 0–5 закрыты; Phase 6: этап 6a (явный fallback и метрики) закрыт, удаление legacy и shadow отложено до покрытия языка, RL-сравнения и переносимого Soar |
-| [`CHAT_STYLES_PLAN.md`](CHAT_STYLES_PLAN.md) | стилевой слой, регистровый профиль, автовыбор, дискурс | текущая реализация + план |
-| [`DATA_DRIVEN_CORE_GAPS.md`](DATA_DRIVEN_CORE_GAPS.md) | только открытые GAP-пункты; полный аудит — в `history/` | аудит, не канон |
-| [`DATA_DRIVEN_CORE_PLAN.md`](DATA_DRIVEN_CORE_PLAN.md) | только открытые фазы; полный план — в `history/` | план |
 | [`DEMO.md`](DEMO.md) | быстрый запуск, проверенный демо-путь, ограничения и что доделать | руководство |
 | [`RELEASE.md`](RELEASE.md) | формат одиночного релиза, чек-лист готовности и упаковка | руководство |
 | [`ONBOARDING.md`](ONBOARDING.md) | карта проекта по потребностям | руководство |
@@ -697,6 +715,13 @@ rewind отсутствует.
 | Документ | Роль | Статус |
 |---|---|---|
 | [`history/STRATEGY.md`](history/STRATEGY.md) | гражданская гранд-стратегия «Хартия Агоры» | легаси-поток |
+| [`history/NEEDS_AND_ACTION_DURATION_PLAN.md`](history/NEEDS_AND_ACTION_DURATION_PLAN.md) | потребности, здоровье и динамическая длительность действий | исторический контракт (реализовано) |
+| [`history/WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) | конвейер работы и остаток миграции | исторический статус |
+| [`history/CONTENT_PLAN_LORE.md`](history/CONTENT_PLAN_LORE.md) | контент-план по лору | исторический план |
+| [`history/SOAR_RIVESCRIPT_MIGRATION.md`](history/SOAR_RIVESCRIPT_MIGRATION.md) | переход ИИ на Soar + RiveScript | исторический план миграции |
+| [`history/CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md) | стилевой слой общения | исторический план |
+| [`history/DATA_DRIVEN_CORE_GAPS.md`](history/DATA_DRIVEN_CORE_GAPS.md) | открытые GAP-пункты data-driven ядра | исторический аудит |
+| [`history/DATA_DRIVEN_CORE_PLAN.md`](history/DATA_DRIVEN_CORE_PLAN.md) | открытые фазы data-driven ядра | исторический план |
 | [`history/GAME_ENGINE_CHANGES.md`](history/GAME_ENGINE_CHANGES.md) | хронология правок game_engine.py на 2026-10-17 | исторический |
 | [`history/RELEASE_READINESS.md`](history/RELEASE_READINESS.md) | оценка масштаба работ до релиза | исторический срез 2026-11-01 |
 | [`history/WORLD_MODEL_REVIEW.md`](history/WORLD_MODEL_REVIEW.md) | критика движка и эксперименты | обзор, не канон |
@@ -806,7 +831,7 @@ D7.4 (описание сцены из story/log/events).
   apply_report` применяет проекции. Арена вызывает
   `_receive_channel` из `resolve_work`. Дневной мир (фаза 4b), открытый
   payload-реестр и квинтуплы остаются остатком —
-  [`WORK_MECHANIC_PLAN.md`](WORK_MECHANIC_PLAN.md) §2.
+  [`WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) §2.
 - Доклады источников разложены по швам: `campaign/dispatch.py` — фасад
   `ReportDispatcher`, реализация — в `campaign/dispatch_core.py`,
   `dispatch_news.py`, `dispatch_reports.py`, `dispatch_resolve.py`,

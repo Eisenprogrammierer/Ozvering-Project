@@ -1,0 +1,132 @@
+{"s": "compliment", "r": "UsedIn", "o": "flirtation", "weight": 0.9199999999999999, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "insult", "r": "UsedIn", "o": "quarrel", "weight": 0.8333333333333334, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "provoke", "r": "Causes", "o": "quarrel", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "apologize", "r": "UsedIn", "o": "consolation", "weight": 0.875, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "sympathize", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "poem", "r": "IsA", "o": "poetry", "weight": 0.9333333333333332, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "rhyme", "r": "UsedIn", "o": "poetry", "weight": 0.8666666666666667, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "argumentative", "r": "UsedFor", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "reason", "r": "UsedFor", "o": "argument", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "reconcile", "r": "UsedFor", "o": "consolation", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 0}}
+{"s": "good morning", "r": "UsedIn", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "I don't love you", "r": "UsedIn", "o": "insult", "weight": 0.875, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "this is a poem", "r": "IsA", "o": "poetry", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "how can you?", "r": "UsedIn", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "you are not mine", "r": "UsedIn", "o": "quarrel", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "this is a disgrace", "r": "UsedIn", "o": "insult", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "I respect you", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "I disagree", "r": "UsedIn", "o": "argument", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "I love you", "r": "UsedIn", "o": "flirtation", "weight": 0.925, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "you are too rude to me", "r": "UsedIn", "o": "insult", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 1}}
+{"s": "you're beautiful", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "why are you always so angry", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "you're a jerk", "r": "UsedIn", "o": "insult", "weight": 0.8666666666666667, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "let's settle this", "r": "UsedIn", "o": "argument", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "rose, rose i", "r": "UsedIn", "o": "poetry", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "i'm sorry", "r": "UsedIn", "o": "consolation", "weight": 0.875, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "my heart aches for you", "r": "UsedIn", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "let's make up", "r": "UsedIn", "o": "consolation", "weight": 0.775, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "i'm here for you", "r": "UsedIn", "o": "consolation", "weight": 0.8937500000000002, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "you're so full of crap", "r": "UsedIn", "o": "insult", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 2}}
+{"s": "the star shines", "r": "UsedIn", "o": "poetry", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "I never apologize", "r": "UsedIn", "o": "argument", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "I want to talk about something important", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "understand, I am talking about love", "r": "UsedIn", "o": "flirtation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "forgive me", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "I will never forget you", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "you are ugly", "r": "UsedIn", "o": "insult", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "why do you say that?", "r": "UsedIn", "o": "quarrel", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 3}}
+{"s": "I", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "I", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "you", "r": "UsedIn", "o": "quarrel", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "you", "r": "UsedIn", "o": "insult", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "I", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "sun", "r": "UsedIn", "o": "flirtation", "weight": 0.8000000000000002, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "rose", "r": "UsedIn", "o": "poetry", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "offender", "r": "UsedIn", "o": "insult", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "understanding", "r": "UsedIn", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "recklessness", "r": "UsedIn", "o": "argument", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 4}}
+{"s": "criticize", "r": "UsedIn", "o": "argument", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 5}}
+{"s": "praise", "r": "UsedIn", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 5}}
+{"s": "argue", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 5}}
+{"s": "comfort", "r": "UsedIn", "o": "consolation", "weight": 0.875, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 5}}
+{"s": "anger", "r": "UsedIn", "o": "quarrel", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 5}}
+{"s": "you're gorgeous", "r": "UsedIn", "o": "flirtation", "weight": 0.9166666666666666, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 6}}
+{"s": "why are you so annoying?", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 6}}
+{"s": "let's discuss this", "r": "UsedIn", "o": "argument", "weight": 0.8500000000000001, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 6}}
+{"s": "roses are red", "r": "UsedIn", "o": "poetry", "weight": 0.9166666666666666, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 6}}
+{"s": "my heart aches for you", "r": "UsedIn", "o": "poetry", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 6}}
+{"s": "life is but a dream", "r": "UsedIn", "o": "poetry", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 6}}
+{"s": "it's never too late", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 6}}
+{"s": "offensive word", "r": "UsedIn", "o": "insult", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "argumentative phrase", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "poetic phrase", "r": "UsedIn", "o": "poetry", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "comforting words", "r": "UsedIn", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "provocative statement", "r": "UsedIn", "o": "quarrel", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "affectionate term", "r": "UsedIn", "o": "flirtation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "disagreement", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "sincere apology", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 7}}
+{"s": "poetry", "r": "UsedIn", "o": "poetry", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 8}}
+{"s": "console", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 8}}
+{"s": "dispute", "r": "UsedIn", "o": "argument", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 8}}
+{"s": "praise", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 8}}
+{"s": "criticize", "r": "UsedIn", "o": "insult", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 8}}
+{"s": "quarrelsome words", "r": "UsedIn", "o": "quarrel", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 8}}
+{"s": "poetic phrases", "r": "UsedIn", "o": "poetry", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 8}}
+{"s": "why are you so mean", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 9}}
+{"s": "why do you always have to be right", "r": "UsedIn", "o": "argument", "weight": 0.8166666666666668, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 9}}
+{"s": "when the world seems cold", "r": "UsedIn", "o": "poetry", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 9}}
+{"s": "i'm sorry for your loss", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 9}}
+{"s": "let's talk about it", "r": "UsedIn", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 9}}
+{"s": "can't we just get along", "r": "UsedIn", "o": "consolation", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 9}}
+{"s": "flattery", "r": "UsedIn", "o": "flirtation", "weight": 0.8500000000000001, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 10}}
+{"s": "curse", "r": "UsedIn", "o": "quarrel", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 10}}
+{"s": "argument", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 10}}
+{"s": "sonnet", "r": "UsedIn", "o": "poetry", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 10}}
+{"s": "solace", "r": "UsedIn", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 10}}
+{"s": "condolence", "r": "UsedIn", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 10}}
+{"s": "sympathy", "r": "UsedIn", "o": "consolation", "weight": 0.825, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 10}}
+{"s": "curse you", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 11}}
+{"s": "you're an idiot", "r": "UsedIn", "o": "insult", "weight": 0.8624999999999999, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 11}}
+{"s": "why are you so mean?", "r": "UsedIn", "o": "argument", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 11}}
+{"s": "rose by the roadside", "r": "UsedIn", "o": "poetry", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 11}}
+{"s": "let's talk this out", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 11}}
+{"s": "why are you so angry?", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 12}}
+{"s": "roses are red, violets are blue", "r": "UsedIn", "o": "poetry", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 12}}
+{"s": "why are you so annoying", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 13}}
+{"s": "rose petals", "r": "UsedIn", "o": "poetry", "weight": 0.875, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 13}}
+{"s": "stars twinkle", "r": "UsedIn", "o": "poetry", "weight": 0.875, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 13}}
+{"s": "it's not fair", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 13}}
+{"s": "life is hard", "r": "UsedIn", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 13}}
+{"s": "let's talk it out", "r": "UsedIn", "o": "argument", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 13}}
+{"s": "what's the problem here?", "r": "UsedIn", "o": "argument", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 14}}
+{"s": "i'm feeling down", "r": "UsedIn", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 14}}
+{"s": "i love you", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 14}}
+{"s": "my heart is a rose", "r": "UsedIn", "o": "poetry", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 14}}
+{"s": "sweetheart", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "damn it", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "snakes", "r": "UsedIn", "o": "insult", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "promise", "r": "UsedIn", "o": "argument", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "humility", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "truce", "r": "UsedIn", "o": "argument", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "romance", "r": "UsedIn", "o": "flirtation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "kiss", "r": "UsedIn", "o": "flirtation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 15}}
+{"s": "ball of yarn", "r": "UsedIn", "o": "insult", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "filth", "r": "UsedIn", "o": "insult", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "why", "r": "UsedIn", "o": "argument", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "that is wrong", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "poetry", "r": "IsA", "o": "poetry", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "tell me about your pain", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "perhaps you are right", "r": "UsedIn", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "comforting words", "r": "IsA", "o": "consolation", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 16}}
+{"s": "why are you so mean?", "r": "UsedIn", "o": "quarrel", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 17}}
+{"s": "why do you always have to be right?", "r": "UsedIn", "o": "argument", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 17}}
+{"s": "rose", "r": "UsedIn", "o": "poetry", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 17}}
+{"s": "my heart aches", "r": "UsedIn", "o": "poetry", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 17}}
+{"s": "criticism", "r": "UsedIn", "o": "argument", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 18}}
+{"s": "apology", "r": "UsedIn", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 18}}
+{"s": "provocation", "r": "UsedIn", "o": "quarrel", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 18}}
+{"s": "sarcasm", "r": "UsedIn", "o": "argument", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 18}}
+{"s": "apologetic", "r": "UsedIn", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 18}}
+{"s": "let's talk it out", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 19}}
+{"s": "i'll never forget this", "r": "UsedIn", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "mode_markers", "run": 19}}

@@ -1,0 +1,164 @@
+{"s": "I will see", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "I don't understand", "r": "IsA", "o": "expressive.question", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "please come into my office", "r": "IsA", "o": "directive.request", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "it is my point of view", "r": "IsA", "o": "declaration.opinion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "I am not ready", "r": "IsA", "o": "assertive.refusal", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "show me", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "thank you", "r": "IsA", "o": "expressive.thanks", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "I am ready", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "I apologize", "r": "IsA", "o": "expressive.apology", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "it is my idea", "r": "IsA", "o": "declaration.proposal", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 0}}
+{"s": "I ask", "r": "IsA", "o": "directive.request", "weight": 0.9000000000000001, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "I will bring", "r": "IsA", "o": "commissive.promise", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "excuse me", "r": "IsA", "o": "expressive.apology", "weight": 0.9285714285714286, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "I am speaking", "r": "IsA", "o": "declaration.statement", "weight": 0.9333333333333332, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "I will calculate", "r": "IsA", "o": "commissive.promise", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "let's assess", "r": "IsA", "o": "commissive.promise", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "noticed", "r": "IsA", "o": "declaration.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "help", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "I will do it", "r": "IsA", "o": "commissive.promise", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "I greet you", "r": "IsA", "o": "expressive.greeting", "weight": 0.8833333333333333, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 1}}
+{"s": "can you", "r": "IsA", "o": "directive.question", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "stop", "r": "IsA", "o": "directive.command", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "excuse me, but...", "r": "IsA", "o": "expressive.apology", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "please help", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "I hope that...", "r": "IsA", "o": "commissive.hope", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "it is my recommendation", "r": "IsA", "o": "commissive.recommendation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "I am sorry", "r": "IsA", "o": "expressive.sympathy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "I am ready to help", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 2}}
+{"s": "could you please", "r": "IsA", "o": "directive.request", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "sure of it", "r": "IsA", "o": "declaration.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "let's do this now", "r": "IsA", "o": "commissive.agreement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "I ask you", "r": "IsA", "o": "directive.request", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "I am ready to give up", "r": "IsA", "o": "commissive.refusal", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "I've heard that before", "r": "IsA", "o": "declaration.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "I apologize", "r": "IsA", "o": "expressive.apology", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "let's start from scratch", "r": "IsA", "o": "commissive.agreement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "I promise to do it", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 3}}
+{"s": "I offer", "r": "IsA", "o": "directive.proposal", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I provide", "r": "IsA", "o": "commissive.commitment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I confirm", "r": "IsA", "o": "assertive.affirmation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I order", "r": "IsA", "o": "directive.order", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I inform", "r": "IsA", "o": "declaration.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I promise to help", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I'm sorry", "r": "IsA", "o": "expressive.sympathy", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I approve", "r": "IsA", "o": "assertive.approval", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I refute", "r": "IsA", "o": "assertive.denial", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 4}}
+{"s": "I promise", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "sorry", "r": "IsA", "o": "expressive.apology", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I confirm", "r": "IsA", "o": "assertive.confirmation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I forbid", "r": "IsA", "o": "directive.prohibition", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I give orders", "r": "IsA", "o": "directive.order", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I inform", "r": "IsA", "o": "commissive.inform", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I wish", "r": "IsA", "o": "expressive.wish", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I recommend", "r": "IsA", "o": "directive.suggestion", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I determine", "r": "IsA", "o": "declaration.definition", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 5}}
+{"s": "I offer", "r": "IsA", "o": "directive.suggestion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 6}}
+{"s": "I object", "r": "IsA", "o": "expressive.disagreement", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 6}}
+{"s": "I wish", "r": "IsA", "o": "commissive.wish", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 6}}
+{"s": "I joyfully declare", "r": "IsA", "o": "declarative.announcement", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 6}}
+{"s": "I apologize", "r": "IsA", "o": "expressive.apology", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 6}}
+{"s": "I warn", "r": "IsA", "o": "directive.warning", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 6}}
+{"s": "I clarify", "r": "IsA", "o": "directive.inquiry", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 7}}
+{"s": "I deny", "r": "IsA", "o": "assertive.denial", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 7}}
+{"s": "I inform", "r": "IsA", "o": "declaration.fact", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 7}}
+{"s": "I declare", "r": "IsA", "o": "declaration.announcement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 7}}
+{"s": "I approve", "r": "IsA", "o": "expressive.approval", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 7}}
+{"s": "I protest", "r": "IsA", "o": "expressive.protest", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 7}}
+{"s": "I object", "r": "IsA", "o": "expressive.objection", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 7}}
+{"s": "may I", "r": "IsA", "o": "directive.question", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "will you tell me the truth", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "I declare you my friend", "r": "IsA", "o": "declaration.friendship", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "call me at 6 o'clock", "r": "IsA", "o": "directive.command", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "I ask for forgiveness", "r": "IsA", "o": "expressive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "I promise to come to your birth", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "glad to see you here", "r": "IsA", "o": "expressive.greeting", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "let's make a deal", "r": "IsA", "o": "directive.proposal", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "I assess the situation as critical", "r": "IsA", "o": "assertive.evaluation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "I suggest getting drunk at a restaurant", "r": "IsA", "o": "directive.suggestion", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 8}}
+{"s": "please", "r": "IsA", "o": "expressive.politeness", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "I heard", "r": "IsA", "o": "declarative.heard", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "show me", "r": "IsA", "o": "directive.show", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "I am ready", "r": "IsA", "o": "commissive.ready", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "I think", "r": "IsA", "o": "assertive.opinion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "tell me", "r": "IsA", "o": "directive.tell", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "I said", "r": "IsA", "o": "declarative.said", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "stop", "r": "IsA", "o": "directive.stop", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "I can't", "r": "IsA", "o": "assertive.unable", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "I will write", "r": "IsA", "o": "commissive.write", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 9}}
+{"s": "I don't believe it", "r": "IsA", "o": "expressive.disbelief", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "as soon as possible", "r": "IsA", "o": "directive.hurry", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "please translate", "r": "IsA", "o": "directive.command", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "it is my duty", "r": "IsA", "o": "commissive.obligation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "I am happy", "r": "IsA", "o": "expressive.happiness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "could you help?", "r": "IsA", "o": "directive.request", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "I am ready", "r": "IsA", "o": "commissive.readiness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "I am dissatisfied", "r": "IsA", "o": "expressive.dissatisfaction", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 10}}
+{"s": "please show me", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "you say", "r": "IsA", "o": "declaration.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "I ask", "r": "IsA", "o": "directive.request", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "I promise", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "I don't know", "r": "IsA", "o": "declaration.statement", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "it is my thought", "r": "IsA", "o": "expressive.opinion", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "I advise", "r": "IsA", "o": "directive.suggestion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "that is not so", "r": "IsA", "o": "assertive.denial", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 11}}
+{"s": "nonflammable", "r": "IsA", "o": "declarative.fact", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "tell me", "r": "IsA", "o": "directive.question", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "I have", "r": "IsA", "o": "declarative.possession", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "I don't understand", "r": "IsA", "o": "expressive.confusion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "give orders", "r": "IsA", "o": "directive.command", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "I ask", "r": "IsA", "o": "expressive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "I am ready to go", "r": "IsA", "o": "commissive.offer", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "it is my point of view", "r": "IsA", "o": "declarative.opinion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 12}}
+{"s": "ask", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 13}}
+{"s": "bring me", "r": "IsA", "o": "directive.request", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 13}}
+{"s": "I guarantee", "r": "IsA", "o": "commissive.guarantee", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 13}}
+{"s": "I promise to return it", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 13}}
+{"s": "excuse my behavior", "r": "IsA", "o": "expressive.apology", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 13}}
+{"s": "I rejoice", "r": "IsA", "o": "expressive.joy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 13}}
+{"s": "I declare", "r": "IsA", "o": "declaration.announcement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 13}}
+{"s": "ask", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "tell the truth", "r": "IsA", "o": "declaration.fact", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "order", "r": "IsA", "o": "directive.order", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "declare war", "r": "IsA", "o": "commissive.declaration", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "rejoice", "r": "IsA", "o": "expressive.joy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "offer", "r": "IsA", "o": "directive.suggestion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "promise help", "r": "IsA", "o": "commissive.promise", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "express regret", "r": "IsA", "o": "expressive.condolence", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 14}}
+{"s": "I consider", "r": "IsA", "o": "declarative.consider", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 15}}
+{"s": "I agree", "r": "IsA", "o": "commissive.agree", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 15}}
+{"s": "please", "r": "IsA", "o": "expressive.please", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 15}}
+{"s": "assess", "r": "IsA", "o": "directive.evaluate", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 15}}
+{"s": "I refuse", "r": "IsA", "o": "commissive.refuse", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 15}}
+{"s": "perhaps", "r": "IsA", "o": "expressive.possibly", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 15}}
+{"s": "I invite", "r": "IsA", "o": "commissive.invite", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 15}}
+{"s": "goodbye", "r": "IsA", "o": "commissive.promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "yes", "r": "IsA", "o": "assertive.agreement", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "I can't", "r": "IsA", "o": "expressive.refusal", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "let's", "r": "IsA", "o": "directive.invitation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "necessary", "r": "IsA", "o": "directive.necessity", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "I disagree", "r": "IsA", "o": "assertive.disagreement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "will come in handy", "r": "IsA", "o": "declaration.usefulness", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "I hope", "r": "IsA", "o": "expressive.hope", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 16}}
+{"s": "I am speaking", "r": "IsA", "o": "declarative.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "show me", "r": "IsA", "o": "directive.request", "weight": 0.875, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "I hear", "r": "IsA", "o": "declarative.statement", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "bring me", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "I am telling the truth", "r": "IsA", "o": "declarative.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "accept my request", "r": "IsA", "o": "commissive.promise", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "I can't", "r": "IsA", "o": "assertive.negation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "here is my thought", "r": "IsA", "o": "declarative.statement", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 17}}
+{"s": "please wait", "r": "IsA", "o": "directive.request", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "I am telling the truth", "r": "IsA", "o": "assertive.statement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "let's talk about this", "r": "IsA", "o": "directive.suggestion", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "it is my theory", "r": "IsA", "o": "declaration.theory", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "could you do it", "r": "IsA", "o": "directive.request", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "I think that is right", "r": "IsA", "o": "assertive.opinion", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "I agree", "r": "IsA", "o": "commissive.agreement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "okay, I'll go", "r": "IsA", "o": "commissive.acceptance", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 18}}
+{"s": "confident", "r": "IsA", "o": "expressive.confidence", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 19}}
+{"s": "it is my thought", "r": "IsA", "o": "declaration.opinion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 19}}
+{"s": "please, let's do this", "r": "IsA", "o": "directive.suggestion", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 19}}
+{"s": "I can't do it", "r": "IsA", "o": "declarative.ability", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 19}}
+{"s": "I am not telling the truth", "r": "IsA", "o": "declarative.lie", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 19}}
+{"s": "don't do it", "r": "IsA", "o": "directive.prohibition", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "speech_acts", "run": 19}}

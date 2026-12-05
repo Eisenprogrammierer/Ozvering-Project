@@ -6,6 +6,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from .world_support import (
     AUTONOMY_AFFINITY_THRESHOLD,
@@ -201,9 +202,9 @@ from .world_support import (
     validate_world,
 )
 
-DEFAULT_WORLD_PATH = ROOT / "configs" / "worlds" / "agora_world.json"
-DEFAULT_WORLD_HANDLERS = ROOT / "configs" / "worlds" / "handlers"
-DEFAULT_BIOGRAPHY_PATH = ROOT / "configs" / "worlds" / "biography.json"
+DEFAULT_WORLD_PATH = config_root() / "worlds" / "agora_world.json"
+DEFAULT_WORLD_HANDLERS = config_root() / "worlds" / "handlers"
+DEFAULT_BIOGRAPHY_PATH = config_root() / "worlds" / "biography.json"
 
 from .world_core import WorldCoreMixin
 from .world_entities import WorldEntitiesMixin
@@ -265,7 +266,7 @@ def load_world(path=None):
 
 
 def default_worlds_dir():
-    return ROOT / "configs" / "worlds"
+    return config_root() / "worlds"
 
 
 def list_worlds(directory=None):

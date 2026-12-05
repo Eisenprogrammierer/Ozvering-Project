@@ -1,0 +1,88 @@
+{"s": "boast", "r": "Causes", "o": "dissatisfaction", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "help", "r": "UsedFor", "o": "solving the problem", "weight": 0.9125, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "take offense", "r": "Causes", "o": "discord in relationships", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "get married", "r": "ResultsIn", "o": "union", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "drive away", "r": "Causes", "o": "absence of pets", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "discuss", "r": "UsedFor", "o": "handle complex situations", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "deceive", "r": "Causes", "o": "loss of trust", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "be silent", "r": "UsedFor", "o": "calming", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "greet", "r": "UsedFor", "o": "emphasize the joy of meeting", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "insult", "r": "Causes", "o": "discord in relationships", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 0}}
+{"s": "complain", "r": "Causes", "o": "affection", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "praise", "r": "Increases", "o": "self-respect", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "notify", "r": "Informs", "o": "about the problem", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "deceive", "r": "Causes", "o": "disappointment", "weight": 0.8999999999999999, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "help", "r": "UsedFor", "o": "solve the problem", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "talk", "r": "UsedFor", "o": "discussion", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "slander", "r": "Causes", "o": "dislike", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "insult", "r": "Causes", "o": "disappointment", "weight": 0.9125, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "ask", "r": "UsedFor", "o": "request", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "have a conversation", "r": "UsedFor", "o": "get acquainted", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 1}}
+{"s": "delight", "r": "Causes", "o": "joy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "insult", "r": "Causes", "o": "grievances", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "support", "r": "UsedFor", "o": "moral support", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "accuse", "r": "Causes", "o": "grievances", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "thank", "r": "Expresses", "o": "gratitude", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "promise", "r": "UsedFor", "o": "promise", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "insult", "r": "Causes", "o": "anger", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "thank", "r": "Expresses", "o": "respect", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 2}}
+{"s": "complain", "r": "Causes", "o": "affection", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "support", "r": "UsedFor", "o": "support", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "help", "r": "Causes", "o": "improvement of status", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "greet", "r": "IsA", "o": "greeting", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "neglect", "r": "Causes", "o": "disappointment", "weight": 0.825, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "thank", "r": "UsedFor", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "calm down", "r": "Causes", "o": "calm", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "promise", "r": "UsedFor", "o": "hopes", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "accuse", "r": "Causes", "o": "negative emotions", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 3}}
+{"s": "praise", "r": "Causes", "o": "assurance", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 4}}
+{"s": "invite", "r": "UsedFor", "o": "meeting", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 4}}
+{"s": "forget", "r": "Causes", "o": "disappointment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 4}}
+{"s": "promise", "r": "UsedFor", "o": "consolation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 4}}
+{"s": "appease", "r": "Causes", "o": "grace", "weight": 0.92, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 4}}
+{"s": "disappoint", "r": "Causes", "o": "disappointment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 4}}
+{"s": "promise", "r": "UsedFor", "o": "hope", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "beg", "r": "UsedFor", "o": "gain respect", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "threaten", "r": "Causes", "o": "fear", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "support", "r": "UsedFor", "o": "provide support", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "insult", "r": "Causes", "o": "insult", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "support", "r": "IsA", "o": "reversible process", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "disappoint", "r": "Causes", "o": "disappointment", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "calm down", "r": "UsedFor", "o": "consolation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 5}}
+{"s": "smile", "r": "Causes", "o": "joy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "kiss", "r": "UsedFor", "o": "consolation", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "persuade", "r": "Causes", "o": "change of decisions", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "listen to", "r": "UsedFor", "o": "understanding", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "help", "r": "Helps", "o": "solve the problem", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "neglect", "r": "Causes", "o": "disappointment", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "delight", "r": "Causes", "o": "joy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "reason", "r": "UsedFor", "o": "reach a conclusion", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "comfort", "r": "UsedFor", "o": "reduce stress", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "boast", "r": "Causes", "o": "dislike", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 6}}
+{"s": "talk", "r": "Causes", "o": "development of relations", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "delight", "r": "ResultsIn", "o": "joy", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "injure", "r": "Causes", "o": "pain", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "help", "r": "UsedFor", "o": "problem solving", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "support", "r": "UsedFor", "o": "providing confidence", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "imitate", "r": "ResultsIn", "o": "skill improvement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "suspect", "r": "Causes", "o": "self-doubt", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "kiss", "r": "UsedFor", "o": "expression of feeling", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "boast", "r": "Causes", "o": "dissatisfaction", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "punish", "r": "Causes", "o": "punishment", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 7}}
+{"s": "praise", "r": "Causes", "o": "confidence", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "ask", "r": "UsedFor", "o": "obtaining", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "beg", "r": "UsedFor", "o": "obtaining", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "fight", "r": "Causes", "o": "conflict", "weight": 0.925, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "reconcile", "r": "UsedFor", "o": "settlement", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "express", "r": "UsedFor", "o": "support", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "imitate", "r": "UsedFor", "o": "imitation", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "neglect", "r": "Causes", "o": "disrespect", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "respect", "r": "UsedFor", "o": "respect", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "accept", "r": "UsedFor", "o": "agreement", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 8}}
+{"s": "kiss", "r": "Causes", "o": "joy", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 9}}
+{"s": "pretend", "r": "UsedFor", "o": "lure", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 9}}
+{"s": "support", "r": "UsedFor", "o": "support", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 9}}
+{"s": "insult", "r": "Causes", "o": "irritation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 9}}
+{"s": "complain", "r": "UsedFor", "o": "express dissatisfaction", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 9}}
+{"s": "support", "r": "Maintains", "o": "support", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 9}}
+{"s": "reconcile", "r": "UsedFor", "o": "resolve the conflict", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "verbs", "run": 9}}

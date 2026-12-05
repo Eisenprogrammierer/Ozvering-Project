@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "description": "Language templates for the campaign chronicle. This is not a plot: the templates are filled with fields of an already computed episode (actor, target, cycles, deltas, decision label). No template decides what happens next.",
+  "buckets": [
+    {
+      "id": "quiet",
+      "min": 0.0
+    },
+    {
+      "id": "notable",
+      "min": 0.12
+    },
+    {
+      "id": "decisive",
+      "min": 0.5
+    }
+  ],
+  "openings": {
+    "quiet": [
+      "Steady course: ",
+      "Without loud consequences: ",
+      "Small shift: "
+    ],
+    "notable": [
+      "Notable shift: ",
+      "The balance has changed: ",
+      "A trace in the state: "
+    ],
+    "decisive": [
+      "Turning point: ",
+      "Decisive move: ",
+      "Major shift: "
+    ]
+  },
+  "decision_patterns": [
+    "\"{decision}\" → {body}",
+    "After \"{decision}\": {body}",
+    "Order \"{decision}\": {body}"
+  ],
+  "cause_patterns": [
+    "; cause: \"{cause}\"",
+    "; consequence: \"{cause}\"",
+    "; hence \"{cause}\""
+  ],
+  "facts_unit": "fact(s)",
+  "changes_prefix": "; changes: ",
+  "strongest_pattern": "; strongest of all: \"{label}\"",
+  "empty_actor": "an unnamed side",
+  "empty_target": "an unknown target"
+}

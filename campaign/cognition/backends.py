@@ -7,6 +7,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass
 import json
@@ -32,8 +33,7 @@ def default_config_path() -> Path:
     """Путь к JSON-конфигу флагов в рабочем дереве."""
 
     return (
-        Path(__file__).resolve().parents[2]
-        / "configs"
+        config_root()
         / "cognition"
         / "backends.json"
     )

@@ -1,0 +1,171 @@
+{
+  "schema": 2,
+  "id": "organ.care",
+  "kind": "organ",
+  "name": "Care organ",
+  "description": "Medicine and evacuation: staffing, overload, triage, recovery.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "staffed",
+          "event": "staff assembled",
+          "guard": "the organ is ready to receive",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.2
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "staffed": {
+      "label": "Staffing",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "overloaded",
+          "event": "overload",
+          "guard": "more wounded than normal",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    "overloaded": {
+      "label": "Overload",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "triage",
+          "event": "triage",
+          "guard": "unity and resource at their limit",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "staffed",
+          "event": "the flow subsided",
+          "guard": "supply returned",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    "triage": {
+      "label": "Triage",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "restored",
+          "event": "recovery",
+          "guard": "supplies are arranged",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        },
+        {
+          "to": "disbanded",
+          "event": "disbanding",
+          "guard": "the faction dissolved",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    "restored": {
+      "label": "Recovery",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "staffed",
+          "event": "return to work",
+          "guard": "energy restored",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "energy",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

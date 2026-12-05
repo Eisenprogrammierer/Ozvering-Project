@@ -19,6 +19,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 import json
@@ -30,8 +31,8 @@ from .errors import CampaignError
 from .work import WorkPlan, build_work
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_FORMS_PATH = ROOT / "configs" / "campaigns" / "forms.json"
-DEFAULT_HANDLERS_DIR = ROOT / "configs" / "campaigns" / "base" / "handlers"
+DEFAULT_FORMS_PATH = config_root() / "campaigns" / "forms.json"
+DEFAULT_HANDLERS_DIR = config_root() / "campaigns" / "base" / "handlers"
 
 ACTION_ID_RE = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
 

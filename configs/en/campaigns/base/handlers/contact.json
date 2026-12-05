@@ -1,0 +1,56 @@
+{
+  "form": "contact",
+  "rules": [
+    {
+      "when": {
+        "id": "kiss"
+      },
+      "receiver": {
+        "effect": {}
+      },
+      "sender": {
+        "needs": {
+          "friendship": 0.03,
+          "loneliness": -0.02
+        }
+      },
+      "failure": {
+        "sender": {
+          "needs": {
+            "loneliness": 0.01
+          }
+        }
+      },
+      "trace": {
+        "essence": "bond"
+      }
+    },
+    {
+      "when": {
+        "id": "embrace"
+      },
+      "receiver": {
+        "effect": {}
+      },
+      "sender": {
+        "cohesion": 0.01,
+        "needs": {
+          "friendship": 0.02
+        }
+      },
+      "trace": {
+        "essence": "comfort"
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {
+      "needs": {
+        "friendship": 0.01
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "schema": 2,
+  "id": "faction.republic",
+  "kind": "faction",
+  "name": "Republic: Procedure and Face",
+  "description": "The Republic's cycle: deliberation, consolidation, counteroffensive, attrition, polarization, reform or collapse.",
+  "initial": "deliberation",
+  "states": {
+    "deliberation": {
+      "label": "Deliberation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "consolidation",
+          "event": "coalition assembled",
+          "guard": "procedure granted a mandate",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 2
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "consolidation": {
+      "label": "Consolidation",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "counteroffensive",
+          "event": "mandate confirmed",
+          "guard": "institutions hold the front",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.5
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "attrition",
+          "event": "the coalition cracks",
+          "guard": "supply falls",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    "counteroffensive": {
+      "label": "Counteroffensive",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "attrition",
+          "event": "the offensive dragged on",
+          "guard": "the rear is exhausted",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "polarization",
+          "event": "defeat hits the leadership's reputation",
+          "guard": "the procedure's legitimacy falls",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": "<",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "attrition": {
+      "label": "Attrition",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "polarization",
+          "event": "society polarized",
+          "guard": "trust in procedure falls",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": "<",
+              "value": 0.4
+            }
+          ]
+        },
+        {
+          "to": "consolidation",
+          "event": "compromise found",
+          "guard": "coalition restored",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.45
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "polarization": {
+      "label": "Polarization",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "collapse",
+          "event": "the republic dissolved",
+          "guard": "the coalition could not hold the institution",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.18
+            }
+          ]
+        },
+        {
+          "to": "reform",
+          "event": "reform",
+          "guard": "the procedure was restarted",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.5
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    "reform": {
+      "label": "Reform",
+      "x": 530,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "consolidation",
+          "event": "new mandate",
+          "guard": "reform gave support",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.55
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "collapse": {
+      "label": "Collapse",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

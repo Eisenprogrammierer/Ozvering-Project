@@ -1,0 +1,143 @@
+{
+  "id": "agora_strategies",
+  "title": "Long-Term Goals of Agora's Structures",
+  "note": "Data-driven content: strategies are read by WorldEngine and give nodes a horizon of several days. The nodes/target selectors support ids, domains, levels, kinds, polities, and tags.",
+  "strategies": [
+    {
+      "id": "order_consolidation",
+      "label": "Strengthen Order",
+      "description": "The government and ministries raise legitimacy to a sustainable level.",
+      "nodes": {
+        "domains": ["order"],
+        "levels": ["government", "ministry"]
+      },
+      "target": {
+        "kinds": ["institution"]
+      },
+      "horizon_days": 8,
+      "bonus": 0.25,
+      "priority": 2,
+      "goal": {
+        "stat": "legitimacy",
+        "target": 0.78,
+        "direction": "increase"
+      },
+      "actions": {
+        "reform": 0.9,
+        "negotiate": 0.5,
+        "inspect": 0.3
+      },
+      "completion": {
+        "stats": {
+          "cohesion": 0.02
+        },
+        "text": "Order is strengthened: the structures have agreed on a common language."
+      },
+      "expiry": {
+        "stats": {
+          "legitimacy": -0.01
+        },
+        "text": "The reform window is missed: trust has fallen."
+      }
+    },
+    {
+      "id": "knowledge_reform",
+      "label": "Reform of Knowledge",
+      "description": "The Academy and departments grow their influence through research and publications.",
+      "nodes": {
+        "domains": ["knowledge"]
+      },
+      "target": {
+        "domains": ["knowledge", "order", "status"]
+      },
+      "horizon_days": 7,
+      "bonus": 0.22,
+      "priority": 1,
+      "goal": {
+        "stat": "reach",
+        "target": 0.76
+      },
+      "actions": {
+        "research": 0.9,
+        "publish": 0.6,
+        "archive": 0.4
+      },
+      "completion": {
+        "stats": {
+          "capacity": 0.02
+        },
+        "text": "Knowledge has become a pillar of governance."
+      },
+      "expiry": {
+        "text": "The reform of knowledge failed to take hold."
+      }
+    },
+    {
+      "id": "care_response",
+      "label": "Answer to Need",
+      "description": "Care structures expand their reach and reduce the pressure of need.",
+      "nodes": {
+        "domains": ["care"]
+      },
+      "target": {
+        "domains": ["care", "order", "provision"]
+      },
+      "horizon_days": 6,
+      "bonus": 0.24,
+      "priority": 1,
+      "goal": {
+        "stat": "capacity",
+        "target": 0.75
+      },
+      "actions": {
+        "treat": 0.9,
+        "relieve": 0.6,
+        "recruit_medics": 0.5
+      },
+      "completion": {
+        "stats": {
+          "legitimacy": 0.02
+        },
+        "text": "The city felt that care is not a formality."
+      },
+      "expiry": {
+        "stats": {
+          "legitimacy": -0.01
+        },
+        "text": "Need outlived promises."
+      }
+    },
+    {
+      "id": "exchange_stability",
+      "label": "Stable Exchange",
+      "description": "Trade structures build wealth and reduce the risk of supply disruption.",
+      "nodes": {
+        "domains": ["exchange", "provision"]
+      },
+      "target": {
+        "domains": ["exchange", "provision"]
+      },
+      "horizon_days": 7,
+      "bonus": 0.20,
+      "priority": 0,
+      "goal": {
+        "stat": "wealth",
+        "target": 0.72
+      },
+      "actions": {
+        "invest": 0.7,
+        "contract": 0.6,
+        "price_fix": 0.4
+      },
+      "completion": {
+        "stats": {
+          "cohesion": 0.01
+        },
+        "text": "Exchange has stabilized: supplies run on schedule."
+      },
+      "expiry": {
+        "text": "The trade window closed without profit."
+      }
+    }
+  ]
+}

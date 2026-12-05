@@ -1,0 +1,156 @@
+{
+  "schema": 2,
+  "id": "organ.legitimacy",
+  "kind": "organ",
+  "name": "Legitimacy organ",
+  "description": "Cathedral and court: ritual, public campaign, scandal, restoration.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "ritual",
+          "event": "ritual",
+          "guard": "the organ is consecrated",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.3
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "ritual": {
+      "label": "Ritual",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "public_campaign",
+          "event": "public campaign",
+          "guard": "the word works",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "public_campaign": {
+      "label": "Public campaign",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "scandal",
+          "event": "scandal",
+          "guard": "legitimacy was shaken",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    "scandal": {
+      "label": "Scandal",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "restoration",
+          "event": "restoration",
+          "guard": "the cathedral restored trust",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "to": "disbanded",
+          "event": "disbanding",
+          "guard": "trust cannot be regained",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    "restoration": {
+      "label": "Restoration",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "public_campaign",
+          "event": "new campaign",
+          "guard": "legitimacy restored",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

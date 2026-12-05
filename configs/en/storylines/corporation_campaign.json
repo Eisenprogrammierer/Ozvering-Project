@@ -1,0 +1,28 @@
+{
+  "storyline_id": "corporation_campaign",
+  "title": "Trade Planet: A Channel Without Reputation",
+  "description": "A campaign for the Trade Planet: preserve autonomy, neutrality, and the channel.",
+  "storyline_tags": [
+    "lore",
+    "corporation",
+    "leader",
+    "market",
+    "exchange"
+  ],
+  "campaign_template": "configs/campaigns/corporation_campaign.json",
+  "campaign_seed": 23,
+  "identity_editor": true,
+  "scenes": "corporation_campaign_scenes",
+  "win_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "win"
+    }
+  ],
+  "lose_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "lose"
+    }
+  ]
+}

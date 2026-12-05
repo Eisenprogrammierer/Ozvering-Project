@@ -1,0 +1,20 @@
+{
+  "morning_inspection": {
+    "title": "Morning camp inspection",
+    "backgrounds": {
+      "fresh": "scenes/camp_fresh",
+      "wounded": "scenes/camp_wounded",
+      "critical": "scenes/camp_critical"
+    },
+    "texts": {
+      "fresh": "You walk the positions. You check the sentries, ammunition depots, and communications. The day's orders are already on the desk. The soldiers take their places on schedule. Division losses: {losses}.",
+      "wounded": "You walk the positions. The aid stations are overflowing, and damaged vehicles sit in the repair yard. The units are drained but still holding. Division losses: {losses}.",
+      "critical": "You walk the positions. The camp is in a bad state: heavy losses, wrecked vehicles, men at their limit. Reinforcements and a breather are needed. Division losses: {losses}."
+    }
+  },
+  "evening_inspection": {
+    "title": "Evening camp inspection",
+    "background": "scenes/hq_evening",
+    "text": "The day is coming to an end. You walk the positions, check on the wounded, and confirm the losses. You must decide: night duty or sleep. Division losses: {losses}."
+  }
+}

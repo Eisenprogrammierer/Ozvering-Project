@@ -11,6 +11,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 import json
@@ -23,7 +24,7 @@ from typing import (
 )
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DEFAULT_DIR = ROOT / "configs" / "knowledge" / "commonsense"
+DEFAULT_DIR = config_root() / "knowledge" / "commonsense"
 
 CAUSAL_RELATIONS = (
     "Causes",

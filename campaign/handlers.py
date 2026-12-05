@@ -67,6 +67,7 @@ id.
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 import logging
@@ -81,7 +82,7 @@ from .conditions import check_conditions
 logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[1]
-HANDLERS_DIR = ROOT / "configs" / "campaigns" / "base" / "handlers"
+HANDLERS_DIR = config_root() / "campaigns" / "base" / "handlers"
 
 _META_KEYS = (
     "organ_id",

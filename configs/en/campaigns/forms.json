@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "description": "A manifest of work forms. A form is a channel of action: a handler and its allowed recipients. Adding a form needs no Python changes: a record here and a JSON handler are enough.",
+  "forms": [
+    {
+      "id": "force",
+      "label": "Force",
+      "description": "Direct coercion and physical force.",
+      "payload_kinds": [
+        "force"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset",
+        "item",
+        "place"
+      ],
+      "default_handler": false,
+      "tags": [
+        "legacy",
+        "conflict"
+      ]
+    },
+    {
+      "id": "coercion",
+      "label": "Coercion",
+      "description": "Threat, show of force and pressure without a direct blow.",
+      "payload_kinds": [
+        "force",
+        "order"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset"
+      ],
+      "tags": [
+        "legacy",
+        "conflict"
+      ]
+    },
+    {
+      "id": "information",
+      "label": "Information",
+      "description": "Observation, publicity, denunciation and work with documents.",
+      "payload_kinds": [
+        "info",
+        "evidence",
+        "order"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset",
+        "item",
+        "place",
+        "norm"
+      ],
+      "tags": [
+        "legacy",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "label": "Knowledge",
+      "description": "Research, teaching and the transfer of verified knowledge.",
+      "payload_kinds": [
+        "info",
+        "evidence"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "item",
+        "place",
+        "norm"
+      ],
+      "tags": [
+        "legacy",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "negotiation",
+      "label": "Negotiation",
+      "description": "Deal, concession and the search for a mutual solution.",
+      "payload_kinds": [
+        "info",
+        "order"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset"
+      ],
+      "tags": [
+        "legacy",
+        "exchange"
+      ]
+    },
+    {
+      "id": "exchange",
+      "label": "Exchange",
+      "description": "Trade, gift, payment and the transfer of an item.",
+      "payload_kinds": [
+        "item",
+        "evidence",
+        "info"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset",
+        "item"
+      ],
+      "tags": [
+        "legacy",
+        "exchange"
+      ]
+    },
+    {
+      "id": "provision",
+      "label": "Provision",
+      "description": "Supply, work and maintaining living conditions.",
+      "payload_kinds": [
+        "item",
+        "force"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset",
+        "place"
+      ],
+      "tags": [
+        "legacy",
+        "provision"
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "description": "Comfort, treatment, support and everyday help.",
+      "payload_kinds": [
+        "info",
+        "item",
+        "force"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset",
+        "place"
+      ],
+      "tags": [
+        "legacy",
+        "care"
+      ]
+    },
+    {
+      "id": "meaning",
+      "label": "Meaning",
+      "description": "Rites, public speeches and symbolic actions.",
+      "payload_kinds": [
+        "info",
+        "force"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset",
+        "place",
+        "norm"
+      ],
+      "tags": [
+        "legacy",
+        "meaning"
+      ]
+    },
+    {
+      "id": "recruitment",
+      "label": "Recruitment",
+      "description": "Recruiting people and negotiating entry.",
+      "payload_kinds": [
+        "order",
+        "info"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "asset"
+      ],
+      "tags": [
+        "legacy",
+        "status"
+      ]
+    },
+    {
+      "id": "organ_interaction",
+      "label": "Organ work",
+      "description": "Strengthening, reform and coordination of an internal organ.",
+      "payload_kinds": [
+        "order",
+        "info"
+      ],
+      "target_kinds": [
+        "organization",
+        "institution",
+        "asset"
+      ],
+      "tags": [
+        "legacy",
+        "organization"
+      ]
+    },
+    {
+      "id": "automaton_interaction",
+      "label": "Automaton coordination",
+      "description": "Coordination and transfer of work between automata.",
+      "payload_kinds": [
+        "order",
+        "info"
+      ],
+      "target_kinds": [
+        "organization",
+        "institution",
+        "asset"
+      ],
+      "tags": [
+        "legacy",
+        "organization"
+      ]
+    },
+    {
+      "id": "character_interaction",
+      "label": "Interaction with a person",
+      "description": "Promotion, reward, interrogation and other acts with a specific person.",
+      "payload_kinds": [
+        "order",
+        "info",
+        "force"
+      ],
+      "target_kinds": [
+        "character"
+      ],
+      "tags": [
+        "legacy",
+        "social"
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "description": "A bodily gesture: embrace, kiss, handshake. It requires consent and changes a specific person's relationships.",
+      "payload_kinds": [
+        "info",
+        "force"
+      ],
+      "target_kinds": [
+        "character"
+      ],
+      "tags": [
+        "body",
+        "social"
+      ]
+    },
+    {
+      "id": "ritual",
+      "label": "Ritual action",
+      "description": "Offering, blessing, commemoration and other symbolic works without a deity as recipient.",
+      "payload_kinds": [
+        "item",
+        "info",
+        "force"
+      ],
+      "target_kinds": [
+        "place",
+        "institution",
+        "organization",
+        "character",
+        "norm"
+      ],
+      "tags": [
+        "meaning",
+        "community"
+      ]
+    },
+    {
+      "id": "law",
+      "label": "Law",
+      "description": "Drafting, adoption, enforcement and repeal of a norm.",
+      "payload_kinds": [
+        "order",
+        "evidence",
+        "info"
+      ],
+      "target_kinds": [
+        "norm",
+        "organization",
+        "institution"
+      ],
+      "tags": [
+        "order",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "art",
+      "label": "Art",
+      "description": "Play, song and public performance for the street, the home or a patron.",
+      "payload_kinds": [
+        "info",
+        "force"
+      ],
+      "target_kinds": [
+        "place",
+        "institution",
+        "organization",
+        "character"
+      ],
+      "tags": [
+        "meaning",
+        "status"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "description": "Lesson, mentoring and examination: the transfer of verified knowledge to a specific person.",
+      "payload_kinds": [
+        "info",
+        "evidence"
+      ],
+      "target_kinds": [
+        "character",
+        "organization",
+        "institution",
+        "place"
+      ],
+      "tags": [
+        "knowledge",
+        "status"
+      ]
+    },
+    {
+      "id": "personal_care",
+      "label": "Personal care",
+      "description": "Feed, comfort, bandage and see off. It changes a person's state, not structures.",
+      "payload_kinds": [
+        "item",
+        "info",
+        "force"
+      ],
+      "target_kinds": [
+        "character",
+        "place",
+        "institution",
+        "asset"
+      ],
+      "tags": [
+        "care",
+        "body"
+      ]
+    }
+  ]
+}

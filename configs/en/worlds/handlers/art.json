@@ -1,0 +1,36 @@
+{
+  "form": "art",
+  "description": "A day-world work handler for the art form. The branch effect is data, not Python code.",
+  "rules": [
+    {
+      "when": {
+        "id": "perform_song"
+      },
+      "receiver": {
+        "effect": {
+          "node": {
+            "cohesion": 0.03
+          },
+          "player": {
+            "standing": 0.02
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "player": {
+              "standing": -0.01
+            }
+          }
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

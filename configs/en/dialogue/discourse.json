@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "moves": {
+    "answer": {
+      "id": "answer",
+      "label": "direct answer",
+      "act": "answer",
+      "optional": false
+    },
+    "statement": {
+      "id": "statement",
+      "label": "statement",
+      "source": "statement",
+      "optional": true
+    },
+    "justify": {
+      "id": "justify",
+      "label": "justification",
+      "source": "reason",
+      "optional": true
+    },
+    "hedge": {
+      "id": "hedge",
+      "label": "qualification",
+      "act": "hedge",
+      "optional": true
+    },
+    "hedge_detail": {
+      "id": "hedge_detail",
+      "label": "detailed-answer qualification",
+      "construction": "act_hedge_detail",
+      "optional": true
+    },
+    "conclusion": {
+      "id": "conclusion",
+      "label": "conclusion",
+      "construction": "act_conclusion",
+      "optional": true
+    },
+    "clarify": {
+      "id": "clarify",
+      "label": "clarification",
+      "act": "clarify",
+      "optional": true
+    },
+    "refuse": {
+      "id": "refuse",
+      "label": "refusal",
+      "act": "refuse",
+      "optional": true
+    }
+  },
+  "patterns": {
+    "explanation_basic": {
+      "id": "explanation_basic",
+      "kind": "explanation",
+      "moves": ["answer", "justify"],
+      "topic": "justify",
+      "priority": 10
+    },
+    "explanation_detailed": {
+      "id": "explanation_detailed",
+      "kind": "explanation",
+      "moves": [
+        "statement",
+        "answer",
+        "justify",
+        "hedge_detail",
+        "conclusion"
+      ],
+      "topics": [
+        "statement",
+        "answer",
+        "justify",
+        "hedge_detail",
+        "conclusion"
+      ],
+      "priority": 20,
+      "detail": true,
+      "connectives": false
+    },
+    "value_with_conclusion": {
+      "id": "value_with_conclusion",
+      "kind": "value",
+      "moves": ["answer", "conclusion"],
+      "priority": 5
+    },
+    "list_with_conclusion": {
+      "id": "list_with_conclusion",
+      "kind": "list",
+      "moves": ["answer", "conclusion"],
+      "priority": 5
+    },
+    "unknown_with_hedge": {
+      "id": "unknown_with_hedge",
+      "kind": "unknown",
+      "moves": ["answer", "hedge"],
+      "priority": 5
+    }
+  },
+  "connectives": {
+    "connective:neutral_plain": {
+      "text": ".",
+      "features": {},
+      "priority": 0,
+      "position": "between",
+      "mode": "plain"
+    },
+    "connective:neutral_because": {
+      "text": "Because",
+      "features": {},
+      "priority": 10,
+      "position": "between",
+      "mode": "clause",
+      "lowercase_glue": true,
+      "lowercase_next": true
+    },
+    "connective:official_plain": {
+      "text": ".",
+      "features": {"formality": "high"},
+      "priority": 5,
+      "position": "between",
+      "mode": "plain"
+    },
+    "connective:official_moreover": {
+      "text": "Moreover,",
+      "features": {"formality": "high", "nominalization": "high"},
+      "priority": 15,
+      "position": "between",
+      "mode": "plain",
+      "lowercase_next": true
+    },
+    "connective:official_therefore": {
+      "text": "Accordingly",
+      "features": {"formality": "high"},
+      "priority": 10,
+      "position": "between",
+      "mode": "clause",
+      "lowercase_glue": true,
+      "lowercase_next": true
+    },
+    "connective:report_basis": {
+      "text": "Basis:",
+      "features": {"formality": "high", "authority": "high"},
+      "priority": 15,
+      "position": "between",
+      "mode": "plain"
+    },
+    "connective:report_done": {
+      "text": "I report.",
+      "features": {"formality": "high", "authority": "high"},
+      "priority": 20,
+      "position": "between",
+      "mode": "plain"
+    },
+    "connective:order_therefore": {
+      "text": "Therefore",
+      "features": {"authority": "high", "register": "command"},
+      "priority": 15,
+      "position": "between",
+      "mode": "clause",
+      "lowercase_glue": true,
+      "lowercase_next": true
+    },
+    "connective:friendly_because": {
+      "text": "Because",
+      "features": {"distance": "near", "affect": "warm"},
+      "priority": 15,
+      "position": "between",
+      "mode": "clause",
+      "lowercase_glue": true,
+      "lowercase_next": true
+    },
+    "connective:friendly_well": {
+      "text": "Well",
+      "features": {"distance": "near", "affect": "warm"},
+      "priority": 10,
+      "position": "between",
+      "mode": "plain",
+      "lowercase_next": true
+    },
+    "connective:romantic_soft": {
+      "text": "Simply",
+      "features": {"distance": "intimate", "affect": "intimate"},
+      "priority": 15,
+      "position": "between",
+      "mode": "clause",
+      "lowercase_glue": true,
+      "lowercase_next": true
+    },
+    "connective:hostile_flat": {
+      "text": "Full stop.",
+      "features": {"distance": "far", "affect": "cold"},
+      "priority": 15,
+      "position": "between",
+      "mode": "plain"
+    },
+    "connective:mentor_explains": {
+      "text": "Look:",
+      "features": {"authority": "high", "affect": "warm"},
+      "priority": 15,
+      "position": "between",
+      "mode": "plain"
+    }
+  },
+  "anaphora": {
+    "enabled": true,
+    "types": ["faction", "character", "organ", "work"],
+    "kinds": ["answer", "justify", "conclusion", "hedge"],
+    "pronouns": {
+      "m:sg": "he",
+      "f:sg": "she",
+      "n:sg": "it",
+      "m:pl": "they",
+      "f:pl": "they",
+      "n:pl": "they"
+    },
+    "min_length": 3
+  }
+}

@@ -18,6 +18,7 @@ pick**. Это сохраняет и распределение, и расход
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 from dataclasses import dataclass
@@ -37,7 +38,7 @@ from .soar_compiler import (
 COMPILER_VERSION = 1
 MODEL_VERSION = 1
 DEFAULT_SOAR_DIR = (
-    Path(__file__).resolve().parents[2] / "configs" / "soar"
+    config_root() / "soar"
 )
 FACTION_NAME = "faction.json"
 POLICY_NAME = "faction.soar"

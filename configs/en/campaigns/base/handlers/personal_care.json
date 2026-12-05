@@ -1,0 +1,61 @@
+{
+  "form": "personal_care",
+  "rules": [
+    {
+      "when": {
+        "id": "comfort_person"
+      },
+      "receiver": {
+        "effect": {
+          "morale": 0.02,
+          "needs": {
+            "fear": -0.02
+          }
+        }
+      },
+      "sender": {
+        "needs": {
+          "friendship": 0.02,
+          "loneliness": -0.01
+        }
+      },
+      "trace": {
+        "essence": "comfort"
+      }
+    },
+    {
+      "when": {
+        "id": "feed_guest"
+      },
+      "receiver": {
+        "effect": {
+          "needs": {
+            "health": 0.02
+          }
+        }
+      },
+      "sender": {
+        "supply": -0.01,
+        "needs": {
+          "friendship": 0.02
+        }
+      },
+      "failure": {
+        "sender": {
+          "supply": -0.02
+        }
+      },
+      "trace": {
+        "essence": "maintain"
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {
+        "morale": 0.01
+      }
+    },
+    "sender": {}
+  }
+}

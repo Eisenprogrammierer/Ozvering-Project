@@ -9,6 +9,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import json
 from functools import lru_cache
@@ -20,8 +21,7 @@ FALLBACK_ASSET_LABELS = default_dict("asset_labels")
 MAX_NARRATIVE = 400
 DEFAULT_LIMIT = 12
 PHRASES_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "configs"
+    config_root()
     / "campaigns"
     / "base"
     / "chronicle_phrases.json"

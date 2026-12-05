@@ -9,7 +9,7 @@
 > проекции. Именованные работы сохраняются как шаблоны возможностей;
 > эффект вычисляет `configs/campaigns/base/handlers/*.json`. Дневной мир
 > пока остаётся отдельным конвейером (фаза 4b). Статус —
-> [`WORK_MECHANIC_PLAN.md`](WORK_MECHANIC_PLAN.md) §2, разбор —
+> [`WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) §2, разбор —
 > [`WORK_MECHANIC_GAP.md`](history/WORK_MECHANIC_GAP.md) §0.1.
 
 ## 1. Что моделируется
@@ -895,7 +895,7 @@ capability (JSON)
 (GAP-05, частично). Реестр `PAYLOAD_KINDS` уже читается из
 `configs/content/payload_kinds.json` (GAP-09 закрыт).
 Актуальный статус — [`WORK_MECHANIC_GAP.md`](history/WORK_MECHANIC_GAP.md) §0.1,
-[`WORK_MECHANIC_PLAN.md`](WORK_MECHANIC_PLAN.md) §2.
+[`WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) §2.
 
 **Почему не «одна работа из контекста».** Переход к полностью вычисляемой
 работе требует планировщика, который объясняет выбор, и калибровки;

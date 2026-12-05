@@ -1,0 +1,149 @@
+{
+  "schema": 2,
+  "id": "organ.meaning",
+  "kind": "organ",
+  "name": "Meaning organ",
+  "description": "Church and ideology: gathering, sermon, schism, renewal.",
+  "initial": "forming",
+  "states": {
+    "forming": {
+      "label": "Formation",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "gathering",
+          "event": "community gathered",
+          "guard": "the organ is ready to speak",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "gathering": {
+      "label": "Collection",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "sermon",
+          "event": "sermon",
+          "guard": "legitimacy sustains the word",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    "sermon": {
+      "label": "Sermon",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "schism",
+          "event": "schism",
+          "guard": "unity was shaken",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    "schism": {
+      "label": "Schism",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "renewal",
+          "event": "renewal",
+          "guard": "meaning returned",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "to": "disbanded",
+          "event": "disbanding",
+          "guard": "the community fell apart",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    "renewal": {
+      "label": "Renewal",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "gathering",
+          "event": "new gathering",
+          "guard": "unity restored",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "disbanded": {
+      "label": "Disbanding",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

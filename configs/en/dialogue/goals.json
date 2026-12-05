@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "description": "Conversation and action goals, D6.4. Steps follow the declared order, without probabilities.",
+  "goals": [
+    {
+      "id": "answer",
+      "when": {
+        "kinds": [
+          "question",
+          "request",
+          "assert",
+          "counterfactual",
+          "conditional",
+          "concessive",
+          "report",
+          "greeting",
+          "farewell",
+          "smalltalk"
+        ]
+      },
+      "steps": [
+        {"id": "reply", "op": "answer", "label": "answer"}
+      ]
+    },
+    {
+      "id": "social",
+      "when": {"kinds": ["social"]},
+      "steps": [
+        {
+          "id": "authority",
+          "op": "check",
+          "requires": "authority",
+          "label": "check the right to speak"
+        },
+        {
+          "id": "act",
+          "op": "social",
+          "label": "perform the speech act"
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "when": {"kinds": ["move"]},
+      "steps": [
+        {
+          "id": "route",
+          "op": "move",
+          "label": "build a route and move"
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "when": {"kinds": ["order"]},
+      "steps": [
+        {
+          "id": "available",
+          "op": "check",
+          "requires": "available",
+          "label": "check whether the action is available"
+        },
+        {
+          "id": "perform",
+          "op": "action",
+          "label": "perform the action"
+        }
+      ]
+    }
+  ]
+}

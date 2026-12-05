@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "description": "Local scenes of Agora: place, named public, appropriate works, and entry rules. A scene does not replace a world node: it describes who is here and what is appropriate here.",
+  "scenes": [
+    {
+      "id": "street",
+      "label": "Street of Agora",
+      "description": "A noisy street between the market and the port. Here people sing, haggle, quarrel, and make peace without papers.",
+      "location": "agora_street",
+      "tags": [
+        "street",
+        "music",
+        "market",
+        "free"
+      ],
+      "public": [
+        {
+          "id": "street_piper",
+          "name": "Tim the Piper",
+          "role": "street musician",
+          "description": "He plays a pipe by the drain and knows which song collects coins.",
+          "tags": [
+            "music",
+            "street"
+          ],
+          "affinity": 0.18,
+          "trust": 0.12,
+          "respect": 0.08
+        },
+        {
+          "id": "street_baker",
+          "name": "Aunt Rosa",
+          "role": "flatbread vendor",
+          "description": "She keeps a brazier on the corner and feeds those who have not yet earned anything.",
+          "tags": [
+            "care",
+            "street"
+          ],
+          "affinity": 0.24,
+          "trust": 0.2,
+          "respect": 0.14
+        },
+        {
+          "id": "street_orphan",
+          "name": "Kir",
+          "role": "street orphan",
+          "description": "He carries water and listens more than he speaks.",
+          "tags": [
+            "street",
+            "children"
+          ],
+          "affinity": 0.1,
+          "trust": 0.06,
+          "fear": 0.12
+        }
+      ],
+      "works": [
+        "perform_song",
+        "kiss",
+        "embrace",
+        "comfort_person",
+        "ask_favor",
+        "calm_crowd",
+        "hug",
+        "offer_gift"
+      ],
+      "requires": {},
+      "exit": {},
+      "time": {
+        "slots": 3
+      }
+    },
+    {
+      "id": "school",
+      "label": "School of Law",
+      "description": "A classroom with long tables and windows onto the courtyard. Here people argue about laws and check who truly understood.",
+      "location": "knowledge_faculty_law",
+      "tags": [
+        "school",
+        "study",
+        "knowledge",
+        "free"
+      ],
+      "public": [
+        {
+          "id": "school_teacher",
+          "name": "Mentor Leia",
+          "role": "law teacher",
+          "description": "She demands precision in words and patience in conclusions.",
+          "tags": [
+            "knowledge",
+            "school"
+          ],
+          "affinity": 0.2,
+          "trust": 0.22,
+          "respect": 0.36
+        },
+        {
+          "id": "school_peer",
+          "name": "Vit",
+          "role": "pupil",
+          "description": "He argues faster than he reads but remembers other people's mistakes.",
+          "tags": [
+            "school",
+            "friends"
+          ],
+          "affinity": 0.14,
+          "trust": 0.1
+        },
+        {
+          "id": "school_scribe",
+          "name": "Guy",
+          "role": "scribe",
+          "description": "He copies decisions and knows where loopholes have been left in them.",
+          "tags": [
+            "knowledge",
+            "documents"
+          ],
+          "affinity": 0.08,
+          "trust": 0.18,
+          "respect": 0.12
+        }
+      ],
+      "works": [
+        "teach_lesson",
+        "embrace",
+        "comfort_person",
+        "ask_favor",
+        "study",
+        "research",
+        "cite_law"
+      ],
+      "requires": {
+        "domains": [
+          "knowledge"
+        ]
+      },
+      "exit": {},
+      "time": {
+        "slots": 2
+      }
+    },
+    {
+      "id": "temple",
+      "label": "Temple of Light",
+      "description": "A courtyard with columns, water in bowls, and a silence occupied by offerings and conversations.",
+      "location": "lumen_parish_square",
+      "tags": [
+        "temple",
+        "ritual",
+        "meaning",
+        "free"
+      ],
+      "public": [
+        {
+          "id": "temple_keeper",
+          "name": "Ada the Warden",
+          "role": "temple warden",
+          "description": "She keeps the order of rituals and remembers every promise made at the bowl.",
+          "tags": [
+            "ritual",
+            "community"
+          ],
+          "affinity": 0.2,
+          "trust": 0.24,
+          "respect": 0.3
+        },
+        {
+          "id": "temple_singer",
+          "name": "Ina",
+          "role": "chorister",
+          "description": "She sings at morning services and knows when silence is stronger than a word.",
+          "tags": [
+            "music",
+            "ritual"
+          ],
+          "affinity": 0.16,
+          "trust": 0.14,
+          "respect": 0.12
+        },
+        {
+          "id": "temple_beggar",
+          "name": "Or",
+          "role": "beggar",
+          "description": "He comes to the temple for bread and stays to listen.",
+          "tags": [
+            "community",
+            "care"
+          ],
+          "affinity": 0.1,
+          "trust": 0.08,
+          "fear": 0.18
+        }
+      ],
+      "works": [
+        "offer_sacrifice",
+        "propose_law",
+        "perform_song",
+        "comfort_person",
+        "teach_lesson",
+        "ask_favor",
+        "preach",
+        "consecrate"
+      ],
+      "requires": {
+        "domains": [
+          "meaning"
+        ]
+      },
+      "exit": {},
+      "time": {
+        "slots": 3
+      }
+    },
+    {
+      "id": "palace",
+      "label": "House of Government",
+      "description": "Corridors where law is still a draft and a word weighs more than a seal.",
+      "location": "agora_government",
+      "tags": [
+        "court",
+        "order",
+        "law"
+      ],
+      "public": [
+        {
+          "id": "palace_clerk",
+          "name": "Secretary Num",
+          "role": "chancery secretary",
+          "description": "She knows whose report will reach the desk first.",
+          "tags": [
+            "documents",
+            "courtyard"
+          ],
+          "affinity": 0.12,
+          "trust": 0.16,
+          "respect": 0.1
+        },
+        {
+          "id": "palace_envoy",
+          "name": "Envoy Vera",
+          "role": "envoy",
+          "description": "She speaks for two houses and not a single person.",
+          "tags": [
+            "courtyard",
+            "negotiations"
+          ],
+          "affinity": 0.08,
+          "trust": 0.1,
+          "respect": 0.2
+        }
+      ],
+      "works": [
+        "propose_law",
+        "ask_favor",
+        "teach_lesson",
+        "offer_sacrifice",
+        "appoint",
+        "audience",
+        "negotiate"
+      ],
+      "requires": {
+        "domains": [
+          "order",
+          "status"
+        ]
+      },
+      "exit": {},
+      "time": {
+        "slots": 2
+      }
+    },
+    {
+      "id": "market",
+      "label": "Market Square",
+      "description": "Stalls, scales, and rumors. Here everything has a price, including silence.",
+      "location": "exchange_shop",
+      "tags": [
+        "market",
+        "exchange",
+        "free"
+      ],
+      "public": [
+        {
+          "id": "market_trader",
+          "name": "Merchant Daro",
+          "role": "merchant",
+          "description": "He counts not only coins but the people behind them.",
+          "tags": [
+            "trade",
+            "market"
+          ],
+          "affinity": 0.16,
+          "trust": 0.12
+        },
+        {
+          "id": "market_courier",
+          "name": "Courier Lis",
+          "role": "messenger",
+          "description": "He delivers letters before they can be read.",
+          "tags": [
+            "market",
+            "rumors"
+          ],
+          "affinity": 0.1,
+          "trust": 0.08
+        },
+        {
+          "id": "market_customer",
+          "name": "Customer Nora",
+          "role": "townswoman",
+          "description": "She haggles over every measure and remembers last week's prices.",
+          "tags": [
+            "market",
+            "city"
+          ],
+          "affinity": 0.06,
+          "trust": 0.05
+        }
+      ],
+      "works": [
+        "ask_favor",
+        "embrace",
+        "perform_song",
+        "comfort_person",
+        "offer_gift",
+        "contract",
+        "negotiate"
+      ],
+      "requires": {
+        "domains": [
+          "exchange"
+        ]
+      },
+      "exit": {},
+      "time": {
+        "slots": 3
+      }
+    },
+    {
+      "id": "barracks",
+      "label": "Harbor Barracks",
+      "description": "Tables, weapons in racks, and people used to carrying out orders to the end.",
+      "location": "agora_precinct_port",
+      "tags": [
+        "army",
+        "order",
+        "care"
+      ],
+      "public": [
+        {
+          "id": "barracks_sergeant",
+          "name": "Sergeant Grom",
+          "role": "guard sergeant",
+          "description": "He values order and dislikes explaining twice.",
+          "tags": [
+            "guard",
+            "order"
+          ],
+          "affinity": 0.12,
+          "trust": 0.18,
+          "respect": 0.26,
+          "fear": 0.08
+        },
+        {
+          "id": "barracks_recruit",
+          "name": "Recruit Kim",
+          "role": "guard",
+          "description": "He has not yet decided whether he wants to wear the uniform for life.",
+          "tags": [
+            "guard",
+            "youth"
+          ],
+          "affinity": 0.14,
+          "trust": 0.1,
+          "fear": 0.06
+        },
+        {
+          "id": "barracks_medic",
+          "name": "Healer Sol",
+          "role": "field healer",
+          "description": "She bandages wounds and remembers who got them out of stupidity.",
+          "tags": [
+            "care",
+            "guard"
+          ],
+          "affinity": 0.16,
+          "trust": 0.2,
+          "respect": 0.18
+        }
+      ],
+      "works": [
+        "teach_lesson",
+        "comfort_person",
+        "ask_favor",
+        "embrace",
+        "treat",
+        "recruit_medics",
+        "garrison"
+      ],
+      "requires": {
+        "domains": [
+          "order",
+          "care"
+        ]
+      },
+      "exit": {},
+      "time": {
+        "slots": 2
+      }
+    }
+  ]
+}

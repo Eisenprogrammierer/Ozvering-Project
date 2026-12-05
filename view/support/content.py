@@ -1,3 +1,4 @@
+from ozvering_i18n import config_root
 import json
 from pathlib import Path
 
@@ -10,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class Content:
 
     def __init__(self, root=None):
-        self.root = Path(root) if root else ROOT / "configs" / "content"
+        self.root = Path(root) if root else config_root() / "content"
         self.files = {}
         self._load_all()
         self.order_types = self.get("orders", [])

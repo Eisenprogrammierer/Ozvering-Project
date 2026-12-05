@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "label": "Character divisions",
+  "description": "Fifteen dimensions of role belonging. This is a role-playing element, not a mathematical metric: divisions define who a character is to the world, to events, and to other characters.",
+  "strict": false,
+  "dimensions": {
+    "territorial": {
+      "label": "Territorial",
+      "summary": "Which land, region, or front the character is tied to.",
+      "values": [
+        {
+          "id": "capital",
+          "label": "Capital"
+        },
+        {
+          "id": "province",
+          "label": "Province"
+        },
+        {
+          "id": "frontier",
+          "label": "Borderlands"
+        },
+        {
+          "id": "front",
+          "label": "Front"
+        },
+        {
+          "id": "diaspora",
+          "label": "Diaspora"
+        }
+      ]
+    },
+    "social": {
+      "label": "Social",
+      "summary": "The character's estate and social circle.",
+      "values": [
+        {
+          "id": "elite",
+          "label": "Elite"
+        },
+        {
+          "id": "middle",
+          "label": "Middle class"
+        },
+        {
+          "id": "worker",
+          "label": "Working people"
+        },
+        {
+          "id": "peasant",
+          "label": "Peasantry"
+        },
+        {
+          "id": "outcast",
+          "label": "Outcasts"
+        }
+      ]
+    },
+    "economic": {
+      "label": "Economic",
+      "summary": "Where the character's means come from and what role he plays in the economy.",
+      "values": [
+        {
+          "id": "owner",
+          "label": "Owner"
+        },
+        {
+          "id": "manager",
+          "label": "Manager"
+        },
+        {
+          "id": "wage",
+          "label": "Wage worker"
+        },
+        {
+          "id": "merchant",
+          "label": "Merchant"
+        },
+        {
+          "id": "dependent",
+          "label": "Dependent"
+        }
+      ]
+    },
+    "political": {
+      "label": "Political",
+      "summary": "The character's place in the struggle for power.",
+      "values": [
+        {
+          "id": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "id": "party",
+          "label": "Party member"
+        },
+        {
+          "id": "opposition",
+          "label": "Opposition"
+        },
+        {
+          "id": "neutral",
+          "label": "Outside politics"
+        },
+        {
+          "id": "radical",
+          "label": "Radical"
+        }
+      ]
+    },
+    "religious": {
+      "label": "Religious",
+      "summary": "The character's faith and church affiliation.",
+      "values": [
+        {
+          "id": "official",
+          "label": "Official cult"
+        },
+        {
+          "id": "schism",
+          "label": "Schism"
+        },
+        {
+          "id": "folk",
+          "label": "Folk faith"
+        },
+        {
+          "id": "secular",
+          "label": "Secular"
+        },
+        {
+          "id": "foreign",
+          "label": "Foreign faith"
+        }
+      ]
+    },
+    "ethnic": {
+      "label": "Ethnic",
+      "summary": "Origin and ethnic community.",
+      "values": [
+        {
+          "id": "core",
+          "label": "Titular people"
+        },
+        {
+          "id": "minority",
+          "label": "Minority"
+        },
+        {
+          "id": "border",
+          "label": "Border people"
+        },
+        {
+          "id": "mixed",
+          "label": "Mixed"
+        },
+        {
+          "id": "foreign",
+          "label": "Foreigner"
+        }
+      ]
+    },
+    "age": {
+      "label": "Age",
+      "summary": "Age cohort and its associated expectations.",
+      "values": [
+        {
+          "id": "child",
+          "label": "Children"
+        },
+        {
+          "id": "youth",
+          "label": "Youth"
+        },
+        {
+          "id": "adult",
+          "label": "Adults"
+        },
+        {
+          "id": "elder",
+          "label": "Elders"
+        },
+        {
+          "id": "veteran",
+          "label": "Veterans"
+        }
+      ]
+    },
+    "sex": {
+      "label": "Sex",
+      "summary": "The character's sex and associated role expectations.",
+      "values": [
+        {
+          "id": "male",
+          "label": "Male"
+        },
+        {
+          "id": "female",
+          "label": "Female"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    "professional": {
+      "label": "Professional",
+      "summary": "The character's craft, service, or occupation.",
+      "values": [
+        {
+          "id": "officer",
+          "label": "Officer"
+        },
+        {
+          "id": "soldier",
+          "label": "Soldier"
+        },
+        {
+          "id": "priest",
+          "label": "Clergy"
+        },
+        {
+          "id": "clerk",
+          "label": "Official"
+        },
+        {
+          "id": "artisan",
+          "label": "Master craftsman"
+        },
+        {
+          "id": "scholar",
+          "label": "Scholar"
+        }
+      ]
+    },
+    "institutional": {
+      "label": "Institutional",
+      "summary": "Which institution the character belongs to.",
+      "values": [
+        {
+          "id": "army",
+          "label": "Army"
+        },
+        {
+          "id": "church",
+          "label": "Church"
+        },
+        {
+          "id": "bureau",
+          "label": "Bureaucracy"
+        },
+        {
+          "id": "guild",
+          "label": "Guild"
+        },
+        {
+          "id": "house",
+          "label": "House"
+        },
+        {
+          "id": "none",
+          "label": "No institution"
+        }
+      ]
+    },
+    "migratory": {
+      "label": "Migration",
+      "summary": "Whether the character is settled or on the move.",
+      "values": [
+        {
+          "id": "settled",
+          "label": "Settled"
+        },
+        {
+          "id": "migrant",
+          "label": "Migrant"
+        },
+        {
+          "id": "refugee",
+          "label": "Refugee"
+        },
+        {
+          "id": "nomad",
+          "label": "Nomad"
+        },
+        {
+          "id": "exile",
+          "label": "Exile"
+        }
+      ]
+    },
+    "educational": {
+      "label": "Education",
+      "summary": "Education and access to knowledge.",
+      "values": [
+        {
+          "id": "none",
+          "label": "Illiterate"
+        },
+        {
+          "id": "basic",
+          "label": "Basic"
+        },
+        {
+          "id": "guild",
+          "label": "Craft"
+        },
+        {
+          "id": "academy",
+          "label": "Academic"
+        },
+        {
+          "id": "secret",
+          "label": "Secret knowledge"
+        }
+      ]
+    },
+    "property": {
+      "label": "Property",
+      "summary": "What the character considers rightfully his.",
+      "values": [
+        {
+          "id": "land",
+          "label": "Land"
+        },
+        {
+          "id": "capital",
+          "label": "Capital"
+        },
+        {
+          "id": "weapon",
+          "label": "Weapons"
+        },
+        {
+          "id": "none",
+          "label": "Nothing"
+        },
+        {
+          "id": "claim",
+          "label": "Disputed claim"
+        }
+      ]
+    },
+    "legal": {
+      "label": "Legal",
+      "summary": "The character's legal status.",
+      "values": [
+        {
+          "id": "citizen",
+          "label": "Full citizen"
+        },
+        {
+          "id": "subject",
+          "label": "Subject"
+        },
+        {
+          "id": "servant",
+          "label": "Servant"
+        },
+        {
+          "id": "outlaw",
+          "label": "Outlaw"
+        },
+        {
+          "id": "foreigner",
+          "label": "Foreigner"
+        }
+      ]
+    },
+    "family": {
+      "label": "Family",
+      "summary": "Marital status and kinship obligations.",
+      "values": [
+        {
+          "id": "single",
+          "label": "Single"
+        },
+        {
+          "id": "married",
+          "label": "Married"
+        },
+        {
+          "id": "parent",
+          "label": "Parent"
+        },
+        {
+          "id": "widowed",
+          "label": "Widowed"
+        },
+        {
+          "id": "clan",
+          "label": "Clan"
+        }
+      ]
+    }
+  },
+  "presets": {
+    "germanic": {
+      "territorial": "capital",
+      "social": "elite",
+      "economic": "owner",
+      "political": "ruler",
+      "religious": "official",
+      "ethnic": "core",
+      "age": "adult",
+      "professional": "officer",
+      "institutional": "army",
+      "migratory": "settled",
+      "educational": "academy",
+      "property": "land",
+      "legal": "citizen",
+      "family": "clan"
+    },
+    "russian": {
+      "territorial": "province",
+      "social": "middle",
+      "economic": "wage",
+      "political": "party",
+      "religious": "official",
+      "ethnic": "core",
+      "age": "adult",
+      "professional": "soldier",
+      "institutional": "army",
+      "migratory": "settled",
+      "educational": "basic",
+      "property": "none",
+      "legal": "subject",
+      "family": "parent"
+    },
+    "anglo": {
+      "territorial": "frontier",
+      "social": "middle",
+      "economic": "manager",
+      "political": "neutral",
+      "religious": "secular",
+      "ethnic": "mixed",
+      "age": "adult",
+      "professional": "scholar",
+      "institutional": "guild",
+      "migratory": "migrant",
+      "educational": "academy",
+      "property": "capital",
+      "legal": "foreigner",
+      "family": "single"
+    }
+  }
+}

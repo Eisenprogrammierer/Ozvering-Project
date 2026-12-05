@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "hint_priority": 40,
+  "hint_min_weight": 0.8,
+  "rules": [
+    {
+      "id": "enemy_hostile",
+      "style": "hostile",
+      "priority": 100,
+      "description": "The sides are at war — hostile register.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "at_war_with",
+          "args": [
+            "$speaker_faction",
+            "$player_faction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_hostile_reverse",
+      "style": "hostile",
+      "priority": 100,
+      "description": "The reverse direction of the war is hostile too.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "at_war_with",
+          "args": [
+            "$player_faction",
+            "$speaker_faction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superior_report",
+      "style": "report",
+      "priority": 80,
+      "description": "The player has authority over the interlocutor — report.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "has_authority",
+          "args": [
+            "$player_id",
+            "$speaker_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superior_order",
+      "style": "order",
+      "priority": 90,
+      "description": "The interlocutor has authority over the player — order.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "has_authority",
+          "args": [
+            "$speaker_id",
+            "$player_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ally_friendly",
+      "style": "friendly",
+      "priority": 60,
+      "description": "The sides are allied — friendly register.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "allied_with",
+          "args": [
+            "$speaker_faction",
+            "$player_faction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same_faction_friendly",
+      "style": "friendly",
+      "priority": 55,
+      "description": "Same faction — friendly register.",
+      "when": [
+        {
+          "kind": "field",
+          "field": "player_side",
+          "op": "eq",
+          "value": "$side"
+        }
+      ]
+    },
+    {
+      "id": "trusts_mentor",
+      "style": "mentor",
+      "priority": 50,
+      "description": "Trust without an alliance — mentoring register.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "trusts",
+          "args": [
+            "$player_id",
+            "$speaker_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relation_xenophobia",
+      "style": "hostile",
+      "priority": 88,
+      "description": "Disposition toward the player is sharply negative — hostile register.",
+      "when": [
+        {
+          "kind": "field",
+          "field": "relation_affinity",
+          "op": "<=",
+          "value": -0.45
+        }
+      ]
+    },
+    {
+      "id": "relation_fear_hostile",
+      "style": "hostile",
+      "priority": 87,
+      "description": "Fear and dislike together produce a hostile register.",
+      "when": [
+        {
+          "kind": "field",
+          "field": "relation_fear",
+          "op": ">=",
+          "value": 0.45
+        },
+        {
+          "kind": "field",
+          "field": "relation_affinity",
+          "op": "<=",
+          "value": -0.1
+        }
+      ]
+    },
+    {
+      "id": "relation_fear_report",
+      "style": "report",
+      "priority": 86,
+      "description": "Strong fear of the player — subordinate report.",
+      "when": [
+        {
+          "kind": "field",
+          "field": "relation_fear",
+          "op": ">=",
+          "value": 0.55
+        },
+        {
+          "kind": "field",
+          "field": "relation_affinity",
+          "op": ">=",
+          "value": -0.1
+        }
+      ]
+    },
+    {
+      "id": "belief_threat_hostile",
+      "style": "hostile",
+      "priority": 92,
+      "description": "The interlocutor considers the player’s faction a threat — hostile register.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "belief",
+          "args": [
+            "$speaker_id",
+            "$speaker_faction",
+            "sees_as_threat",
+            "$player_faction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belief_outlaw_hostile",
+      "style": "hostile",
+      "priority": 91,
+      "description": "The interlocutor considers the player’s faction illegitimate — hostile register.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "belief",
+          "args": [
+            "$speaker_id",
+            "$speaker_faction",
+            "considers_illegitimate",
+            "$player_faction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intention_coerce_hostile",
+      "style": "hostile",
+      "priority": 90,
+      "description": "The interlocutor intends to coerce the player’s faction — hostile register.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "intention",
+          "args": [
+            "$speaker_id",
+            "$player_faction",
+            "coerce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relation_trust_friendly",
+      "style": "friendly",
+      "priority": 72,
+      "description": "The interlocutor trusts the player — friendly register.",
+      "when": [
+        {
+          "kind": "field",
+          "field": "relation_trust",
+          "op": ">=",
+          "value": 0.35
+        }
+      ]
+    },
+    {
+      "id": "relation_respect_mentor",
+      "style": "mentor",
+      "priority": 70,
+      "description": "Respect without closeness — mentoring register.",
+      "when": [
+        {
+          "kind": "field",
+          "field": "relation_respect",
+          "op": ">=",
+          "value": 0.55
+        },
+        {
+          "kind": "field",
+          "field": "relation_affinity",
+          "op": ">=",
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "id": "belief_allied_friendly",
+      "style": "friendly",
+      "priority": 66,
+      "description": "The interlocutor considers the factions allied — friendly register.",
+      "when": [
+        {
+          "kind": "fact",
+          "rel": "belief",
+          "args": [
+            "$speaker_id",
+            "$speaker_faction",
+            "allied_with",
+            "$player_faction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "default_official",
+      "style": "official",
+      "priority": 10,
+      "description": "Formal conversation without explicit relations — bureaucratic register.",
+      "when": [
+        {
+          "kind": "field",
+          "field": "player_id",
+          "op": "exists",
+          "value": null
+        }
+      ]
+    }
+  ]
+}

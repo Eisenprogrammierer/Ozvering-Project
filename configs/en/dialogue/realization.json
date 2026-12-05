@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "answers": {
+    "yes": "Yes.",
+    "no": "No.",
+    "unknown": "I don't know.",
+    "why_prefix": "Reason: ",
+    "value": "{label} of {owner_gen}: {value}.",
+    "leader": "The leader of {owner_gen} is {post} ({person}).",
+    "last_work_intro": "Last turn of {owner_gen}:",
+    "last_work_success": "{label} — success.",
+    "last_work_failure": "{label} — failure.",
+    "last_work_empty": "{owner_gen} has no recorded work for the last turn.",
+    "beliefs_prefix": "Beliefs: ",
+    "list_separator": ", ",
+    "list_end": ".",
+    "list": {
+      "organs": {
+        "intro": "{owner_gen} has organs:"
+      },
+      "allies": {
+        "intro": "{owner_gen} has allies:"
+      },
+      "works": {
+        "intro": "{owner_gen} has works:"
+      }
+    },
+    "empty": {
+      "organs": "{owner_gen} has no organs.",
+      "allies": "{owner_gen} has no allies.",
+      "works": "{owner_gen} has no works."
+    },
+    "summary_intro": "Here is what I know about {name}."
+  },
+  "statements": {
+    "considers_outlaw": {
+      "template": "{subject} considers {object} outlawed.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "object": {"arg": 1, "case": "acc"}
+      }
+    },
+    "allied_with": {
+      "template": "{subject} is allied with {object}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "object": {"arg": 1, "case": "ins"}
+      }
+    },
+    "threatens": {
+      "template": "{subject} sees a threat in {object}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "object": {"arg": 1, "case": "prep"}
+      }
+    },
+    "enemy": {
+      "template": "{subject} considers {object} an enemy.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "object": {"arg": 1, "case": "acc"}
+      }
+    },
+    "depends_on": {
+      "template": "{subject} depends on {object}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "object": {"arg": 1, "case": "gen"}
+      }
+    },
+    "protects": {
+      "template": "{subject} protects {object}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "object": {"arg": 1, "case": "acc"}
+      }
+    },
+    "legitimate": {
+      "template": "{subject} considers itself the legitimate authority.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"}
+      }
+    },
+    "myth": {
+      "template": "{subject} believes in its own myth.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"}
+      }
+    },
+    "at_war_with": {
+      "template": "{subject} is at war with {object}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "object": {"arg": 1, "case": "ins"}
+      }
+    },
+    "war_reason": {
+      "template": "The cause of the war between {a} and {b} is a dispute over {reason}.",
+      "slots": {
+        "a": {"arg": 0, "case": "ins"},
+        "b": {"arg": 1, "case": "ins"},
+        "reason": {"arg": 2, "case": "prep"}
+      }
+    },
+    "has_organ": {
+      "template": "{subject} has the organ {object}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "gen"},
+        "object": {"arg": 1, "case": "nom"}
+      }
+    },
+    "has_work": {
+      "template": "{subject} has the work {object}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "gen"},
+        "object": {"arg": 1, "case": "nom"}
+      }
+    },
+    "located_at": {
+      "template": "{subject} is located at {place}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "place": {"arg": 1}
+      }
+    },
+    "started_at": {
+      "template": "{subject} began {time}.",
+      "slots": {
+        "subject": {"arg": 0, "case": "nom"},
+        "time": {"arg": 1}
+      }
+    }
+  },
+  "describe": {
+    "faction": [
+      "{name} — {type_label}.",
+      "{description}",
+      "Leader: {post} ({person})."
+    ],
+    "organ": [
+      "{name} — {type_label} of {owner_gen}.",
+      "{description}",
+      "Integrity: {integrity}."
+    ],
+    "post": [
+      "{name} — {type_label} of {owner_gen}.",
+      "Holder: {person}."
+    ],
+    "character": [
+      "{name} — {type_label}.",
+      "Position: {post}.",
+      "Faction: {owner}."
+    ],
+    "asset": [
+      "{name} — {type_label}.",
+      "{description}"
+    ],
+    "concept": [
+      "{name} — {type_label}.",
+      "{description}"
+    ],
+    "need": [
+      "{name} — {type_label}."
+    ],
+    "work": [
+      "{label} — {type_label} {owner_gen}.",
+      "{description}"
+    ]
+  },
+  "summary": {
+    "faction": [
+      "{name} — {type_label}.",
+      "{description}",
+      "Leader: {post} ({person}).",
+      "Assets: {assets}.",
+      "Organs: {organs}.",
+      "Allies: {allies}.",
+      "War: {wars}.",
+      "{beliefs}"
+    ],
+    "organ": [
+      "{name} — {type_label} of {owner_gen}.",
+      "{description}",
+      "Integrity: {integrity}."
+    ],
+    "post": [
+      "{name} — {type_label} of {owner_gen}.",
+      "Holder: {person}."
+    ],
+    "character": [
+      "{name} — {type_label}.",
+      "Position: {post}.",
+      "Faction: {owner}."
+    ],
+    "asset": [
+      "{name} — {type_label}.",
+      "{description}"
+    ],
+    "concept": [
+      "{name} — {type_label}.",
+      "{description}",
+      "Beginning: {started}."
+    ],
+    "need": [
+      "{name} — {type_label}."
+    ],
+    "work": [
+      "{label} — {type_label} {owner_gen}.",
+      "{description}"
+    ]
+  },
+  "beliefs": {
+    "considers_illegitimate": {
+      "template": "{subject} considers {object} outlawed.",
+      "subject_case": "nom",
+      "object_case": "acc"
+    },
+    "allied_with": {
+      "template": "{subject} is allied with {object}.",
+      "subject_case": "nom",
+      "object_case": "ins"
+    },
+    "sees_as_threat": {
+      "template": "{subject} sees a threat in {object}.",
+      "subject_case": "nom",
+      "object_case": "prep"
+    },
+    "sees_as_enemy": {
+      "template": "{subject} considers {object} an enemy.",
+      "subject_case": "nom",
+      "object_case": "acc"
+    },
+    "depends_on": {
+      "template": "{subject} depends on {object}.",
+      "subject_case": "nom",
+      "object_case": "gen"
+    },
+    "protects": {
+      "template": "{subject} protects {object}.",
+      "subject_case": "nom",
+      "object_case": "acc"
+    },
+    "is_legitimate": {
+      "template": "{subject} considers itself the legitimate authority.",
+      "subject_case": "nom"
+    },
+    "believes_in_own_myth": {
+      "template": "{subject} believes in its own myth.",
+      "subject_case": "nom"
+    },
+    "fallback": {
+      "template": "{subject}: {predicate} {object}.",
+      "subject_case": "nom",
+      "object_case": "nom"
+    }
+  }
+}

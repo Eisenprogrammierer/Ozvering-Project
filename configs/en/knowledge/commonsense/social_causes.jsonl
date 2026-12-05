@@ -1,0 +1,150 @@
+{"s": "help", "r": "Causes", "o": "gratitude", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "help", "r": "Causes", "o": "trust", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "support", "r": "Causes", "o": "trust", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "support", "r": "Causes", "o": "confidence", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gift", "r": "Causes", "o": "attachment", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gift", "r": "Causes", "o": "gratitude", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gift", "r": "Causes", "o": "obligation of attention", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "insult", "r": "Causes", "o": "offense", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "insult", "r": "Causes", "o": "discord in relationships", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "insult", "r": "Causes", "o": "enmity", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "deception", "r": "Causes", "o": "loss of trust", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "deception", "r": "Causes", "o": "disappointment", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "threat", "r": "Causes", "o": "fear", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "threat", "r": "Causes", "o": "distrust", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "praise", "r": "Causes", "o": "self-respect", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "praise", "r": "Causes", "o": "joy", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "apology", "r": "Causes", "o": "reconciliation", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "apology", "r": "Causes", "o": "forgiveness", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "promise", "r": "Causes", "o": "expectation", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "broken promise", "r": "Causes", "o": "distrust", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "shared meal", "r": "Causes", "o": "closeness", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "collaboration", "r": "Causes", "o": "trust", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "dance", "r": "Causes", "o": "closeness", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "kiss", "r": "Causes", "o": "closeness", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wedding", "r": "Causes", "o": "kinship", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "oath", "r": "Causes", "o": "vassal loyalty", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "rite", "r": "Causes", "o": "ritual bond", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "sacrifice", "r": "Causes", "o": "favor", "weight": 0.65, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "punishment", "r": "Causes", "o": "fear", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "punishment", "r": "Causes", "o": "offense", "weight": 0.65, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "mercy", "r": "Causes", "o": "gratitude", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "proclamation", "r": "Causes", "o": "legitimacy", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "law", "r": "Causes", "o": "order", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "repeal of the law", "r": "Causes", "o": "dissatisfaction", "weight": 0.5, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "training", "r": "Causes", "o": "respect", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "mentorship", "r": "Causes", "o": "vassal loyalty", "weight": 0.5, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "care for the sick", "r": "Causes", "o": "kinship", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "condolence", "r": "Causes", "o": "closeness", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gossip", "r": "Causes", "o": "distrust", "weight": 0.65, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "public humiliation", "r": "Causes", "o": "fear", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "public humiliation", "r": "Causes", "o": "enmity", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "offering", "r": "Causes", "o": "favor", "weight": 0.65, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "music", "r": "Causes", "o": "joy", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "song", "r": "Causes", "o": "unity", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "dance", "r": "Causes", "o": "joy", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "defeat", "r": "Causes", "o": "disappointment", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "victory", "r": "Causes", "o": "joy", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "failure", "r": "Causes", "o": "disappointment", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "success", "r": "Causes", "o": "confidence", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "envy", "r": "Causes", "o": "dissatisfaction", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "neglect", "r": "Causes", "o": "offense", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "misunderstanding", "r": "Causes", "o": "irritation", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "separation", "r": "Causes", "o": "melancholy", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "meeting", "r": "Causes", "o": "joy", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "road", "r": "Causes", "o": "fatigue", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hunger", "r": "Causes", "o": "irritation", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "illness", "r": "Causes", "o": "weakness", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wound", "r": "Causes", "o": "pain", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "treatment", "r": "Causes", "o": "relief", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "rest", "r": "Causes", "o": "calm", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "insomnia", "r": "Causes", "o": "fatigue", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wine", "r": "Causes", "o": "intoxication", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "generosity", "r": "Causes", "o": "respect", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "stinginess", "r": "Causes", "o": "contempt", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bravery", "r": "Causes", "o": "respect", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "cowardice", "r": "Causes", "o": "contempt", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "honesty", "r": "Causes", "o": "trust", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "lie", "r": "Causes", "o": "distrust", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "loyalty", "r": "Causes", "o": "trust", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "betrayal", "r": "Causes", "o": "enmity", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "duty", "r": "Causes", "o": "obligation", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "gratitude", "r": "Causes", "o": "favor in return", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "friendship", "r": "Causes", "o": "support", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "enmity", "r": "Causes", "o": "conflict", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "quarrel", "r": "Causes", "o": "discord", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "reconciliation", "r": "Causes", "o": "closeness", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "silence", "r": "Causes", "o": "uncertainty", "weight": 0.5, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "frankness", "r": "Causes", "o": "closeness", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "secret", "r": "Causes", "o": "distrust", "weight": 0.5, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "rumor", "r": "Causes", "o": "doubt", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "get married", "r": "ResultsIn", "o": "union", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "make up", "r": "ResultsIn", "o": "reconciliation", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "quarrel", "r": "ResultsIn", "o": "discord", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "take an oath", "r": "ResultsIn", "o": "vassal bond", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "praise", "r": "ResultsIn", "o": "self-respect", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "offend", "r": "ResultsIn", "o": "offense", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "deceive", "r": "ResultsIn", "o": "loss of trust", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "help", "r": "ResultsIn", "o": "solving the problem", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "talk", "r": "ResultsIn", "o": "discussion", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "to support", "r": "ResultsIn", "o": "support", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "thank", "r": "ResultsIn", "o": "gratitude", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "delight", "r": "ResultsIn", "o": "joy", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "insult", "r": "ResultsIn", "o": "discord", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "notify", "r": "ResultsIn", "o": "awareness", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "prohibition", "r": "Prevents", "o": "violation", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "conscience", "r": "Prevents", "o": "abuse", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "censure", "r": "Prevents", "o": "crime", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fear", "r": "Prevents", "o": "risk", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fatigue", "r": "Prevents", "o": "work", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "poverty", "r": "Prevents", "o": "luxury", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "law", "r": "Prevents", "o": "arbitrariness", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "guard", "r": "Prevents", "o": "robbery", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "agreement", "r": "Prevents", "o": "war", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "trust", "r": "Prevents", "o": "conflict", "weight": 0.5, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "help", "r": "Reduces", "o": "anxiety", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "confidence", "r": "Reduces", "o": "anxiety", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "communication", "r": "Reduces", "o": "loneliness", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "distrust", "r": "Reduces", "o": "cooperation", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "rest", "r": "Reduces", "o": "fatigue", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "treatment", "r": "Reduces", "o": "pain", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "apology", "r": "Reduces", "o": "offense", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "time", "r": "Reduces", "o": "offense", "weight": 0.5, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "laughter", "r": "Reduces", "o": "tension", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "music", "r": "Reduces", "o": "alarm", "weight": 0.6, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "praise", "r": "Increases", "o": "self-respect", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "reward", "r": "Increases", "o": "enthusiasm", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "training", "r": "Increases", "o": "skill", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "exercise", "r": "Increases", "o": "strength", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "rest", "r": "Increases", "o": "strength", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "wine", "r": "Increases", "o": "courage", "weight": 0.5, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fear", "r": "Increases", "o": "caution", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "trust", "r": "Increases", "o": "openness", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "support", "r": "Increases", "o": "confidence", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "help", "r": "UsedFor", "o": "solving the problem", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "discuss", "r": "UsedFor", "o": "understand the situation", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "be silent", "r": "UsedFor", "o": "calming", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "greet", "r": "UsedFor", "o": "joy of meeting", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "talk", "r": "UsedFor", "o": "discussion", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "ask", "r": "UsedFor", "o": "request", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "have a conversation", "r": "UsedFor", "o": "acquaintance", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "to support", "r": "UsedFor", "o": "support", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "to promise", "r": "UsedFor", "o": "promise", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "thank", "r": "UsedFor", "o": "gratitude", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "complain", "r": "UsedFor", "o": "seeking sympathy", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "apologize", "r": "UsedFor", "o": "reconciliation", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "explain", "r": "UsedFor", "o": "understanding", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "show", "r": "UsedFor", "o": "demonstration", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "warn", "r": "UsedFor", "o": "caution", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "threaten", "r": "UsedFor", "o": "intimidation", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "lie", "r": "UsedFor", "o": "concealment", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "confess", "r": "UsedFor", "o": "relief", "weight": 0.7, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "comfort", "r": "UsedFor", "o": "calming", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "make laugh", "r": "UsedFor", "o": "joy", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hug", "r": "UsedFor", "o": "support", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "kiss", "r": "UsedFor", "o": "closeness", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bow", "r": "UsedFor", "o": "respect", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "take an oath", "r": "UsedFor", "o": "loyalty", "weight": 0.85, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "punish", "r": "UsedFor", "o": "intimidation", "weight": 0.75, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "reward", "r": "UsedFor", "o": "encouragement", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "teach", "r": "UsedFor", "o": "skill", "weight": 0.8, "lang": "en", "origin": "curated", "source": "author"}

@@ -10,6 +10,7 @@ Phase 1 компилирует то, что можно проверить без
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 from dataclasses import dataclass, field, replace
@@ -54,9 +55,9 @@ GRAMMAR_CLOSED = (
 GRAMMAR_IGNORED = frozenset(("QUOTE", "QUOTE_END"))
 
 DEFAULT_DIALOGUE_DIR = (
-    Path(__file__).resolve().parents[2] / "configs" / "dialogue"
+    config_root() / "dialogue"
 )
-DEFAULT_RIVE_DIR = Path(__file__).resolve().parents[2] / "configs" / "rive"
+DEFAULT_RIVE_DIR = config_root() / "rive"
 RIVE_NAME = "dialogue.rive"
 MANIFEST_NAME = "manifest.json"
 

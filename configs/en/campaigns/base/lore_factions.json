@@ -1,0 +1,4635 @@
+{
+  "schema": 1,
+  "factions": {
+    "red": {
+      "id": "faction_empire",
+      "name": "Empire",
+      "kind": "automaton",
+      "culture": "germanic",
+      "role_title": "emperor",
+      "rival_side": "blue",
+      "population": 12,
+      "default_archetype": "veteran",
+      "priority_needs": [
+        "status",
+        "fear",
+        "anxiety"
+      ],
+      "goals": [
+        "preserve the monopoly on legitimacy and never recognize the Republic",
+        "reclaim symbolically significant territory at any cost",
+        "hold the hierarchy and the myth of invincibility"
+      ],
+      "doctrine": {
+        "forms": {
+          "coercion": 0.18,
+          "information": 0.12
+        },
+        "essences": {
+          "legitimize": 0.25,
+          "demonstrate": 0.2,
+          "purge": 0.12
+        }
+      },
+      "character_defaults": {
+        "deliberate_target": "faction.republic",
+        "beliefs": [
+          {
+            "subject": "faction.empire",
+            "predicate": "is_legitimate",
+            "source": "content"
+          },
+          {
+            "subject": "faction.empire",
+            "predicate": "considers_illegitimate",
+            "object": "faction.republic"
+          },
+          {
+            "subject": "faction.empire",
+            "predicate": "sees_as_threat",
+            "object": "faction.republic"
+          },
+          {
+            "subject": "faction.empire",
+            "predicate": "believes_in_own_myth",
+            "source": "content"
+          },
+          {
+            "subject": "faction.empire",
+            "predicate": "allied_with",
+            "object": "faction.corporation"
+          }
+        ],
+        "intentions": [
+          {
+            "target": "faction.republic",
+            "essence": "coerce"
+          }
+        ]
+      },
+      "assets": {
+        "legitimacy": 0.72,
+        "influence": 0.74,
+        "cohesion": 0.68,
+        "supply": 0.84,
+        "fear": 0.7,
+        "morale": 0.64,
+        "energy": 0.66
+      },
+      "asset_labels": {
+        "myth": "myth"
+      },
+      "asset_formulas": {
+        "myth": [
+          {
+            "metric": "characters.mean:trait.fanaticism",
+            "weight": 0.4
+          },
+          {
+            "metric": "characters.mean:satisfaction.spirituality",
+            "weight": 0.3
+          },
+          {
+            "metric": "organs.kind:legitimacy",
+            "weight": 0.2
+          },
+          {
+            "metric": "context.myth",
+            "weight": 0.1
+          }
+        ]
+      },
+      "archetypes": {
+        "front": [
+          "veteran",
+          "machinegunner",
+          "rifleman",
+          "commissar"
+        ],
+        "rear": [
+          "commissar",
+          "chaplain",
+          "medic",
+          "rifleman"
+        ]
+      },
+      "posts": [
+        {
+          "id": "leader",
+          "title": "Emperor",
+          "archetype": "veteran",
+          "force": 26.0,
+          "slots": 2,
+          "organ_id": "imperial_staff"
+        },
+        {
+          "id": "chief_of_staff",
+          "title": "Chief of the General Staff",
+          "archetype": "veteran",
+          "force": 13.0,
+          "slots": 2,
+          "organ_id": "imperial_staff",
+          "patron": "leader",
+          "rival": "justice",
+          "debt": "propaganda",
+          "leverage": [
+            {
+              "creditor": "player",
+              "kind": "evidence",
+              "amount": 1.0,
+              "note": "An archival receipt for supplies through a broker: compromising material on the chief of staff."
+            }
+          ]
+        },
+        {
+          "id": "justice",
+          "title": "Minister of Justice",
+          "archetype": "commissar",
+          "force": 8.0,
+          "organ_id": "justice",
+          "patron": "leader",
+          "rival": "abwehr"
+        },
+        {
+          "id": "guard",
+          "title": "Commander of the Guard Corps",
+          "archetype": "veteran",
+          "force": 7.0,
+          "organ_id": "guard",
+          "patron": "leader"
+        },
+        {
+          "id": "abwehr",
+          "title": "Chief of the Abwehr",
+          "archetype": "scout",
+          "force": 5.0,
+          "organ_id": "abwehr",
+          "patron": "chief_of_staff",
+          "rival": "propaganda"
+        },
+        {
+          "id": "propaganda",
+          "title": "Head of the Propaganda Service",
+          "archetype": "commissar",
+          "force": 4.0,
+          "organ_id": "propaganda",
+          "patron": "chief_of_staff",
+          "rival": "abwehr"
+        },
+        {
+          "id": "intendant",
+          "title": "Quartermaster",
+          "archetype": "rifleman",
+          "force": 3.0,
+          "organ_id": "medical",
+          "debt": "chief_of_staff"
+        },
+        {
+          "id": "cathedral",
+          "title": "Head of the Imperial Cathedral",
+          "archetype": "chaplain",
+          "force": 2.0,
+          "organ_id": "cathedral",
+          "rival": "justice"
+        }
+      ],
+      "line_posts": [
+        "Legionary",
+        "Officer",
+        "Non-commissioned officer",
+        "Commissioner of Order"
+      ],
+      "organization": {
+        "id": "org_empire",
+        "name": "Imperial High Command",
+        "complete_weight": 0.84,
+        "leader_title": "emperor",
+        "runtime": {
+          "satisfaction_per_tick": 0.018,
+          "contribution_cost": 0.11,
+          "parameters": {
+            "outside_base": 0.4,
+            "service_base": 0.35,
+            "outside_jitter": 0.02
+          },
+          "allow_rejoin": true
+        },
+        "leader_title_base": "emperor",
+        "leader_title_female": "empress"
+      },
+      "actions": [
+        {
+          "id": "imperial_edict",
+          "label": "Publish an imperial edict",
+          "description": "Declare the throne's will law: strengthens the Empire's legitimacy and pressures the rival's.",
+          "organ_id": "justice",
+          "target": "rival",
+          "cost": {
+            "influence": 0.06
+          },
+          "cooldown": 1,
+          "once": true,
+          "requires": {
+            "self": {
+              "legitimacy": {
+                "min": 0.3
+              }
+            }
+          },
+          "ai_priority": 1.4,
+          "template": {
+            "form": "information",
+            "duration": 4.0,
+            "procedures": [
+              {
+                "id": "hearing",
+                "label": "Hearing",
+                "hours": 12.0
+              },
+              {
+                "id": "seals",
+                "label": "Seals",
+                "hours": 12.0
+              },
+              {
+                "id": "publication",
+                "label": "Publication",
+                "hours": 12.0
+              }
+            ],
+            "routes": {
+              "standard": {
+                "label": "Full procedures",
+                "procedures": "all"
+              },
+              "shortcut": {
+                "label": "Bypassing procedures",
+                "procedures": "all",
+                "skip": [
+                  "hearing",
+                  "seals"
+                ],
+                "duration_factor": 0.55,
+                "consequences": {
+                  "self": {
+                    "assets": {
+                      "legitimacy": -0.05,
+                      "cohesion": -0.03
+                    },
+                    "needs": {
+                      "anxiety": 0.04
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "hints": {
+            "essence": "legitimize",
+            "intention_essence": "legitimize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.1,
+            "slope": 2.0,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "show_of_force",
+          "label": "Stage a show of force",
+          "description": "Show force at another's borders: raises your own fear and cohesion and shakes another's cohesion.",
+          "organ_id": "guard",
+          "target": "rival",
+          "cost": {
+            "supply": 0.05,
+            "influence": 0.03
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 1.25,
+          "template": {
+            "form": "coercion",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "demonstrate"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.2,
+            "attack": "fear",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "garrison_network",
+          "label": "Strengthen the garrison network",
+          "description": "Place garrisons in hubs: strengthens legitimacy and cohesion at the cost of supply.",
+          "organ_id": "wehrmacht",
+          "target": "self",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 0.8,
+          "template": {
+            "form": "provision",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "fortify",
+            "intention_essence": "fortify",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.0,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "enemy_of_state",
+          "label": "Name an enemy of the state",
+          "description": "Name an enemy of the state: unites your own through fear and hits the rival's legitimacy and cohesion.",
+          "organ_id": "justice",
+          "target": "rival",
+          "cost": {
+            "legitimacy": 0.02,
+            "influence": 0.04
+          },
+          "cooldown": 2,
+          "max_uses": 2,
+          "ai_priority": 1.1,
+          "template": {
+            "form": "coercion",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "purge"
+          },
+          "chance": {
+            "base": -0.1,
+            "slope": 2.4,
+            "attack": "fear",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "imperial_church",
+          "label": "Convene the Imperial Cathedral",
+          "description": "Convene the Imperial Cathedral: reaffirms the throne's reliance on faith, strengthening legitimacy and cohesion.",
+          "organ_id": "cathedral",
+          "target": "self",
+          "cost": {
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "max_uses": 2,
+          "ai_priority": 0.7,
+          "template": {
+            "form": "meaning",
+            "duration": 720.0
+          },
+          "hints": {
+            "essence": "ritualize",
+            "intention_essence": "ritualize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.25,
+            "slope": 1.2,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "panzer_breakthrough",
+          "label": "Break the front with a tank wedge",
+          "description": "Break the front with a tank wedge: shatters the rival's supply and cohesion at the cost of your own supply.",
+          "organ_id": "panzerwaffe",
+          "target": "rival",
+          "cost": {
+            "supply": 0.06,
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 1.2,
+          "requires": {
+            "min_turn": 2,
+            "self": {
+              "supply": {
+                "min": 0.25
+              }
+            }
+          },
+          "template": {
+            "form": "coercion",
+            "duration": 72.0
+          },
+          "hints": {
+            "essence": "raid"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.1,
+            "attack": "supply",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "terror_bombing",
+          "label": "Run a demonstration bombing",
+          "description": "Demonstration bombing: sows fear and undermines another's legitimacy, but also hurts your reputation.",
+          "organ_id": "bomber",
+          "target": "rival",
+          "cost": {
+            "supply": 0.05,
+            "influence": 0.04
+          },
+          "cooldown": 2,
+          "max_uses": 3,
+          "repeat_effect_decay": 0.65,
+          "ai_priority": 0.95,
+          "requires": {
+            "used_actions": [
+              "enemy_of_state"
+            ]
+          },
+          "template": {
+            "form": "coercion",
+            "duration": 12.0
+          },
+          "hints": {
+            "essence": "terrorize"
+          },
+          "chance": {
+            "base": -0.1,
+            "slope": 2.3,
+            "attack": "fear",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "abwehr_sabotage",
+          "label": "Run Abwehr sabotage",
+          "description": "Abwehr sabotage: undermines the rival's supply and cohesion and boosts your influence.",
+          "organ_id": "abwehr",
+          "target": "rival",
+          "cost": {
+            "influence": 0.05,
+            "energy": 0.03
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 1.05,
+          "template": {
+            "form": "coercion",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "subvert"
+          },
+          "chance": {
+            "base": -0.2,
+            "slope": 2.5,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "cyber_osint",
+          "label": "Break another's communications network",
+          "description": "Break another's communications network: gains influence and hits the strongest rival's legitimacy.",
+          "organ_id": "cyber",
+          "target": "strongest",
+          "cost": {
+            "energy": 0.04,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.9,
+          "template": {
+            "form": "information",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "analyze"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.0,
+            "attack": "influence",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "staff_plan",
+          "label": "Approve the High Command's plan",
+          "description": "Approve the High Command's plan: evens out supply, cohesion and legitimacy and eases the staff's anxiety.",
+          "organ_id": "imperial_staff",
+          "target": "self",
+          "cost": {
+            "influence": 0.04
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.8,
+          "template": {
+            "form": "provision",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "coordinate",
+            "intention_essence": "coordinate",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.35,
+            "slope": 1.1,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "field_medicine",
+          "label": "Deploy field hospitals",
+          "description": "Deploy field hospitals: raises morale and cohesion and lowers fear.",
+          "organ_id": "medical",
+          "target": "self",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.65,
+          "template": {
+            "form": "care",
+            "duration": 8.0
+          },
+          "hints": {
+            "essence": "repair",
+            "intention_essence": "repair",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.0,
+            "attack": "morale",
+            "defense": "morale"
+          }
+        },
+        {
+          "id": "siege_operation",
+          "label": "Lay siege to a hub",
+          "description": "Lay siege to a hub: slowly squeezes the rival's supply and wears down their people.",
+          "organ_id": "artillery",
+          "target": "rival",
+          "cost": {
+            "supply": 0.06,
+            "influence": 0.03
+          },
+          "cooldown": 3,
+          "ai_priority": 1.05,
+          "requires": {
+            "min_turn": 2,
+            "self": {
+              "supply": {
+                "min": 0.25
+              }
+            }
+          },
+          "template": {
+            "form": "coercion",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "besiege",
+            "intention_essence": "besiege",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.1,
+            "attack": "supply",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "myth_campaign",
+          "label": "Invincibility campaign",
+          "description": "Invincibility campaign: grows the Empire's myth and legitimacy, undermining another's faith in victory.",
+          "organ_id": "propaganda",
+          "target": "rival",
+          "cost": {
+            "influence": 0.05
+          },
+          "cooldown": 2,
+          "ai_priority": 1.1,
+          "template": {
+            "form": "information",
+            "duration": 720.0
+          },
+          "hints": {
+            "essence": "legitimize",
+            "intention_essence": "legitimize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.05,
+            "slope": 2.0,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "guard_parade",
+          "label": "Hold a guard parade",
+          "description": "Guard parade: displays order, strengthening cohesion and legitimacy.",
+          "organ_id": "guard",
+          "target": "self",
+          "cost": {
+            "supply": 0.03
+          },
+          "cooldown": 3,
+          "ai_priority": 0.7,
+          "template": {
+            "form": "information",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "demonstrate",
+            "intention_essence": "demonstrate",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.0,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "officer_purge",
+          "label": "Purge the officer corps",
+          "description": "Purge the officer corps: removes the unreliable, strengthening cohesion through fear but hurting legitimacy.",
+          "organ_id": "justice",
+          "target": "self",
+          "cost": {
+            "influence": 0.05,
+            "legitimacy": 0.02
+          },
+          "cooldown": 3,
+          "max_uses": 2,
+          "ai_priority": 0.75,
+          "template": {
+            "form": "coercion",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "purge",
+            "intention_essence": "purge",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.15,
+            "slope": 1.2,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "cipher_protection",
+          "label": "Protect the ciphers",
+          "description": "Protect the ciphers: strengthens communications and influence and lowers the risk of interception.",
+          "organ_id": "cyber",
+          "target": "self",
+          "cost": {
+            "energy": 0.03
+          },
+          "cooldown": 2,
+          "ai_priority": 0.65,
+          "template": {
+            "form": "provision",
+            "duration": 72.0
+          },
+          "hints": {
+            "essence": "encrypt",
+            "intention_essence": "encrypt",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.35,
+            "slope": 1.0,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "church_hospitals",
+          "label": "Open church hospitals",
+          "description": "Open church hospitals: raises morale, legitimacy and cohesion and lowers fear.",
+          "organ_id": "cathedral",
+          "target": "self",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "ai_priority": 0.7,
+          "template": {
+            "form": "care",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "charity",
+            "intention_essence": "charity",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.35,
+            "slope": 0.9,
+            "attack": "morale",
+            "defense": "morale"
+          }
+        }
+      ],
+      "income": {
+        "supply": 0.012,
+        "energy": 0.008,
+        "influence": 0.006
+      },
+      "score_assets": {
+        "legitimacy": 0.32,
+        "cohesion": 0.24,
+        "fear": 0.14,
+        "morale": 0.08,
+        "myth": 0.22
+      },
+      "organs": [
+        {
+          "id": "imperial_staff",
+          "name": "Imperial High Command",
+          "kind": "command",
+          "description": "The hierarchy's staff: plans the campaign and keeps communications between armies.",
+          "links": [
+            "abwehr",
+            "cathedral",
+            "guard",
+            "justice",
+            "propaganda",
+            "wehrmacht"
+          ]
+        },
+        {
+          "id": "panzerwaffe",
+          "name": "Panzerwaffe",
+          "kind": "coercion",
+          "description": "Breakthrough tank units: mass, armor and pressure on supply channels.",
+          "links": [
+            "guard",
+            "wehrmacht"
+          ]
+        },
+        {
+          "id": "wehrmacht",
+          "name": "Wehrmacht",
+          "kind": "coercion",
+          "description": "The Empire's field army: garrisons, conscription and holding territory.",
+          "links": [
+            "artillery",
+            "bomber",
+            "imperial_staff",
+            "medical",
+            "panzerwaffe"
+          ]
+        },
+        {
+          "id": "artillery",
+          "name": "Artillery Corps",
+          "kind": "coercion",
+          "description": "Firepower that turns a dispute over territory into a dispute over ruins.",
+          "links": [
+            "bomber",
+            "wehrmacht"
+          ]
+        },
+        {
+          "id": "bomber",
+          "name": "Bomber Fleet",
+          "kind": "coercion",
+          "description": "Long-range aviation: a strike at the rear and a demonstration that punishment is inevitable.",
+          "links": [
+            "artillery",
+            "guard",
+            "wehrmacht"
+          ]
+        },
+        {
+          "id": "abwehr",
+          "name": "Abwehr",
+          "kind": "intelligence",
+          "description": "Intelligence and sabotage service: foreign headquarters and foreign secrets.",
+          "links": [
+            "cyber",
+            "imperial_staff"
+          ]
+        },
+        {
+          "id": "propaganda",
+          "name": "Propaganda Service",
+          "kind": "information",
+          "description": "Bulletins, posters and the language in which the Empire explains its losses.",
+          "links": [
+            "imperial_staff"
+          ]
+        },
+        {
+          "id": "guard",
+          "name": "Guard Corps",
+          "kind": "coercion",
+          "description": "A symbol of control: guarding the throne, ritual and the hierarchy's last reserve.",
+          "links": [
+            "bomber",
+            "imperial_staff",
+            "panzerwaffe"
+          ]
+        },
+        {
+          "id": "justice",
+          "name": "Imperial Ministry of Justice",
+          "kind": "maintenance",
+          "description": "Legitimacy as an instrument: edicts, courts and the naming of enemies of the state.",
+          "links": [
+            "imperial_staff",
+            "medical"
+          ]
+        },
+        {
+          "id": "cathedral",
+          "name": "Imperial Cathedral",
+          "kind": "legitimacy",
+          "description": "The state church: oath, coronation and the sanctification of order.",
+          "links": [
+            "imperial_staff"
+          ]
+        },
+        {
+          "id": "medical",
+          "name": "Medical Service",
+          "kind": "maintenance",
+          "description": "Hospitals, evacuation and returning the wounded to the ranks.",
+          "links": [
+            "justice",
+            "wehrmacht"
+          ]
+        },
+        {
+          "id": "cyber",
+          "name": "Cyber Department of the Special Service",
+          "kind": "intelligence",
+          "description": "OSINT and GEOINT: foreign networks, foreign maps and foreign mistakes.",
+          "links": [
+            "abwehr"
+          ]
+        }
+      ],
+      "role_title_female": "empress",
+      "role_title_base": "emperor",
+      "organ_interactions": [
+        {
+          "id": "reinforce",
+          "label": "Strengthen the organ",
+          "description": "Shift people and resources: the organ's integrity grows and the faction gains a little cohesion support.",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "template": {
+            "amount": 0.04,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reinforce_organ"
+          }
+        },
+        {
+          "id": "reform",
+          "label": "Reform",
+          "description": "Change an organ's operating order: moderate growth of integrity and influence at the cost of energy.",
+          "cost": {
+            "energy": 0.035
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.035,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reform_organ"
+          }
+        },
+        {
+          "id": "purge",
+          "label": "Carry out a purge",
+          "description": "Subordinate an organ to the center: fear and legitimacy rise, but integrity falls.",
+          "cost": {
+            "influence": 0.05
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.05,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "purge_organ"
+          }
+        },
+        {
+          "id": "resupply",
+          "label": "Set up supply",
+          "description": "Pour a reserve into an organ: restores integrity and slightly raises morale.",
+          "cost": {
+            "supply": 0.06
+          },
+          "cooldown": 4,
+          "template": {
+            "amount": 0.06,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "resupply_organ"
+          }
+        }
+      ],
+      "automaton": "faction.empire",
+      "subfactions": [
+        {
+          "id": "orthodox",
+          "label": "Imperial Orthodox",
+          "share": 0.4,
+          "automaton": "subfaction.orthodox",
+          "assets": {
+            "influence": 0.46,
+            "cohesion": 0.62,
+            "grievance": 0.24,
+            "legitimacy": 0.58
+          },
+          "organ_ids": [
+            "cathedral",
+            "justice"
+          ]
+        },
+        {
+          "id": "moderate",
+          "label": "Imperial Moderates",
+          "share": 0.35,
+          "automaton": "subfaction.moderate",
+          "assets": {
+            "influence": 0.38,
+            "cohesion": 0.55,
+            "grievance": 0.18,
+            "legitimacy": 0.5
+          },
+          "organ_ids": [
+            "imperial_staff",
+            "wehrmacht"
+          ]
+        },
+        {
+          "id": "revisionist",
+          "label": "Imperial Revisionists",
+          "share": 0.25,
+          "automaton": "subfaction.revisionist",
+          "assets": {
+            "influence": 0.22,
+            "cohesion": 0.34,
+            "grievance": 0.52,
+            "legitimacy": 0.26
+          },
+          "organ_ids": [
+            "propaganda",
+            "medical"
+          ]
+        }
+      ]
+    },
+    "blue": {
+      "id": "faction_republic",
+      "name": "Republic",
+      "kind": "automaton",
+      "culture": "russian",
+      "role_title": "speaker of parliament",
+      "rival_side": "red",
+      "population": 12,
+      "default_archetype": "citizen",
+      "priority_needs": [
+        "status",
+        "knowledge",
+        "friendship"
+      ],
+      "goals": [
+        "destroy the myth of the Empire's invincibility without losing your own face",
+        "preserve the external channel through the Trade Planet",
+        "prevent extrajudicial executions and a split in parliament"
+      ],
+      "doctrine": {
+        "forms": {
+          "information": 0.2,
+          "negotiation": 0.12
+        },
+        "essences": {
+          "delegitimize": 0.25,
+          "expose": 0.22,
+          "negotiate": 0.2,
+          "educate": 0.1
+        }
+      },
+      "character_defaults": {
+        "deliberate_target": "faction.empire",
+        "beliefs": [
+          {
+            "subject": "faction.republic",
+            "predicate": "is_legitimate",
+            "source": "content"
+          },
+          {
+            "subject": "faction.republic",
+            "predicate": "considers_illegitimate",
+            "object": "faction.empire"
+          },
+          {
+            "subject": "faction.republic",
+            "predicate": "sees_as_enemy",
+            "object": "faction.empire"
+          },
+          {
+            "subject": "faction.republic",
+            "predicate": "depends_on",
+            "object": "faction.corporation"
+          }
+        ],
+        "intentions": [
+          {
+            "target": "faction.empire",
+            "essence": "delegitimize"
+          }
+        ]
+      },
+      "assets": {
+        "legitimacy": 0.58,
+        "influence": 0.64,
+        "cohesion": 0.52,
+        "supply": 0.68,
+        "fear": 0.18,
+        "morale": 0.61,
+        "energy": 0.6
+      },
+      "archetypes": {
+        "front": [
+          "rifleman",
+          "veteran",
+          "scout",
+          "machinegunner"
+        ],
+        "rear": [
+          "medic",
+          "commissar",
+          "rifleman",
+          "scout"
+        ]
+      },
+      "posts": [
+        {
+          "id": "leader",
+          "title": "Speaker of Parliament",
+          "archetype": "veteran",
+          "force": 26.0,
+          "slots": 2,
+          "organ_id": "parliament"
+        },
+        {
+          "id": "chief_of_staff",
+          "title": "Chief of the Federal General Staff",
+          "archetype": "veteran",
+          "force": 13.0,
+          "slots": 2,
+          "organ_id": "general_staff",
+          "patron": "leader",
+          "rival": "information"
+        },
+        {
+          "id": "information",
+          "title": "Minister of Information",
+          "archetype": "scout",
+          "force": 8.0,
+          "organ_id": "propaganda",
+          "patron": "leader",
+          "rival": "chief_of_staff"
+        },
+        {
+          "id": "diplomacy",
+          "title": "Head of the Diplomatic Office",
+          "archetype": "rifleman",
+          "force": 7.0,
+          "organ_id": "diplomacy",
+          "patron": "leader",
+          "rival": "information"
+        },
+        {
+          "id": "precision",
+          "title": "Commander of the Precision Weapons Corps",
+          "archetype": "veteran",
+          "force": 5.0,
+          "organ_id": "precision",
+          "rival": "diplomacy"
+        },
+        {
+          "id": "rights",
+          "title": "Human Rights Advocate",
+          "archetype": "medic",
+          "force": 4.0,
+          "organ_id": "rights",
+          "rival": "information"
+        },
+        {
+          "id": "intendant",
+          "title": "Quartermaster",
+          "archetype": "rifleman",
+          "force": 3.0,
+          "organ_id": "field_corps",
+          "debt": "chief_of_staff"
+        },
+        {
+          "id": "channel",
+          "title": "Trade Planet Liaison",
+          "archetype": "scout",
+          "force": 2.0,
+          "organ_id": "diplomacy",
+          "patron": "diplomacy"
+        }
+      ],
+      "line_posts": [
+        "Contract soldier",
+        "Volunteer",
+        "Officer",
+        "Liaison"
+      ],
+      "organization": {
+        "id": "org_republic",
+        "name": "Parliament of the Republic",
+        "complete_weight": 0.84,
+        "leader_title": "speaker of parliament",
+        "runtime": {
+          "satisfaction_per_tick": 0.018,
+          "contribution_cost": 0.11,
+          "parameters": {
+            "outside_base": 0.4,
+            "service_base": 0.35,
+            "outside_jitter": 0.02
+          },
+          "allow_rejoin": true
+        },
+        "leader_title_base": "speaker of parliament",
+        "leader_title_female": "speaker of parliament"
+      },
+      "actions": [
+        {
+          "id": "information_campaign",
+          "label": "Launch an information campaign",
+          "description": "Launch an information campaign: strengthens the Republic's legitimacy and cohesion while shaking others'.",
+          "organ_id": "propaganda",
+          "target": "rival",
+          "cost": {
+            "influence": 0.06
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 1.5,
+          "template": {
+            "form": "information",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "delegitimize"
+          },
+          "chance": {
+            "base": 0.05,
+            "slope": 2.1,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "parliament_debate",
+          "label": "Hold parliamentary hearings",
+          "description": "Hold parliamentary hearings: turns a dispute into procedure, strengthening legitimacy and cohesion.",
+          "organ_id": "parliament",
+          "target": "self",
+          "cost": {
+            "influence": 0.03
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.85,
+          "template": {
+            "form": "meaning",
+            "duration": 12.0
+          },
+          "hints": {
+            "essence": "legitimize",
+            "intention_essence": "legitimize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.1,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "precision_strike",
+          "label": "Strike precisely",
+          "description": "Strike precisely: hits the rival's supply and cohesion with small forces.",
+          "organ_id": "precision",
+          "target": "rival",
+          "cost": {
+            "supply": 0.05,
+            "influence": 0.03
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 1.15,
+          "template": {
+            "form": "coercion",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "strike"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.0,
+            "attack": "influence",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "human_rights_court",
+          "label": "Convene a human rights court",
+          "description": "Convene a human rights court: strengthens legitimacy and eases fear.",
+          "organ_id": "rights",
+          "target": "self",
+          "cost": {
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "once": true,
+          "ai_priority": 0.7,
+          "requires": {
+            "self": {
+              "legitimacy": {
+                "min": 0.4
+              }
+            }
+          },
+          "template": {
+            "form": "meaning",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "judge",
+            "intention_essence": "judge",
+            "intention_target": "faction.empire"
+          },
+          "chance": {
+            "base": 0.2,
+            "slope": 1.3,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "channel_deal",
+          "label": "Hold the trade channel",
+          "description": "Hold the trade channel: brings supply and influence through an agreement with the Trade Planet.",
+          "organ_id": "diplomacy",
+          "target": "amber",
+          "cost": {
+            "influence": 0.04
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 0.95,
+          "template": {
+            "form": "exchange",
+            "duration": 72.0
+          },
+          "hints": {
+            "essence": "trade"
+          },
+          "chance": {
+            "base": 0.15,
+            "slope": 1.4,
+            "attack": "influence",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "cyber_leak",
+          "label": "Publish a document leak",
+          "description": "Publish a document leak: undermines the rival's legitimacy and cohesion and boosts your influence.",
+          "organ_id": "cyber",
+          "target": "rival",
+          "cost": {
+            "energy": 0.04,
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "max_uses": 2,
+          "ai_priority": 1.2,
+          "template": {
+            "form": "information",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "expose"
+          },
+          "chance": {
+            "base": 0.0,
+            "slope": 2.2,
+            "attack": "influence",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "underground_radio",
+          "label": "Run underground radio",
+          "description": "Run underground radio: quietly shakes another's cohesion and legitimacy.",
+          "organ_id": "radio",
+          "target": "rival",
+          "cost": {
+            "energy": 0.03,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "once": true,
+          "ai_priority": 0.95,
+          "requires": {
+            "self": {
+              "influence": {
+                "min": 0.3
+              }
+            }
+          },
+          "template": {
+            "form": "information",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "educate",
+            "intention_essence": "educate",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.1,
+            "slope": 1.9,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "agent_network",
+          "label": "Activate an agent network",
+          "description": "Activate an agent network: undermines the rival's supply and cohesion and boosts influence.",
+          "organ_id": "agents",
+          "target": "rival",
+          "cost": {
+            "influence": 0.05,
+            "supply": 0.02
+          },
+          "cooldown": 2,
+          "max_uses": 2,
+          "ai_priority": 1.05,
+          "template": {
+            "form": "coercion",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "infiltrate"
+          },
+          "chance": {
+            "base": -0.15,
+            "slope": 2.4,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "general_mobilization",
+          "label": "Order general mobilization",
+          "description": "Order general mobilization: quickly adds supply and cohesion at the cost of legitimacy and fatigue.",
+          "organ_id": "general_staff",
+          "target": "self",
+          "cost": {
+            "supply": 0.05,
+            "influence": 0.04
+          },
+          "cooldown": 2,
+          "once": true,
+          "ai_priority": 0.8,
+          "requires": {
+            "self": {
+              "supply": {
+                "min": 0.3
+              }
+            }
+          },
+          "template": {
+            "form": "provision",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "mobilize",
+            "intention_essence": "mobilize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.0,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "republic_medicine",
+          "label": "Evacuate the wounded",
+          "description": "Evacuate the wounded: raises morale, cohesion and legitimacy and lowers fear.",
+          "organ_id": "medical",
+          "target": "self",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.65,
+          "template": {
+            "form": "care",
+            "duration": 8.0
+          },
+          "hints": {
+            "essence": "evacuate",
+            "intention_essence": "evacuate",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.0,
+            "attack": "morale",
+            "defense": "morale"
+          }
+        },
+        {
+          "id": "rights_documentation",
+          "label": "Document crimes",
+          "description": "Document crimes: strengthens the Republic's legitimacy and undermines the rival's.",
+          "organ_id": "rights",
+          "target": "rival",
+          "cost": {
+            "influence": 0.04,
+            "energy": 0.03
+          },
+          "cooldown": 2,
+          "ai_priority": 1.05,
+          "template": {
+            "form": "information",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "expose",
+            "intention_essence": "expose",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": 0.0,
+            "slope": 2.0,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "constitutional_reform",
+          "label": "Carry out constitutional reform",
+          "description": "Carry out constitutional reform: firmly strengthens legitimacy and cohesion while offending the orthodox.",
+          "organ_id": "parliament",
+          "target": "self",
+          "cost": {
+            "influence": 0.05
+          },
+          "cooldown": 3,
+          "ai_priority": 1.0,
+          "template": {
+            "form": "meaning",
+            "duration": 720.0
+          },
+          "hints": {
+            "essence": "reform",
+            "intention_essence": "reform",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.2,
+            "slope": 1.1,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "electronic_warfare",
+          "label": "Run electronic warfare",
+          "description": "Run electronic warfare: jams another's communications, lowering cohesion and supply.",
+          "organ_id": "cyber",
+          "target": "rival",
+          "cost": {
+            "energy": 0.04,
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "ai_priority": 0.95,
+          "template": {
+            "form": "coercion",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "intercept",
+            "intention_essence": "intercept",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.2,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "tank_raid",
+          "label": "Run a tank raid",
+          "description": "Run a tank raid: hits the rival's supply and cohesion at the cost of fuel.",
+          "organ_id": "field_corps",
+          "target": "rival",
+          "cost": {
+            "supply": 0.05
+          },
+          "cooldown": 2,
+          "ai_priority": 1.0,
+          "template": {
+            "form": "coercion",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "raid",
+            "intention_essence": "raid",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.1,
+            "attack": "supply",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "negotiation_offer",
+          "label": "Offer negotiations",
+          "description": "Offer negotiations: lowers another's anxiety and strengthens both sides' legitimacy.",
+          "organ_id": "diplomacy",
+          "target": "rival",
+          "cost": {
+            "influence": 0.03
+          },
+          "cooldown": 3,
+          "ai_priority": 0.75,
+          "template": {
+            "form": "negotiation",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "negotiate",
+            "intention_essence": "negotiate",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": 0.1,
+            "slope": 1.4,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "emergency_powers",
+          "label": "Assume emergency powers",
+          "description": "Assume emergency powers: speeds up decisions and strengthens cohesion at the cost of legitimacy.",
+          "organ_id": "general_staff",
+          "target": "self",
+          "cost": {
+            "influence": 0.04
+          },
+          "cooldown": 3,
+          "max_uses": 2,
+          "ai_priority": 0.9,
+          "template": {
+            "form": "provision",
+            "duration": 72.0
+          },
+          "hints": {
+            "essence": "centralize",
+            "intention_essence": "centralize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.2,
+            "slope": 1.2,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        }
+      ],
+      "income": {
+        "supply": 0.01,
+        "energy": 0.01,
+        "influence": 0.008
+      },
+      "score_assets": {
+        "legitimacy": 0.45,
+        "cohesion": 0.3,
+        "morale": 0.15,
+        "fear": -0.1
+      },
+      "organs": [
+        {
+          "id": "general_staff",
+          "name": "Federal General Staff",
+          "kind": "command",
+          "description": "Coordination of fronts and parliamentary mandates; slow, but reversible.",
+          "links": [
+            "cyber",
+            "diplomacy",
+            "field_corps",
+            "parliament",
+            "propaganda"
+          ]
+        },
+        {
+          "id": "parliament",
+          "name": "Parliamentary Chancellery",
+          "kind": "legitimacy",
+          "description": "Procedure, hearings and the art of turning a dispute into a lawful decision.",
+          "links": [
+            "general_staff",
+            "rights"
+          ]
+        },
+        {
+          "id": "field_corps",
+          "name": "Field Corps",
+          "kind": "coercion",
+          "description": "The Republic's contract army: maneuver, initiative and small groups.",
+          "links": [
+            "general_staff",
+            "medical",
+            "precision"
+          ]
+        },
+        {
+          "id": "precision",
+          "name": "Precision Weapons Corps",
+          "kind": "coercion",
+          "description": "Precision strikes on depots and headquarters instead of carpet bombing.",
+          "links": [
+            "field_corps"
+          ]
+        },
+        {
+          "id": "cyber",
+          "name": "Cyber Corps",
+          "kind": "intelligence",
+          "description": "Hacking, leaks and collecting compromising material on another's hierarchy.",
+          "links": [
+            "agents",
+            "general_staff"
+          ]
+        },
+        {
+          "id": "radio",
+          "name": "Underground Broadcasting",
+          "kind": "information",
+          "description": "A voice heard in the imperial rear without permission.",
+          "links": [
+            "propaganda"
+          ]
+        },
+        {
+          "id": "propaganda",
+          "name": "Propaganda Corps",
+          "kind": "information",
+          "description": "The Republic's narrative: freedom, procedure and another's invincibility.",
+          "links": [
+            "general_staff",
+            "radio"
+          ]
+        },
+        {
+          "id": "rights",
+          "name": "Human Rights Office",
+          "kind": "legitimacy",
+          "description": "Documenting violations and a court that is itself a weapon.",
+          "links": [
+            "parliament"
+          ]
+        },
+        {
+          "id": "diplomacy",
+          "name": "Diplomatic Office",
+          "kind": "maintenance",
+          "description": "The external channel, trade agreements and brokers without reputation.",
+          "links": [
+            "general_staff",
+            "medical"
+          ]
+        },
+        {
+          "id": "agents",
+          "name": "Network of Influence Agents",
+          "kind": "intelligence",
+          "description": "People inside foreign institutions who make entropy manageable.",
+          "links": [
+            "cyber"
+          ]
+        },
+        {
+          "id": "medical",
+          "name": "Medical Service",
+          "kind": "maintenance",
+          "description": "Field medics and evacuation: the Republic values its citizens.",
+          "links": [
+            "diplomacy",
+            "field_corps"
+          ]
+        }
+      ],
+      "role_title_female": "speaker of parliament",
+      "role_title_base": "speaker of parliament",
+      "organ_interactions": [
+        {
+          "id": "reinforce",
+          "label": "Strengthen the organ",
+          "description": "Shift people and resources: the organ's integrity grows and the faction gains a little cohesion support.",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "template": {
+            "amount": 0.04,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reinforce_organ"
+          }
+        },
+        {
+          "id": "reform",
+          "label": "Reform",
+          "description": "Change an organ's operating order: moderate growth of integrity and influence at the cost of energy.",
+          "cost": {
+            "energy": 0.035
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.035,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reform_organ"
+          }
+        },
+        {
+          "id": "purge",
+          "label": "Carry out a purge",
+          "description": "Subordinate an organ to the center: fear and legitimacy rise, but integrity falls.",
+          "cost": {
+            "influence": 0.05
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.05,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "purge_organ"
+          }
+        },
+        {
+          "id": "resupply",
+          "label": "Set up supply",
+          "description": "Pour a reserve into an organ: restores integrity and slightly raises morale.",
+          "cost": {
+            "supply": 0.06
+          },
+          "cooldown": 4,
+          "template": {
+            "amount": 0.06,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "resupply_organ"
+          }
+        }
+      ],
+      "automaton": "faction.republic",
+      "subfactions": [
+        {
+          "id": "orthodox",
+          "label": "Republican Orthodox",
+          "share": 0.32,
+          "automaton": "subfaction.orthodox",
+          "assets": {
+            "influence": 0.3,
+            "cohesion": 0.44,
+            "grievance": 0.3,
+            "legitimacy": 0.38
+          },
+          "organ_ids": [
+            "rights",
+            "parliament"
+          ]
+        },
+        {
+          "id": "moderate",
+          "label": "Republican Moderates",
+          "share": 0.43,
+          "automaton": "subfaction.moderate",
+          "assets": {
+            "influence": 0.48,
+            "cohesion": 0.6,
+            "grievance": 0.14,
+            "legitimacy": 0.54
+          },
+          "organ_ids": [
+            "general_staff",
+            "diplomacy"
+          ]
+        },
+        {
+          "id": "revisionist",
+          "label": "Republican Revisionists",
+          "share": 0.25,
+          "automaton": "subfaction.revisionist",
+          "assets": {
+            "influence": 0.26,
+            "cohesion": 0.36,
+            "grievance": 0.58,
+            "legitimacy": 0.24
+          },
+          "organ_ids": [
+            "field_corps",
+            "precision",
+            "agents"
+          ]
+        }
+      ]
+    },
+    "green": {
+      "id": "faction_cult",
+      "name": "Cult of Earth",
+      "kind": "automaton",
+      "culture": "russian",
+      "role_title": "high priest",
+      "rival_side": "red",
+      "population": 10,
+      "default_archetype": "chaplain",
+      "priority_needs": [
+        "spirituality",
+        "friendship",
+        "anxiety"
+      ],
+      "goals": [
+        "erode the loyalty of states without meeting them in open battle",
+        "turn grievance and fear into communities and ritual",
+        "preserve the narrative and the figure of the cult's leader"
+      ],
+      "doctrine": {
+        "forms": {
+          "meaning": 0.24,
+          "care": 0.12
+        },
+        "essences": {
+          "preach": 0.25,
+          "ritualize": 0.22,
+          "convert": 0.16,
+          "build_network": 0.14
+        }
+      },
+      "character_defaults": {
+        "deliberate_target": "faction.empire",
+        "beliefs": [
+          {
+            "subject": "faction.cult",
+            "predicate": "considers_illegitimate",
+            "object": "faction.empire"
+          },
+          {
+            "subject": "faction.cult",
+            "predicate": "considers_illegitimate",
+            "object": "faction.republic"
+          },
+          {
+            "subject": "faction.cult",
+            "predicate": "sees_as_threat",
+            "object": "faction.empire"
+          },
+          {
+            "subject": "faction.cult",
+            "predicate": "believes_myth_of",
+            "object": "place.earth"
+          }
+        ],
+        "intentions": [
+          {
+            "target": "faction.empire",
+            "essence": "preach"
+          }
+        ]
+      },
+      "assets": {
+        "legitimacy": 0.22,
+        "influence": 0.44,
+        "cohesion": 0.4,
+        "supply": 0.34,
+        "fear": 0.42,
+        "morale": 0.55,
+        "energy": 0.38
+      },
+      "archetypes": {
+        "front": [
+          "chaplain",
+          "scout",
+          "medic",
+          "conscript"
+        ],
+        "rear": [
+          "chaplain",
+          "medic",
+          "rifleman",
+          "scout"
+        ]
+      },
+      "posts": [
+        {
+          "id": "leader",
+          "title": "High Priest",
+          "archetype": "chaplain",
+          "force": 26.0,
+          "slots": 2,
+          "organ_id": "preaching"
+        },
+        {
+          "id": "voice",
+          "title": "Voice of Earth",
+          "archetype": "chaplain",
+          "force": 13.0,
+          "organ_id": "preaching",
+          "patron": "leader",
+          "rival": "network"
+        },
+        {
+          "id": "network",
+          "title": "Keeper of the Community Network",
+          "archetype": "scout",
+          "force": 8.0,
+          "organ_id": "communities",
+          "rival": "voice"
+        },
+        {
+          "id": "rite",
+          "title": "Master of the Rite",
+          "archetype": "chaplain",
+          "force": 7.0,
+          "organ_id": "rites",
+          "patron": "leader"
+        },
+        {
+          "id": "care",
+          "title": "Servant of Mercy",
+          "archetype": "medic",
+          "force": 5.0,
+          "organ_id": "charity",
+          "rival": "rite"
+        },
+        {
+          "id": "memory",
+          "title": "Keeper of Memory",
+          "archetype": "scout",
+          "force": 4.0,
+          "organ_id": "scriptorium",
+          "patron": "leader"
+        }
+      ],
+      "line_posts": [
+        "Novice",
+        "Community member",
+        "Preacher",
+        "Witness"
+      ],
+      "organization": {
+        "id": "org_cult",
+        "name": "Cathedral of Earth",
+        "complete_weight": 0.72,
+        "leader_title": "high priest",
+        "runtime": {
+          "satisfaction_per_tick": 0.018,
+          "contribution_cost": 0.11,
+          "parameters": {
+            "outside_base": 0.4,
+            "service_base": 0.35,
+            "outside_jitter": 0.02
+          },
+          "allow_rejoin": true
+        },
+        "leader_title_base": "high priest",
+        "leader_title_female": "high priestess"
+      },
+      "actions": [
+        {
+          "id": "sermon",
+          "label": "Deliver a sermon",
+          "description": "Deliver a sermon: changes faith and morale and shakes another's legitimacy and cohesion.",
+          "organ_id": "preaching",
+          "target": "rival",
+          "cost": {
+            "energy": 0.04
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 1.4,
+          "template": {
+            "form": "meaning",
+            "duration": 6.0
+          },
+          "hints": {
+            "essence": "preach"
+          },
+          "chance": {
+            "base": 0.0,
+            "slope": 2.0,
+            "attack": "morale",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "community_network",
+          "label": "Build a network of communities",
+          "description": "Build a network of communities: strengthens cohesion and supply and eases loneliness.",
+          "organ_id": "communities",
+          "target": "self",
+          "cost": {
+            "supply": 0.03
+          },
+          "cooldown": 2,
+          "max_uses": 2,
+          "ai_priority": 0.9,
+          "template": {
+            "form": "care",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "build_network",
+            "intention_essence": "build_network",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.2,
+            "slope": 1.2,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "martyr_narrative",
+          "label": "Tell of a martyr",
+          "description": "Tell of a martyr: sows fear and undermines another's legitimacy and cohesion.",
+          "organ_id": "printing",
+          "target": "rival",
+          "cost": {
+            "energy": 0.05
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 1.2,
+          "template": {
+            "form": "information",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "martyrize",
+            "intention_essence": "martyrize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": -0.15,
+            "slope": 2.3,
+            "attack": "fear",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "infiltration",
+          "label": "Enter a foreign organization",
+          "description": "Enter a foreign organization: quietly undermines the rival's cohesion and boosts influence.",
+          "organ_id": "agents",
+          "target": "rival",
+          "cost": {
+            "influence": 0.05,
+            "energy": 0.03
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 1.0,
+          "template": {
+            "form": "coercion",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "infiltrate"
+          },
+          "chance": {
+            "base": -0.2,
+            "slope": 2.6,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "earth_ritual",
+          "label": "Perform the rite of Earth",
+          "description": "Perform the rite of Earth: strengthens the cult's cohesion, morale and legitimacy.",
+          "organ_id": "rites",
+          "target": "self",
+          "cost": {
+            "supply": 0.02
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.65,
+          "template": {
+            "form": "meaning",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "ritualize",
+            "intention_essence": "ritualize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.25,
+            "slope": 1.1,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "scriptorium_schools",
+          "label": "Open Scriptorium schools",
+          "description": "Open Scriptorium schools: grows legitimacy, cohesion and knowledge.",
+          "organ_id": "scriptorium",
+          "target": "self",
+          "cost": {
+            "supply": 0.03,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "once": true,
+          "ai_priority": 0.8,
+          "template": {
+            "form": "meaning",
+            "duration": 720.0
+          },
+          "hints": {
+            "essence": "educate",
+            "intention_essence": "educate",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.25,
+            "slope": 1.2,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "parallel_court",
+          "label": "Convene the Sanhedrin",
+          "description": "Convene the Sanhedrin: contests another's legitimacy and strengthens your own.",
+          "organ_id": "synedrion",
+          "target": "rival",
+          "cost": {
+            "energy": 0.04,
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "once": true,
+          "ai_priority": 0.9,
+          "requires": {
+            "used_actions": [
+              "scriptorium_schools"
+            ]
+          },
+          "template": {
+            "form": "meaning",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "judge",
+            "intention_essence": "judge",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.0,
+            "slope": 2.0,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "charity_hospitals",
+          "label": "Open community hospitals",
+          "description": "Open community hospitals: raises morale, cohesion and supply.",
+          "organ_id": "charity",
+          "target": "self",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "max_uses": 2,
+          "ai_priority": 0.7,
+          "template": {
+            "form": "care",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "charity",
+            "intention_essence": "charity",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.35,
+            "slope": 0.9,
+            "attack": "morale",
+            "defense": "morale"
+          }
+        },
+        {
+          "id": "knights_patrol",
+          "label": "Deploy the Knights of Earth",
+          "description": "Deploy the Knights of Earth: restores order through fear, strengthening your cohesion.",
+          "organ_id": "knights",
+          "target": "rival",
+          "cost": {
+            "supply": 0.04,
+            "energy": 0.04
+          },
+          "cooldown": 3,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 0.8,
+          "requires": {
+            "used_actions": [
+              "sermon"
+            ]
+          },
+          "template": {
+            "form": "coercion",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "defend"
+          },
+          "chance": {
+            "base": -0.2,
+            "slope": 2.2,
+            "attack": "fear",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "underground_printing",
+          "label": "Run an underground press",
+          "description": "Run an underground press: shakes another's cohesion and legitimacy.",
+          "organ_id": "printing",
+          "target": "rival",
+          "cost": {
+            "energy": 0.04,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "ai_priority": 1.0,
+          "template": {
+            "form": "information",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "disinform",
+            "intention_essence": "disinform",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": 0.05,
+            "slope": 2.0,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "relic_procession",
+          "label": "Hold a procession of relics",
+          "description": "Hold a procession of relics: a spectacle of faith that strengthens legitimacy, cohesion and morale.",
+          "organ_id": "rites",
+          "target": "self",
+          "cost": {
+            "supply": 0.03
+          },
+          "cooldown": 3,
+          "ai_priority": 0.7,
+          "template": {
+            "form": "meaning",
+            "duration": 72.0
+          },
+          "hints": {
+            "essence": "ritualize",
+            "intention_essence": "ritualize",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.25,
+            "slope": 1.1,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "shelter_network",
+          "label": "Expand a network of shelters",
+          "description": "Expand a network of shelters: strengthens cohesion and supply and eases fear.",
+          "organ_id": "communities",
+          "target": "self",
+          "cost": {
+            "supply": 0.03
+          },
+          "cooldown": 2,
+          "ai_priority": 0.8,
+          "template": {
+            "form": "care",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "shelter",
+            "intention_essence": "shelter",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.25,
+            "slope": 1.1,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "apocalyptic_prophecy",
+          "label": "Utter an apocalyptic prophecy",
+          "description": "Utter an apocalyptic prophecy: sows fear and undermines another's legitimacy.",
+          "organ_id": "preaching",
+          "target": "rival",
+          "cost": {
+            "energy": 0.04
+          },
+          "cooldown": 3,
+          "max_uses": 2,
+          "ai_priority": 0.85,
+          "template": {
+            "form": "meaning",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "radicalize",
+            "intention_essence": "radicalize",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.0,
+            "attack": "fear",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "convert_officer",
+          "label": "Convert an officer",
+          "description": "Convert an officer: lures away another's elite, undermining cohesion.",
+          "organ_id": "agents",
+          "target": "rival",
+          "cost": {
+            "influence": 0.04,
+            "energy": 0.03
+          },
+          "cooldown": 3,
+          "ai_priority": 0.8,
+          "template": {
+            "form": "recruitment",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "convert",
+            "intention_essence": "convert",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": -0.1,
+            "slope": 2.3,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "catacomb_archive",
+          "label": "Gather a catacomb archive",
+          "description": "Gather a catacomb archive: accumulates influence, cohesion and knowledge.",
+          "organ_id": "scriptorium",
+          "target": "self",
+          "cost": {
+            "energy": 0.03
+          },
+          "cooldown": 3,
+          "ai_priority": 0.6,
+          "template": {
+            "form": "knowledge",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "encrypt",
+            "intention_essence": "encrypt",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.0,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        }
+      ],
+      "income": {
+        "supply": 0.007,
+        "energy": 0.007,
+        "influence": 0.007
+      },
+      "score_assets": {
+        "legitimacy": 0.3,
+        "cohesion": 0.35,
+        "morale": 0.2,
+        "fear": 0.15
+      },
+      "organs": [
+        {
+          "id": "preaching",
+          "name": "Preaching Directorate",
+          "kind": "information",
+          "description": "A word that changes faith and needs no army's energy.",
+          "links": [
+            "agents",
+            "communities",
+            "knights",
+            "printing",
+            "rites"
+          ]
+        },
+        {
+          "id": "communities",
+          "name": "Community Directorate",
+          "kind": "maintenance",
+          "description": "Cells, schools and shared meals: the cult's base and a source of entropy.",
+          "links": [
+            "charity",
+            "preaching",
+            "scriptorium"
+          ]
+        },
+        {
+          "id": "charity",
+          "name": "Charity Directorate",
+          "kind": "care",
+          "description": "Help the state has no time to give and gratitude it never receives.",
+          "links": [
+            "communities"
+          ]
+        },
+        {
+          "id": "scriptorium",
+          "name": "Scriptorium",
+          "kind": "legitimacy",
+          "description": "Education of cultists instead of secular schooling: their own history and their own teachers.",
+          "links": [
+            "communities",
+            "synedrion"
+          ]
+        },
+        {
+          "id": "synedrion",
+          "name": "Sanhedrin",
+          "kind": "legitimacy",
+          "description": "A cultist court instead of a secular one: the community judges by faith, not law.",
+          "links": [
+            "scriptorium"
+          ]
+        },
+        {
+          "id": "knights",
+          "name": "Knights of Earth and Sun",
+          "kind": "coercion",
+          "description": "The cult's irregular units: few in number, but ready for sacrifice.",
+          "links": [
+            "preaching"
+          ]
+        },
+        {
+          "id": "agents",
+          "name": "Intelligence and Agent Service",
+          "kind": "intelligence",
+          "description": "People of the cult inside foreign structures: not spies, but bearers of doubt.",
+          "links": [
+            "preaching"
+          ],
+          "scales": {
+            "stealth": 0.62
+          },
+          "scale_targets": {
+            "stealth": 0.7
+          }
+        },
+        {
+          "id": "printing",
+          "name": "Underground Press Directorate",
+          "kind": "information",
+          "description": "Leaflets, martyrs and stories that cannot be refuted by an order.",
+          "links": [
+            "preaching"
+          ]
+        },
+        {
+          "id": "rites",
+          "name": "Keepers of the Rite",
+          "kind": "meaning",
+          "description": "A ritual that binds grievance, hope and community into a single act.",
+          "links": [
+            "preaching"
+          ]
+        }
+      ],
+      "role_title_female": "high priestess",
+      "role_title_base": "high priest",
+      "organ_interactions": [
+        {
+          "id": "reinforce",
+          "label": "Strengthen the organ",
+          "description": "Shift people and resources: the organ's integrity grows and the faction gains a little cohesion support.",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "template": {
+            "amount": 0.04,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reinforce_organ"
+          }
+        },
+        {
+          "id": "reform",
+          "label": "Reform",
+          "description": "Change an organ's operating order: moderate growth of integrity and influence at the cost of energy.",
+          "cost": {
+            "energy": 0.035
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.035,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reform_organ"
+          }
+        },
+        {
+          "id": "purge",
+          "label": "Carry out a purge",
+          "description": "Subordinate an organ to the center: fear and legitimacy rise, but integrity falls.",
+          "cost": {
+            "influence": 0.05
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.05,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "purge_organ"
+          }
+        },
+        {
+          "id": "resupply",
+          "label": "Set up supply",
+          "description": "Pour a reserve into an organ: restores integrity and slightly raises morale.",
+          "cost": {
+            "supply": 0.06
+          },
+          "cooldown": 4,
+          "template": {
+            "amount": 0.06,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "resupply_organ"
+          }
+        }
+      ],
+      "automaton": "faction.cult"
+    },
+    "amber": {
+      "id": "faction_corporation",
+      "name": "Trade Planet",
+      "kind": "automaton",
+      "culture": "anglo",
+      "role_title": "director-general",
+      "rival_side": "red",
+      "population": 10,
+      "default_archetype": "scout",
+      "priority_needs": [
+        "skill",
+        "status",
+        "knowledge"
+      ],
+      "goals": [
+        "preserve the channel and infrastructure without belonging to either side",
+        "sell to both sides so the war does not end too soon",
+        "avoid losing autonomy to the Empire"
+      ],
+      "doctrine": {
+        "forms": {
+          "exchange": 0.24,
+          "negotiation": 0.12
+        },
+        "essences": {
+          "trade": 0.3,
+          "invest": 0.2,
+          "bribe": 0.16,
+          "insure": 0.12
+        }
+      },
+      "character_defaults": {
+        "deliberate_target": "faction.empire",
+        "beliefs": [
+          {
+            "subject": "faction.corporation",
+            "predicate": "controls",
+            "object": "channel.trade"
+          },
+          {
+            "subject": "faction.corporation",
+            "predicate": "depends_on",
+            "object": "faction.empire"
+          },
+          {
+            "subject": "faction.corporation",
+            "predicate": "sees_as_threat",
+            "object": "faction.empire"
+          },
+          {
+            "subject": "faction.corporation",
+            "predicate": "sees_as_threat",
+            "object": "faction.republic"
+          }
+        ],
+        "intentions": [
+          {
+            "target": "faction.empire",
+            "essence": "trade"
+          }
+        ]
+      },
+      "assets": {
+        "legitimacy": 0.34,
+        "influence": 0.72,
+        "cohesion": 0.46,
+        "supply": 0.88,
+        "fear": 0.2,
+        "morale": 0.58,
+        "energy": 0.82
+      },
+      "archetypes": {
+        "front": [
+          "scout",
+          "rifleman",
+          "medic",
+          "conscript"
+        ],
+        "rear": [
+          "scout",
+          "medic",
+          "rifleman",
+          "veteran"
+        ]
+      },
+      "posts": [
+        {
+          "id": "leader",
+          "title": "Director-General",
+          "archetype": "scout",
+          "force": 26.0,
+          "slots": 2,
+          "organ_id": "trade"
+        },
+        {
+          "id": "logistics",
+          "title": "Director of Logistics",
+          "archetype": "rifleman",
+          "force": 13.0,
+          "organ_id": "port",
+          "patron": "leader",
+          "rival": "trade"
+        },
+        {
+          "id": "intelligence",
+          "title": "Head of the Information Department",
+          "archetype": "scout",
+          "force": 8.0,
+          "organ_id": "intelligence",
+          "patron": "leader"
+        },
+        {
+          "id": "trade",
+          "title": "Chief Negotiator",
+          "archetype": "scout",
+          "force": 7.0,
+          "organ_id": "trade",
+          "rival": "logistics"
+        },
+        {
+          "id": "security",
+          "title": "Chief of Security",
+          "archetype": "veteran",
+          "force": 5.0,
+          "organ_id": "security",
+          "rival": "intelligence"
+        },
+        {
+          "id": "medicine",
+          "title": "Director of the Medical Service",
+          "archetype": "medic",
+          "force": 4.0,
+          "organ_id": "engineering",
+          "debt": "leader"
+        }
+      ],
+      "line_posts": [
+        "Courier",
+        "Analyst",
+        "Guard",
+        "Trade Agent"
+      ],
+      "organization": {
+        "id": "org_corporation",
+        "name": "Directorate of the Trade Planet",
+        "complete_weight": 0.78,
+        "leader_title": "director-general",
+        "runtime": {
+          "satisfaction_per_tick": 0.018,
+          "contribution_cost": 0.11,
+          "parameters": {
+            "outside_base": 0.4,
+            "service_base": 0.35,
+            "outside_jitter": 0.02
+          },
+          "allow_rejoin": true
+        },
+        "leader_title_base": "director-general",
+        "leader_title_female": "director-general"
+      },
+      "actions": [
+        {
+          "id": "trade_route",
+          "label": "Open a trade route",
+          "description": "Open a trade route: brings supply, influence and skills.",
+          "organ_id": "trade",
+          "target": "self",
+          "cost": {
+            "energy": 0.03
+          },
+          "cooldown": 1,
+          "max_uses": 2,
+          "ai_priority": 1.0,
+          "template": {
+            "form": "exchange",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "trade",
+            "intention_essence": "trade",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.35,
+            "slope": 1.0,
+            "attack": "supply",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "credit_offer",
+          "label": "Offer a loan",
+          "description": "Offer a loan: buys influence and shakes another's legitimacy and cohesion.",
+          "organ_id": "finance",
+          "target": "weakest",
+          "cost": {
+            "supply": 0.05
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 1.1,
+          "template": {
+            "form": "exchange",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "invest"
+          },
+          "chance": {
+            "base": 0.15,
+            "slope": 1.6,
+            "attack": "influence",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "embargo",
+          "label": "Cut off supplies",
+          "description": "Cut off supplies: hits the rival's supply and cohesion.",
+          "organ_id": "trade",
+          "target": "rival",
+          "cost": {
+            "supply": 0.06
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 1.25,
+          "requires": {
+            "target": {
+              "supply": {
+                "min": 0.2
+              }
+            }
+          },
+          "template": {
+            "form": "coercion",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "blockade"
+          },
+          "chance": {
+            "base": -0.1,
+            "slope": 2.0,
+            "attack": "supply",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "information_broker",
+          "label": "Sell information",
+          "description": "Sell information: brings influence and supply and undermines another's cohesion.",
+          "organ_id": "intelligence",
+          "target": "strongest",
+          "cost": {
+            "energy": 0.04
+          },
+          "cooldown": 1,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.95,
+          "requires": {
+            "self": {
+              "influence": {
+                "min": 0.3
+              }
+            }
+          },
+          "template": {
+            "form": "information",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "analyze"
+          },
+          "chance": {
+            "base": 0.1,
+            "slope": 1.8,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "neutral_hub",
+          "label": "Emphasize neutrality",
+          "description": "Emphasize neutrality: strengthens legitimacy and supply.",
+          "organ_id": "diplomacy",
+          "target": "self",
+          "cost": {
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "once": true,
+          "ai_priority": 0.7,
+          "template": {
+            "form": "meaning",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "negotiate",
+            "intention_essence": "negotiate",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.2,
+            "slope": 1.2,
+            "attack": "legitimacy",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "port_control",
+          "label": "Close the port to one side",
+          "description": "Close the port to one side: pressures its supply and cohesion.",
+          "organ_id": "port",
+          "target": "rival",
+          "cost": {
+            "influence": 0.04,
+            "supply": 0.03
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.7,
+          "ai_priority": 1.05,
+          "requires": {
+            "min_turn": 2
+          },
+          "template": {
+            "form": "coercion",
+            "duration": 72.0
+          },
+          "hints": {
+            "essence": "blockade"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.0,
+            "attack": "supply",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "price_dumping",
+          "label": "Crash market prices",
+          "description": "Crash market prices: ruins the rival, undermining their legitimacy and cohesion.",
+          "organ_id": "finance",
+          "target": "rival",
+          "cost": {
+            "supply": 0.06,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "max_uses": 2,
+          "ai_priority": 0.9,
+          "template": {
+            "form": "exchange",
+            "duration": 72.0
+          },
+          "hints": {
+            "essence": "price_war"
+          },
+          "chance": {
+            "base": 0.0,
+            "slope": 1.8,
+            "attack": "supply",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "bribe_official",
+          "label": "Buy the right official",
+          "description": "Buy the right official: buys influence and supply and undermines another's cohesion.",
+          "organ_id": "agents",
+          "target": "weakest",
+          "cost": {
+            "supply": 0.05,
+            "influence": 0.03
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 1.0,
+          "template": {
+            "form": "coercion",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "bribe"
+          },
+          "chance": {
+            "base": 0.1,
+            "slope": 1.9,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "media_narrative",
+          "label": "Launch a media campaign",
+          "description": "Launch a media campaign: strengthens your legitimacy and undermines another's.",
+          "organ_id": "media",
+          "target": "rival",
+          "cost": {
+            "influence": 0.04,
+            "energy": 0.03
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.75,
+          "ai_priority": 0.9,
+          "template": {
+            "form": "information",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "deceive"
+          },
+          "chance": {
+            "base": 0.05,
+            "slope": 1.8,
+            "attack": "influence",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "security_sweep",
+          "label": "Sweep the port",
+          "description": "Sweep the port: restores order, strengthening cohesion and legitimacy.",
+          "organ_id": "security",
+          "target": "self",
+          "cost": {
+            "supply": 0.03,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.65,
+          "template": {
+            "form": "coercion",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "purge",
+            "intention_essence": "purge",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.3,
+            "slope": 1.1,
+            "attack": "cohesion",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "repair_hub",
+          "label": "Restore infrastructure",
+          "description": "Restore infrastructure: restores supply and cohesion and eases fatigue.",
+          "organ_id": "engineering",
+          "target": "self",
+          "cost": {
+            "supply": 0.02,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "repeat_effect_decay": 0.8,
+          "ai_priority": 0.7,
+          "template": {
+            "form": "provision",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "repair",
+            "intention_essence": "repair",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.35,
+            "slope": 1.0,
+            "attack": "supply",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "buy_silence",
+          "label": "Buy silence",
+          "description": "Buy silence: removes inconvenient information and boosts influence.",
+          "organ_id": "agents",
+          "target": "rival",
+          "cost": {
+            "supply": 0.04,
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "ai_priority": 0.95,
+          "template": {
+            "form": "information",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "bribe",
+            "intention_essence": "bribe",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": 0.1,
+            "slope": 1.8,
+            "attack": "influence",
+            "defense": "legitimacy"
+          }
+        },
+        {
+          "id": "blackmail_operation",
+          "label": "Run blackmail",
+          "description": "Run blackmail: undermines another's cohesion and legitimacy and boosts influence.",
+          "organ_id": "intelligence",
+          "target": "strongest",
+          "cost": {
+            "influence": 0.04
+          },
+          "cooldown": 2,
+          "ai_priority": 0.9,
+          "template": {
+            "form": "information",
+            "duration": 48.0
+          },
+          "hints": {
+            "essence": "blackmail",
+            "intention_essence": "blackmail",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": 0.0,
+            "slope": 2.0,
+            "attack": "influence",
+            "defense": "cohesion"
+          }
+        },
+        {
+          "id": "close_channel",
+          "label": "Sanction the channel",
+          "description": "Sanction the channel: pressures the rival's supply and cohesion.",
+          "organ_id": "diplomacy",
+          "target": "rival",
+          "cost": {
+            "influence": 0.04,
+            "supply": 0.03
+          },
+          "cooldown": 2,
+          "ai_priority": 1.0,
+          "template": {
+            "form": "negotiation",
+            "duration": 24.0
+          },
+          "hints": {
+            "essence": "sanction",
+            "intention_essence": "sanction",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.0,
+            "attack": "supply",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "warehouse_reserves",
+          "label": "Gather warehouse reserves",
+          "description": "Gather warehouse reserves: replenishes supply and cohesion.",
+          "organ_id": "warehouses",
+          "target": "self",
+          "cost": {
+            "influence": 0.02
+          },
+          "cooldown": 2,
+          "ai_priority": 0.8,
+          "template": {
+            "form": "provision",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "hoard",
+            "intention_essence": "hoard",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.35,
+            "slope": 1.0,
+            "attack": "supply",
+            "defense": "supply"
+          }
+        },
+        {
+          "id": "insurance_scheme",
+          "label": "Start an insurance scheme",
+          "description": "Start an insurance scheme: brings influence, legitimacy and supply.",
+          "organ_id": "finance",
+          "target": "self",
+          "cost": {
+            "supply": 0.03
+          },
+          "cooldown": 2,
+          "ai_priority": 0.75,
+          "template": {
+            "form": "exchange",
+            "duration": 336.0
+          },
+          "hints": {
+            "essence": "insure",
+            "intention_essence": "insure",
+            "intention_target": "self"
+          },
+          "chance": {
+            "base": 0.25,
+            "slope": 1.1,
+            "attack": "influence",
+            "defense": "influence"
+          }
+        },
+        {
+          "id": "mercenary_contract",
+          "label": "Hire a mercenary contract",
+          "description": "Hire a mercenary contract: adds fear and cohesion while undermining another's cohesion.",
+          "organ_id": "security",
+          "target": "rival",
+          "cost": {
+            "supply": 0.05
+          },
+          "cooldown": 3,
+          "ai_priority": 0.85,
+          "template": {
+            "form": "coercion",
+            "duration": 168.0
+          },
+          "hints": {
+            "essence": "defend",
+            "intention_essence": "defend",
+            "intention_target": "rival"
+          },
+          "chance": {
+            "base": -0.05,
+            "slope": 2.1,
+            "attack": "fear",
+            "defense": "cohesion"
+          }
+        }
+      ],
+      "income": {
+        "supply": 0.016,
+        "energy": 0.016,
+        "influence": 0.008
+      },
+      "score_assets": {
+        "legitimacy": 0.3,
+        "cohesion": 0.35,
+        "morale": 0.15,
+        "fear": -0.1
+      },
+      "organs": [
+        {
+          "id": "trade",
+          "name": "Trade Office",
+          "kind": "exchange",
+          "description": "The channel through which resources, money and information flow.",
+          "links": [
+            "diplomacy",
+            "finance",
+            "intelligence",
+            "port",
+            "security"
+          ]
+        },
+        {
+          "id": "port",
+          "name": "Port Directorate",
+          "kind": "maintenance",
+          "description": "Port, warehouses and communications: without infrastructure a planet is just a rock.",
+          "links": [
+            "engineering",
+            "trade",
+            "warehouses"
+          ]
+        },
+        {
+          "id": "finance",
+          "name": "Finance Office",
+          "kind": "exchange",
+          "description": "Credit, dumping and the price each side is willing to pay.",
+          "links": [
+            "trade"
+          ]
+        },
+        {
+          "id": "diplomacy",
+          "name": "Diplomatic Office",
+          "kind": "legitimacy",
+          "description": "Neutrality as a service and balance as a way to survive.",
+          "links": [
+            "media",
+            "trade"
+          ]
+        },
+        {
+          "id": "intelligence",
+          "name": "Intelligence Directorate",
+          "kind": "intelligence",
+          "description": "Knowledge of who buys what is worth more than any goods.",
+          "links": [
+            "agents",
+            "trade"
+          ]
+        },
+        {
+          "id": "warehouses",
+          "name": "Warehouse Directorate",
+          "kind": "maintenance",
+          "description": "Stocks that let the planet survive an embargo without losing the channel.",
+          "links": [
+            "port"
+          ]
+        },
+        {
+          "id": "media",
+          "name": "Media Directorate",
+          "kind": "information",
+          "description": "The planet's narrative: everyone needs a broker as long as he speaks of peace.",
+          "links": [
+            "diplomacy"
+          ]
+        },
+        {
+          "id": "agents",
+          "name": "Human Intelligence Directorate",
+          "kind": "intelligence",
+          "description": "Embedding in foreign chancelleries: buying access, not people.",
+          "links": [
+            "intelligence"
+          ],
+          "parent_id": "intelligence",
+          "scales": {
+            "stealth": 0.55
+          },
+          "scale_targets": {
+            "stealth": 0.62
+          }
+        },
+        {
+          "id": "security",
+          "name": "Protection Service",
+          "kind": "coercion",
+          "description": "Security for the port, warehouses and negotiators; force is considered an expense here.",
+          "links": [
+            "trade"
+          ]
+        },
+        {
+          "id": "engineering",
+          "name": "Engineering Directorate",
+          "kind": "maintenance",
+          "description": "Repairing infrastructure and restoring what war treats as expendable.",
+          "links": [
+            "port"
+          ]
+        }
+      ],
+      "role_title_female": "director-general",
+      "role_title_base": "director-general",
+      "organ_interactions": [
+        {
+          "id": "reinforce",
+          "label": "Strengthen the organ",
+          "description": "Shift people and resources: the organ's integrity grows and the faction gains a little cohesion support.",
+          "cost": {
+            "supply": 0.04
+          },
+          "cooldown": 2,
+          "template": {
+            "amount": 0.04,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reinforce_organ"
+          }
+        },
+        {
+          "id": "reform",
+          "label": "Reform",
+          "description": "Change an organ's operating order: moderate growth of integrity and influence at the cost of energy.",
+          "cost": {
+            "energy": 0.035
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.035,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "reform_organ"
+          }
+        },
+        {
+          "id": "purge",
+          "label": "Carry out a purge",
+          "description": "Subordinate an organ to the center: fear and legitimacy rise, but integrity falls.",
+          "cost": {
+            "influence": 0.05
+          },
+          "cooldown": 3,
+          "template": {
+            "amount": 0.05,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "purge_organ"
+          }
+        },
+        {
+          "id": "resupply",
+          "label": "Set up supply",
+          "description": "Pour a reserve into an organ: restores integrity and slightly raises morale.",
+          "cost": {
+            "supply": 0.06
+          },
+          "cooldown": 4,
+          "template": {
+            "amount": 0.06,
+            "duration": 1.0
+          },
+          "hints": {
+            "essence": "resupply_organ"
+          }
+        }
+      ],
+      "automaton": "faction.trade"
+    }
+  },
+  "geometry": {
+    "red": {
+      "schema": 1,
+      "model": "metric_graph",
+      "dimension": 2,
+      "angle_unit": "radian",
+      "composition": "shortest_path",
+      "edges": [
+        {
+          "from": "abwehr",
+          "to": "imperial_staff",
+          "length": 1.5,
+          "kind": "spatial"
+        },
+        {
+          "from": "cathedral",
+          "to": "imperial_staff",
+          "length": 1.3,
+          "kind": "spatial"
+        },
+        {
+          "from": "guard",
+          "to": "imperial_staff",
+          "length": 1.7,
+          "kind": "spatial"
+        },
+        {
+          "from": "imperial_staff",
+          "to": "justice",
+          "length": 1.4,
+          "kind": "spatial"
+        },
+        {
+          "from": "imperial_staff",
+          "to": "propaganda",
+          "length": 1.4,
+          "kind": "spatial"
+        },
+        {
+          "from": "imperial_staff",
+          "to": "wehrmacht",
+          "length": 1.7,
+          "kind": "spatial"
+        },
+        {
+          "from": "guard",
+          "to": "panzerwaffe",
+          "length": 1.6,
+          "kind": "spatial"
+        },
+        {
+          "from": "panzerwaffe",
+          "to": "wehrmacht",
+          "length": 1.8,
+          "kind": "spatial"
+        },
+        {
+          "from": "artillery",
+          "to": "wehrmacht",
+          "length": 2.0,
+          "kind": "spatial"
+        },
+        {
+          "from": "bomber",
+          "to": "wehrmacht",
+          "length": 1.6,
+          "kind": "spatial"
+        },
+        {
+          "from": "medical",
+          "to": "wehrmacht",
+          "length": 1.9,
+          "kind": "spatial"
+        },
+        {
+          "from": "artillery",
+          "to": "bomber",
+          "length": 2.0,
+          "kind": "spatial"
+        },
+        {
+          "from": "bomber",
+          "to": "guard",
+          "length": 1.6,
+          "kind": "spatial"
+        },
+        {
+          "from": "abwehr",
+          "to": "cyber",
+          "length": 2.2,
+          "kind": "spatial"
+        },
+        {
+          "from": "justice",
+          "to": "medical",
+          "length": 2.2,
+          "kind": "spatial"
+        }
+      ],
+      "orientation": {
+        "imperial_staff": [
+          {
+            "to": "abwehr",
+            "turn": 1.204277
+          },
+          {
+            "to": "cathedral",
+            "turn": 0.890118
+          },
+          {
+            "to": "guard",
+            "turn": 1.047198
+          },
+          {
+            "to": "justice",
+            "turn": 1.204277
+          },
+          {
+            "to": "propaganda",
+            "turn": 0.890118
+          },
+          {
+            "to": "wehrmacht",
+            "turn": 1.047197
+          }
+        ],
+        "panzerwaffe": [
+          {
+            "to": "guard",
+            "turn": 3.141593
+          },
+          {
+            "to": "wehrmacht",
+            "turn": 3.141593
+          }
+        ],
+        "wehrmacht": [
+          {
+            "to": "imperial_staff",
+            "turn": 1.101177
+          },
+          {
+            "to": "panzerwaffe",
+            "turn": 1.295502
+          },
+          {
+            "to": "artillery",
+            "turn": 1.489827
+          },
+          {
+            "to": "bomber",
+            "turn": 1.101177
+          },
+          {
+            "to": "medical",
+            "turn": 1.295502
+          }
+        ],
+        "artillery": [
+          {
+            "to": "wehrmacht",
+            "turn": 3.141593
+          },
+          {
+            "to": "bomber",
+            "turn": 3.141593
+          }
+        ],
+        "bomber": [
+          {
+            "to": "wehrmacht",
+            "turn": 1.780236
+          },
+          {
+            "to": "artillery",
+            "turn": 2.094395
+          },
+          {
+            "to": "guard",
+            "turn": 2.408554
+          }
+        ],
+        "abwehr": [
+          {
+            "to": "imperial_staff",
+            "turn": 3.141593
+          },
+          {
+            "to": "cyber",
+            "turn": 3.141593
+          }
+        ],
+        "propaganda": [
+          {
+            "to": "imperial_staff",
+            "turn": 6.283185
+          }
+        ],
+        "guard": [
+          {
+            "to": "imperial_staff",
+            "turn": 2.408554
+          },
+          {
+            "to": "panzerwaffe",
+            "turn": 1.780236
+          },
+          {
+            "to": "bomber",
+            "turn": 2.094395
+          }
+        ],
+        "justice": [
+          {
+            "to": "imperial_staff",
+            "turn": 3.141593
+          },
+          {
+            "to": "medical",
+            "turn": 3.141593
+          }
+        ],
+        "cathedral": [
+          {
+            "to": "imperial_staff",
+            "turn": 6.283185
+          }
+        ],
+        "medical": [
+          {
+            "to": "wehrmacht",
+            "turn": 3.141593
+          },
+          {
+            "to": "justice",
+            "turn": 3.141593
+          }
+        ],
+        "cyber": [
+          {
+            "to": "abwehr",
+            "turn": 6.283185
+          }
+        ]
+      }
+    },
+    "blue": {
+      "schema": 1,
+      "model": "metric_graph",
+      "dimension": 2,
+      "angle_unit": "radian",
+      "composition": "shortest_path",
+      "edges": [
+        {
+          "from": "cyber",
+          "to": "general_staff",
+          "length": 1.5,
+          "kind": "spatial"
+        },
+        {
+          "from": "diplomacy",
+          "to": "general_staff",
+          "length": 1.6,
+          "kind": "spatial"
+        },
+        {
+          "from": "field_corps",
+          "to": "general_staff",
+          "length": 1.7,
+          "kind": "spatial"
+        },
+        {
+          "from": "general_staff",
+          "to": "parliament",
+          "length": 1.1,
+          "kind": "spatial"
+        },
+        {
+          "from": "general_staff",
+          "to": "propaganda",
+          "length": 1.4,
+          "kind": "spatial"
+        },
+        {
+          "from": "parliament",
+          "to": "rights",
+          "length": 1.6,
+          "kind": "spatial"
+        },
+        {
+          "from": "field_corps",
+          "to": "medical",
+          "length": 1.7,
+          "kind": "spatial"
+        },
+        {
+          "from": "field_corps",
+          "to": "precision",
+          "length": 1.8,
+          "kind": "spatial"
+        },
+        {
+          "from": "agents",
+          "to": "cyber",
+          "length": 2.4,
+          "kind": "spatial"
+        },
+        {
+          "from": "propaganda",
+          "to": "radio",
+          "length": 1.4,
+          "kind": "spatial"
+        },
+        {
+          "from": "diplomacy",
+          "to": "medical",
+          "length": 2.0,
+          "kind": "spatial"
+        }
+      ],
+      "orientation": {
+        "general_staff": [
+          {
+            "to": "cyber",
+            "turn": 1.220036
+          },
+          {
+            "to": "diplomacy",
+            "turn": 1.403041
+          },
+          {
+            "to": "field_corps",
+            "turn": 1.037031
+          },
+          {
+            "to": "parliament",
+            "turn": 1.220036
+          },
+          {
+            "to": "propaganda",
+            "turn": 1.403041
+          }
+        ],
+        "parliament": [
+          {
+            "to": "general_staff",
+            "turn": 3.141593
+          },
+          {
+            "to": "rights",
+            "turn": 3.141593
+          }
+        ],
+        "field_corps": [
+          {
+            "to": "general_staff",
+            "turn": 2.408554
+          },
+          {
+            "to": "medical",
+            "turn": 1.780236
+          },
+          {
+            "to": "precision",
+            "turn": 2.094395
+          }
+        ],
+        "precision": [
+          {
+            "to": "field_corps",
+            "turn": 6.283185
+          }
+        ],
+        "cyber": [
+          {
+            "to": "general_staff",
+            "turn": 3.141593
+          },
+          {
+            "to": "agents",
+            "turn": 3.141593
+          }
+        ],
+        "radio": [
+          {
+            "to": "propaganda",
+            "turn": 6.283185
+          }
+        ],
+        "propaganda": [
+          {
+            "to": "general_staff",
+            "turn": 3.141593
+          },
+          {
+            "to": "radio",
+            "turn": 3.141593
+          }
+        ],
+        "rights": [
+          {
+            "to": "parliament",
+            "turn": 6.283185
+          }
+        ],
+        "diplomacy": [
+          {
+            "to": "general_staff",
+            "turn": 3.141593
+          },
+          {
+            "to": "medical",
+            "turn": 3.141593
+          }
+        ],
+        "agents": [
+          {
+            "to": "cyber",
+            "turn": 6.283185
+          }
+        ],
+        "medical": [
+          {
+            "to": "field_corps",
+            "turn": 3.141593
+          },
+          {
+            "to": "diplomacy",
+            "turn": 3.141593
+          }
+        ]
+      }
+    },
+    "green": {
+      "schema": 1,
+      "model": "metric_graph",
+      "dimension": 2,
+      "angle_unit": "radian",
+      "composition": "shortest_path",
+      "edges": [
+        {
+          "from": "agents",
+          "to": "preaching",
+          "length": 1.7,
+          "kind": "spatial"
+        },
+        {
+          "from": "communities",
+          "to": "preaching",
+          "length": 1.8,
+          "kind": "spatial"
+        },
+        {
+          "from": "knights",
+          "to": "preaching",
+          "length": 1.9,
+          "kind": "spatial"
+        },
+        {
+          "from": "preaching",
+          "to": "printing",
+          "length": 1.4,
+          "kind": "spatial"
+        },
+        {
+          "from": "preaching",
+          "to": "rites",
+          "length": 1.5,
+          "kind": "spatial"
+        },
+        {
+          "from": "charity",
+          "to": "communities",
+          "length": 1.85,
+          "kind": "spatial"
+        },
+        {
+          "from": "communities",
+          "to": "scriptorium",
+          "length": 1.5,
+          "kind": "spatial"
+        },
+        {
+          "from": "scriptorium",
+          "to": "synedrion",
+          "length": 1.4,
+          "kind": "spatial"
+        }
+      ],
+      "orientation": {
+        "preaching": [
+          {
+            "to": "agents",
+            "turn": 1.101177
+          },
+          {
+            "to": "communities",
+            "turn": 1.295502
+          },
+          {
+            "to": "knights",
+            "turn": 1.489827
+          },
+          {
+            "to": "printing",
+            "turn": 1.101177
+          },
+          {
+            "to": "rites",
+            "turn": 1.295502
+          }
+        ],
+        "communities": [
+          {
+            "to": "preaching",
+            "turn": 2.408554
+          },
+          {
+            "to": "charity",
+            "turn": 1.780236
+          },
+          {
+            "to": "scriptorium",
+            "turn": 2.094395
+          }
+        ],
+        "charity": [
+          {
+            "to": "communities",
+            "turn": 6.283185
+          }
+        ],
+        "scriptorium": [
+          {
+            "to": "communities",
+            "turn": 3.141593
+          },
+          {
+            "to": "synedrion",
+            "turn": 3.141593
+          }
+        ],
+        "synedrion": [
+          {
+            "to": "scriptorium",
+            "turn": 6.283185
+          }
+        ],
+        "knights": [
+          {
+            "to": "preaching",
+            "turn": 6.283185
+          }
+        ],
+        "agents": [
+          {
+            "to": "preaching",
+            "turn": 6.283185
+          }
+        ],
+        "printing": [
+          {
+            "to": "preaching",
+            "turn": 6.283185
+          }
+        ],
+        "rites": [
+          {
+            "to": "preaching",
+            "turn": 6.283185
+          }
+        ]
+      }
+    },
+    "amber": {
+      "schema": 1,
+      "model": "metric_graph",
+      "dimension": 2,
+      "angle_unit": "radian",
+      "composition": "shortest_path",
+      "edges": [
+        {
+          "from": "diplomacy",
+          "to": "trade",
+          "length": 1.25,
+          "kind": "spatial"
+        },
+        {
+          "from": "finance",
+          "to": "trade",
+          "length": 1.5,
+          "kind": "spatial"
+        },
+        {
+          "from": "intelligence",
+          "to": "trade",
+          "length": 2.05,
+          "kind": "spatial"
+        },
+        {
+          "from": "port",
+          "to": "trade",
+          "length": 1.55,
+          "kind": "spatial"
+        },
+        {
+          "from": "security",
+          "to": "trade",
+          "length": 1.65,
+          "kind": "spatial"
+        },
+        {
+          "from": "engineering",
+          "to": "port",
+          "length": 2.2,
+          "kind": "spatial"
+        },
+        {
+          "from": "port",
+          "to": "warehouses",
+          "length": 1.8,
+          "kind": "spatial"
+        },
+        {
+          "from": "diplomacy",
+          "to": "media",
+          "length": 1.5,
+          "kind": "spatial"
+        },
+        {
+          "from": "agents",
+          "to": "intelligence",
+          "length": 2.4,
+          "kind": "spatial"
+        }
+      ],
+      "orientation": {
+        "trade": [
+          {
+            "to": "diplomacy",
+            "turn": 1.445133
+          },
+          {
+            "to": "finance",
+            "turn": 1.068142
+          },
+          {
+            "to": "intelligence",
+            "turn": 1.256637
+          },
+          {
+            "to": "port",
+            "turn": 1.445133
+          },
+          {
+            "to": "security",
+            "turn": 1.06814
+          }
+        ],
+        "port": [
+          {
+            "to": "trade",
+            "turn": 2.094395
+          },
+          {
+            "to": "engineering",
+            "turn": 2.408554
+          },
+          {
+            "to": "warehouses",
+            "turn": 1.780236
+          }
+        ],
+        "finance": [
+          {
+            "to": "trade",
+            "turn": 6.283185
+          }
+        ],
+        "diplomacy": [
+          {
+            "to": "trade",
+            "turn": 3.141593
+          },
+          {
+            "to": "media",
+            "turn": 3.141593
+          }
+        ],
+        "intelligence": [
+          {
+            "to": "trade",
+            "turn": 3.141593
+          },
+          {
+            "to": "agents",
+            "turn": 3.141593
+          }
+        ],
+        "warehouses": [
+          {
+            "to": "port",
+            "turn": 6.283185
+          }
+        ],
+        "media": [
+          {
+            "to": "diplomacy",
+            "turn": 6.283185
+          }
+        ],
+        "agents": [
+          {
+            "to": "intelligence",
+            "turn": 6.283185
+          }
+        ],
+        "security": [
+          {
+            "to": "trade",
+            "turn": 6.283185
+          }
+        ],
+        "engineering": [
+          {
+            "to": "port",
+            "turn": 6.283185
+          }
+        ]
+      }
+    }
+  },
+  "automaton_interactions": [
+    {
+      "id": "coordinate",
+      "label": "Coordinate work",
+      "description": "The source automaton coordinates work with another automaton: the target gains support and the faction gains a little cohesion.",
+      "relation": "any",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "coordinate_automata"
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Transfer a reserve",
+      "description": "The source gives part of its people and supplies to the target automaton.",
+      "relation": "any",
+      "cost": {
+        "supply": 0.03
+      },
+      "cooldown": 2,
+      "template": {
+        "amount": 0.03,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "transfer_reserve"
+      }
+    },
+    {
+      "id": "directive",
+      "label": "Issue a directive",
+      "description": "A directive to a linked network automaton: joint work strengthens the target and the faction's legitimacy.",
+      "relation": "linked",
+      "cost": {
+        "influence": 0.03
+      },
+      "cooldown": 3,
+      "template": {
+        "amount": 0.03,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "directive"
+      }
+    },
+    {
+      "id": "escalate",
+      "label": "Request support",
+      "description": "The automaton asks a linked network node for support.",
+      "relation": "linked",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 3,
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "escalate_support"
+      }
+    }
+  ],
+  "character_interactions": [
+    {
+      "id": "promote",
+      "label": "Promote",
+      "description": "A promotion meets the need for status and raises loyalty, but costs influence.",
+      "cost": {
+        "influence": 0.04
+      },
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.08,
+          "affinity": 0.04
+        }
+      },
+      "template": {
+        "amount": 0.04,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "promote"
+      }
+    },
+    {
+      "id": "reward",
+      "label": "Reward",
+      "description": "A reward raises morale and lowers fatigue.",
+      "cost": {
+        "supply": 0.03,
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.05,
+          "affinity": 0.05
+        }
+      },
+      "template": {
+        "amount": 0.05,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "reward"
+      }
+    },
+    {
+      "id": "feed",
+      "label": "Feed",
+      "description": "A ration meets hunger and thirst; the faction's supply is spent.",
+      "cost": {
+        "supply": 0.02
+      },
+      "cooldown": 1,
+      "allow_self": true,
+      "self_only": true,
+      "needs": {
+        "hunger": -0.22,
+        "thirst": -0.18
+      },
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.01,
+          "affinity": 0.02
+        }
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 2.0
+      },
+      "hints": {
+        "essence": "maintain"
+      }
+    },
+    {
+      "id": "rest",
+      "label": "Grant rest",
+      "description": "Rest eases fatigue and anxiety.",
+      "cost": {
+        "energy": 0.01
+      },
+      "cooldown": 2,
+      "allow_self": true,
+      "self_only": true,
+      "needs": {
+        "fatigue": -0.25,
+        "anxiety": -0.06
+      },
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.01,
+          "affinity": 0.01
+        }
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 4.0
+      },
+      "hints": {
+        "essence": "rest"
+      }
+    },
+    {
+      "id": "treat",
+      "label": "Care for",
+      "description": "Care meets the need for health and lowers fatigue; it requires supply.",
+      "cost": {
+        "supply": 0.03,
+        "influence": 0.02
+      },
+      "cooldown": 3,
+      "allow_self": true,
+      "self_only": true,
+      "needs": {
+        "health": -0.25,
+        "fatigue": -0.05
+      },
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.03,
+          "affinity": 0.03
+        }
+      },
+      "template": {
+        "amount": 0.03,
+        "duration": 6.0
+      },
+      "hints": {
+        "essence": "repair"
+      }
+    },
+    {
+      "id": "reassure",
+      "label": "Support",
+      "description": "Personal support lowers fear, anxiety and loneliness.",
+      "cost": {
+        "energy": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.04,
+          "fear": -0.05
+        }
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "reassure"
+      }
+    },
+    {
+      "id": "interrogate",
+      "label": "Interrogate",
+      "description": "A harsh interrogation raises fear and anxiety and lowers loyalty, but yields knowledge.",
+      "cost": {
+        "influence": 0.03,
+        "energy": 0.02
+      },
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "fear": 0.1,
+          "trust": -0.08,
+          "respect": -0.04
+        }
+      },
+      "template": {
+        "amount": 0.05,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "interrogate"
+      }
+    },
+    {
+      "id": "social_command",
+      "label": "Order",
+      "description": "A direct order raises anxiety and lowers status ambitions.",
+      "cooldown": 1,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "fear": 0.04,
+          "respect": 0.03
+        }
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_command"
+      }
+    },
+    {
+      "id": "social_promise",
+      "label": "Promise",
+      "description": "A promise raises trust and morale, but binds the speaker to an obligation.",
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.06
+        }
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_promise"
+      }
+    },
+    {
+      "id": "social_threat",
+      "label": "Threat",
+      "description": "A threat raises fear and anxiety and undermines loyalty.",
+      "cooldown": 3,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "fear": 0.1,
+          "trust": -0.06
+        }
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_threat"
+      }
+    },
+    {
+      "id": "social_offer",
+      "label": "Offer",
+      "description": "A deal offer raises morale and loyalty.",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.04,
+          "affinity": 0.03
+        }
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_offer"
+      }
+    },
+    {
+      "id": "social_apology",
+      "label": "Apology",
+      "description": "An apology lowers fear and anxiety and restores loyalty.",
+      "cooldown": 2,
+      "allow_self": false,
+      "relations": {
+        "source": "character",
+        "axes": {
+          "trust": 0.06,
+          "fear": -0.04
+        }
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "social_apology"
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Transfer",
+      "description": "A transfer to another organ takes a slot and days. The old post is freed and the new organ gains a person.",
+      "cost": {
+        "influence": 0.02
+      },
+      "cooldown": 2,
+      "allow_self": false,
+      "target": "organ",
+      "vacate_post": true,
+      "post_after_transfer": "Seconded",
+      "template": {
+        "duration": 1.0
+      },
+      "hints": {
+        "essence": "transfer"
+      }
+    }
+  ],
+  "map": {
+    "schema": 1,
+    "model": "metric_graph",
+    "dimension": 2,
+    "angle_unit": "radian",
+    "composition": "shortest_path",
+    "edges": [
+      {"from": "red", "to": "blue", "length": 2.0},
+      {"from": "red", "to": "green", "length": 3.0},
+      {"from": "red", "to": "amber", "length": 2.4},
+      {"from": "blue", "to": "green", "length": 2.8},
+      {"from": "blue", "to": "amber", "length": 1.6},
+      {"from": "green", "to": "amber", "length": 2.2}
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "title": "Simple commonsense facts for dialogue and the world",
+  "description": "A distilled set of subject-relation-object facts. The basis is LLM-generated facts that were reviewed and supplemented by hand. Raw dumps live in raw/ and are not used in the game.",
+  "fields": {
+    "s": "subject/phrase/cause",
+    "r": "relation from relations",
+    "o": "object/act/mode/consequence",
+    "weight": "confidence 0..1",
+    "lang": "language, currently only ru",
+    "origin": "curated — reviewed by a human, llm — raw dump",
+    "source": "record provenance: author or seed"
+  },
+  "relations": {
+    "IsA": "the phrase expresses a speech act; the entity belongs to a class",
+    "UsedIn": "the marker is used in a speech mode",
+    "UsedFor": "the purpose of an entity or verb",
+    "HasProperty": "a property of an entity",
+    "Causes": "the cause produces the consequence",
+    "ResultsIn": "the action leads to the result",
+    "Prevents": "the factor lowers the likelihood of the consequence",
+    "Reduces": "the factor weakens the state",
+    "Increases": "the factor strengthens the state"
+  },
+  "acts": [
+    "apology",
+    "beg_pardon",
+    "bless",
+    "command",
+    "confess",
+    "console",
+    "flirt",
+    "oath",
+    "offer",
+    "promise",
+    "propose",
+    "threat",
+    "request",
+    "question",
+    "statement",
+    "agreement",
+    "refusal",
+    "greeting",
+    "farewell",
+    "thanks",
+    "suggestion",
+    "warning",
+    "invitation",
+    "condolence",
+    "compliment",
+    "insult",
+    "denial"
+  ],
+  "modes": [
+    "argument",
+    "consolation",
+    "flirtation",
+    "insult",
+    "poetry",
+    "quarrel"
+  ],
+  "style_hints": {
+    "argument": "official",
+    "consolation": "friendly",
+    "flirtation": "romantic",
+    "insult": "hostile",
+    "poetry": "romantic",
+    "quarrel": "hostile"
+  },
+  "languages": [
+    "en"
+  ],
+  "origins": [
+    "curated",
+    "llm"
+  ],
+  "files": {
+    "speech_acts.jsonl": {
+      "required_relation": "IsA",
+      "object_in": "acts"
+    },
+    "mode_markers.jsonl": {
+      "required_relation": "UsedIn",
+      "object_in": "modes"
+    },
+    "social_causes.jsonl": {
+      "relations": [
+        "Causes",
+        "ResultsIn",
+        "Prevents",
+        "Reduces",
+        "Increases",
+        "UsedFor"
+      ]
+    },
+    "entities.jsonl": {
+      "relations": [
+        "IsA",
+        "UsedFor",
+        "HasProperty"
+      ]
+    }
+  },
+  "raw": "raw/*.jsonl — Mistral-7B source dumps, kept for provenance only; the loader and linter do not read them."
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ozvering.local/schemas/event_item.schema.json",
+  "title": "Single campaign event",
+  "description": "An element of events from configs/systems/events.json. Validated separately because the linter may receive a list of events without the catalog.",
+  "$ref": "https://ozvering.local/schemas/event.schema.json#/$defs/event"
+}

@@ -421,8 +421,8 @@ venv/bin/python -m pytest -q tests/test_geometry.py
 
 * [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) — кампания, органы,
   работы и автоматы.
-* [`DATA_DRIVEN_CORE_PLAN.md`](DATA_DRIVEN_CORE_PLAN.md) — общий план
+* [`DATA_DRIVEN_CORE_PLAN.md`](history/DATA_DRIVEN_CORE_PLAN.md) — общий план
   Data-Driven ядра.
-* [`DATA_DRIVEN_CORE_GAPS.md`](DATA_DRIVEN_CORE_GAPS.md) — аудит пробелов.
+* [`DATA_DRIVEN_CORE_GAPS.md`](history/DATA_DRIVEN_CORE_GAPS.md) — аудит пробелов.
 * [`CONTENT.md`](CONTENT.md) — карта JSON-контента.
 * [`ONBOARDING.md`](ONBOARDING.md) — навигация по проекту.

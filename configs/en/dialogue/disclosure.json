@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "default": "honest",
+  "salt": "disclosure",
+  "policies": {
+    "honest": {
+      "outcome": "truth"
+    },
+    "partial": {
+      "outcome": "partial",
+      "prefix": "I know a thing or two, but not all of it: "
+    },
+    "withhold": {
+      "outcome": "withhold",
+      "text": "I will not speak of that."
+    },
+    "evasive": {
+      "outcome": "evade",
+      "text": "That depends on what counts as an answer."
+    },
+    "lie": {
+      "outcome": "lie",
+      "yes": "No, that is not so.",
+      "no": "Yes, that is so.",
+      "other": "No, that is not so."
+    }
+  }
+}

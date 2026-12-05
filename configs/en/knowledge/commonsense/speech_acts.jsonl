@@ -1,0 +1,298 @@
+{"s": "forgive me", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "forgive me, please", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "sorry", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "excuse me", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I apologize", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I do apologize", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I beg your pardon", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please accept my apologies", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "guilty", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I was wrong", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I'm sorry", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "excuse my behavior", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "don't be angry", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "pardon me", "r": "IsA", "o": "apology", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "have mercy", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "have mercy on me", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "spare me", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please spare me", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "show mercy", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "show me mercy", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "don't execute me", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "be merciful", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I beg for mercy", "r": "IsA", "o": "beg_pardon", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give a blessing", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give your blessing", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I bless", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "may it protect you", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "may it be with you", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "may it stay with you", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "have a safe journey", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "in peace", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "be blessed", "r": "IsA", "o": "bless", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I order", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give an order", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give the order", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give the order, please", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I give orders", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give orders", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "obey", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "obey, please", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "immediately", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "do it", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "stop", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "be quiet", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "don't do it", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I forbid", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "call me", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "translate", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "as soon as possible", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hear the order", "r": "IsA", "o": "command", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I confess", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I admit it", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I admit my guilt", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I did it", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "my fault", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I confess everything", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I repent", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am not telling the truth", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I deceived you", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it is my fault", "r": "IsA", "o": "confess", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "don't cry", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "don't be sad", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "calm down", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please calm down", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am here", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am with you", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it will all pass", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I sympathize", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I feel sorry for you", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "accept my condolences", "r": "IsA", "o": "console", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are beautiful", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are wonderful", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are lovely", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are handsome", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I like you", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I really like you", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I missed you", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I have missed you", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let's have dinner together", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are delightful", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are charming", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am in love", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I'm in love", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "kiss me", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hug me", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are my sun", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are my light", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am thinking of you", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I dream of you", "r": "IsA", "o": "flirt", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I swear", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I swear on my honor", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I give my word", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I take an oath", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I commit", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I promise by", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let me be punished", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "here is my oath", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I swear on my life", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "word of honor", "r": "IsA", "o": "oath", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "allow me to suggest", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I want to offer", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let's discuss", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "maybe we should discuss", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "take", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "accept from me", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am ready to help", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I can help", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let's make a deal", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I offer a deal", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I offer peace", "r": "IsA", "o": "offer", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I promise", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I give you my word", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will do it", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I'll do it", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I won't let you down", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will keep my word", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will return it", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will come", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will write", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will help", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I promise to help", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I guarantee", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I give my promise", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will not forget", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will fix everything", "r": "IsA", "o": "promise", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "will you marry me", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "be my wife", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "be my husband", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "become my wife", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "become my husband", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I offer my hand and heart", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I ask for your hand", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you will become my wife", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you will become my husband", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let's get engaged", "r": "IsA", "o": "propose", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I'll kill you", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will kill you", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you will regret it", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you'll be sorry", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will destroy you", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "blame yourself", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "do that again and you'll pay", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will get you", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "don't push me", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will find you", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you will be sorry", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I threaten", "r": "IsA", "o": "threat", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I ask", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I request", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I ask you", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "help", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please help", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "could you", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "could you help", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "show me", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "show it to me", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "tell me", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "tell it to me", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bring me", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "give me", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "may I ask", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "do a favor", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please don't refuse", "r": "IsA", "o": "request", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "may I", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "can you", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "is it possible", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I don't understand", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "how is that", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "why so", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "what does this mean", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "where is it", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "who is this", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "when will that be", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "is that so", "r": "IsA", "o": "question", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am speaking", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am telling the truth", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I heard", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I said", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I inform", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I declare", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I announce", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I confirm", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I deny", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I refute", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I don't know", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I have", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it is my point of view", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it is my thought", "r": "IsA", "o": "statement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "yes", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I agree", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I do agree", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am in agreement", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I agree with you", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "okay", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "agreed", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let's do this", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am in favor", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I accept", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I support", "r": "IsA", "o": "agreement", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "no", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I can't", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am unable", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I refuse", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I must refuse", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am not ready", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I won't", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will not", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "that is out of the question", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "alas, no", "r": "IsA", "o": "refusal", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hello", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hi", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "good day", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "good afternoon", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "good evening", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "good morning", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I greet you", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "glad to see you", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "good to see you", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "my respects", "r": "IsA", "o": "greeting", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "bye", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "goodbye", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "adieu", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "farewell to you", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "see you", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "see you soon", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "all the best", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "happily", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "good night", "r": "IsA", "o": "farewell", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "thank you", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "many thanks", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I thank you", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "grateful", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "much obliged", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am grateful to you", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "very grateful", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "thanks for the help", "r": "IsA", "o": "thanks", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I offer", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I advise", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I recommend", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let's do it", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "let's begin", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "maybe we should try", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it is worth thinking about", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I would advise", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it would be nice", "r": "IsA", "o": "suggestion", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I warn", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "carefully", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "beware", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "be careful", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I don't recommend it", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it is dangerous", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "don't do that", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "think before", "r": "IsA", "o": "warning", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I invite", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "come in", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please come in", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "come", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "please come", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I will wait", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I am expecting you", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "share a meal with me", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "visit my home", "r": "IsA", "o": "invitation", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I offer my condolences", "r": "IsA", "o": "condolence", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "my condolences", "r": "IsA", "o": "condolence", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I mourn", "r": "IsA", "o": "condolence", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I share your sorrow", "r": "IsA", "o": "condolence", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I'm sorry for your loss", "r": "IsA", "o": "condolence", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "hold on", "r": "IsA", "o": "condolence", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "stay strong", "r": "IsA", "o": "condolence", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are smart", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "well done", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you have golden hands", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you did great", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you look good", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are talented", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I admire you", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are a worthy person", "r": "IsA", "o": "compliment", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "fool", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "idiot", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "blockhead", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "worthless wretch", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "scoundrel", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "villain", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are pathetic", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are a coward", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "shut up", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are worthless", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "despicable", "r": "IsA", "o": "insult", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "that is not so", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "untruth", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I don't believe it", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "it can't be", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "you are mistaken", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "that is a lie", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "I did not do it", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}
+{"s": "not me", "r": "IsA", "o": "denial", "weight": 0.9, "lang": "en", "origin": "curated", "source": "author"}

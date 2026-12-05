@@ -342,7 +342,9 @@ def test_action_requirements_check_target_assets():
         item["id"]: item for item in campaign.action_options("amber")
     }
     assert options["embargo"]["enabled"] is False
-    assert "цель: снабжение ≥ 0.20" in options["embargo"]["reason"]
+    reason = options["embargo"]["reason"]
+    assert "≥ 0.20" in reason
+    assert "снабжение" in reason or "supply" in reason
 
 
 def test_cooldowns_prevent_automata_from_repeating_a_work_next_turn():

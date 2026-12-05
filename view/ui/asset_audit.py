@@ -14,6 +14,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 import json
@@ -21,7 +22,7 @@ import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-PRESENTATION_PATH = BASE_DIR / "configs" / "view" / "presentation.json"
+PRESENTATION_PATH = config_root() / "view" / "presentation.json"
 IMAGE_KEYS = ("image", "background", "portrait", "icon", "illustration")
 
 

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "aliases": {
+    "faction_empire": "empire",
+    "faction_republic": "republic",
+    "faction_cult": "cult",
+    "faction_corporation": "corporation",
+    "empire_campaign": "empire",
+    "republic_campaign": "republic",
+    "cult_campaign": "cult",
+    "corporation_campaign": "corporation"
+  },
+  "policies": {
+    "empire": {
+      "label": "Empire",
+      "mode": "cultures",
+      "cultures": {
+        "germanic": 8.0,
+        "nordic": 1.2,
+        "anglo": 1.0,
+        "french": 1.0,
+        "italian": 1.0,
+        "iberian": 1.0,
+        "celtic": 1.0,
+        "greek": 1.0,
+        "russian": 0.8
+      },
+      "themes": {},
+      "allow_epithets": false
+    },
+    "republic": {
+      "label": "Republic",
+      "mode": "cultures",
+      "cultures": {
+        "*": 1.0
+      },
+      "themes": {
+        "*": 0.2
+      },
+      "allow_epithets": false
+    },
+    "cult": {
+      "label": "Earth Cult",
+      "mode": "epithets",
+      "epithets": [
+        "Voice of the Earth",
+        "Hand of Dawn",
+        "Keeper of the Seed",
+        "Flame of the Community",
+        "Witness of the Roots",
+        "Shadow of the Martyr",
+        "Mouth of Clay",
+        "Guardian of the Spring",
+        "Bearer of the Covenant",
+        "Ashes of Hope",
+        "Blade of the Earth",
+        "Light of the Sanhedrin",
+        "Voice of the Grave",
+        "Hand of Mercy",
+        "Keeper of the Threshold",
+        "Servant of Dawn",
+        "Eye of the Storm",
+        "Word of the Grass",
+        "Bread of the Community",
+        "Cup of Suffering",
+        "Staff of the Wanderer",
+        "Crown of Endurance",
+        "Hammer of Truth",
+        "Sickle of the Harvest",
+        "Cloak of Humility",
+        "Key to the Garden",
+        "Candle of the Cave",
+        "Bone of the Ancestor",
+        "Blood of the Grain",
+        "Spark of Heaven",
+        "Ship of the Earth",
+        "Gates of Morning",
+        "Song of the Spring",
+        "Shadow of the Cathedral",
+        "Voice of the Martyr",
+        "Hand of Grace",
+        "Keeper of the Hearth",
+        "Guardian of the Bones",
+        "Vessel of Faith",
+        "Banner of the Community",
+        "Salt of the Earth",
+        "Bread of Heaven",
+        "Stone of the First House",
+        "Wind over the Field",
+        "Rain on the Palms",
+        "Fire in the Clay",
+        "Smoke over the Grave",
+        "Dust and Seed"
+      ],
+      "patterns": [
+        "{epithet}"
+      ]
+    },
+    "corporation": {
+      "label": "Trade Planet",
+      "mode": "cultures",
+      "cultures": {
+        "*": 1.0
+      },
+      "themes": {
+        "*": 1.0
+      },
+      "allow_epithets": false
+    }
+  }
+}

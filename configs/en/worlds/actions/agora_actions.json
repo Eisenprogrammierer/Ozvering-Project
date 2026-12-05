@@ -1,0 +1,222 @@
+{
+  "description": "An open catalog of Agora's worldly actions. Actions on existing forms are added by this file and require no Python changes.",
+  "actions": [
+    {
+      "id": "calm_crowd",
+      "label": "Calm the Street",
+      "aliases": ["act_calm_crowd"],
+      "phrases": ["Calm the street"],
+      "category": "Care",
+      "description": "Listen, speak calmly, and give the street room to breathe. This is not an order but work with people.",
+      "form": "care",
+      "actor": {},
+      "target": {
+        "required": false,
+        "kinds": [
+          "place",
+          "institution",
+          "asset"
+        ]
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "info",
+          "topic": "calm",
+          "confidence": 0.6
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "success_chance": 0.8,
+      "success": {
+        "chance": 0.8,
+        "text": "The street listens: tension eases, and people remember you as someone who knows how to talk.",
+        "effects": {
+          "node": {
+            "cohesion": 0.02
+          },
+          "player": {
+            "standing": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "Your words dissolve into the noise; someone walks away before hearing you out.",
+        "effects": {
+          "node": {
+            "cohesion": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "hug",
+      "label": "Embrace",
+      "aliases": ["act_hug"],
+      "phrases": ["Embrace him", "Embrace me"],
+      "category": "Care",
+      "description": "A physical gesture of support. It changes one person's attitude, not a structure's.",
+      "form": "care",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "character"
+        ],
+        "exclude_self": true
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0
+      },
+      "cost": {
+        "player": {
+          "influence": 0.01
+        }
+      },
+      "success_chance": 0.85,
+      "success": {
+        "chance": 0.85,
+        "text": "The person responds to the gesture—not with words, but by staying close.",
+        "effects": {
+          "target": {
+            "affinity": 0.05,
+            "trust": 0.03,
+            "family": 0.02,
+            "romance": 0.01
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.15,
+        "text": "The gesture comes too early; the person takes a step back.",
+        "effects": {
+          "target": {
+            "affinity": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "offer_gift",
+      "label": "Give a Gift",
+      "aliases": ["act_offer_gift"],
+      "category": "Exchange",
+      "description": "Give an object or a token of attention to a specific person, or leave an item as a gift.",
+      "form": "exchange",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "character",
+          "item"
+        ],
+        "exclude_self": true
+      },
+      "template": {
+        "amount": 0.02,
+        "duration": 1.0,
+        "payload": {
+          "kind": "item",
+          "item_id": "personal_token",
+          "quantity": 1.0
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.02
+        }
+      },
+      "success_chance": 0.8,
+      "success": {
+        "chance": 0.8,
+        "text": "The gift is accepted: the object remains an object, but a bond of attention now exists between you.",
+        "effects": {
+          "target": {
+            "affinity": 0.04,
+            "trust": 0.02,
+            "romance": 0.02
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.2,
+        "text": "The gift is accepted politely, but without warmth.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    },
+    {
+      "id": "cite_law",
+      "label": "Cite a Norm",
+      "aliases": ["act_cite_law"],
+      "phrases": ["Cited a norm"],
+      "category": "Information",
+      "description": "Name a law or custom so that it becomes an argument in the conversation.",
+      "form": "information",
+      "actor": {},
+      "target": {
+        "required": true,
+        "kinds": [
+          "norm"
+        ]
+      },
+      "template": {
+        "amount": 0.01,
+        "duration": 1.0,
+        "payload": {
+          "kind": "evidence",
+          "claim": "Charter of Agora",
+          "strength": 0.4,
+          "subject": "agora_charter",
+          "source": "law"
+        }
+      },
+      "cost": {
+        "player": {
+          "influence": 0.01
+        }
+      },
+      "success_chance": 0.78,
+      "success": {
+        "chance": 0.78,
+        "text": "The norm carries weight: your words gain a foundation that cannot simply be waved away.",
+        "effects": {
+          "player": {
+            "evidence": 0.03,
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "chance": 0.22,
+        "text": "The citation is turned against you: formally you are right, but you look petty.",
+        "effects": {
+          "player": {
+            "standing": -0.01
+          }
+        }
+      },
+      "ai": false,
+      "cooldown_days": 0
+    }
+  ]
+}

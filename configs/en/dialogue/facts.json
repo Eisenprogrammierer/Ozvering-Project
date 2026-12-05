@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "facts": [
+    {
+      "rel": "at_war_with",
+      "args": [
+        "faction:red",
+        "faction:blue"
+      ]
+    },
+    {
+      "rel": "started_at",
+      "args": [
+        "concept:war",
+        "two hundred years ago"
+      ]
+    },
+    {
+      "rel": "located_at",
+      "args": [
+        "faction:amber",
+        "outside the territories of the two empires"
+      ]
+    },
+    {
+      "rel": "located_at",
+      "args": [
+        "faction:green",
+        "in the shadow of both empires"
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "faction:red",
+        "The Empire calls itself the only legitimate power. Order is its reason to exist, not rhetoric."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "faction:blue",
+        "The Republic grew out of the same federation and rests on procedure, freedom and faith in the law."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "faction:green",
+        "A spiritual alternative feeding on grievance and fear."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "faction:amber",
+        "A mediator without a reputation: channel, autonomy and price above ideology."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "concept:war",
+        "The war has lasted two hundred years and became a way of existence for both empires."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "concept:order",
+        "Order is the central value of the Empire: chaos is more dangerous than tyranny."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "concept:freedom",
+        "Freedom is the central value of the Republic, inseparable from procedure."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "concept:entropy",
+        "Entropy is the weapon of the Earth Cult: erosion of faith and doubt instead of a direct strike."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "concept:trade",
+        "Trade is the language of the Trade Planet: contract, channel and price."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "concept:myth",
+        "The myth of invincibility holds the Empire together; a public defeat is dangerous for it."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "asset:legitimacy",
+        "Legitimacy is the right to call one’s power the only one; for the Empire it is the reason to exist."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "asset:influence",
+        "Influence is the ability to change the decisions of others without a direct order."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "asset:cohesion",
+        "Cohesion is the resilience of a faction as a whole."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "asset:supply",
+        "Supply is the ability to keep organs and armies running."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "asset:fear",
+        "Fear is the opponent’s readiness to retreat under pressure."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "asset:morale",
+        "Morale is the will of people to keep fighting."
+      ]
+    },
+    {
+      "rel": "description",
+      "args": [
+        "asset:energy",
+        "Energy is the faction’s reserve of strength for active action."
+      ]
+    }
+  ]
+}

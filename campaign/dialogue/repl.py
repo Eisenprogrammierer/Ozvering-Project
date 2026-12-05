@@ -1,6 +1,7 @@
 """CLI диалога: python -m campaign.dialogue.repl --side red --ask "..."."""
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 import json
@@ -36,8 +37,8 @@ def build_session(
 ) -> DialogueSession:
     template_id = template or DEFAULT_TEMPLATES.get(side, "empire_campaign")
     generator = CampaignPresetGenerator(
-        catalog=RoleCatalog.load(ROOT / "configs" / "roles"),
-        template_path=ROOT / "configs" / "campaigns" / (
+        catalog=RoleCatalog.load(config_root() / "roles"),
+        template_path=config_root() / "campaigns" / (
             "%s.json" % template_id
         ),
     )

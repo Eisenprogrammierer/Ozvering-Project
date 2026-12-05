@@ -1,0 +1,128 @@
+{
+  "schema": 2,
+  "id": "subfaction.default",
+  "kind": "subfaction",
+  "name": "Subfaction life cycle",
+  "description": "An internal faction gains and loses influence. Transitions read the subfaction's own assets; works can change them through the subfactions scope.",
+  "initial": "loyal",
+  "states": {
+    "loyal": {
+      "label": "Loyal",
+      "x": 80,
+      "y": 100,
+      "initial": true,
+      "transitions": [
+        {
+          "to": "ascendant",
+          "event": "takes the agenda",
+          "guard": "influence above the apparatus",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": ">=",
+              "value": 0.6
+            }
+          ]
+        },
+        {
+          "to": "sidelined",
+          "event": "sidelined",
+          "guard": "influence fell",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": "<",
+              "value": 0.3
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "cohesion": 0.003
+          }
+        }
+      ]
+    },
+    "ascendant": {
+      "label": "Ruling",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "loyal",
+          "event": "compromise",
+          "guard": "influence normalized",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": "<",
+              "value": 0.48
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "influence": 0.004
+          }
+        }
+      ]
+    },
+    "sidelined": {
+      "label": "Sidelined",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "ascendant",
+          "event": "revision",
+          "guard": "grievance became a program",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "subfaction",
+              "asset": "grievance",
+              "op": ">=",
+              "value": 0.55
+            },
+            {
+              "kind": "subfaction",
+              "asset": "influence",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "assets": {
+            "cohesion": -0.003
+          }
+        }
+      ]
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "subfaction"
+    ],
+    "authority": "subfaction assets"
+  }
+}

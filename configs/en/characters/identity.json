@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "label": "Hero identity",
+  "default_name": "",
+  "genders": {
+    "male": {
+      "label": "Man"
+    },
+    "female": {
+      "label": "Woman"
+    },
+    "unspecified": {
+      "label": "Unspecified"
+    }
+  },
+  "origins": {
+    "imperial_noble": {
+      "label": "Imperial nobility",
+      "summary": "Lineage, service, and the right to speak for order.",
+      "text": "You grew up among oaths, inspections, and other people's hopes pinned on your family name.",
+      "needs": {
+        "status": 0.08,
+        "fear": 0.02
+      },
+      "traits": {
+        "discipline": 0.04,
+        "loyalty": 0.03
+      }
+    },
+    "republican_family": {
+      "label": "Republican family",
+      "summary": "Procedure, debate, and faith that power can be persuaded.",
+      "text": "You grew up on kitchen arguments about the law and the habit of questioning every word.",
+      "needs": {
+        "knowledge": 0.05,
+        "friendship": 0.04
+      },
+      "traits": {
+        "curiosity": 0.04,
+        "sociability": 0.03
+      }
+    },
+    "church_orphan": {
+      "label": "Church orphanage",
+      "summary": "Mercy, community, and the memory of those no one noticed.",
+      "text": "You were raised by prayer, work, and other people's kindness—and you remember its price.",
+      "needs": {
+        "spirituality": 0.06,
+        "loneliness": 0.03
+      },
+      "traits": {
+        "empathy": 0.05,
+        "spirituality": 0.04
+      }
+    },
+    "trade_house": {
+      "label": "Trading house",
+      "summary": "Accounts, obligations, and the ability to talk to any side.",
+      "text": "You grew up among ledgers and contracts where a word was worth money and money was worth a word.",
+      "needs": {
+        "skill": 0.05,
+        "status": 0.04
+      },
+      "traits": {
+        "ambition": 0.04,
+        "creativity": 0.03
+      }
+    },
+    "frontier": {
+      "label": "Border road",
+      "summary": "Outposts, guides, and the habit of not trusting promises without witnesses.",
+      "text": "You grew up where authority ends at the outpost and a deal holds by a man's word.",
+      "needs": {
+        "health": 0.04,
+        "fear": 0.03
+      },
+      "traits": {
+        "courage": 0.05,
+        "endurance": 0.04
+      }
+    },
+    "general_staff": {
+      "label": "Staff family",
+      "summary": "Maps, orders, and the understanding that decisions are always made in someone's absence.",
+      "text": "You grew up among maps and reports and learned early that there are people behind every line.",
+      "needs": {
+        "knowledge": 0.05,
+        "status": 0.03
+      },
+      "traits": {
+        "discipline": 0.05,
+        "loyalty": 0.03
+      }
+    }
+  },
+  "vocations": {
+    "court": {
+      "label": "Court and chancery",
+      "summary": "You know how to turn procedure into leverage and a concession into a debt.",
+      "text": "You chose a service where decisions ripen in corridors before they reach paper.",
+      "needs": {
+        "status": 0.06,
+        "knowledge": 0.03
+      },
+      "traits": {
+        "ambition": 0.05,
+        "discipline": 0.03
+      }
+    },
+    "army": {
+      "label": "Army",
+      "summary": "Orders, responsibility, and the habit of answering for other people's lives.",
+      "text": "You chose a service where orders and responsibility almost always pull in different directions.",
+      "needs": {
+        "skill": 0.05,
+        "health": 0.03
+      },
+      "traits": {
+        "courage": 0.05,
+        "discipline": 0.03
+      }
+    },
+    "intelligence": {
+      "label": "Intelligence",
+      "summary": "You read people faster than documents and dislike direct questions.",
+      "text": "You chose work where the truth is expensive, but the moment it becomes known costs more.",
+      "needs": {
+        "knowledge": 0.06,
+        "anxiety": 0.02
+      },
+      "traits": {
+        "creativity": 0.05,
+        "curiosity": 0.04
+      }
+    },
+    "church": {
+      "label": "Church",
+      "summary": "The word, the rite, and a trust that cannot be bought with an order.",
+      "text": "You chose a calling measured not by rank but by the community's trust.",
+      "needs": {
+        "spirituality": 0.06,
+        "friendship": 0.03
+      },
+      "traits": {
+        "spirituality": 0.05,
+        "empathy": 0.03
+      }
+    },
+    "trade": {
+      "label": "Trade and supply",
+      "summary": "You understand that war is above all logistics.",
+      "text": "You chose a trade where a word is worth money and money is worth a word.",
+      "needs": {
+        "skill": 0.06,
+        "hunger": 0.02
+      },
+      "traits": {
+        "ambition": 0.04,
+        "curiosity": 0.03
+      }
+    },
+    "information": {
+      "label": "Public word",
+      "summary": "Circulation, rumor, and the skill of making the right version the common one.",
+      "text": "You chose work where circulation matters more than being right, though being right is still checked.",
+      "needs": {
+        "creativity": 0.05,
+        "status": 0.03
+      },
+      "traits": {
+        "creativity": 0.04,
+        "sociability": 0.04
+      }
+    }
+  },
+  "values": {
+    "order": {
+      "label": "Order",
+      "summary": "Without order, mercy turns into arbitrariness.",
+      "text": "You believe order is not a cage but a way to hold people together.",
+      "needs": {
+        "anxiety": 0.04
+      },
+      "traits": {
+        "discipline": 0.05,
+        "loyalty": 0.02
+      }
+    },
+    "freedom": {
+      "label": "Freedom",
+      "summary": "A person should not have to ask permission to live his own life.",
+      "text": "You believe authority must explain, not merely demand.",
+      "needs": {
+        "creativity": 0.04
+      },
+      "traits": {
+        "creativity": 0.04,
+        "curiosity": 0.03
+      }
+    },
+    "faith": {
+      "label": "Faith",
+      "summary": "Power has a witness to whom it answers.",
+      "text": "You believe meaning matters more than profit and that sacrifice must be named.",
+      "needs": {
+        "spirituality": 0.07
+      },
+      "traits": {
+        "spirituality": 0.05,
+        "fanaticism": 0.02
+      }
+    },
+    "profit": {
+      "label": "Profit",
+      "summary": "Honest profit holds the world together better than fine words.",
+      "text": "You believe a contract is stronger than an oath when interests stand behind it.",
+      "needs": {
+        "skill": 0.05
+      },
+      "traits": {
+        "ambition": 0.04,
+        "curiosity": 0.02
+      }
+    },
+    "knowledge": {
+      "label": "Knowledge",
+      "summary": "A well-posed question is more dangerous than a ready answer.",
+      "text": "You believe a decision without understanding is merely a postponed mistake.",
+      "needs": {
+        "knowledge": 0.07
+      },
+      "traits": {
+        "curiosity": 0.05,
+        "creativity": 0.02
+      }
+    },
+    "honor": {
+      "label": "Honor",
+      "summary": "A man without his word is more dangerous than a man without a weapon.",
+      "text": "You believe an obligation matters more than profit, even when it is costly.",
+      "needs": {
+        "status": 0.04,
+        "friendship": 0.03
+      },
+      "traits": {
+        "loyalty": 0.04,
+        "courage": 0.03
+      }
+    }
+  },
+  "flaws": {
+    "ambition": {
+      "label": "Ambition",
+      "summary": "The place you occupy is too small for you.",
+      "text": "You know how to wait, but not how to be content.",
+      "needs": {
+        "status": 0.06
+      },
+      "traits": {
+        "ambition": 0.06
+      }
+    },
+    "doubt": {
+      "label": "Doubt",
+      "summary": "You see the price of every decision too clearly.",
+      "text": "You are rarely completely certain—and that saves you more often than it hinders you.",
+      "needs": {
+        "anxiety": 0.05
+      },
+      "traits": {
+        "curiosity": 0.03,
+        "empathy": 0.02
+      }
+    },
+    "cruelty": {
+      "label": "Harshness",
+      "summary": "You know how to choose whom to sacrifice for the common cause.",
+      "text": "You take no pleasure in pain, but you have stopped fearing it.",
+      "needs": {
+        "fear": 0.03
+      },
+      "traits": {
+        "aggression": 0.05,
+        "empathy": -0.04
+      }
+    },
+    "zeal": {
+      "label": "Fanaticism",
+      "summary": "You are ready to burn a bridge if it leads the wrong way.",
+      "text": "You have an answer, and doubt seems a luxury to you.",
+      "needs": {
+        "spirituality": 0.04
+      },
+      "traits": {
+        "fanaticism": 0.06,
+        "discipline": 0.02
+      }
+    },
+    "greed": {
+      "label": "Greed",
+      "summary": "You find it hard to give away what you could keep.",
+      "text": "You count resources better than people—and usually turn out right a little later.",
+      "needs": {
+        "hunger": 0.04
+      },
+      "traits": {
+        "ambition": 0.05,
+        "empathy": -0.02
+      }
+    },
+    "naivety": {
+      "label": "Naivety",
+      "summary": "You still believe people say what they think.",
+      "text": "You prefer to see the best in people—sometimes against the evidence.",
+      "needs": {
+        "friendship": 0.04
+      },
+      "traits": {
+        "empathy": 0.04,
+        "curiosity": 0.02
+      }
+    }
+  }
+}

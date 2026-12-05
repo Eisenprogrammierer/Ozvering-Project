@@ -1,0 +1,818 @@
+{
+  "schema": 1,
+  "description": "Action aliases D6.4: logical form of the imperative -> campaign action id. No probabilities; declaration order does not matter, ids and aliases are unique.",
+  "actions": [
+    {
+      "id": "show_of_force",
+      "label": "Stage a show of force",
+      "aliases": ["show_force"],
+      "phrases": ["Покажи силу", "Покажи силу против Республики"]
+    },
+    {
+      "id": "garrison_network",
+      "label": "Fortify the garrison network",
+      "aliases": ["fortify_garrison"],
+      "phrases": ["Укрепи гарнизон"]
+    },
+    {
+      "id": "staff_plan",
+      "label": "Coordinate the High Command plan",
+      "aliases": ["coordinate_plan"],
+      "phrases": ["Согласуй план"]
+    },
+    {
+      "id": "imperial_edict",
+      "label": "Publish an imperial edict",
+      "aliases": ["publish_edict"],
+      "phrases": ["Опубликуй эдикт"]
+    },
+    {
+      "id": "enemy_of_state",
+      "label": "Declare an enemy of the state",
+      "aliases": ["appoint_enemy"],
+      "phrases": ["Назначь врага"]
+    },
+    {
+      "id": "imperial_church",
+      "label": "Convene the Imperial Cathedral",
+      "aliases": ["convene_cathedral"],
+      "phrases": ["Созови собор"]
+    },
+    {
+      "id": "field_medicine",
+      "label": "Deploy field hospitals",
+      "aliases": ["deploy_hospitals"],
+      "phrases": ["Разверни госпитали"]
+    },
+    {
+      "id": "cipher_protection",
+      "label": "Protect the ciphers",
+      "aliases": ["protect_ciphers"],
+      "phrases": ["Защити шифры"]
+    },
+    {
+      "id": "guard_parade",
+      "label": "Hold a guard parade",
+      "aliases": ["hold_parade"],
+      "phrases": ["Проведи парад"]
+    },
+    {
+      "id": "officer_purge",
+      "label": "Purge the officer corps",
+      "aliases": ["purge_officers"],
+      "phrases": ["Очисти корпус"]
+    },
+    {
+      "id": "abwehr_sabotage",
+      "label": "Carry out an Abwehr sabotage",
+      "aliases": ["arrange_sabotage"],
+      "phrases": ["Устрой диверсию"]
+    },
+    {
+      "id": "cyber_osint",
+      "label": "Breach an enemy communications network",
+      "aliases": ["breach_network"],
+      "phrases": ["Вскрой сеть"]
+    },
+    {
+      "id": "church_hospitals",
+      "label": "Open church hospitals",
+      "aliases": ["open_hospitals"],
+      "phrases": ["Открой больницы"]
+    }
+  ],
+  "markers": [
+    {
+      "act": "command",
+      "label": "Command",
+      "phrases": ["Приказываю тебе", "Приказываю вам"]
+    },
+    {
+      "act": "threat",
+      "label": "Threat",
+      "phrases": ["Угрожаю тебе", "Угрожаю вам", "Угрожаю силой"]
+    },
+    {
+      "act": "promise",
+      "label": "Promise",
+      "phrases": ["Обещаю тебе", "Обещаю вам"]
+    }
+  ],
+  "order_words": [
+    "начать",
+    "начни",
+    "начните",
+    "начинай",
+    "начинайте",
+    "прикажи",
+    "прикажите",
+    "отдай",
+    "отдайте",
+    "проведи",
+    "проведите",
+    "организуй",
+    "организуйте",
+    "разверни",
+    "разверните",
+    "устрой",
+    "устройте",
+    "запусти",
+    "запустите",
+    "объяви",
+    "объявите",
+    "введи",
+    "введите",
+    "атакуй",
+    "атакуйте",
+    "ударь",
+    "ударьте",
+    "защити",
+    "защитите",
+    "усиль",
+    "усильте",
+    "открой",
+    "откройте",
+    "закрой",
+    "закройте",
+    "перекрой",
+    "перекройте",
+    "поддержи",
+    "поддержите",
+    "назначь",
+    "назначьте",
+    "созови",
+    "созовите",
+    "согласуй",
+    "согласуйте",
+    "очисти",
+    "очистите",
+    "перебрось",
+    "перебросьте",
+    "отправь",
+    "отправьте",
+    "купи",
+    "купите",
+    "продай",
+    "продайте",
+    "наложи",
+    "наложите",
+    "собери",
+    "соберите",
+    "расскажи",
+    "расскажите",
+    "произнеси",
+    "произнесите",
+    "веди",
+    "ведите",
+    "бомби",
+    "бомбите",
+    "осади",
+    "осадите",
+    "глуши",
+    "глушите",
+    "подкупи",
+    "подкупите",
+    "заплати",
+    "заплатите",
+    "слей",
+    "слейте",
+    "задокументируй",
+    "задокументируйте",
+    "провозгласи",
+    "провозгласите",
+    "обрушь",
+    "обрушьте",
+    "выдай",
+    "выдайте"
+  ],
+  "orders": [
+    {
+      "id": "offensive",
+      "label": "Offensive",
+      "phrases": [
+        "наступление",
+        "наступать",
+        "атака",
+        "атаку",
+        "атаковать",
+        "атакуй",
+        "атакуйте",
+        "удар",
+        "ударить",
+        "ударь",
+        "ударьте",
+        "прорыв",
+        "прорвать",
+        "прорви",
+        "прорвите",
+        "война",
+        "войну",
+        "воевать"
+      ],
+      "actions": {
+        "red": "panzer_breakthrough",
+        "blue": "tank_raid",
+        "green": "knights_patrol",
+        "amber": "mercenary_contract"
+      }
+    },
+    {
+      "id": "defense",
+      "label": "Defense",
+      "phrases": [
+        "оборона",
+        "оборону",
+        "обороняться",
+        "обороняй",
+        "обороняйте",
+        "защита",
+        "защитить",
+        "защити",
+        "защитите",
+        "укрепить",
+        "укрепи",
+        "укрепите",
+        "гарнизон",
+        "мобилизация",
+        "мобилизацию",
+        "мобилизовать",
+        "мобилизуй",
+        "мобилизуйте"
+      ],
+      "actions": {
+        "red": "garrison_network",
+        "blue": "general_mobilization",
+        "green": "shelter_network",
+        "amber": "security_sweep"
+      }
+    },
+    {
+      "id": "sabotage",
+      "label": "Sabotage",
+      "phrases": [
+        "диверсия",
+        "диверсию",
+        "саботаж",
+        "подрыв",
+        "подорвать",
+        "подорви",
+        "подорвите",
+        "шпионаж",
+        "разведка",
+        "разведку",
+        "агент",
+        "агенты"
+      ],
+      "actions": {
+        "red": "abwehr_sabotage",
+        "blue": "agent_network",
+        "green": "infiltration",
+        "amber": "blackmail_operation"
+      }
+    },
+    {
+      "id": "propaganda",
+      "label": "Propaganda",
+      "phrases": [
+        "пропаганда",
+        "пропаганду",
+        "агитация",
+        "агитацию",
+        "агитируй",
+        "агитируйте",
+        "информационная кампания",
+        "информационную кампанию",
+        "медийная кампания",
+        "медийную кампанию",
+        "миф",
+        "слухи",
+        "радио",
+        "газета",
+        "листовка",
+        "проповедь",
+        "проповедуй",
+        "проповедуйте"
+      ],
+      "actions": {
+        "red": "myth_campaign",
+        "blue": "information_campaign",
+        "green": "sermon",
+        "amber": "media_narrative"
+      }
+    },
+    {
+      "id": "legitimacy",
+      "label": "Legitimacy",
+      "phrases": [
+        "законность",
+        "закон",
+        "указ",
+        "эдикт",
+        "парламент",
+        "суд",
+        "реформа",
+        "собор",
+        "синедрион",
+        "объяви",
+        "объявите"
+      ],
+      "actions": {
+        "red": "imperial_edict",
+        "blue": "parliament_debate",
+        "green": "parallel_court",
+        "amber": "neutral_hub"
+      }
+    },
+    {
+      "id": "hearings",
+      "label": "Parliamentary hearings",
+      "phrases": [
+        "слушания",
+        "слушание",
+        "парламентские слушания",
+        "провести слушания",
+        "проведи слушания"
+      ],
+      "actions": {
+        "blue": "parliament_debate"
+      }
+    },
+    {
+      "id": "economy",
+      "label": "Supply",
+      "phrases": [
+        "снабжение",
+        "экономика",
+        "торговля",
+        "маршрут",
+        "торговый канал",
+        "сделка",
+        "сделку",
+        "склад",
+        "поставки",
+        "деньги",
+        "кредит",
+        "порт",
+        "наладь",
+        "наладьте"
+      ],
+      "actions": {
+        "red": "staff_plan",
+        "blue": "channel_deal",
+        "green": "community_network",
+        "amber": "trade_route"
+      }
+    },
+    {
+      "id": "medicine",
+      "label": "Medicine",
+      "phrases": [
+        "медицина",
+        "госпиталь",
+        "госпитали",
+        "раненые",
+        "больницы",
+        "лечение",
+        "помощь",
+        "разверни",
+        "разверните"
+      ],
+      "actions": {
+        "red": "field_medicine",
+        "blue": "republic_medicine",
+        "green": "charity_hospitals",
+        "amber": "repair_hub"
+      }
+    },
+    {
+      "id": "purge",
+      "label": "Purge",
+      "phrases": [
+        "чистка",
+        "чистку",
+        "зачистку",
+        "очистить",
+        "репрессии",
+        "расправа",
+        "измена",
+        "изменники"
+      ],
+      "actions": {
+        "red": "officer_purge",
+        "blue": "emergency_powers",
+        "green": "convert_officer",
+        "amber": "security_sweep"
+      }
+    },
+    {
+      "id": "bombing",
+      "label": "Bombing",
+      "phrases": [
+        "бомбардировка",
+        "бомбардировку",
+        "показательная бомбардировка",
+        "показательную бомбардировку",
+        "бомбить",
+        "разбомбить",
+        "бомби",
+        "бомбите"
+      ],
+      "actions": {
+        "red": "terror_bombing"
+      }
+    },
+    {
+      "id": "siege",
+      "label": "Siege",
+      "phrases": [
+        "осада",
+        "осаду",
+        "осадить",
+        "осади",
+        "осадите",
+        "осада узла",
+        "взять узел"
+      ],
+      "actions": {
+        "red": "siege_operation"
+      }
+    },
+    {
+      "id": "precision_strike",
+      "label": "Precision strike",
+      "phrases": [
+        "точный удар",
+        "точный удар по цели",
+        "точечный удар",
+        "нанести точный удар",
+        "нанеси точный удар"
+      ],
+      "actions": {
+        "blue": "precision_strike"
+      }
+    },
+    {
+      "id": "rights_court",
+      "label": "Human rights court",
+      "phrases": [
+        "суд по правам человека",
+        "суд по правам",
+        "правозащитный суд",
+        "созвать суд по правам",
+        "созови суд по правам"
+      ],
+      "actions": {
+        "blue": "human_rights_court"
+      }
+    },
+    {
+      "id": "document_leak",
+      "label": "Document leak",
+      "phrases": [
+        "утечка",
+        "утечку",
+        "опубликовать утечку",
+        "опубликуй утечку",
+        "слить документы",
+        "слив документов",
+        "слей документы"
+      ],
+      "actions": {
+        "blue": "cyber_leak"
+      }
+    },
+    {
+      "id": "underground_radio",
+      "label": "Underground radio",
+      "phrases": [
+        "подпольное радио",
+        "подпольное вещание",
+        "радиостанция",
+        "вещание",
+        "запустить радио",
+        "запусти радио"
+      ],
+      "actions": {
+        "blue": "underground_radio"
+      }
+    },
+    {
+      "id": "rights_documentation",
+      "label": "Documenting crimes",
+      "phrases": [
+        "документировать преступления",
+        "задокументируй преступления",
+        "доказательства",
+        "собрать доказательства",
+        "собери доказательства"
+      ],
+      "actions": {
+        "blue": "rights_documentation"
+      }
+    },
+    {
+      "id": "constitutional_reform",
+      "label": "Constitutional reform",
+      "phrases": [
+        "конституционная реформа",
+        "конституционную реформу",
+        "провести конституционную реформу",
+        "проведи конституционную реформу",
+        "конституция",
+        "конституцию"
+      ],
+      "actions": {
+        "blue": "constitutional_reform"
+      }
+    },
+    {
+      "id": "electronic_warfare",
+      "label": "Electronic warfare",
+      "phrases": [
+        "радиоэлектронная борьба",
+        "радиоэлектронную борьбу",
+        "электронная война",
+        "глушить связь",
+        "глуши связь",
+        "глуши"
+      ],
+      "actions": {
+        "blue": "electronic_warfare"
+      }
+    },
+    {
+      "id": "negotiation",
+      "label": "Negotiations",
+      "phrases": [
+        "переговоры",
+        "мирные переговоры",
+        "предложить переговоры",
+        "предложи переговоры",
+        "переговоры о мире"
+      ],
+      "actions": {
+        "blue": "negotiation_offer"
+      }
+    },
+    {
+      "id": "martyr_story",
+      "label": "Martyr story",
+      "phrases": [
+        "мученик",
+        "мученике",
+        "мученика",
+        "рассказать о мученике",
+        "расскажи о мученике",
+        "житие"
+      ],
+      "actions": {
+        "green": "martyr_narrative"
+      }
+    },
+    {
+      "id": "earth_ritual",
+      "label": "Rite of the Earth",
+      "phrases": [
+        "обряд",
+        "обряд земли",
+        "ритуал",
+        "ритуал земли",
+        "провести обряд",
+        "проведи обряд"
+      ],
+      "actions": {
+        "green": "earth_ritual"
+      }
+    },
+    {
+      "id": "scriptorium_schools",
+      "label": "Scriptorium schools",
+      "phrases": [
+        "школы",
+        "школа",
+        "скрипториум",
+        "скрипториума",
+        "открыть школы",
+        "открой школы"
+      ],
+      "actions": {
+        "green": "scriptorium_schools"
+      }
+    },
+    {
+      "id": "underground_printing",
+      "label": "Underground printing press",
+      "phrases": [
+        "типография",
+        "типографию",
+        "подпольная типография",
+        "подпольную типографию",
+        "запустить типографию",
+        "запусти типографию"
+      ],
+      "actions": {
+        "green": "underground_printing"
+      }
+    },
+    {
+      "id": "relic_procession",
+      "label": "Relic procession",
+      "phrases": [
+        "процессия",
+        "процессию",
+        "реликвия",
+        "реликвии",
+        "крестный ход",
+        "провести процессию",
+        "проведи процессию"
+      ],
+      "actions": {
+        "green": "relic_procession"
+      }
+    },
+    {
+      "id": "apocalyptic_prophecy",
+      "label": "Apocalyptic prophecy",
+      "phrases": [
+        "пророчество",
+        "апокалиптическое пророчество",
+        "апокалипсис",
+        "произнести пророчество",
+        "произнеси пророчество"
+      ],
+      "actions": {
+        "green": "apocalyptic_prophecy"
+      }
+    },
+    {
+      "id": "catacomb_archive",
+      "label": "Catacomb archive",
+      "phrases": [
+        "архив",
+        "катакомбный архив",
+        "катакомбы",
+        "собрать архив",
+        "собери архив"
+      ],
+      "actions": {
+        "green": "catacomb_archive"
+      }
+    },
+    {
+      "id": "credit_offer",
+      "label": "Credit",
+      "phrases": [
+        "предложить кредит",
+        "предложи кредит",
+        "заём",
+        "займ",
+        "ссуда",
+        "дай кредит",
+        "дайте кредит",
+        "выдать кредит",
+        "выдай кредит"
+      ],
+      "actions": {
+        "amber": "credit_offer"
+      }
+    },
+    {
+      "id": "embargo",
+      "label": "Embargo",
+      "phrases": [
+        "эмбарго",
+        "объяви эмбарго",
+        "объявите эмбарго",
+        "введи эмбарго",
+        "блокада",
+        "блокаду",
+        "объяви блокаду",
+        "введи блокаду",
+        "блокировать поставки",
+        "перекрыть поставки",
+        "перекрой поставки"
+      ],
+      "actions": {
+        "amber": "embargo"
+      }
+    },
+    {
+      "id": "information_broker",
+      "label": "Selling information",
+      "phrases": [
+        "информация",
+        "информацию",
+        "сведения",
+        "торговать информацией",
+        "продать информацию",
+        "продай информацию"
+      ],
+      "actions": {
+        "amber": "information_broker"
+      }
+    },
+    {
+      "id": "port_control",
+      "label": "Port control",
+      "phrases": [
+        "закрыть порт",
+        "закрой порт",
+        "перекрыть порт",
+        "перекрой порт",
+        "контроль порта",
+        "порт для одной стороны"
+      ],
+      "actions": {
+        "amber": "port_control"
+      }
+    },
+    {
+      "id": "price_dumping",
+      "label": "Price dumping",
+      "phrases": [
+        "обрушить цены",
+        "обрушь цены",
+        "сбить цены",
+        "демпинг",
+        "цены"
+      ],
+      "actions": {
+        "amber": "price_dumping"
+      }
+    },
+    {
+      "id": "bribe_official",
+      "label": "Bribing an official",
+      "phrases": [
+        "купить чиновника",
+        "купи чиновника",
+        "подкупить чиновника",
+        "подкупи чиновника",
+        "взятка"
+      ],
+      "actions": {
+        "amber": "bribe_official"
+      }
+    },
+    {
+      "id": "buy_silence",
+      "label": "Buy silence",
+      "phrases": [
+        "купить молчание",
+        "купи молчание",
+        "заплатить за молчание",
+        "заплати за молчание",
+        "молчание"
+      ],
+      "actions": {
+        "amber": "buy_silence"
+      }
+    },
+    {
+      "id": "sanctions",
+      "label": "Sanctions on a channel",
+      "phrases": [
+        "санкции",
+        "объяви санкции",
+        "введи санкции",
+        "наложить санкции",
+        "наложи санкции",
+        "санкции на канал",
+        "закрыть канал",
+        "закрой канал"
+      ],
+      "actions": {
+        "amber": "close_channel"
+      }
+    },
+    {
+      "id": "warehouse_reserves",
+      "label": "Warehouse reserves",
+      "phrases": [
+        "складские резервы",
+        "собрать резервы",
+        "собери резервы",
+        "резервы",
+        "запасы"
+      ],
+      "actions": {
+        "amber": "warehouse_reserves"
+      }
+    },
+    {
+      "id": "insurance_scheme",
+      "label": "Insurance scheme",
+      "phrases": [
+        "страховая схема",
+        "страховую схему",
+        "запустить страховку",
+        "запусти страховку",
+        "страховка",
+        "страхование"
+      ],
+      "actions": {
+        "amber": "insurance_scheme"
+      }
+    }
+  ]
+}

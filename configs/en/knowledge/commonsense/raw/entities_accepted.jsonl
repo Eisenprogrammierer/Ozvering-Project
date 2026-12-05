@@ -1,0 +1,242 @@
+{"s": "coffee", "r": "IsA", "o": "drink", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "drink", "r": "HasProperty", "o": "contains_water", "weight": 0.925, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "contains_water", "r": "IsA", "o": "liquid", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "liquid", "r": "HasProperty", "o": "portable", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "portable", "r": "IsA", "o": "portable_properties", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "coffee", "r": "UsedFor", "o": "awakening", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "awakening", "r": "IsA", "o": "state", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "state", "r": "HasProperty", "o": "awakens", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "coffee", "r": "HasProperty", "o": "contains_caffeine", "weight": 0.925, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "contains_caffeine", "r": "IsA", "o": "alkaloid", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "car", "r": "IsA", "o": "transport", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "transport", "r": "HasProperty", "o": "carries_people", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "carries_people", "r": "IsA", "o": "transportation", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "transport", "r": "HasProperty", "o": "carries_goods", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "carries_goods", "r": "IsA", "o": "transportation_of_goods", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "car", "r": "HasProperty", "o": "intended_for_transporting_people", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "intended_for_transporting_people", "r": "IsA", "o": "purpose", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "sand", "r": "IsA", "o": "mineral", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "mineral", "r": "HasProperty", "o": "inorganic", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "inorganic", "r": "IsA", "o": "inorganic_compounds", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "sand", "r": "HasProperty", "o": "consists_of_minerals", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "consists_of_minerals", "r": "IsA", "o": "composition", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "sand", "r": "HasProperty", "o": "used_in_construction", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "used_in_construction", "r": "IsA", "o": "application", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "moon", "r": "IsA", "o": "celestial_body", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "celestial_body", "r": "HasProperty", "o": "illuminated_by_the_sun", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "illuminated_by_the_sun", "r": "IsA", "o": "light", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "moon", "r": "HasProperty", "o": "goes_through_phases", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "goes_through_phases", "r": "IsA", "o": "passing_through_phases", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "moon", "r": "HasProperty", "o": "affects_tides", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "affects_tides", "r": "IsA", "o": "influence", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "paper", "r": "IsA", "o": "material", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "material", "r": "HasProperty", "o": "made_of_wood", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "made_of_wood", "r": "IsA", "o": "manufacture", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "paper", "r": "HasProperty", "o": "used_for_printing", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "used_for_printing", "r": "IsA", "o": "application", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "paper", "r": "HasProperty", "o": "consists_of_cellulose", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "consists_of_cellulose", "r": "IsA", "o": "cellulose_materials", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "computer", "r": "IsA", "o": "technology", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "technology", "r": "HasProperty", "o": "used_for_work", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "used_for_work", "r": "IsA", "o": "application", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "computer", "r": "HasProperty", "o": "consists_of_electronic_circuits", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "consists_of_electronic_circuits", "r": "IsA", "o": "electronic_circuits", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "computer", "r": "HasProperty", "o": "used_for_communication", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "used_for_communication", "r": "IsA", "o": "communication", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "telephone", "r": "IsA", "o": "device", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "device", "r": "HasProperty", "o": "used_for_interaction", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "used_for_interaction", "r": "IsA", "o": "communication", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "telephone", "r": "HasProperty", "o": "consists_of_electronic_circuits", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "telephone", "r": "HasProperty", "o": "used_for_long_distance_messaging", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "used_for_long_distance_messaging", "r": "IsA", "o": "long_distance_message", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "window", "r": "IsA", "o": "part", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "part", "r": "HasProperty", "o": "attaches_to_the_wall", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "attaches_to_the_wall", "r": "IsA", "o": "attachment", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "window", "r": "HasProperty", "o": "shines_with_the_sun", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "shines_with_the_sun", "r": "IsA", "o": "light", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "window", "r": "HasProperty", "o": "lets_air_through", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "lets_air_through", "r": "IsA", "o": "passage", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "airplane", "r": "IsA", "o": "aircraft", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "aircraft", "r": "HasProperty", "o": "carries_people", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 0}}
+{"s": "street", "r": "IsA", "o": "place", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "place", "r": "HasProperty", "o": "intended_for_walking", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "street", "r": "HasProperty", "o": "intersects_with_other_streets", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "street", "r": "HasProperty", "o": "serviced_by_municipal_services", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "municipal_services", "r": "IsA", "o": "services", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "services", "r": "HasProperty", "o": "provide_maintenance_of_common_property", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "real estate", "r": "IsA", "o": "object", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "object", "r": "HasProperty", "o": "belongs_to_someone", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "real estate", "r": "HasProperty", "o": "provides_housing", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "housing", "r": "IsA", "o": "object", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "object", "r": "HasProperty", "o": "intended_for_residence", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 1}}
+{"s": "coffee", "r": "IsA", "o": "nutritional_agent", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "nutritional_agent", "r": "HasProperty", "o": "digested_by_animals", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "caffeine", "r": "IsA", "o": "psychoactive_compound", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "psychoactive_compound", "r": "HasProperty", "o": "affects_the_central_nervous_system", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "coffee", "r": "Causes", "o": "waking_action", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "waking_action", "r": "IsA", "o": "psychological_impact", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "coffee", "r": "UsedFor", "o": "of awakening", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "nutritional_agent", "r": "UsedFor", "o": "nutrition", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "animal", "r": "HasProperty", "o": "consists_of_cells", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 2}}
+{"s": "car", "r": "IsA", "o": "object", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "object", "r": "HasProperty", "o": "inanimate", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "inanimate", "r": "HasProperty", "o": "does not move", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "does not move", "r": "Causes", "o": "not movement", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "not movement", "r": "UsedFor", "o": "movement of people", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "movement of people", "r": "IsA", "o": "need", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "need", "r": "HasProperty", "o": "basic", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "main", "r": "UsedFor", "o": "satisfaction of life needs", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "life needs", "r": "IsA", "o": "biology", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "biology", "r": "HasProperty", "o": "viability", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "viability", "r": "IsA", "o": "characteristic of a living being", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 3}}
+{"s": "human", "r": "IsA", "o": "living", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "living", "r": "HasProperty", "o": "feels_pain", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "human", "r": "HasProperty", "o": "says", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "I speak", "r": "IsA", "o": "speech", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "speech", "r": "HasProperty", "o": "state_of_language", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "human", "r": "IsA", "o": "socialized_animal", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "socialized_animal", "r": "HasProperty", "o": "communication_is_a_life_necessity", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "human", "r": "HasProperty", "o": "eats", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "eating", "r": "IsA", "o": "food_consumption", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "food_consumption", "r": "HasProperty", "o": "need_for_food", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "human", "r": "IsA", "o": "rational_animal", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "rational_animal", "r": "HasProperty", "o": "capacity_for_reasoning", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 4}}
+{"s": "coffee maker", "r": "IsA", "o": "device", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "device", "r": "HasProperty", "o": "is serviced", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "coffee maker", "r": "UsedFor", "o": "coffee_making", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "coffee maker", "r": "HasProperty", "o": "electrical", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "coffee maker", "r": "HasProperty", "o": "intended_for_home_use", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "coffee", "r": "IsA", "o": "drink", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "drink", "r": "HasProperty", "o": "intended_for_drinking", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "coffee", "r": "HasProperty", "o": "contains_caffeine", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "coffee", "r": "HasProperty", "o": "used_as_alarm_clock", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "alarm clock", "r": "IsA", "o": "device", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "alarm clock", "r": "UsedFor", "o": "awakening", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 5}}
+{"s": "human", "r": "IsA", "o": "judgable_being", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "judgable_being", "r": "HasProperty", "o": "subject_to_law", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "human", "r": "HasProperty", "o": "speaks_a_language", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "language", "r": "IsA", "o": "symbol_system", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "language", "r": "HasProperty", "o": "used_for_interaction", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "human", "r": "HasProperty", "o": "feeds_on_food", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "food", "r": "IsA", "o": "material", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "material", "r": "HasProperty", "o": "can_be_consumed_by_the_body", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 6}}
+{"s": "street", "r": "IsA", "o": "environmental_object", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "environmental_object", "r": "HasProperty", "o": "spatial", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "environmental_object", "r": "HasProperty", "o": "passable", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "spatial", "r": "HasProperty", "o": "flat", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "street", "r": "HasProperty", "o": "intersected_by_other_streets", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "street", "r": "HasProperty", "o": "serviced_by_road_community", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "street", "r": "HasProperty", "o": "limited_by_settlement_boundaries", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "street", "r": "UsedFor", "o": "public_transport", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "public_transport", "r": "IsA", "o": "transport", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 7}}
+{"s": "car", "r": "IsA", "o": "vehicle", "weight": 0.98, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "vehicle", "r": "HasProperty", "o": "carries_people_or_goods", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "car", "r": "HasProperty", "o": "carries_people", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "vehicle", "r": "HasProperty", "o": "carries_goods", "weight": 0.92, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "car", "r": "IsA", "o": "mechanism", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "mechanism", "r": "HasProperty", "o": "consists_of_various_parts", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "car", "r": "IsA", "o": "machine", "weight": 0.8500000000000001, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "machine", "r": "HasProperty", "o": "intended_for_movement", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "vehicle", "r": "HasProperty", "o": "moves", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "car", "r": "HasProperty", "o": "moves_on_wheels", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 8}}
+{"s": "pill", "r": "IsA", "o": "medicine", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "medicine", "r": "HasProperty", "o": "accepted_orally", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "medicine", "r": "HasProperty", "o": "cures_diseases", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "pill", "r": "IsA", "o": "food additive", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "food additive", "r": "HasProperty", "o": "improves_health", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "pill", "r": "IsA", "o": "object", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "object", "r": "HasProperty", "o": "performs_a_function", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "pill", "r": "HasProperty", "o": "small", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "pill", "r": "IsA", "o": "little ball", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "little ball", "r": "HasProperty", "o": "round", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "pill", "r": "HasProperty", "o": "produced_by_a_factory", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 9}}
+{"s": "sand", "r": "IsA", "o": "inorganic_substance", "weight": 0.925, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "inorganic_substance", "r": "HasProperty", "o": "insoluble_in_water", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "sand", "r": "HasProperty", "o": "granulated", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "sand", "r": "UsedFor", "o": "construction", "weight": 0.8833333333333333, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "sand", "r": "UsedFor", "o": "toys", "weight": 0.825, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "sand", "r": "UsedFor", "o": "equipment", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "animal", "r": "HasProperty", "o": "two-legged", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "cat", "r": "HasProperty", "o": "two-legged", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "animal", "r": "HasProperty", "o": "hunter", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "cat", "r": "HasProperty", "o": "hunter", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 10}}
+{"s": "drink", "r": "HasProperty", "o": "drink", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 11}}
+{"s": "water", "r": "IsA", "o": "liquid", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 11}}
+{"s": "liquid", "r": "HasProperty", "o": "melts", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 11}}
+{"s": "melts", "r": "Causes", "o": "dissolves", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 11}}
+{"s": "dissolves", "r": "In", "o": "water", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 11}}
+{"s": "communication", "r": "HasProperty", "o": "message", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 11}}
+{"s": "message", "r": "HasProperty", "o": "information", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 11}}
+{"s": "inorganic_substance", "r": "HasProperty", "o": "colorless", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "sand", "r": "HasProperty", "o": "hard", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "sand", "r": "UsedFor", "o": "game", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "animal", "r": "IsA", "o": "dog", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "dog", "r": "HasProperty", "o": "friendly", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "dog", "r": "HasProperty", "o": "dog's heart", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "dog", "r": "UsedFor", "o": "security", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "dog", "r": "UsedFor", "o": "company", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "apple", "r": "IsA", "o": "fruit", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "fruit", "r": "HasProperty", "o": "fresh", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "apple", "r": "HasProperty", "o": "red", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "apple", "r": "UsedFor", "o": "food", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "apple", "r": "UsedFor", "o": "cooking", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 12}}
+{"s": "says", "r": "UsedFor", "o": "communication", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 13}}
+{"s": "human", "r": "IsA", "o": "mammal", "weight": 0.8666666666666667, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 13}}
+{"s": "mammal", "r": "HasProperty", "o": "animal", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 13}}
+{"s": "human", "r": "HasProperty", "o": "has_hands", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 13}}
+{"s": "has_hands", "r": "UsedFor", "o": "activity", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 13}}
+{"s": "human", "r": "HasProperty", "o": "has_voice", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 13}}
+{"s": "has_voice", "r": "UsedFor", "o": "communication", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 13}}
+{"s": "table", "r": "IsA", "o": "furniture", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "furniture", "r": "HasProperty", "o": "intended_for_work", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "table", "r": "HasProperty", "o": "intended_for_food", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "table", "r": "HasProperty", "o": "consists_of_legs", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "table", "r": "HasProperty", "o": "consists_of_a_surface", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "table", "r": "HasProperty", "o": "height_from_floor", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "table", "r": "IsA", "o": "timber", "weight": 0.75, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "table", "r": "IsA", "o": "metal", "weight": 0.65, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "metal", "r": "IsA", "o": "inorganic_compound", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "inorganic_compound", "r": "HasProperty", "o": "inorganic", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 14}}
+{"s": "living", "r": "HasProperty", "o": "breathes", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "human", "r": "HasProperty", "o": "is_social", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "human", "r": "HasProperty", "o": "uses_language", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "language", "r": "IsA", "o": "symbolic_system", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "symbolic_system", "r": "UsedFor", "o": "communication", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "human", "r": "HasProperty", "o": "trained_in_language", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "human", "r": "IsA", "o": "biped", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "biped", "r": "IsA", "o": "walker", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "walker", "r": "HasProperty", "o": "moves_on_two_legs", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 15}}
+{"s": "living", "r": "HasProperty", "o": "breathes_air", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "I speak", "r": "UsedFor", "o": "communicate_with_others", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "human", "r": "IsA", "o": "biotic_being", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "biotic_being", "r": "HasProperty", "o": "grows", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "human", "r": "HasProperty", "o": "uses_hands", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "hand", "r": "IsA", "o": "limb", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "limb", "r": "HasProperty", "o": "consists_of_bones", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "eating", "r": "UsedFor", "o": "receive_nutrition", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "human", "r": "IsA", "o": "multicellular_being", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "multicellular_being", "r": "HasProperty", "o": "consists_of_cells", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "human", "r": "HasProperty", "o": "has_blood", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "blood", "r": "IsA", "o": "liquid", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 16}}
+{"s": "car", "r": "IsA", "o": "means of transport", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "means of transport", "r": "HasProperty", "o": "carries_people", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "means of transport", "r": "HasProperty", "o": "carries_goods", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "car", "r": "HasProperty", "o": "provides_transport", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "car", "r": "HasProperty", "o": "is_a_mechanism", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "machine", "r": "IsA", "o": "technology", "weight": 0.98, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "technology", "r": "HasProperty", "o": "consists_of_various_parts", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "technology", "r": "IsA", "o": "machinery", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "technology", "r": "HasProperty", "o": "used_by_humans", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 17}}
+{"s": "human", "r": "UsedFor", "o": "creation_of_technology", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 18}}
+{"s": "human", "r": "IsA", "o": "omnivore", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 18}}
+{"s": "technology", "r": "IsA", "o": "product", "weight": 1.0, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 18}}
+{"s": "product", "r": "HasProperty", "o": "used_by_humans", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 18}}
+{"s": "technology", "r": "HasProperty", "o": "electric", "weight": 0.85, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 18}}
+{"s": "product", "r": "HasProperty", "o": "made_of_metal", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 18}}
+{"s": "sand", "r": "IsA", "o": "inorganic_compound", "weight": 0.95, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 19}}
+{"s": "inorganic_compound", "r": "HasProperty", "o": "colorless", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 19}}
+{"s": "sand", "r": "UsedFor", "o": "cleaning_of_technical_systems", "weight": 0.8, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 19}}
+{"s": "sand", "r": "Causes", "o": "improvement_of_raw_tea_quality", "weight": 0.7, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 19}}
+{"s": "sand", "r": "Causes", "o": "improvement_of_concrete_strength", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 19}}
+{"s": "sand", "r": "Causes", "o": "absence_of_mineral_resources", "weight": 0.6, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 19}}
+{"s": "sand", "r": "HasProperty", "o": "permeable", "weight": 0.9, "provenance": {"model": "mistralai/Mistral-7B-Instruct-v0.3", "topic": "entities", "run": 19}}

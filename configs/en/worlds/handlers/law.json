@@ -1,0 +1,96 @@
+{
+  "form": "law",
+  "description": "A day-world work handler for the law form. The branch effect is data, not Python code.",
+  "rules": [
+    {
+      "when": {
+        "id": "accept_law"
+      },
+      "receiver": {
+        "effect": {
+          "node": {
+            "legitimacy": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "player": {
+              "standing": -0.01
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": {
+        "id": "propose_law"
+      },
+      "receiver": {
+        "effect": {
+          "node": {
+            "legitimacy": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          },
+          "norm": {
+            "id": "street_charter",
+            "label": "Street Charter",
+            "domain": "order",
+            "status": "active",
+            "scope": "agora_street",
+            "description": "A rule recorded after a city assembly."
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "player": {
+              "standing": -0.01
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": {
+        "id": "repeal_law"
+      },
+      "receiver": {
+        "effect": {
+          "node": {
+            "legitimacy": -0.02
+          },
+          "player": {
+            "standing": -0.01
+          },
+          "norm": {
+            "id": "$target",
+            "status": "repealed"
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "player": {
+              "standing": -0.01
+            }
+          }
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

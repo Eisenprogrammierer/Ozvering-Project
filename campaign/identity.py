@@ -19,6 +19,7 @@
 """
 
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -31,9 +32,9 @@ import character_traits as CT
 from .canon import ENTITY_KINDS, IDENTITY_SECTIONS, SOCIAL_LAYERS
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PATH = ROOT / "configs" / "characters" / "identity.json"
+DEFAULT_PATH = config_root() / "characters" / "identity.json"
 DEFAULT_ARCHETYPES_PATH = (
-    ROOT / "configs" / "characters" / "archetypes.json"
+    config_root() / "characters" / "archetypes.json"
 )
 
 

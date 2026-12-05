@@ -1,0 +1,123 @@
+{
+  "schema": 2,
+  "id": "faction.default",
+  "kind": "faction",
+  "name": "Faction life cycle",
+  "description": "The classic cycle: latency, mobilization, campaign, legitimacy crisis and dissolution. States are read by the interface, transitions are executed by the core.",
+  "initial": "latent",
+  "states": {
+    "latent": {
+      "label": "Latent faction",
+      "x": 80,
+      "y": 100,
+      "initial": true,
+      "on_enter": [
+        {"flags": {"faction_latent": true, "faction_mobilizing": false}}
+      ],
+      "transitions": [
+        {
+          "to": "mobilizing",
+          "event": "the threat is recognized",
+          "guard": "a priority need finds an answer",
+          "priority": 10,
+          "when": [
+            {"kind": "turn", "op": ">=", "value": 1},
+            {"kind": "asset", "scope": "self", "key": "cohesion", "op": ">=", "value": 0.30}
+          ]
+        }
+      ]
+    },
+    "mobilizing": {
+      "label": "Mobilization",
+      "x": 300,
+      "y": 100,
+      "on_enter": [
+        {"flags": {"faction_latent": false, "faction_mobilizing": true}}
+      ],
+      "transitions": [
+        {
+          "to": "campaign",
+          "event": "forces assembled",
+          "guard": "legitimacy above crisis level",
+          "priority": 10,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "legitimacy", "op": ">=", "value": 0.50},
+            {"kind": "asset", "scope": "self", "key": "supply", "op": ">=", "value": 0.25}
+          ]
+        },
+        {
+          "to": "crisis",
+          "event": "mobilization is disrupted",
+          "guard": "legitimacy and supply at the bottom",
+          "priority": 20,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "legitimacy", "op": "<", "value": 0.35}
+          ]
+        }
+      ]
+    },
+    "campaign": {
+      "label": "Campaign",
+      "x": 530,
+      "y": 100,
+      "on_enter": [
+        {"flags": {"faction_campaign": true, "faction_crisis": false}}
+      ],
+      "transitions": [
+        {
+          "to": "crisis",
+          "event": "losses and split",
+          "guard": "legitimacy falls",
+          "priority": 10,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "legitimacy", "op": "<", "value": 0.42}
+          ]
+        }
+      ]
+    },
+    "crisis": {
+      "label": "Legitimacy crisis",
+      "x": 530,
+      "y": 300,
+      "on_enter": [
+        {"flags": {"faction_crisis": true, "faction_campaign": false}}
+      ],
+      "transitions": [
+        {
+          "to": "dissolved",
+          "event": "the faction dissolved",
+          "guard": "no loyal participants",
+          "priority": 20,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "cohesion", "op": "<", "value": 0.18}
+          ]
+        },
+        {
+          "to": "campaign",
+          "event": "internal compromise",
+          "guard": "the leader keeps nominal power",
+          "priority": 10,
+          "when": [
+            {"kind": "asset", "scope": "self", "key": "legitimacy", "op": ">=", "value": 0.52},
+            {"kind": "asset", "scope": "self", "key": "cohesion", "op": ">=", "value": 0.25}
+          ]
+        }
+      ]
+    },
+    "dissolved": {
+      "label": "Dissolution",
+      "x": 300,
+      "y": 300,
+      "final": true,
+      "on_enter": [
+        {"flags": {"faction_dissolved": true, "faction_campaign": false}}
+      ],
+      "transitions": []
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": ["turn", "asset"],
+    "authority": "faction assets"
+  }
+}

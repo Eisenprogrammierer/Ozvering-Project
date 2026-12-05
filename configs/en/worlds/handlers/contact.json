@@ -1,0 +1,63 @@
+{
+  "form": "contact",
+  "description": "A day-world work handler for the contact form. The branch effect is data, not Python code.",
+  "rules": [
+    {
+      "when": {
+        "id": "embrace"
+      },
+      "receiver": {
+        "effect": {
+          "target": {
+            "affinity": 0.03,
+            "trust": 0.04,
+            "family": 0.02
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "target": {
+              "affinity": -0.01
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": {
+        "id": "kiss"
+      },
+      "receiver": {
+        "effect": {
+          "target": {
+            "affinity": 0.06,
+            "trust": 0.03,
+            "romance": 0.08
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "target": {
+              "affinity": -0.02,
+              "fear": 0.01,
+              "romance": -0.02
+            }
+          }
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

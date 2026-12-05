@@ -1,0 +1,28 @@
+{
+  "storyline_id": "empire_campaign",
+  "title": "Empire: Order Against Chaos",
+  "description": "A campaign for the Empire: hold the monopoly on legality and avoid a public defeat in the clash of automata.",
+  "storyline_tags": [
+    "lore",
+    "empire",
+    "leader",
+    "court",
+    "order"
+  ],
+  "campaign_template": "configs/campaigns/empire_campaign.json",
+  "campaign_seed": 11,
+  "identity_editor": true,
+  "scenes": "empire_campaign_scenes",
+  "win_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "win"
+    }
+  ],
+  "lose_conditions": [
+    {
+      "type": "automata_outcome",
+      "value": "lose"
+    }
+  ]
+}

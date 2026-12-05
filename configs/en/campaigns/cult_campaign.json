@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "template_id": "cult_campaign",
+  "title": "Cult of Earth: Entropy Incarnate",
+  "description": "You lead the Cult of Earth. The Cult has no army that can beat states in the field. Its work is to change what people believe, erode the loyalty of others and turn grievance into community. Your weakness is low energy and dependence on narrative.",
+  "factions_path": "base/lore_factions.json",
+  "default_seed": 7,
+  "player_side": "green",
+  "enemy_side": "red",
+  "faction_slots": {
+    "player": "green",
+    "enemy": "red"
+  },
+  "scenario": {
+    "mode": "automata",
+    "characters_per_faction": 10,
+    "rivals": {
+      "red": "blue",
+      "blue": "red",
+      "green": "red",
+      "amber": "red"
+    },
+    "model": {
+      "success_base": -0.05,
+      "success_slope": 1.9,
+      "organization_cohesion": 0.06,
+      "organization_legitimacy": 0.03,
+      "organization_supply_drain": 0.005,
+      "organization_fear": 0.02,
+      "collapse_streak": 3,
+      "effect_scale": 0.12,
+      "asset_relax": 0.03
+    },
+    "outcome": {
+      "streak_turns": 3,
+      "defeat": {
+        "green": {
+          "legitimacy": 0.02,
+          "cohesion": 0.04
+        },
+        "red": {
+          "legitimacy": 0.08
+        }
+      },
+      "score_margin": 0.015,
+      "score_bias": 0.06,
+      "score_basis": "progress",
+      "score_after": 48,
+      "score_streak": 6,
+      "score_window": 16
+    },
+    "upkeep": {
+      "supply": 0.004,
+      "energy": 0.003
+    }
+  },
+  "environment": {
+    "features": [
+      "river",
+      "ruins",
+      "crossroads",
+      "storm",
+      "fog"
+    ],
+    "drift_chance": 0.2
+  },
+  "events": {
+    "categories": [
+      "war",
+      "politics",
+      "society",
+      "economy",
+      "disaster"
+    ],
+    "count": 8,
+    "context": {
+      "place": "\"Communications Hub\"",
+      "object": "a clay seal of the community",
+      "cause": "a sermon by a mass grave",
+      "consequence": "people listen not to an order but to a promise of meaning",
+      "amount": "forty communities"
+    }
+  },
+  "playwright": {
+    "max_actors": 8,
+    "turns": 12
+  }
+}

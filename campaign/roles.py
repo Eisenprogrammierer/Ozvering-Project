@@ -1,5 +1,6 @@
 # campaign/roles.py
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 from dataclasses import dataclass, field
 import json
@@ -411,7 +412,7 @@ class RoleCatalog:
 
 
 def default_root():
-    return Path(__file__).resolve().parents[1] / "configs" / "roles"
+    return config_root() / "roles"
 
 
 _DEFAULT = None

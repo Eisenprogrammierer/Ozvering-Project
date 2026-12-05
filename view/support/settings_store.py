@@ -24,6 +24,7 @@ SCHEMA_VERSION = 1
 
 DEFAULT_SETTINGS = {
     "version": SCHEMA_VERSION,
+    "language": "ru",
     "sound": True,
     "music_volume": 0.6,
     "fullscreen": False,
@@ -43,6 +44,10 @@ def normalize_settings(data):
     """Привести прочитанные настройки к текущей схеме."""
     data = data if isinstance(data, dict) else {}
     result = dict(DEFAULT_SETTINGS)
+    language = str(data.get("language") or "ru").strip().lower()
+    if language not in ("ru", "en"):
+        language = "ru"
+    result["language"] = language
     if "sound" in data:
         result["sound"] = bool(data.get("sound"))
     if "fullscreen" in data:

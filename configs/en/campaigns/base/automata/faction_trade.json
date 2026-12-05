@@ -1,0 +1,192 @@
+{
+  "schema": 2,
+  "id": "faction.trade",
+  "kind": "faction",
+  "name": "Trade Planet: Channel and Balance",
+  "description": "The planet's cycle: neutrality, profit, pressure, embargo, broker war or nationalization.",
+  "initial": "neutral",
+  "states": {
+    "neutral": {
+      "label": "Neutrality",
+      "x": 80,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "profitable",
+          "event": "the channel is open",
+          "guard": "trade is flowing",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "turn",
+              "op": ">=",
+              "value": 1
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ],
+      "initial": true
+    },
+    "profitable": {
+      "label": "Profit",
+      "x": 300,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "pressured",
+          "event": "pressure from the sides",
+          "guard": "the balance tipped",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "influence",
+              "op": "<",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "pressured": {
+      "label": "Pressure",
+      "x": 530,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "embargo",
+          "event": "embargo",
+          "guard": "fear outweighed profit",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "fear",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "to": "profitable",
+          "event": "balance restored",
+          "guard": "the channel pays again",
+          "priority": 20,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "influence",
+              "op": ">=",
+              "value": 0.55
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    "embargo": {
+      "label": "Embargo",
+      "x": 760,
+      "y": 100,
+      "transitions": [
+        {
+          "to": "broker_war",
+          "event": "broker war",
+          "guard": "the planet became an arbiter",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "legitimacy",
+              "op": ">=",
+              "value": 0.45
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.35
+            }
+          ]
+        },
+        {
+          "to": "nationalized",
+          "event": "nationalization",
+          "guard": "autonomy lost",
+          "priority": 30,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": "<",
+              "value": 0.18
+            }
+          ]
+        }
+      ]
+    },
+    "broker_war": {
+      "label": "Broker war",
+      "x": 760,
+      "y": 300,
+      "transitions": [
+        {
+          "to": "profitable",
+          "event": "channel restored",
+          "guard": "trade matters more than war",
+          "priority": 10,
+          "when": [
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "supply",
+              "op": ">=",
+              "value": 0.5
+            },
+            {
+              "kind": "asset",
+              "scope": "self",
+              "key": "cohesion",
+              "op": ">=",
+              "value": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    "nationalized": {
+      "label": "Nationalization",
+      "x": 300,
+      "y": 300,
+      "transitions": [],
+      "final": true
+    }
+  },
+  "handlers": {},
+  "inputs": {
+    "clauses": [
+      "turn",
+      "asset"
+    ],
+    "authority": "faction assets"
+  }
+}

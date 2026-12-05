@@ -1,0 +1,39 @@
+{
+  "form": "personal_care",
+  "description": "A day-world work handler for the personal_care form. The branch effect is data, not Python code.",
+  "rules": [
+    {
+      "when": {
+        "id": "comfort_person"
+      },
+      "receiver": {
+        "effect": {
+          "target": {
+            "fear": -0.03,
+            "trust": 0.02,
+            "health": 0.05,
+            "family": 0.02
+          },
+          "player": {
+            "standing": 0.01
+          }
+        }
+      },
+      "failure": {
+        "receiver": {
+          "effect": {
+            "target": {
+              "fear": 0.01
+            }
+          }
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {}
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "schema": 1,
+  "drift_chance": 0.12,
+  "features": [
+    {
+      "id": "river",
+      "name": "River",
+      "description": "A fast river with a ford, fishermen's paths, and an old bridge.",
+      "tags": ["water", "barrier", "resource", "cover"],
+      "states": [
+        {"id": "calm", "name": "Calm current", "description": "The water is low and the ford is visible.", "difficulty": 0.35, "passable": true, "tags": ["crossing"], "outcome_bias": {"crossed": 1.5, "swept": 0.5}},
+        {"id": "flood", "name": "Flood", "description": "The river has burst its banks; the ford is hidden under muddy water.", "difficulty": 0.9, "passable": false, "tags": ["hazard", "barrier"], "outcome_bias": {"crossed": 0.2, "swept": 2.0, "lost": 1.5}, "blocked_actions": ["ford"], "uncertainty": 0.15},
+        {"id": "frozen", "name": "Ice crossing", "description": "The river is frozen, but the ice near the bank is thin.", "difficulty": 0.55, "passable": true, "tags": ["ice", "crossing"], "outcome_bias": {"crossed": 1.2, "swept": 0.8, "fell_through": 2.0}},
+        {"id": "bridged", "name": "Improvised crossing", "description": "Logs and ropes have been thrown across the river.", "difficulty": 0.15, "passable": true, "tags": ["crossing", "safe"], "outcome_bias": {"crossed": 3.0, "swept": 0.1}}
+      ],
+      "transitions": [
+        {"id": "t_river_flood", "source": "calm", "target": "flood", "event": "flood", "weight": 1.0},
+        {"id": "t_river_fall", "source": "flood", "target": "calm", "event": "receding water", "weight": 2.0},
+        {"id": "t_river_freeze", "source": "calm", "target": "frozen", "event": "freeze-up", "weight": 1.0},
+        {"id": "t_river_melt", "source": "frozen", "target": "flood", "event": "ice drift", "weight": 1.0},
+        {"id": "t_river_repair", "source": "flood", "target": "bridged", "event": "crossing restored", "weight": 0.3}
+      ],
+      "actions": [
+        {
+          "id": "ford", "label": "Ford the river", "description": "Cross the river at a known ford.", "tags": ["move", "water"], "uncertainty": 0.22,
+          "outcomes": [
+            {"id": "crossed", "label": "Crossing succeeded", "description": "The detachment reached the other bank soaked but intact.", "probability": 3.0, "tone": "positive", "effects": {"progress": 1.0, "fatigue": 0.15, "noise": 0.1}},
+            {"id": "swept", "label": "Swept away by the current", "description": "People and cargo were scattered across the water.", "probability": 1.2, "tone": "negative", "effects": {"progress": 0.1, "injury": 0.35, "noise": 0.4}},
+            {"id": "lost", "label": "Crossing disrupted", "description": "They had to return to the original bank.", "probability": 0.4, "tone": "warning", "effects": {"progress": 0.0, "lost": 0.2, "time": 0.5}}
+          ]
+        },
+        {
+          "id": "build_bridge", "label": "Build a crossing", "description": "Bind logs and ropes to move the baggage train across.", "tags": ["build", "water", "time"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "built", "label": "Crossing ready", "description": "A reliable crossing now spans the river.", "probability": 2.5, "tone": "positive", "next_state": "bridged", "effects": {"progress": 1.0, "time": 0.5, "noise": 0.2, "control": 0.2}},
+            {"id": "failed", "label": "Construction failed", "description": "The logs came apart and the work had to be abandoned.", "probability": 0.8, "tone": "warning", "effects": {"fatigue": 0.4, "time": 0.8}},
+            {"id": "washed", "label": "Crossing washed away", "description": "The finished crossing went into the water along with part of the cargo.", "probability": 0.3, "tone": "negative", "effects": {"resource": -0.3, "injury": 0.15, "time": 0.6}}
+          ]
+        },
+        {
+          "id": "use_as_cover", "label": "Take cover by the water", "description": "Go down to the bank and use the sound of the river as cover.", "tags": ["cover", "stealth", "water"], "uncertainty": 0.18,
+          "outcomes": [
+            {"id": "hidden", "label": "Cover found", "description": "The noise of the water drowns out footsteps, and the bank hides silhouettes.", "probability": 3.0, "tone": "positive", "effects": {"cover": 0.45, "noise": -0.25, "fatigue": 0.05}},
+            {"id": "discovered", "label": "Cover blown", "description": "The enemy noticed movement by the bank.", "probability": 0.7, "tone": "warning", "effects": {"cover": 0.1, "noise": 0.35}},
+            {"id": "slip", "label": "Fell from the cliff", "description": "The wet bank turned out to be slippery.", "probability": 0.3, "tone": "negative", "effects": {"injury": 0.25, "noise": 0.2}}
+          ]
+        },
+        {
+          "id": "drink", "label": "Collect water", "description": "Replenish water supplies at the river.", "tags": ["resource", "water"], "uncertainty": 0.12,
+          "outcomes": [
+            {"id": "clean_water", "label": "The water is clean", "description": "Supplies have been replenished with fresh water.", "probability": 3.0, "tone": "positive", "effects": {"resource": 0.4, "thirst": -0.5}},
+            {"id": "contaminated", "label": "The water is spoiled", "description": "The water contained rot or corpse poison.", "probability": 0.8, "tone": "negative", "effects": {"resource": 0.1, "health": -0.3, "thirst": -0.1}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ravine",
+      "name": "Ravine",
+      "description": "A deep ravine with crumbling slopes and a brush-covered bottom.",
+      "tags": ["barrier", "cover", "height"],
+      "states": [
+        {"id": "open", "name": "Open slope", "description": "The slopes are visible and descent is possible.", "difficulty": 0.45, "passable": true, "tags": ["crossing"]},
+        {"id": "overgrown", "name": "Overgrown ravine", "description": "Brush hides the path and the bottom.", "difficulty": 0.65, "passable": true, "tags": ["concealment"], "outcome_bias": {"hidden": 1.6, "spotted": 0.7}},
+        {"id": "collapsed", "name": "Collapse", "description": "A fresh collapse has blocked the bottom and made the descent dangerous.", "difficulty": 0.9, "passable": false, "tags": ["hazard"], "blocked_actions": ["descend"], "outcome_bias": {"fell": 1.8, "trapped": 1.5}}
+      ],
+      "transitions": [
+        {"id": "t_ravine_grow", "source": "open", "target": "overgrown", "event": "overgrowth", "weight": 1.0},
+        {"id": "t_ravine_collapse", "source": "overgrown", "target": "collapsed", "event": "collapse", "weight": 1.1},
+        {"id": "t_ravine_clear", "source": "collapsed", "target": "open", "event": "clearing", "weight": 0.5}
+      ],
+      "actions": [
+        {
+          "id": "descend", "label": "Descend into the ravine", "description": "Use the ravine as a hidden route.", "tags": ["move", "cover"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "descended", "label": "Descent succeeded", "description": "The detachment moved along the ravine bottom, remaining unseen.", "probability": 2.5, "tone": "positive", "effects": {"progress": 1.0, "cover": 0.3, "fatigue": 0.25}},
+            {"id": "fell", "label": "The slope crumbled", "description": "Rocks and people slid down.", "probability": 0.9, "tone": "negative", "effects": {"injury": 0.35, "noise": 0.3, "progress": 0.2}},
+            {"id": "trapped", "label": "Path blocked", "description": "The collapse cut off the way back.", "probability": 0.3, "tone": "warning", "effects": {"time": 0.7, "progress": 0.1}}
+          ]
+        },
+        {
+          "id": "bypass", "label": "Go around the ravine", "description": "Don't take risks; look for a detour.", "tags": ["move", "time"], "uncertainty": 0.12,
+          "outcomes": [
+            {"id": "detour", "label": "Detour found", "description": "The detachment lost time but kept its strength.", "probability": 3.0, "tone": "positive", "effects": {"progress": 0.6, "time": 0.4}},
+            {"id": "lost", "label": "Lost the way", "description": "The detour turned out to be a false trail.", "probability": 1.0, "tone": "warning", "effects": {"progress": 0.1, "fatigue": 0.3, "time": 0.6}}
+          ]
+        },
+        {
+          "id": "ambush", "label": "Set an ambush at the bottom", "description": "Descend and wait in the bushes at the bottom of the ravine.", "tags": ["tactics", "cover", "ambush"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "position", "label": "Position taken", "description": "The ambush is hidden by brush; the enemy suspects nothing.", "probability": 2.5, "tone": "positive", "effects": {"cover": 0.55, "surprise": 0.45, "noise": -0.15}},
+            {"id": "spotted", "label": "Ambush spotted", "description": "Someone gave away movement on the slope.", "probability": 0.8, "tone": "negative", "effects": {"cover": 0.1, "noise": 0.35}},
+            {"id": "rockslide", "label": "Rockfall", "description": "The disturbed slope collapsed onto the ambush.", "probability": 0.25, "tone": "negative", "effects": {"injury": 0.4, "noise": 0.5}}
+          ]
+        },
+        {
+          "id": "salvage", "label": "Search the bottom", "description": "Check what remained after the collapse.", "tags": ["resource", "search"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "find", "label": "Find", "description": "Abandoned belongings were found under the rocks.", "probability": 1.6, "tone": "positive", "effects": {"resource": 0.4, "time": 0.3}},
+            {"id": "nothing", "label": "Nothing there", "description": "The ravine is empty.", "probability": 1.4, "tone": "neutral", "effects": {"time": 0.2}},
+            {"id": "slide", "label": "New collapse", "description": "The slope could not bear the weight of the men.", "probability": 0.4, "tone": "negative", "effects": {"injury": 0.3, "time": 0.4}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swamp",
+      "name": "Swamp",
+      "description": "A boggy swamp with reeds, firm islets, and rotten water.",
+      "tags": ["water", "hazard", "cover", "resource"],
+      "states": [
+        {"id": "firm", "name": "Firm edge", "description": "The ground holds and there is a path.", "difficulty": 0.5, "passable": true, "tags": ["crossing"]},
+        {"id": "boggy", "name": "Mire", "description": "Deep pits are hidden beneath the water.", "difficulty": 0.85, "passable": true, "tags": ["hazard"], "outcome_bias": {"crossed": 0.6, "stuck": 2.0, "swallowed": 1.5}},
+        {"id": "frozen", "name": "Frozen mire", "description": "Frost has gripped the surface, but the ice is unreliable.", "difficulty": 0.65, "passable": true, "tags": ["ice"], "outcome_bias": {"crossed": 1.2, "swallowed": 1.3}}
+      ],
+      "transitions": [
+        {"id": "t_swamp_bog", "source": "firm", "target": "boggy", "event": "flooding", "weight": 1.2},
+        {"id": "t_swamp_dry", "source": "boggy", "target": "firm", "event": "drought", "weight": 0.5},
+        {"id": "t_swamp_freeze", "source": "firm", "target": "frozen", "event": "frost", "weight": 0.8},
+        {"id": "t_swamp_thaw", "source": "frozen", "target": "boggy", "event": "thaw", "weight": 1.0}
+      ],
+      "actions": [
+        {
+          "id": "wade", "label": "Go straight across", "description": "Walk through the mire, testing the bottom with a pole.", "tags": ["move", "hazard"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "crossed", "label": "Mire crossed", "description": "The detachment reached solid ground.", "probability": 2.0, "tone": "positive", "effects": {"progress": 1.0, "fatigue": 0.35}},
+            {"id": "stuck", "label": "Stuck", "description": "People and the baggage train got bogged down, and they had to pull each other out.", "probability": 1.3, "tone": "warning", "effects": {"progress": 0.2, "time": 0.6, "fatigue": 0.3}},
+            {"id": "swallowed", "label": "The mire took one", "description": "One of the soldiers went under the water.", "probability": 0.3, "tone": "negative", "effects": {"injury": 0.45, "lost": 0.3, "noise": 0.2}}
+          ]
+        },
+        {
+          "id": "forage", "label": "Gather swamp herbs", "description": "Replenish provisions and medicinal supplies.", "tags": ["resource", "forage"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "harvest", "label": "Gathering succeeded", "description": "Edible roots and herbs were found.", "probability": 2.2, "tone": "positive", "effects": {"resource": 0.4, "hunger": -0.3, "time": 0.3}},
+            {"id": "poison", "label": "Poisonous herb", "description": "What was gathered turned out to be poisonous.", "probability": 0.7, "tone": "negative", "effects": {"health": -0.3, "time": 0.2}},
+            {"id": "nothing", "label": "Empty", "description": "The harvest is meager.", "probability": 1.0, "tone": "neutral", "effects": {"time": 0.2}}
+          ]
+        },
+        {
+          "id": "hide", "label": "Take cover in the reeds", "description": "Use the reeds and fog for a hidden withdrawal.", "tags": ["cover", "stealth"], "uncertainty": 0.18,
+          "outcomes": [
+            {"id": "hidden", "label": "Hidden", "description": "The reeds completely concealed the detachment.", "probability": 3.0, "tone": "positive", "effects": {"cover": 0.6, "noise": -0.3}},
+            {"id": "found", "label": "Discovered", "description": "The enemy noticed the reeds swaying.", "probability": 0.6, "tone": "negative", "effects": {"cover": 0.1, "noise": 0.4}},
+            {"id": "sink", "label": "Bogged down in silt", "description": "The hiding place turned out to be too soft.", "probability": 0.35, "tone": "warning", "effects": {"fatigue": 0.25, "injury": 0.15}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "description": "An old forest with windfall, paths, and dry deadwood.",
+      "tags": ["cover", "resource", "concealment", "wood"],
+      "states": [
+        {"id": "open", "name": "Light forest", "description": "You can see far between the trees.", "difficulty": 0.3, "passable": true, "tags": ["crossing"]},
+        {"id": "dense", "name": "Thicket", "description": "Windfall and undergrowth restrict movement.", "difficulty": 0.6, "passable": true, "tags": ["concealment"], "outcome_bias": {"hidden": 1.8, "lost": 1.5}},
+        {"id": "burning", "name": "Forest fire", "description": "Fire runs through the canopy, and smoke covers the sky.", "difficulty": 0.95, "passable": false, "tags": ["hazard", "fire"], "blocked_actions": ["hide", "gather"], "outcome_bias": {"burned": 2.0, "hidden": 0.1}}
+      ],
+      "transitions": [
+        {"id": "t_forest_dense", "source": "open", "target": "dense", "event": "windfall", "weight": 1.0},
+        {"id": "t_forest_fire", "source": "dense", "target": "burning", "event": "fire", "weight": 1.1},
+        {"id": "t_forest_regrow", "source": "burning", "target": "open", "event": "undergrowth", "weight": 0.4}
+      ],
+      "actions": [
+        {
+          "id": "hide", "label": "Hide in the thicket", "description": "Disappear among the trunks and undergrowth.", "tags": ["cover", "stealth"], "uncertainty": 0.16,
+          "outcomes": [
+            {"id": "hidden", "label": "The forest hid them", "description": "The detachment vanished from sight.", "probability": 3.0, "tone": "positive", "effects": {"cover": 0.5, "noise": -0.3}},
+            {"id": "tracked", "label": "Track found", "description": "The enemy noticed broken branches.", "probability": 0.8, "tone": "warning", "effects": {"cover": 0.1, "noise": 0.2}},
+            {"id": "snake", "label": "Snake", "description": "A snake was disturbed in the thicket.", "probability": 0.25, "tone": "negative", "effects": {"injury": 0.2, "noise": 0.15}}
+          ]
+        },
+        {
+          "id": "gather", "label": "Gather brushwood", "description": "Stock up on fuel and material for shelters.", "tags": ["resource", "wood"], "uncertainty": 0.12,
+          "outcomes": [
+            {"id": "wood", "label": "Brushwood gathered", "description": "Enough dry wood has been collected.", "probability": 2.8, "tone": "positive", "effects": {"resource": 0.5, "time": 0.3}},
+            {"id": "snakes", "label": "Disturbed a nest", "description": "There were snakes in the deadwood.", "probability": 0.6, "tone": "negative", "effects": {"injury": 0.2, "noise": 0.2}},
+            {"id": "nothing", "label": "Too little fuel", "description": "The forest is damp and the brushwood won't burn.", "probability": 0.5, "tone": "neutral", "effects": {"time": 0.3}}
+          ]
+        },
+        {
+          "id": "ambush", "label": "Set an ambush", "description": "Take a position by the path and wait.", "tags": ["tactics", "cover", "ambush"], "uncertainty": 0.24,
+          "outcomes": [
+            {"id": "advantage", "label": "Ambush ready", "description": "The position is hidden and the enemy's path is covered by fire.", "probability": 2.2, "tone": "positive", "effects": {"cover": 0.55, "surprise": 0.5, "noise": -0.1}},
+            {"id": "detected", "label": "Ambush revealed", "description": "The enemy detected movement in the undergrowth.", "probability": 0.9, "tone": "negative", "effects": {"cover": 0.1, "noise": 0.35}}
+          ]
+        },
+        {
+          "id": "navigate", "label": "Follow the forest path", "description": "Use the old path so as not to lose the way.", "tags": ["move", "path"], "uncertainty": 0.15,
+          "outcomes": [
+            {"id": "path", "label": "The path led them out", "description": "The detachment quickly reached the right place.", "probability": 2.8, "tone": "positive", "effects": {"progress": 1.0, "time": 0.2}},
+            {"id": "lost", "label": "The path was lost", "description": "The forest ended in a swamp, and they had to turn back.", "probability": 0.8, "tone": "warning", "effects": {"progress": 0.2, "time": 0.4, "fatigue": 0.2}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mountain_pass",
+      "name": "Mountain pass",
+      "description": "A narrow pass above the clouds, with ledges and snowdrifts.",
+      "tags": ["barrier", "height", "hazard", "cold"],
+      "states": [
+        {"id": "clear", "name": "Clear pass", "description": "Visibility is good and the path is open.", "difficulty": 0.5, "passable": true, "tags": ["crossing", "height"]},
+        {"id": "snowed", "name": "Snowfall", "description": "The path is buried and the wind knocks people off their feet.", "difficulty": 0.85, "passable": true, "tags": ["cold", "hazard"], "blocked_actions": ["climb"], "outcome_bias": {"crossed": 0.5, "frostbite": 2.0, "lost": 1.6}},
+        {"id": "avalanche", "name": "Avalanche", "description": "An avalanche has blocked the pass.", "difficulty": 0.95, "passable": false, "tags": ["hazard", "cold"], "outcome_bias": {"crossed": 0.1, "injury": 2.0}}
+      ],
+      "transitions": [
+        {"id": "t_pass_snow", "source": "clear", "target": "snowed", "event": "snowfall", "weight": 1.0},
+        {"id": "t_pass_clear", "source": "snowed", "target": "clear", "event": "clearing", "weight": 1.0},
+        {"id": "t_pass_avalanche", "source": "snowed", "target": "avalanche", "event": "avalanche", "weight": 0.8},
+        {"id": "t_pass_dig", "source": "avalanche", "target": "clear", "event": "clearing", "weight": 0.3}
+      ],
+      "actions": [
+        {
+          "id": "climb", "label": "Climb to the pass", "description": "Walk up the narrow path.", "tags": ["move", "climb", "cold"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "crossed", "label": "Pass taken", "description": "The detachment crossed the ridge.", "probability": 2.5, "tone": "positive", "effects": {"progress": 1.0, "fatigue": 0.4, "height": 0.3}},
+            {"id": "frostbite", "label": "Frostbite", "description": "Cold and wind put the men out of action.", "probability": 0.8, "tone": "negative", "effects": {"health": -0.3, "fatigue": 0.25, "progress": 0.2}},
+            {"id": "fall", "label": "Fall from a ledge", "description": "A stone slipped from under a foot.", "probability": 0.35, "tone": "negative", "effects": {"injury": 0.45, "progress": 0.1, "noise": 0.3}}
+          ]
+        },
+        {
+          "id": "wait", "label": "Wait out the bad weather", "description": "Take cover behind a rock and wait out the snowfall.", "tags": ["rest", "survival"], "uncertainty": 0.12,
+          "outcomes": [
+            {"id": "safe", "label": "Bad weather weathered", "description": "The storm passed and the men kept their strength.", "probability": 3.0, "tone": "positive", "effects": {"time": 0.6, "fatigue": -0.2}},
+            {"id": "exposure", "label": "Hypothermia", "description": "The shelter turned out worse than it seemed.", "probability": 0.7, "tone": "negative", "effects": {"health": -0.25, "fatigue": 0.2}}
+          ]
+        },
+        {
+          "id": "guide", "label": "Lead the detachment through", "description": "Take on the role of guide across the pass.", "tags": ["move", "leadership", "cold"], "uncertainty": 0.28,
+          "outcomes": [
+            {"id": "guided", "label": "Detachment led through", "description": "The guide brought the men through by a safe path.", "probability": 2.5, "tone": "positive", "effects": {"progress": 1.0, "morale": 0.2, "fatigue": 0.25}},
+            {"id": "lost", "label": "Lost the trail", "description": "The detachment got lost among the ledges.", "probability": 1.0, "tone": "warning", "effects": {"progress": 0.2, "fatigue": 0.3, "time": 0.5}},
+            {"id": "avalanche_hit", "label": "Caught by an avalanche", "description": "The noise of footsteps triggered a snow slide.", "probability": 0.25, "tone": "negative", "effects": {"injury": 0.5, "lost": 0.3}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "name": "Storm",
+      "description": "A thunderstorm front with downpour, lightning, and squall winds.",
+      "tags": ["weather", "hazard", "noise", "cover"],
+      "states": [
+        {"id": "gathering", "name": "Clouds gather", "description": "The wind freshens and a storm approaches.", "difficulty": 0.4, "passable": true, "tags": ["weather"]},
+        {"id": "raging", "name": "Storm", "description": "Downpour and lightning strike the open ground.", "difficulty": 0.9, "passable": true, "tags": ["hazard", "noise"], "outcome_bias": {"sheltered": 0.6, "exposed": 2.0, "lightning": 1.5}},
+        {"id": "passed", "name": "Lull", "description": "The storm has passed, leaving puddles and silence.", "difficulty": 0.2, "passable": true, "tags": ["weather"]}
+      ],
+      "transitions": [
+        {"id": "t_storm_rage", "source": "gathering", "target": "raging", "event": "storm strike", "weight": 1.5},
+        {"id": "t_storm_pass", "source": "raging", "target": "passed", "event": "subsiding", "weight": 1.0},
+        {"id": "t_storm_new", "source": "passed", "target": "gathering", "event": "new front", "weight": 0.4}
+      ],
+      "actions": [
+        {
+          "id": "shelter", "label": "Take cover from the storm", "description": "Find natural shelter and wait it out.", "tags": ["survival", "cover"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "sheltered", "label": "Cover found", "description": "The detachment weathered the storm without losses.", "probability": 3.0, "tone": "positive", "effects": {"cover": 0.45, "fatigue": -0.1, "time": 0.3}},
+            {"id": "exposed", "label": "Shelter unreliable", "description": "The wind tore away the awning and the men got soaked.", "probability": 0.8, "tone": "warning", "effects": {"fatigue": 0.2, "injury": 0.15}},
+            {"id": "lightning", "label": "Lightning strike", "description": "Lightning struck near the shelter.", "probability": 0.2, "tone": "negative", "effects": {"injury": 0.5, "noise": 0.5}}
+          ]
+        },
+        {
+          "id": "press_on", "label": "Walk through the storm", "description": "Don't stop; keep moving forward.", "tags": ["move", "hazard"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "advance", "label": "Through the storm", "description": "The detachment continued on despite the elements.", "probability": 2.0, "tone": "positive", "effects": {"progress": 1.0, "fatigue": 0.5, "morale": -0.1}},
+            {"id": "lost", "label": "Lost direction", "description": "The storm hid the landmarks.", "probability": 1.0, "tone": "warning", "effects": {"progress": 0.1, "fatigue": 0.4, "time": 0.4}},
+            {"id": "lightning_hit", "label": "Bolt into the column", "description": "Lightning struck the marchers.", "probability": 0.3, "tone": "negative", "effects": {"injury": 0.45, "lost": 0.2}}
+          ]
+        },
+        {
+          "id": "use_lightning", "label": "Use the storm", "description": "Try to turn the lightning against the enemy.", "tags": ["tactics", "hazard"], "uncertainty": 0.4,
+          "outcomes": [
+            {"id": "strike", "label": "Lightning hit the target", "description": "The bolt struck the right place.", "probability": 1.2, "tone": "positive", "effects": {"surprise": 0.5, "noise": 0.6, "progress": 0.3}},
+            {"id": "backfire", "label": "The storm turned against them", "description": "Lightning struck too close.", "probability": 0.6, "tone": "negative", "effects": {"injury": 0.4, "noise": 0.5}}
+          ]
+        },
+        {
+          "id": "signal", "label": "Send a signal", "description": "Use the thunder to pass a message.", "tags": ["signal", "noise"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "heard", "label": "Signal heard", "description": "The message reached the allies.", "probability": 2.0, "tone": "positive", "effects": {"signal": 0.5, "noise": 0.3}},
+            {"id": "lost_signal", "label": "Signal lost", "description": "The storm drowned out the transmission.", "probability": 1.0, "tone": "neutral", "effects": {"signal": 0.1}},
+            {"id": "exposure", "label": "Position given away", "description": "The signal drew the enemy's attention.", "probability": 0.5, "tone": "warning", "effects": {"cover": -0.2, "noise": 0.4}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wildfire",
+      "name": "Forest fire",
+      "description": "A forest fire source that can become a weapon or a catastrophe.",
+      "tags": ["fire", "hazard", "smoke", "tactics"],
+      "states": [
+        {"id": "smoldering", "name": "Smoldering", "description": "The fire has not yet gained strength.", "difficulty": 0.5, "passable": true, "tags": ["fire"]},
+        {"id": "spreading", "name": "Spreading", "description": "The wind carries the flames through the dry wood.", "difficulty": 0.9, "passable": false, "tags": ["hazard", "fire"], "outcome_bias": {"burns": 2.0, "escaped": 0.5, "trapped": 1.8}},
+        {"id": "contained", "name": "Localized", "description": "The fire is stopped; smoke and embers remain.", "difficulty": 0.3, "passable": true, "tags": ["fire"]}
+      ],
+      "transitions": [
+        {"id": "t_fire_spread", "source": "smoldering", "target": "spreading", "event": "wind fanned the fire", "weight": 1.2},
+        {"id": "t_fire_contain", "source": "spreading", "target": "contained", "event": "containment", "weight": 0.8},
+        {"id": "t_fire_again", "source": "contained", "target": "smoldering", "event": "smoldering embers", "weight": 0.3}
+      ],
+      "actions": [
+        {
+          "id": "fight", "label": "Put out the fire", "description": "Beat down the flames with branches and cover them with earth.", "tags": ["fire", "rescue"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "contained", "label": "Fire stopped", "description": "The fire was contained.", "probability": 2.0, "tone": "positive", "next_state": "contained", "effects": {"control": 0.4, "fatigue": 0.4, "morale": 0.2}},
+            {"id": "burns", "label": "Burns", "description": "The fire reached the men.", "probability": 0.8, "tone": "negative", "effects": {"injury": 0.4, "fatigue": 0.3}},
+            {"id": "spread_more", "label": "Fire broke loose", "description": "The flames spread further.", "probability": 0.5, "tone": "negative", "next_state": "spreading", "effects": {"injury": 0.2, "noise": 0.4}}
+          ]
+        },
+        {
+          "id": "flee", "label": "Run from the fire", "description": "Move to the leeward side.", "tags": ["move", "survival"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "escaped", "label": "Escaped the fire", "description": "The detachment left the fire zone.", "probability": 2.8, "tone": "positive", "effects": {"progress": 1.0, "fatigue": 0.4, "injury": 0.1}},
+            {"id": "smoke", "label": "Smoke inhalation", "description": "The smoke poisoned the men.", "probability": 0.8, "tone": "negative", "effects": {"health": -0.3, "fatigue": 0.2}},
+            {"id": "trapped", "label": "Fire surrounded them", "description": "The way is cut off by flames.", "probability": 0.25, "tone": "negative", "effects": {"injury": 0.5, "lost": 0.3}}
+          ]
+        },
+        {
+          "id": "diversion", "label": "Turn the fire on the enemy", "description": "Try to drive the fire toward the enemy.", "tags": ["tactics", "fire", "risk"], "uncertainty": 0.4,
+          "outcomes": [
+            {"id": "diverted", "label": "The fire went toward the enemy", "description": "The flames struck in the right direction.", "probability": 1.4, "tone": "positive", "next_state": "spreading", "effects": {"surprise": 0.5, "progress": 0.3, "noise": 0.4}},
+            {"id": "backfire", "label": "The fire turned", "description": "The wind changed and the flames went toward their own.", "probability": 0.7, "tone": "negative", "effects": {"injury": 0.45, "morale": -0.3}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruins",
+      "name": "Ruins",
+      "description": "The ruins of an old fortress with cellars, collapsed walls, and hiding places.",
+      "tags": ["cover", "resource", "fortification", "mystery"],
+      "states": [
+        {"id": "intact", "name": "Intact ruins", "description": "The walls still support the vaults.", "difficulty": 0.4, "passable": true, "tags": ["cover"]},
+        {"id": "unstable", "name": "Crumbling", "description": "The masonry is cracking and the vaults may collapse.", "difficulty": 0.7, "passable": true, "tags": ["hazard", "cover"], "outcome_bias": {"collapse": 2.0, "hidden": 1.2}},
+        {"id": "cleared", "name": "Cleared", "description": "The rubble has been cleared and the ruins are suitable for defense.", "difficulty": 0.2, "passable": true, "tags": ["fortification", "cover"], "outcome_bias": {"fortified": 2.0}}
+      ],
+      "transitions": [
+        {"id": "t_ruins_collapse", "source": "intact", "target": "unstable", "event": "collapse", "weight": 0.6},
+        {"id": "t_ruins_clear", "source": "unstable", "target": "cleared", "event": "clearing", "weight": 0.8},
+        {"id": "t_ruins_rebuild", "source": "cleared", "target": "intact", "event": "restoration", "weight": 0.2}
+      ],
+      "actions": [
+        {
+          "id": "hide", "label": "Hide in the ruins", "description": "Use the ruins as cover.", "tags": ["cover", "stealth"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "hidden", "label": "Cover reliable", "description": "The walls hid the detachment from prying eyes.", "probability": 2.7, "tone": "positive", "effects": {"cover": 0.55, "noise": -0.25}},
+            {"id": "collapse", "label": "The vault collapsed", "description": "The decrepit masonry gave way.", "probability": 0.5, "tone": "negative", "effects": {"injury": 0.35, "noise": 0.4}},
+            {"id": "found", "label": "Cover discovered", "description": "The enemy noticed movement among the stones.", "probability": 0.7, "tone": "warning", "effects": {"cover": 0.1, "noise": 0.3}}
+          ]
+        },
+        {
+          "id": "salvage", "label": "Search the ruins", "description": "Check the cellars and hiding places.", "tags": ["resource", "search"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "find", "label": "Find", "description": "Supplies and tools survived in the hiding place.", "probability": 2.0, "tone": "positive", "effects": {"resource": 0.5, "time": 0.3}},
+            {"id": "nothing", "label": "Empty", "description": "Everything was looted long ago.", "probability": 1.0, "tone": "neutral", "effects": {"time": 0.3}},
+            {"id": "collapse", "label": "Collapse", "description": "The cellar ceiling collapsed.", "probability": 0.4, "tone": "negative", "effects": {"injury": 0.4, "time": 0.5}}
+          ]
+        },
+        {
+          "id": "fortify", "label": "Fortify the ruins", "description": "Clear the rubble and turn the ruins into a strongpoint.", "tags": ["build", "fortification"], "uncertainty": 0.22,
+          "outcomes": [
+            {"id": "fortified", "label": "Defense ready", "description": "Firing slits have been cut in the walls and the rubble turned into a rampart.", "probability": 2.2, "tone": "positive", "next_state": "cleared", "effects": {"cover": 0.7, "control": 0.4, "time": 0.4}},
+            {"id": "collapse", "label": "The wall collapsed", "description": "The load-bearing masonry collapsed during the work.", "probability": 0.8, "tone": "negative", "effects": {"injury": 0.3, "time": 0.5}}
+          ]
+        },
+        {
+          "id": "explore", "label": "Descend into the cellar", "description": "Explore the dungeons beneath the ruins.", "tags": ["search", "mystery"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "discovered", "label": "Secret found", "description": "Old symbols and a cache were discovered in the cellar.", "probability": 1.5, "tone": "positive", "effects": {"secret": 0.5, "resource": 0.3, "progress": 0.3}},
+            {"id": "trapped", "label": "The collapse cut off the way", "description": "The exit was buried and they had to dig it out.", "probability": 0.5, "tone": "warning", "effects": {"time": 0.8, "fatigue": 0.3}},
+            {"id": "nothing", "label": "Empty cellar", "description": "Nothing but mold and old bones.", "probability": 1.0, "tone": "neutral", "effects": {"time": 0.3}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fog",
+      "name": "Fog",
+      "description": "Dense fog that hides the road and turns sounds into traps.",
+      "tags": ["weather", "concealment", "sensory"],
+      "states": [
+        {"id": "light", "name": "Light haze", "description": "Visibility is limited, but landmarks are visible.", "difficulty": 0.2, "passable": true},
+        {"id": "dense", "name": "Dense fog", "description": "Visibility is almost zero.", "difficulty": 0.8, "passable": true, "tags": ["concealment", "hazard"], "outcome_bias": {"hidden": 2.0, "lost": 1.5, "spotted": 0.5}},
+        {"id": "clearing", "name": "Dissipating", "description": "The fog rises, revealing the terrain.", "difficulty": 0.3, "passable": true}
+      ],
+      "transitions": [
+        {"id": "t_fog_dense", "source": "light", "target": "dense", "event": "thickening", "weight": 1.0},
+        {"id": "t_fog_clear", "source": "dense", "target": "clearing", "event": "wind", "weight": 1.0},
+        {"id": "t_fog_settle", "source": "clearing", "target": "light", "event": "remnants of fog", "weight": 0.5}
+      ],
+      "actions": [
+        {
+          "id": "hide", "label": "Dissolve into the fog", "description": "Move aside and stand still.", "tags": ["cover", "stealth"], "uncertainty": 0.15,
+          "outcomes": [
+            {"id": "hidden", "label": "The fog hid them", "description": "The detachment completely vanished from sight.", "probability": 3.0, "tone": "positive", "effects": {"cover": 0.65, "noise": -0.2}},
+            {"id": "spotted", "label": "The fog deceived them", "description": "The enemy came too close.", "probability": 0.6, "tone": "warning", "effects": {"cover": 0.1, "noise": 0.2}},
+            {"id": "lost_contact", "label": "Lost contact", "description": "In the fog the detachment lost each other.", "probability": 0.4, "tone": "negative", "effects": {"time": 0.5, "morale": -0.1}}
+          ]
+        },
+        {
+          "id": "navigate", "label": "Follow the landmarks", "description": "Move by sound, compass, and memory.", "tags": ["move", "navigation"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "route", "label": "Path found", "description": "The landmarks led the detachment where it needed to go.", "probability": 2.2, "tone": "positive", "effects": {"progress": 1.0, "time": 0.2}},
+            {"id": "lost", "label": "Lost the way", "description": "The fog hid the turn.", "probability": 1.2, "tone": "warning", "effects": {"progress": 0.1, "time": 0.5, "fatigue": 0.2}},
+            {"id": "circle", "label": "Returned to the same place", "description": "The detachment went in a circle and came back to the previous point.", "probability": 0.4, "tone": "neutral", "effects": {"progress": 0.0, "time": 0.6}}
+          ]
+        },
+        {
+          "id": "signal", "label": "Send a light signal", "description": "Use a lamp to signal their own.", "tags": ["signal", "risk"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "seen", "label": "Signal noticed", "description": "Their own saw the light.", "probability": 1.5, "tone": "positive", "effects": {"signal": 0.5, "noise": 0.2}},
+            {"id": "exposed", "label": "Signal gave away the position", "description": "Others saw the light too.", "probability": 0.8, "tone": "warning", "effects": {"cover": -0.2, "noise": 0.4}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cave",
+      "name": "Cave",
+      "description": "A natural cave with dry chambers, an underground stream, and animal tracks.",
+      "tags": ["cover", "shelter", "resource", "mystery"],
+      "states": [
+        {"id": "dry", "name": "Dry cave", "description": "It is dry inside and you can take shelter.", "difficulty": 0.3, "passable": true, "tags": ["shelter"]},
+        {"id": "flooded", "name": "Flooded", "description": "The underground stream rose and flooded the chambers.", "difficulty": 0.8, "passable": true, "tags": ["water", "hazard"], "outcome_bias": {"rested": 0.2, "sick": 1.5}},
+        {"id": "occupied", "name": "Occupied by an animal", "description": "A large predator has settled in the cave.", "difficulty": 0.85, "passable": true, "tags": ["hazard"], "blocked_actions": ["rest"], "outcome_bias": {"beast": 2.0}}
+      ],
+      "transitions": [
+        {"id": "t_cave_flood", "source": "dry", "target": "flooded", "event": "flood", "weight": 0.5},
+        {"id": "t_cave_dry", "source": "flooded", "target": "dry", "event": "ebb", "weight": 0.8},
+        {"id": "t_cave_beast", "source": "dry", "target": "occupied", "event": "animal", "weight": 0.4},
+        {"id": "t_cave_clear", "source": "occupied", "target": "dry", "event": "expulsion", "weight": 0.6}
+      ],
+      "actions": [
+        {
+          "id": "rest", "label": "Make camp", "description": "Light a fire and let the men rest.", "tags": ["rest", "shelter"], "uncertainty": 0.18,
+          "outcomes": [
+            {"id": "rested", "label": "Camp succeeded", "description": "The men rested and warmed up.", "probability": 3.0, "tone": "positive", "effects": {"fatigue": -0.6, "morale": 0.2, "cover": 0.3}},
+            {"id": "disturbed", "label": "Disturbed the animal", "description": "The noise woke the cave's inhabitant.", "probability": 0.7, "tone": "warning", "effects": {"fatigue": -0.1, "noise": 0.2}},
+            {"id": "beast", "label": "Animal attack", "description": "The predator attacked the sleepers.", "probability": 0.3, "tone": "negative", "effects": {"injury": 0.35, "noise": 0.4}}
+          ]
+        },
+        {
+          "id": "explore", "label": "Explore the depths", "description": "Go into the far chambers of the cave.", "tags": ["search", "mystery"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "find", "label": "Find in the depths", "description": "Traces of ancient inhabitants were found in the far chamber.", "probability": 1.5, "tone": "positive", "effects": {"resource": 0.3, "secret": 0.3, "progress": 0.2}},
+            {"id": "lost", "label": "Got lost", "description": "The underground passages led the wrong way.", "probability": 0.8, "tone": "warning", "effects": {"time": 0.6, "fatigue": 0.2}},
+            {"id": "cave_in", "label": "Collapse in the depths", "description": "The ceiling gave way.", "probability": 0.3, "tone": "negative", "effects": {"injury": 0.4, "time": 0.5}}
+          ]
+        },
+        {
+          "id": "smoke_out", "label": "Smoke out the animal", "description": "Light a smoky fire to clear the cave.", "tags": ["tactics", "fire", "shelter"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "cleared", "label": "Cave free", "description": "The animal left and the shelter is available again.", "probability": 2.0, "tone": "positive", "next_state": "dry", "effects": {"control": 0.3, "time": 0.3, "cover": 0.2}},
+            {"id": "fire", "label": "Fire out of control", "description": "Smoke and flames filled the chamber.", "probability": 0.7, "tone": "negative", "effects": {"injury": 0.2, "health": -0.2}},
+            {"id": "nothing", "label": "The animal did not leave", "description": "The smoke did not drive out the predator.", "probability": 0.5, "tone": "neutral", "effects": {"time": 0.3}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snowfield",
+      "name": "Snowfield",
+      "description": "An open field covered with crust, with cracks and blizzard tracks.",
+      "tags": ["cold", "barrier", "tracking"],
+      "states": [
+        {"id": "crust", "name": "Snow crust", "description": "The snow holds a man but gives way under weight.", "difficulty": 0.4, "passable": true},
+        {"id": "blizzard", "name": "Blizzard", "description": "Wind and snow hide everything around.", "difficulty": 0.9, "passable": true, "tags": ["hazard", "cold"], "blocked_actions": ["track"], "outcome_bias": {"crossed": 0.4, "frostbite": 2.0, "lost": 1.8}},
+        {"id": "thaw", "name": "Thaw", "description": "The snow is loose and feet sink in.", "difficulty": 0.6, "passable": true, "tags": ["cold"], "outcome_bias": {"crossed": 0.8, "lost": 1.3}}
+      ],
+      "transitions": [
+        {"id": "t_snow_blizzard", "source": "crust", "target": "blizzard", "event": "blizzard", "weight": 1.0},
+        {"id": "t_snow_thaw", "source": "blizzard", "target": "thaw", "event": "warming", "weight": 0.8},
+        {"id": "t_snow_crust", "source": "thaw", "target": "crust", "event": "frost", "weight": 0.7}
+      ],
+      "actions": [
+        {
+          "id": "cross", "label": "Cross the field", "description": "Go straight across, testing the crust.", "tags": ["move", "cold"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "crossed", "label": "Field crossed", "description": "The detachment crossed the open space.", "probability": 2.5, "tone": "positive", "effects": {"progress": 1.0, "fatigue": 0.4}},
+            {"id": "frostbite", "label": "Frostbite", "description": "Frost and wind put the men out of action.", "probability": 0.8, "tone": "negative", "effects": {"health": -0.3, "fatigue": 0.2}},
+            {"id": "lost", "label": "Lost the way", "description": "Snow hid the landmarks.", "probability": 0.5, "tone": "warning", "effects": {"progress": 0.1, "time": 0.4}}
+          ]
+        },
+        {
+          "id": "track", "label": "Follow the tracks", "description": "Use old tracks as a guide.", "tags": ["tracking", "move"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "tracked", "label": "The tracks led them out", "description": "The detachment quickly found the way.", "probability": 2.2, "tone": "positive", "effects": {"progress": 0.5, "intel": 0.4, "time": 0.2}},
+            {"id": "lost", "label": "The tracks disappeared", "description": "The blizzard covered the tracks.", "probability": 1.0, "tone": "warning", "effects": {"time": 0.4, "progress": 0.1}}
+          ]
+        },
+        {
+          "id": "shelter", "label": "Dig a shelter", "description": "Make a snow cave and wait out the cold.", "tags": ["survival", "cold"], "uncertainty": 0.18,
+          "outcomes": [
+            {"id": "sheltered", "label": "Shelter ready", "description": "The snow burrow protected them from the wind.", "probability": 2.6, "tone": "positive", "effects": {"cover": 0.4, "fatigue": -0.3, "time": 0.3}},
+            {"id": "exposed", "label": "Shelter collapsed", "description": "The roof gave way.", "probability": 0.8, "tone": "negative", "effects": {"health": -0.2, "fatigue": 0.2}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossroads",
+      "name": "Crossroads",
+      "description": "An intersection of old roads with a well, caravan tracks, and a convenient ambush spot.",
+      "tags": ["road", "trade", "cover", "information"],
+      "states": [
+        {"id": "quiet", "name": "Empty", "description": "There is no one at the crossroads.", "difficulty": 0.2, "passable": true},
+        {"id": "busy", "name": "Lively", "description": "Caravans and refugees pass by.", "difficulty": 0.4, "passable": true, "tags": ["trade"], "outcome_bias": {"deal": 1.5}},
+        {"id": "blocked", "name": "Blocked", "description": "The road is blocked by rubble or an ambush.", "difficulty": 0.7, "passable": false, "tags": ["barrier"], "blocked_actions": ["trade"], "outcome_bias": {"ambush": 1.5, "spotted": 1.2}}
+      ],
+      "transitions": [
+        {"id": "t_cross_busy", "source": "quiet", "target": "busy", "event": "caravan", "weight": 1.0},
+        {"id": "t_cross_block", "source": "busy", "target": "blocked", "event": "ambush", "weight": 0.6},
+        {"id": "t_cross_clear", "source": "blocked", "target": "quiet", "event": "road clear", "weight": 0.8},
+        {"id": "t_cross_night", "source": "busy", "target": "quiet", "event": "night", "weight": 1.0}
+      ],
+      "actions": [
+        {
+          "id": "scout", "label": "Inspect the crossroads", "description": "Check the roads, tracks, and possible shelters.", "tags": ["recon", "information"], "uncertainty": 0.18,
+          "outcomes": [
+            {"id": "info", "label": "Information gathered", "description": "They managed to learn who passed and where.", "probability": 2.5, "tone": "positive", "effects": {"intel": 0.5, "cover": 0.2, "time": 0.2}},
+            {"id": "ambush", "label": "Walked into an ambush", "description": "Others already controlled the crossroads.", "probability": 0.7, "tone": "negative", "effects": {"injury": 0.3, "noise": 0.4}},
+            {"id": "nothing", "label": "Nothing important", "description": "The tracks are old and information is scarce.", "probability": 0.8, "tone": "neutral", "effects": {"time": 0.2}}
+          ]
+        },
+        {
+          "id": "trade", "label": "Trade with travelers", "description": "Exchange part of the cargo for needed goods.", "tags": ["trade", "resource"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "deal", "label": "Deal made", "description": "The exchange turned out profitable.", "probability": 2.2, "tone": "positive", "effects": {"resource": 0.5, "morale": 0.1, "time": 0.3}},
+            {"id": "cheated", "label": "Cheated", "description": "They substituted rotten goods for the merchandise.", "probability": 0.8, "tone": "negative", "effects": {"resource": -0.2, "morale": -0.1}},
+            {"id": "nothing", "label": "Trade failed", "description": "The travelers did not want to trade.", "probability": 0.8, "tone": "neutral", "effects": {"time": 0.2}}
+          ]
+        },
+        {
+          "id": "ambush", "label": "Set an ambush", "description": "Take a position and wait for prey.", "tags": ["tactics", "ambush", "risk"], "uncertainty": 0.3,
+          "outcomes": [
+            {"id": "position", "label": "Ambush ready", "description": "The position is hidden and the path is covered by fire.", "probability": 2.0, "tone": "positive", "effects": {"cover": 0.45, "surprise": 0.5, "noise": -0.1}},
+            {"id": "spotted", "label": "Ambush spotted", "description": "The caravan turned and left.", "probability": 0.8, "tone": "warning", "effects": {"cover": 0.1, "noise": 0.3}},
+            {"id": "backfire", "label": "Ambush failed", "description": "The enemy turned out to be stronger.", "probability": 0.3, "tone": "negative", "effects": {"injury": 0.4, "lost": 0.2}}
+          ]
+        },
+        {
+          "id": "block", "label": "Block the road", "description": "Bar the way and establish control over the crossroads.", "tags": ["build", "control"], "uncertainty": 0.2,
+          "outcomes": [
+            {"id": "blocked", "label": "Road blocked", "description": "The crossroads is under control.", "probability": 2.0, "tone": "positive", "next_state": "blocked", "effects": {"control": 0.5, "time": 0.4, "noise": 0.2}},
+            {"id": "bypassed", "label": "They went around", "description": "The caravan found a bypass.", "probability": 0.8, "tone": "warning", "effects": {"control": 0.1, "time": 0.3}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "description": "A clear spring by the cliff—water, shelter, and a vulnerable spot.",
+      "tags": ["water", "resource", "shelter", "strategic"],
+      "states": [
+        {"id": "clear", "name": "Clear", "description": "The water is clean and the banks are trodden.", "difficulty": 0.2, "passable": true, "tags": ["water"]},
+        {"id": "muddy", "name": "Muddy", "description": "After the rains the water turned muddy.", "difficulty": 0.5, "passable": true, "tags": ["water"], "outcome_bias": {"sick": 1.5}},
+        {"id": "poisoned", "name": "Poisoned", "description": "Something got into the water and the banks smell of rot.", "difficulty": 0.8, "passable": true, "tags": ["hazard"], "blocked_actions": ["drink"], "outcome_bias": {"sick": 2.0, "poisoned": 2.0}}
+      ],
+      "transitions": [
+        {"id": "t_spring_mud", "source": "clear", "target": "muddy", "event": "rains", "weight": 0.7},
+        {"id": "t_spring_clear", "source": "muddy", "target": "clear", "event": "purification", "weight": 0.8},
+        {"id": "t_spring_poison", "source": "clear", "target": "poisoned", "event": "poison", "weight": 0.25},
+        {"id": "t_spring_poison_mud", "source": "muddy", "target": "poisoned", "event": "poison", "weight": 0.4}
+      ],
+      "actions": [
+        {
+          "id": "drink", "label": "Drink", "description": "Satisfy thirst from the spring.", "tags": ["water", "survival"], "uncertainty": 0.12,
+          "outcomes": [
+            {"id": "refreshed", "label": "The water refreshed them", "description": "Thirst is quenched and strength restored.", "probability": 3.0, "tone": "positive", "effects": {"thirst": -0.7, "health": 0.1, "morale": 0.1}},
+            {"id": "sick", "label": "The water turned out bad", "description": "Stomachs cramped and the men felt sick.", "probability": 0.8, "tone": "negative", "effects": {"health": -0.3, "fatigue": 0.2}},
+            {"id": "poisoned", "label": "Poison in the water", "description": "The spring is poisoned.", "probability": 0.2, "tone": "negative", "effects": {"health": -0.5, "lost": 0.2}}
+          ]
+        },
+        {
+          "id": "fill", "label": "Collect water", "description": "Fill canteens and barrels.", "tags": ["resource", "water"], "uncertainty": 0.12,
+          "outcomes": [
+            {"id": "water", "label": "Supplies replenished", "description": "Water has been collected for the detachment.", "probability": 3.0, "tone": "positive", "effects": {"resource": 0.5, "thirst": -0.3}},
+            {"id": "spill", "label": "Spilled", "description": "Part of the water was lost.", "probability": 0.5, "tone": "neutral", "effects": {"resource": 0.1}},
+            {"id": "contaminated", "label": "The water is spoiled", "description": "Rot was floating in the spring.", "probability": 0.4, "tone": "negative", "effects": {"resource": 0.2, "health": -0.2}}
+          ]
+        },
+        {
+          "id": "guard", "label": "Guard the spring", "description": "Take a position by the water and control the approaches.", "tags": ["control", "tactics"], "uncertainty": 0.18,
+          "outcomes": [
+            {"id": "secure", "label": "Spring under control", "description": "The approaches are blocked and the water is theirs.", "probability": 2.5, "tone": "positive", "effects": {"control": 0.4, "resource": 0.3, "cover": 0.2}},
+            {"id": "attacked", "label": "Attack on the post", "description": "Others tried to retake the spring.", "probability": 0.8, "tone": "negative", "effects": {"injury": 0.3, "noise": 0.4}},
+            {"id": "nothing", "label": "Silence", "description": "No one came.", "probability": 0.6, "tone": "neutral", "effects": {"time": 0.2}}
+          ]
+        },
+        {
+          "id": "poison", "label": "Poison the water", "description": "Spoil the spring so the enemy cannot use it.", "tags": ["tactics", "risk", "water"], "uncertainty": 0.25,
+          "outcomes": [
+            {"id": "poisoned", "label": "Water poisoned", "description": "The spring has become unusable for a long time.", "probability": 1.5, "tone": "positive", "next_state": "poisoned", "effects": {"control": 0.3, "secret": 0.3, "noise": 0.1}},
+            {"id": "detected", "label": "Tracks covered", "description": "The enemy discovered the poisoning.", "probability": 0.8, "tone": "warning", "effects": {"reputation": -0.3, "noise": 0.3}}
+          ]
+        }
+      ]
+    }
+  ]
+}

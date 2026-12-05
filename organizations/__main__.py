@@ -1,4 +1,5 @@
 from __future__ import annotations
+from ozvering_i18n import config_root
 
 import argparse
 import json
@@ -11,7 +12,7 @@ from .generator import build_automaton, save_automaton
 
 
 def _default_out():
-    return Path(__file__).resolve().parents[1] / "configs" / "automata"
+    return config_root() / "automata"
 
 
 def main(argv=None):

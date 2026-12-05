@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "description": "D7.4: narrative layer. Assembles story_events, work log, and campaign events into a description; does not change the world.",
+  "limit": 5,
+  "max_limit": 20,
+  "visible_only": true,
+  "line_prefix": "— ",
+  "sources": {
+    "story": 0,
+    "log": 1,
+    "events": 2
+  },
+  "severity_bands": [
+    {"max": 0.35, "label": "rumor"},
+    {"max": 0.65, "label": "news"},
+    {"max": null, "label": "important"}
+  ],
+  "forms": {
+    "care": "care",
+    "coercion": "coercion",
+    "exchange": "exchange",
+    "information": "information",
+    "knowledge": "knowledge",
+    "meaning": "a word",
+    "negotiation": "negotiation",
+    "provision": "provision",
+    "recruitment": "recruitment",
+    "work": "work"
+  },
+  "outcomes": {
+    "success": "success",
+    "failure": "failure"
+  },
+  "kinds": {
+    "story": {
+      "template": "{severity_label}: \"{title}\" — {text}"
+    },
+    "work": {
+      "template": "Turn {turn}: {actor} → {target}, \"{label}\"; {form_label}; {outcome}. {text}"
+    },
+    "organ": {
+      "template": "Organ: {text}"
+    },
+    "automaton": {
+      "template": "Automaton: {text}"
+    },
+    "character": {
+      "template": "Character: {text}"
+    }
+  },
+  "fallback": {
+    "template": "{text}"
+  },
+  "messages": {
+    "header": "What is visible:",
+    "empty": "Nothing is happening yet.",
+    "no_campaign": "No campaign: nothing to observe."
+  }
+}

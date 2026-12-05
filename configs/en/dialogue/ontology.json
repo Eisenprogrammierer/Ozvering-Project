@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "entity_types": {
+    "faction": {
+      "label": "faction",
+      "plural": "factions",
+      "summary": "The top-level automaton of the world: the Empire, the Republic, the Earth Cult, the Trade Planet."
+    },
+    "subfaction": {
+      "label": "subfaction",
+      "plural": "subfactions",
+      "summary": "An internal group of a faction: orthodox, moderates, revisionists."
+    },
+    "organ": {
+      "label": "organ",
+      "plural": "organs",
+      "summary": "An institution or service through which a faction acts."
+    },
+    "post": {
+      "label": "post",
+      "plural": "posts",
+      "summary": "A place in the hierarchy held by a character."
+    },
+    "character": {
+      "label": "character",
+      "plural": "characters",
+      "summary": "A sentient agent with a BDI state."
+    },
+    "work": {
+      "label": "work",
+      "plural": "works",
+      "summary": "A declarative action of a faction."
+    },
+    "asset": {
+      "label": "asset",
+      "plural": "assets",
+      "summary": "A numeric scale of a faction: legitimacy, influence, supply, and so on."
+    },
+    "need": {
+      "label": "need",
+      "plural": "needs",
+      "summary": "One of the 16 immutable needs of a character."
+    },
+    "predicate": {
+      "label": "belief predicate",
+      "plural": "predicates",
+      "summary": "A logical relation or property in BDI."
+    },
+    "essence": {
+      "label": "intention essence",
+      "plural": "essences",
+      "summary": "The type of a leader's future commitment."
+    },
+    "concept": {
+      "label": "concept",
+      "plural": "concepts",
+      "summary": "A lore concept: war, myth, channel, entropy, legitimacy."
+    },
+    "place": {
+      "label": "place",
+      "plural": "places",
+      "summary": "A node or region of the world."
+    },
+    "event": {
+      "label": "event",
+      "plural": "events",
+      "summary": "An observable change in the world."
+    },
+    "norm": {
+      "label": "norm",
+      "plural": "norms",
+      "summary": "A law, custom, or rule that can be cited."
+    },
+    "item": {
+      "label": "item",
+      "plural": "items",
+      "summary": "A tool, document, or offering with its own automaton and handlers."
+    },
+    "rite": {
+      "label": "rite",
+      "plural": "rites",
+      "summary": "A repeatable action with a place, an item, and witnesses."
+    },
+    "gift": {
+      "label": "gift",
+      "plural": "gifts",
+      "summary": "An item or offering passed to another."
+    },
+    "body_contact": {
+      "label": "body contact",
+      "plural": "body contacts",
+      "summary": "A touch, embrace, or kiss with the recipient's consent."
+    },
+    "family": {
+      "label": "family",
+      "plural": "families",
+      "summary": "A kinship bond and duties toward kin."
+    },
+    "romance": {
+      "label": "romance",
+      "plural": "romances",
+      "summary": "Personal affection, flirtation, and confession."
+    },
+    "vassalage": {
+      "label": "vassalage",
+      "plural": "vassal bonds",
+      "summary": "Personal loyalty and service binding a person to a lord or a community."
+    }
+  },
+  "relations": {
+    "at_war_with": {
+      "label": "is at war with",
+      "subject": "faction",
+      "object": "faction",
+      "symmetric": true
+    },
+    "considers_outlaw": {
+      "label": "considers outlawed",
+      "subject": "faction",
+      "object": "faction"
+    },
+    "allied_with": {
+      "label": "is allied with",
+      "subject": "faction",
+      "object": "faction",
+      "symmetric": true
+    },
+    "trades_with": {
+      "label": "trades with",
+      "subject": "faction",
+      "object": "faction",
+      "symmetric": true
+    },
+    "has_organ": {
+      "label": "has organ",
+      "subject": "faction",
+      "object": "organ"
+    },
+    "has_asset": {
+      "label": "has asset",
+      "subject": "faction",
+      "object": "asset"
+    },
+    "has_subfaction": {
+      "label": "has subfaction",
+      "subject": "faction",
+      "object": "subfaction"
+    },
+    "believes": {
+      "label": "believes",
+      "subject": "character",
+      "object": "predicate"
+    },
+    "intends": {
+      "label": "intends",
+      "subject": "character",
+      "object": "essence"
+    },
+    "located_at": {
+      "label": "is located in",
+      "subject": "organ",
+      "object": "place"
+    },
+    "part_of": {
+      "label": "is part of",
+      "subject": "organ",
+      "object": "faction"
+    },
+    "leads": {
+      "label": "leads",
+      "subject": "character",
+      "object": "organ"
+    },
+    "protects": {
+      "label": "protects",
+      "subject": "faction",
+      "object": "faction"
+    },
+    "threatens": {
+      "label": "threatens",
+      "subject": "faction",
+      "object": "faction"
+    },
+    "controls": {
+      "label": "controls",
+      "subject": "faction",
+      "object": "concept"
+    },
+    "produces": {
+      "label": "produces",
+      "subject": "faction",
+      "object": "asset"
+    },
+    "romance_with": {
+      "label": "is romantically involved with",
+      "subject": "character",
+      "object": "character"
+    },
+    "kin_of": {
+      "label": "is kin to",
+      "subject": "character",
+      "object": "character"
+    },
+    "ritual_bound_to": {
+      "label": "is ritually bound to",
+      "subject": "character",
+      "object": "place"
+    },
+    "sworn_to": {
+      "label": "is sworn to",
+      "subject": "character",
+      "object": "character"
+    }
+  },
+  "question_types": {
+    "yesno": {
+      "label": "yes/no",
+      "answer": "proof_or_countermodel"
+    },
+    "why": {
+      "label": "reason",
+      "answer": "proof_trace"
+    },
+    "what": {
+      "label": "what",
+      "answer": "definition_or_fact"
+    },
+    "who": {
+      "label": "who",
+      "answer": "entity"
+    },
+    "which": {
+      "label": "which",
+      "answer": "set"
+    },
+    "how_many": {
+      "label": "how many",
+      "answer": "number"
+    },
+    "where": {
+      "label": "where",
+      "answer": "location"
+    },
+    "when": {
+      "label": "when",
+      "answer": "time"
+    },
+    "how": {
+      "label": "how",
+      "answer": "state_or_method"
+    },
+    "request": {
+      "label": "request",
+      "answer": "action_or_explanation"
+    }
+  },
+  "roles": {
+    "subject": "The one about whom something is asserted, or who acts.",
+    "object": "That toward which an action or belief is directed.",
+    "predicate": "A logical relation or property.",
+    "topic": "The subject of the conversation.",
+    "owner": "The one who has something.",
+    "possess": "That which is owned.",
+    "quantity": "What is measured.",
+    "location": "Where the action takes place.",
+    "time": "When the action takes place.",
+    "agent": "The acting character.",
+    "target": "The target of the action."
+  }
+}

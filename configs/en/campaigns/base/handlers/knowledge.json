@@ -1,0 +1,39 @@
+{
+  "form": "knowledge",
+  "rules": [
+    {
+      "when": {
+        "id": "catacomb_archive"
+      },
+      "receiver": {
+        "effect": {}
+      },
+      "sender": {
+        "cohesion": 0.02,
+        "influence": 0.02,
+        "is_secret": 1.0,
+        "needs": {
+          "knowledge": 0.02
+        }
+      },
+      "trace": {
+        "essence": "encrypt"
+      },
+      "failure": {
+        "sender": {
+          "cohesion": -0.02
+        }
+      }
+    }
+  ],
+  "default": {
+    "receiver": {
+      "effect": {}
+    },
+    "sender": {
+      "needs": {
+        "knowledge": 0.01
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import pygame
 from ..ui.screen_manager import BaseScreen
 from ..ui.widgets import Button, Panel
 from ..ui.asset_loader import AssetLoader
+from ozvering_i18n import translate_text
 from view.support.log_journal import get_logger
 
 logger = get_logger("view.document_intro")
@@ -96,7 +97,7 @@ class DocumentIntroScreen(BaseScreen):
 
     @staticmethod
     def _wrap_text(text, font, max_width):
-        text = str(text).replace("\\n", "\n")
+        text = translate_text(str(text)).replace("\\n", "\n")
         lines = []
         for paragraph in text.split("\n"):
             paragraph = paragraph.strip()

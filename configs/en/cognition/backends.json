@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "ai_backend": "soar",
+  "nlu_backend": "rive",
+  "dialogue_backend": "shadow",
+  "inference_backend": "soar",
+  "shadow": {
+    "record": false,
+    "compare": false
+  },
+  "thresholds": {
+    "accept": 0.75,
+    "clarify": 0.45,
+    "fallback_rate_max": 0.05
+  },
+  "timeouts": {
+    "decision_ms": 200,
+    "tick_ms": 250
+  }
+}
