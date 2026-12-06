@@ -644,6 +644,26 @@ class AutomataCoreMixin:
     def rival(self):
         return self.faction(self.rival_side)
 
+    def scene_catalog(self):
+        """Сцены мира из данных партии.
+
+        У кампаний без мира список пуст. Сцена — статичное место
+        (``id``, ``name``, соседи), а не фракция и не орган.
+        """
+        return [
+            dict(item)
+            for item in (self.data.get("scenes") or ())
+            if isinstance(item, Mapping) and item.get("id")
+        ]
+
+    def scene(self, scene_id):
+        """Сцена по ``id`` или ``None``."""
+        scene_id = str(scene_id or "")
+        for item in self.scene_catalog():
+            if str(item.get("id")) == scene_id:
+                return item
+        return None
+
     def avatar_character(self):
         """``Character`` аватара или ``None``.
 

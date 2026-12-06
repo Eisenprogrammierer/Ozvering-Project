@@ -8,16 +8,17 @@
 Соответствие сущностей первого среза:
 
 * полития мира → фракция-сторона кампании;
-* узел мира → орган фракции своей политии;
-* должность мира → ``post_id``/``office_id`` персонажа;
+* узел мира → орган фракции своей политии и сцена для аватара;
+* стартовая должность мира → ``office_id`` аватара;
 * персонаж мира → ``Character`` кампании;
-* действие мира → работа фракции свободного жителя.
+* действие мира → работа фракции (в том числе свободного жителя).
 
 Свободный житель не имеет мандата и лидерства, поэтому получает
 отдельную одноимённую сторону ``free``: в ней только он сам и один
 орган — узел старта. Остальные стороны живут сами, а сторона ``free``
-не автоиграется. Это и есть «бесфракционный аватар» внутри общей
-модели кампании.
+не автоиграется. Аватар получает дневной бюджет действий из
+``actions_per_day`` мира. Это и есть «бесфракционный аватар» внутри
+общей модели кампании.
 """
 
 from __future__ import annotations
@@ -137,6 +138,45 @@ def _assets_from_nodes(nodes) -> Dict[str, float]:
         "morale": round(average("cohesion"), 6),
         "energy": 1.0,
     }
+
+
+def _scenes_from_world(nodes) -> List[dict]:
+    """Каталог сцен мира для аватара: узлы и их соседи по дереву.
+
+    Сцена — статичное место, а не сторона кампании. Родитель и дети
+    дают переходы; политии остаются полем сцены, а не её владельцем.
+    """
+    records = {
+        _node_id(node): dict(node)
+        for node in nodes
+        if isinstance(node, Mapping) and _node_id(node)
+    }
+    children = {node_id: [] for node_id in records}
+    for node_id, node in records.items():
+        parent = _text(node.get("parent"))
+        if parent in children and parent != node_id:
+            children[parent].append(node_id)
+    scenes = []
+    for node_id, node in records.items():
+        scenes.append(
+            {
+                "id": node_id,
+                "name": _text(node.get("name"), node_id),
+                "domain": _text(node.get("domain")),
+                "level": _text(node.get("level")),
+                "polity": _text(node.get("polity")),
+                "kind": _text(node.get("kind")),
+                "parent": _text(node.get("parent")),
+                "children": sorted(children[node_id]),
+                "tags": [
+                    str(item)
+                    for item in (node.get("tags") or ())
+                    if str(item).strip()
+                ],
+                "description": _text(node.get("description")),
+            }
+        )
+    return scenes
 
 
 def _organ_from_node(
@@ -488,6 +528,7 @@ def world_campaign_data(
         "events": {},
         "playwright": {},
         "scenario": scenario,
+        "scenes": _scenes_from_world(nodes),
         "map": {},
     }
 
@@ -519,9 +560,57 @@ def build_world_campaign(
     return AutomataCampaign(data, seed=seed)
 
 
+def free_start_entry(storyline, archetype_id=""):
+    """Стартовая точка свободного жителя по архетипу.
+
+    Данные живут в сюжете (``free_start``), поэтому новый архетип не
+    требует правки Python. Строка вместо объекта считается ``node_id``.
+    """
+    data = (storyline or {}).get("free_start") or {}
+    if not isinstance(data, Mapping):
+        return {}
+    entry = data.get(_text(archetype_id)) or {}
+    if isinstance(entry, str):
+        return {"node_id": entry}
+    return dict(entry) if isinstance(entry, Mapping) else {}
+
+
+def free_campaign_from_storyline(
+    storyline,
+    world,
+    *,
+    profile=None,
+    archetype_id=None,
+    seed=None,
+):
+    """Собрать свободную партию из сюжета и мира.
+
+    Это единая точка входа свободного режима для инструментов и будущего
+    экрана: архетип берётся из профиля, стартовые узел и должность — из
+    ``free_start``. Сюжет не переписывается.
+    """
+    profile = dict(profile or {})
+    archetype = _text(archetype_id) or _text(profile.get("archetype_id"))
+    entry = free_start_entry(storyline, archetype)
+    seed_value = (
+        seed
+        if seed is not None
+        else (storyline or {}).get("campaign_seed", 7)
+    )
+    return build_world_campaign(
+        world,
+        profile=profile,
+        node_id=entry.get("node_id"),
+        office_id=entry.get("office_id"),
+        seed=seed_value,
+    )
+
+
 __all__ = [
     "FREE_AVATAR_ID",
     "FREE_SIDE",
     "build_world_campaign",
+    "free_campaign_from_storyline",
+    "free_start_entry",
     "world_campaign_data",
 ]

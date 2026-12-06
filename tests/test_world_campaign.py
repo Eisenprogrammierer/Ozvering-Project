@@ -315,3 +315,72 @@ def test_free_avatar_has_daily_action_budget(world):
     restored = type(campaign)(campaign.data, seed=7)
     restored.load_snapshot(campaign.save_snapshot())
     assert restored.avatar_actions_left() == campaign.avatar_actions_left()
+
+
+def test_adapter_exposes_world_scenes(world):
+    from campaign.world_campaign import world_campaign_data
+
+    start = _start(world)
+    data = world_campaign_data(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    scenes = {item["id"]: item for item in data["scenes"]}
+    assert len(scenes) == len(world["nodes"])
+    street = scenes[start["node_id"]]
+    assert street["name"]
+    assert street["polity"]
+    assert street["parent"] in scenes or street["parent"] == ""
+    for scene in scenes.values():
+        assert set(scene["children"]) <= set(scenes)
+        assert scene["parent"] in scenes or scene["parent"] == ""
+
+
+def test_campaign_scene_catalog_and_avatar_move(world):
+    from campaign.world_campaign import build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    assert len(campaign.scene_catalog()) == len(world["nodes"])
+    assert campaign.scene(start["node_id"])["id"] == start["node_id"]
+    assert campaign.scene("missing") is None
+
+    other = next(
+        item["id"]
+        for item in campaign.scene_catalog()
+        if item["id"] != start["node_id"]
+    )
+    campaign.move_avatar(other)
+    assert campaign.avatar.scene_id == other
+    assert campaign.avatar_character().scene_id == other
+    assert campaign.snapshot()["avatar"]["scene_id"] == other
+
+
+def test_free_campaign_from_storyline_resolves_every_archetype(world):
+    import json
+
+    from campaign.world_campaign import free_campaign_from_storyline
+
+    storyline = json.loads(
+        (CONFIGS / "storylines" / "agora_campaign.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    for archetype_id, entry in storyline["free_start"].items():
+        campaign = free_campaign_from_storyline(
+            storyline,
+            world,
+            profile=_profile(archetype_id=archetype_id),
+        )
+        assert campaign.avatar.scene_id == entry["node_id"], archetype_id
+        assert campaign.avatar.office_id == entry["office_id"], archetype_id
+        assert campaign.scene(entry["node_id"]) is not None
