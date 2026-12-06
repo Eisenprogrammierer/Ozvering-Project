@@ -161,7 +161,7 @@ venv/bin/python main.py
 | «Хочу добавить механику» | §5.5 | слой по §3.2 | профильные тесты |
 | «Хочу понять сейвы» | §5.7 | `view/support/save_system.py` | `tests/test_save_system.py` |
 | «Хочу понять диалог с агентами» | §5.9 | `campaign/dialogue/`, `configs/dialogue/` | `tests/test_d0*.py` … `tests/test_d5_*.py` |
-| «Хочу понять план перехода ИИ на Soar + RiveScript» | [`SOAR_RIVESCRIPT_MIGRATION.md`](history/SOAR_RIVESCRIPT_MIGRATION.md) | `campaign/cognition/` (фасад, компиляторы, `RiveNlu`, `SoarNpcPolicy`, `SoarNpcPool`, `SoarIntentionPool`, `SoarRlTrainer`, macros, `corpus_builder`; legacy `ChartParser`/`InferenceEngine`/`NeedPolicy` — явный fallback с `LEGACY_ROLE`), `campaign/npc_decisions.py`, `configs/rive/`, `configs/soar/` и `configs/cognition/golden_corpus.json` | `tests/test_cognition_*.py`, `tests/test_soar_full_runs.py`, `tests/test_npc_decisions.py`, `tests/test_soar_bridge.py`; `python -m campaign.cognition.rive_compiler --check`; `python -m campaign.cognition.nlu_lint`; `python -m campaign.cognition.corpus_builder --check`; `python -m campaign.cognition.soar_compiler --check`; `python -m campaign.cognition.intention_compiler --check`; `python -m campaign.cognition.faction_compiler --check`; `python -m campaign.cognition.reaction_compiler --check`; `python -m campaign.cognition.rl_compiler --check` |
+| «Хочу понять, как работают Soar и RiveScript» | [`COGNITION.md`](COGNITION.md) | `campaign/cognition/` (фасад, компиляторы, `RiveNlu`, `SoarNpcPolicy`, `SoarNpcPool`, `SoarIntentionPool`, `SoarRlTrainer`, macros, `corpus_builder`; legacy `ChartParser`/`InferenceEngine`/`NeedPolicy` — явный fallback с `LEGACY_ROLE`), `campaign/npc_decisions.py`, `configs/rive/`, `configs/soar/` и `configs/cognition/golden_corpus.json` | `tests/test_cognition_*.py`, `tests/test_soar_full_runs.py`, `tests/test_npc_decisions.py`, `tests/test_soar_bridge.py`; `python -m campaign.cognition.rive_compiler --check`; `python -m campaign.cognition.nlu_lint`; `python -m campaign.cognition.corpus_builder --check`; `python -m campaign.cognition.soar_compiler --check`; `python -m campaign.cognition.intention_compiler --check`; `python -m campaign.cognition.faction_compiler --check`; `python -m campaign.cognition.reaction_compiler --check`; `python -m campaign.cognition.rl_compiler --check` |
 | «Хочу проверить, что ничего не сломал» | §5.10 | `tests/` | `pytest -q` |
 
 ---
@@ -241,7 +241,7 @@ main.py
 | `configs/worlds/` | production-мир: `agora_world.json` (44 узла, 72 должности, 65 действий после слияния каталогов, 8 предметов, 6 сцен), `actions/`, `scenes/`, `handlers/` (70 правил), `agora_strategies.json`, `biography.json` | `campaign.world.load_world()`, `campaign.actions`, `campaign.scenes`, `campaign.node_strategy` |
 | `configs/automata/*.json` | **пусто** (только `.gitkeep`): редактор читает каталог, но графов автоматов в поставке нет | `automata.storage.AutomataStore` |
 | `configs/campaigns/base/automata/*.json` | исполняемые автоматы фракций и органов (схема 2) | `campaign.state_machine` |
-| `configs/strategy/`, `configs/environments/`, `configs/presets/`, `configs/classes/`, `configs/view/` | пусто (`.gitkeep`) | соответствующие загрузчики |
+| `configs/strategy/`, `configs/automata/`, `configs/view/` | пусто (`.gitkeep`) | соответствующие загрузчики |
 
 Тестовый набор контента лежит отдельно: `tests/fixtures/content/`.
 `tests/conftest.py` подменяет рабочие каталоги на фикстуры, поэтому тесты
@@ -805,6 +805,7 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 |---|---|
 | [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | первый; цель, онтология, приоритет решений |
 | [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) | детализация целевой модели 4-2-1 |
+| [`COGNITION.md`](COGNITION.md) | Soar и RiveScript: флаги, рантаймы, компиляторы, корпус и тесты |
 | [`history/MODEL.md`](history/MODEL.md) | историческая спецификация легаси-`simulation.py`, константы |
 | [`history/BASELINE.md`](history/BASELINE.md), [`history/DESIGN_ADVANCED.md`](history/DESIGN_ADVANCED.md) | исторические базовая линия и дизайн lossy/LOD/энтропии |
 | [`history/WARFARE.md`](history/WARFARE.md) | архив: легаси-отряды, приказы, симуляция |

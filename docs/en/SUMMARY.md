@@ -84,6 +84,8 @@ the public documentation: they are local files in the repository root.
 - [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) — target model of the world.
 - [`FORMULAS.md`](FORMULAS.md) — formulas, units, constants.
 - [`ALGORITHMS.md`](ALGORITHMS.md) — tick, features, training.
+- [`COGNITION.md`](COGNITION.md) — Soar and RiveScript: flags, runtimes,
+  compilers, snapshots, corpus.
 - [`CONTENT.md`](CONTENT.md) — JSON content and loaders.
 - [`CAMPAIGN_EVENTS_BDI.md`](CAMPAIGN_EVENTS_BDI.md) — reports, rumors,
   intercepts, countermeasures and the event feed.

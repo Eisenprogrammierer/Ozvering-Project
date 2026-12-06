@@ -80,6 +80,8 @@ venv/bin/python -m pytest -q  # тесты
 - [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) — целевая модель мира.
 - [`FORMULAS.md`](FORMULAS.md) — формулы, единицы, константы.
 - [`ALGORITHMS.md`](ALGORITHMS.md) — такт, признаки, обучение.
+- [`COGNITION.md`](COGNITION.md) — Soar и RiveScript: флаги, рантаймы,
+  компиляторы, снимки, корпус.
 - [`CONTENT.md`](CONTENT.md) — JSON-контент и загрузчики.
 - [`CAMPAIGN_EVENTS_BDI.md`](CAMPAIGN_EVENTS_BDI.md) — доклады, слухи,
   перехваты, контрмеры и лента событий.

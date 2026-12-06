@@ -6,7 +6,7 @@ begun: there is a vertical slice `core41`, the active arena runtime, the layer
 of trainable agents `agents` and the dialogue layer `campaign/dialogue/`; the
 full migration of the world is not yet complete.
 
-**Date:** 2026-11-19.
+**Date:** 2026-12-06.
 
 **Formulas:** exact formulas, units, examples and code references are collected
 in [`FORMULAS.md`](FORMULAS.md). This document gives only a summary and a route
@@ -82,7 +82,7 @@ The game is `python3 main.py --view`.
 | Actions, preparation, pressure | arena | `core41/arena.py` (`CORE_ACTIONS`, `work_amount`, `resolve_pair`) · — · `test_core41.py` · [`ALGORITHMS.md`](ALGORITHMS.md) §4 |
 | Capture and match outcome | arena | `core41/arena.py`, `check_capture()` · — · `test_core41.py` · [`FORMULAS.md`](FORMULAS.md) §4 |
 | Arena reward and profiles | training | `core41/arena.py`, `reward_delta()` · — · `test_core41.py` · [`FORMULAS.md`](FORMULAS.md) §5 |
-| Arena environment, seasons, windows | arena | `core41/environment.py` · `configs/environments/` (empty) · `test_environment.py` · [`ALGORITHMS.md`](ALGORITHMS.md) §2.4 |
+| Arena environment, seasons, windows | arena | `core41/environment.py` · — · `test_environment.py` · [`ALGORITHMS.md`](ALGORITHMS.md) §2.4 |
 | Typed work payload | core | `core41/payload.py`, `core41/types.py` · — · `test_payload.py` · [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Composite automaton | core | `core41/composite.py` · — · `test_composite.py` · [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) |
 
@@ -157,7 +157,7 @@ The game is `python3 main.py --view`.
 | Relations and emotional axes | `campaign/relations.py`; `relation_axes`/`relation_effect_weights`/`relation_effect_limit` blocks of the world; `target`/`relation_axes` effects in `configs/worlds/actions/`; `test_relation_axes_config.py` |
 | Common-sense facts | `configs/knowledge/commonsense/` (`schema.json` with `style_hints`, `speech_acts.jsonl`, `mode_markers.jsonl`, `social_causes.jsonl`, `entities.jsonl`; `raw/` — raw LLM dumps); `campaign/commonsense.py`; `python -m campaign.commonsense --check`; console command `/смысл`; runtime style hook in `DialogueSession`; paraphrase corpus with `"source": "commonsense"`; `test_commonsense.py`, `test_d5_style_hints.py`, `test_d7_console.py` |
 | Live action bridge | `campaign/dialogue/bridge.py` (`ActionBridge`, `ActionResult.work`/`.trace`); `campaign/actions.py` (`build_spec_work`, `improvised_work`); `test_d6_bridge.py` |
-| Cognitive facade and AI migration | `campaign/cognition/` (`understand`, `decide`, `UtteranceFrame`, `soar_bridge.v1`, `GoldenCorpus`, parity, `rive_compiler` with `grammar_patterns`, `RiveNlu` with `report`, macros, `nlu_lint`, `corpus_builder`, `soar_compiler`, `intention_compiler`, `faction_compiler`, `reaction_compiler`, `pragmatics_compiler`, `inference_compiler`, `SoarNpcPolicy`, `SoarIntention`/`IntentionMonitor`/`SoarIntentionPool`, `SoarFactionPolicy`/`FactionDecisionMonitor`, `SoarReactionPolicy`/`ReactionDecisionMonitor`, `SoarAgent` with `soar_snapshot.v1`/`soar_snapshots.v1`, `soar_npc` (`bdi_memory`, `SoarNpcAgent`, `SoarNpcPool`), `SoarInference`, `NluBackend`, `InferenceBackend.for_knowledge` for counterfactuals), `campaign/dialogue/state.py` (`ConversationState.to_dict/restore`) and `campaign/dialogue/stores.py` (`DialogueMemoryStore`, `DialogueStateStore`), `campaign/npc_decisions.py` (`NpcDecisionMonitor`), `mass_npc_report`/`intention_report` in `automata_characters.py`; `configs/cognition/backends.json` (including `fallback_rate_max`) and `golden_corpus.json`; generated `configs/rive/` and `configs/soar/`; flags `ai_backend`/`nlu_backend`/`dialogue_backend`/`inference_backend` and `npc_policy.backend`/`backends`/`agent_pool`, `character_agency.tick_budget_ms`, `faction_policy.backend`/`backends`, `reaction_policy.backend`/`backends`; `test_cognition_*.py`, `test_soar_full_runs.py`, `test_d2_state.py`, `test_soar_snapshot.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`, `test_nlu_backend.py`, `test_npc_decisions.py`, `test_soar_bridge.py`; [`../history/SOAR_RIVESCRIPT_MIGRATION.md`](../history/SOAR_RIVESCRIPT_MIGRATION.md) |
+| Cognitive layer: Soar, RiveScript, NLU, decisions | `campaign/cognition/` — the only place importing Soar/RiveScript; facade `understand`/`decide`, `UtteranceFrame`, `soar_bridge.v1`, snapshots `soar_snapshot.v1`/`soar_snapshots.v1`, compilers `--write`/`--check`, corpus and parity; dialogue adapters — `campaign/dialogue/pragmatics.py`, `inference_backend.py`, `campaign/cognition/nlu_backend.py`; reports — `campaign/npc_decisions.py`, `automata_characters.py`; data — `configs/cognition/`, `configs/rive/`, `configs/soar/`; tests `test_cognition_*.py`, `test_soar_*.py`, `test_nlu_backend.py`, `test_npc_decisions.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`; [`COGNITION.md`](COGNITION.md) |
 | Editor automata | `configs/automata/*.json` (directory empty); `automata/storage.py`; `test_automata.py` |
 
 ### 0.8. Change names and naming policies
@@ -242,8 +242,8 @@ alias table — [`NAMING.md`](NAMING.md); code — `naming/people.py`,
 | `configs/knowledge/commonsense/` | curated facts "subject — relation — object": speech acts, modes, causes of emotions, item properties; `style_hints` link a mode to a response style; `raw/` — raw LLM dumps for provenance only. Used by the `/смысл` hint and the paraphrase corpus | `campaign/commonsense.py` |
 | `configs/strategy/` | **empty** | `campaign/strategy.py` |
 | `configs/automata/` | **empty** | `automata/storage.py` |
-| `configs/environments/` | **empty** | `core41/environment.py` |
-| `configs/presets/`, `configs/classes/`, `configs/view/` | **empty** | corresponding layers |
+| `configs/schemas/` | JSON content schemas | `campaign/content_schema.py` |
+| `configs/view/` | **empty** | UI layer |
 | `configs/en/` | English copies of content with the same path structure; with `language: en` loaders read this tree | `ozvering_i18n.config_root()`, `config_path()` |
 | `configs/i18n/en.json` | translation catalog of hard-coded interface strings, including templates with `%s`/`%d` | `ozvering_i18n.translate_text()` |
 | `checkpoints/` | production checkpoints | `agents/checkpoints.py` |
@@ -442,10 +442,12 @@ p = sigmoid(
 )
 ```
 
-`resistance` is not only the target's force, but also its handler, state I and
-input. The same act can be accepted, rejected, reprocessed or amplified. The
-exact list of predictors, coefficients and the binary/margin nature of success
-are still open.
+`resistance` is not only the target's force, but also its handler, state and
+input. The same act can be accepted, rejected, reprocessed or amplified.
+The current predictors, named coefficients (`DEFAULT_SUCCESS_COEFFICIENTS`),
+the `[-10, 10]` limit, per-action overrides and binary success with a
+diagnostic margin are in [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) §2.11
+and [`FORMULAS.md`](FORMULAS.md) §2.
 
 ### 3.2. BDI and non-BDI
 
@@ -593,23 +595,13 @@ it must have an explicit override, not two independent copies.
 
 | Area | Now | Target |
 |---|---|---|
-| `campaign/agent_model.py` | campaign character: BDI, 16 needs, traits, morale, panic, role divisions; death by health, `force` — influence | development of character autonomy without legacy combat |
-| `core41/` | 4-2-1 slice: `Work`, `WorkReport`, `Automaton`, `DuelWorld`, `DuelEnv`, `ArenaAgent`, `ArenaMatch`, `run_duel_tick`, `SimulationClock`; one universal energy, handlers, logistic success, conversions with losses, health/death, second tick and speeds | full world, campaign planner |
-| Automata campaign (work) | `campaign/work.py` builds `WorkPlan`; `campaign/handlers.py` selects a JSON rule by `form`; `apply_report` applies projections; `trace` version 1 | daily world on the same pipeline (phase 4b), automata campaigns and the P6 scene |
-| `campaign/actions.py` | form manifest (`FormCatalog`), `ActionSpec` normalization and linter, catalog merging by `id`, `entity_ref`, `build_spec_work`, improvisation disabled by default | UI addressing P6 |
-| `campaign/item_automaton.py` | item as an automaton `I/O/H/S/F/E/W`: JSON normalization, handlers, `F/E/S`, `W` log, snapshot and restore; effects are applied by `WorldEngine` | autonomous item reactions without player action |
-| `agents/` | `BDIPolicy`, `QTablePolicy`, `ArenaAgent` policies, `load_policy`, online update and training CLI; BDI has separate `campaign_weights` | production model, evaluation and campaign checkpoint loading |
-| Health | `H=100`, rest `+0.78/tick`, starvation `-0.20/tick`, damage overflow with coefficient `0.25` after `F=0`; factors `aging/illness/stress/care`; sickness `sickness ∈ [0,1]` with progress, damage, rest, `treat()` and the sixth action `TREAT`; contact transmission `CONTAGION_*`; environmental sickness reservoir and acute wounds `ArenaEnvironment`; campaign transmission in one node; `condition_state()` and saving of current `health`/`sickness`; daily slice of sickness/death/collapse in the campaign; calibration §2.3.2–2.3.5 | production planner of the end-to-end player loop |
-| `campaign/world.py` | daily turn; production world `configs/worlds/agora_world.json` (44 nodes, 72 offices, 65 actions after merging `action_catalogs`, `norms`, `sandbox`/`realtime`, without `days` and a chapter), test world in `tests/fixtures/content/configs/worlds/`; `power/wealth/...`, `CampaignActor` on `E/F/H`, planner, economy, relations, values, coalitions; `entity_ref`/`target_ref` for a character, item, norm, obligation and node; effects `item`/`item_work`/`norm`/`obligation` and `cost.items`; `requires.target_status` to cancel a norm and `requires.item_handler` for an item; `relation_axes`/`relation_effect_weights` from the world config, emotional axes `romance/family/ritual/vassalage`; grace collapse, role change, infinite horizon, limited catch-up; `profile_from_identity` assembles the free-mode profile without a faction; skills grow from actions with saturation `CAMPAIGN_SKILL_CAP`; office income returns influence/favors; the `storyline` block sets a chapter with `deadline_day`, `sandbox` disables it | full migration of organizational scales into `F/E/H`, automatic policy career |
-| `campaign/free_clock.py` | RTS clock of free mode: physical seconds, speed `>= 1x`, no rewind, clock snapshot | — |
-| `campaign/clock.py` | `CampaignClock`, `offline_days`, `background_pause_reason`; `86400` physical seconds per day, catch-up no more than 7 days | production planner of the end-to-end player loop |
-| `campaign/dialogue/` | read-only dialogue over BDI and the campaign: parsing, inference, plans, synthesis, styles and discourse D5.1–D5.4, comparisons D3.1, counterfactuals D3.2/D6.2a–c, conditions/concessions/indirect and direct speech, beam and paraphrase corpus D6.2d, disclosure and lies D6.3, speech acts D4 and 7 new acts P5, memory, goals/bridge/imperatives/aliases D6.4, action catalog projection F-13, perception prism F-23, answer type registry F-15, world adapters F-16, live bridge F-17 (`declared`/`improvised`, `work`/`trace`), headless text UI D7.0, speech acts as campaign interactions D7.1, movement along the player's geometry D7.2, time and pace D7.3, scene description D7.4, lexicon audit D6.1, `has_leverage`/`blackmail` D7.1 | — |
-| `WorldScreen` | infinite day, office change, background catch-up, win/lose/neutral in authored worlds; tabs "Characters/Organizations/Norms/Personality", addressing of a character, item and norm through `entity_ref`; in free mode — RTS time, `−`/`+` speeds, sandbox (`test_view_world_targets.py`) | infinite RTS, defeats only |
-| Arena AI | `core41.ArenaAgent`: QTable/BDI policies, `UtilityAI` — baseline and experiments only | BDI/non-BDI, cost of work, energy |
-| Campaign AI | action rating, cost of `E`/resources, relations, strategies and coalitions in `_ai_score` | BDI/non-BDI, full cost of work and energy |
-| Energy | active scenes — one universal through `core41.arena`; legacy energy types removed | one universal energy throughout the world |
-| Items | automata `I/O/H/S/F/E/W` (`campaign/item_automaton.py`): `inputs`/`outputs`/`handlers`/`state`/`force`/`energy`/`work`, action `use_item`, state snapshot | extension of handlers and autonomous reactions without the player |
-| Characters | partially autonomous | BDI automata, act on their own |
+| `core41/` | working 4-2-1 slice: `Work`, `Automaton`, arena, environment, clock, payload; one energy, handlers, conversions, health and sickness | full world |
+| Automata campaign | work through `campaign/work.py` → `handlers.py` → `apply_report`; factions, organs, reports, snapshot | daily world on the same pipeline |
+| `campaign/world.py` | daily `WorldEngine`: `CampaignActor` on `E/F/H`, economy, relations, values, coalitions, career, story chapters, limited catch-up | full migration of organizational scales |
+| `campaign/cognition/` | Soar and RiveScript in production modes; JSON is the source of truth, artifacts are generated | full grammar coverage and lower fallback |
+| `agents/` | `BDIPolicy`, `QTablePolicy`, `MLPPolicy`, training and checkpoints | production model and evaluation |
+| `campaign/dialogue/` | read-only dialogue over BDI and the campaign: parsing, inference, plans, synthesis, styles, discourse, action bridge | — |
+| `view/` | campaign UI, infinite day, free mode with RTS time | infinite RTS, defeats only |
 | Old scales | primary | core projections |
 
 **Important:** the legacy core `warfare*.py` has been removed from the tree. The
@@ -688,7 +680,8 @@ Statuses mean:
 | Document | Role | Status |
 |---|---|---|
 | `SOURCE_OF_TRUTH.md` | main source of truth and navigator | canon |
-| [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) | target 4-2-1 model, registry of closed decisions and open items (§7.0) | target model canon |
+| [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) | target 4-2-1 model: current semantics and open items (§7) | target model canon |
+| [`COGNITION.md`](COGNITION.md) | Soar and RiveScript: flags, runtimes, compilers, snapshots, corpus and tests | current implementation |
 | [`NARRATIVE_INVARIANT.md`](NARRATIVE_INVARIANT.md) | storyline is a projection of the simulation; ban on authored arcs in automata campaigns | canon-invariant |
 | [`FORMULAS.md`](FORMULAS.md) | formulas of the core, arena, campaign and legacy: notation, units, examples | reference of current code + target constants |
 | [`WORLD.md`](WORLD.md) | current daily world flow of `WorldEngine` (`free_citizen`; in fixtures `world_actor`) | current implementation |
@@ -751,6 +744,8 @@ the tests apply.
 | [`../history/DATA_DRIVEN_CORE_PLAN_FULL.md`](../history/DATA_DRIVEN_CORE_PLAN_FULL.md) | full plan P0–P10 | historical plan |
 | [`../history/WORK_MECHANIC_PLAN_FULL.md`](../history/WORK_MECHANIC_PLAN_FULL.md) | full plan of phases 0–7 | historical plan |
 | [`../history/CHAT_STYLES_PLAN_FULL.md`](../history/CHAT_STYLES_PLAN_FULL.md) | first approach and full progress of the style layer | historical plan |
+| [`../history/WORLD_CORE_MODEL_DECISIONS_2026-12-06.md`](../history/WORLD_CORE_MODEL_DECISIONS_2026-12-06.md) | closed decisions and calibrations of the world model | historical archive |
+| [`../history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md`](../history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md) | previous chronological project status | historical archive |
 
 **Status rule.** A document from §6.2 is not canon and is not obliged to match
 the code. If its conclusion is needed for a decision, first check the current
@@ -762,32 +757,23 @@ updated.
 
 ## 7. Open questions
 
-The registry of closed decisions and open items is
-[`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) §7, the summary of open items is
-§7.0 there. **Not all items of §7 are blockers:** most are marked "Closed" and
-record adopted decisions. As of 2026-11-28, the following are genuinely open:
+The only registry of open items is [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md)
+§7.0. Below is a brief summary; closed items are not kept as a separate list —
+history stays in git and [`../history/`](../history/).
 
 | Item | What already exists | What remains |
 |---|---|---|
-| `WORLD_CORE_MODEL.md` §7 No. 28 | grace collapse, drift, legitimacy restoration | exact economy of collapse; legitimacy as an independent criterion |
-| §7 No. 29 | labor market, candidate queue, negotiations with a rival | automatic policy career; full economy of coalition collapse |
-| §7 No. 30 | infinite horizon, `win/lose/neutral`, skill growth | pace calibration; full set of storyline finales; economy of collapse |
-| §2.3.6 | JSON node strategies and a bonus to `_ai_score()` (A10) | automatic generation of goals and plans without authored JSON |
-| §2.3.5 | arena environment plan (A12) | linking campaign node strategies with the arena plan |
+| `WORLD_CORE_MODEL.md` §7.0 No. 1 | grace collapse, drift, legitimacy restoration | exact economy of collapse; legitimacy as an independent criterion |
+| §7.0 No. 2 | labor market, candidate queue, negotiations with a rival | automatic policy career; full economy of coalition collapse |
+| §7.0 No. 3 | infinite horizon, `win/lose/neutral`, skill growth | pace calibration; full set of storyline finales |
+| §2.3.6 | JSON node strategies and a bonus to `_ai_score()` | automatic generation of goals and plans without authored JSON |
+| §2.3.5 | arena environment plan | linking campaign strategies with the arena plan |
 | §2.8 | `F/E/H` of the character, projection registry | full migration of `power/cohesion/...` |
 | §2.10 | `relation_effect()` on intake, `affinity` in autonomy | full influence of `trust/fear/respect` on the handler and output |
-| [`AGENTS.md`](AGENTS.md) §5 | `IntentQueue`, slots, `tick()` (A5) | production planner: end-to-end player loop |
-| [`AGENTS.md`](AGENTS.md) §5 | multi-phase plan and environment goals — background | full strategic environment policy (`force/defense/in_open`) |
+| [`AGENTS.md`](AGENTS.md) §5 | `IntentQueue`, slots, `tick()` | production planner: end-to-end player loop |
+| [`AGENTS.md`](AGENTS.md) §5 | multi-phase plan and environment goals — background | strategic environment policy (`force/defense/in_open`) |
 
-Closed and not blockers: units of `E/F/W`, conversions and entropy, logistics
-and its coefficients, relations and obligations, projections of old scales,
-intraday ticks, priorities/cancellation of intents, persistent wounds, LOD and
-the log, as well as dialogue D0–D5.4, D3.2 (mechanism), D6.2a–d (core), D6.3
-(disclosure policy and lies), D6.4 (goals, bridge to actions, imperatives and
-aliases), D7.0–D7.1 (headless text UI and speech acts through campaign
-interactions), D7.2 (movement along the player side's geometry), D7.3 (waiting,
-day phases and pace) and D7.4 (scene description from story/log/events).
-Formula details — [`FORMULAS.md`](FORMULAS.md); current layer status — §9 below.
+Formula details — [`FORMULAS.md`](FORMULAS.md); current state of the layers — §9.
 
 ---
 
@@ -820,206 +806,18 @@ Formula details — [`FORMULAS.md`](FORMULAS.md); current layer status — §9 b
 
 ---
 
-## 9. Nearest status
+## 9. Current status
 
-- The ontology, one energy, BDI/non-BDI, real time, defeat and projections of
-  old scales are agreed.
-- The vertical slice `core41` is implemented: one universal energy, work form
-  as a channel, handlers, logistic success and `DuelEnv` for training.
-- The active arena runtime `core41.arena` is implemented: `ArenaAgent`,
-  `ArenaMatch`, `run_duel_tick`, `check_capture` and a UI-compatible facade.
-- Slice A9 made the tick simultaneous (effects by the snapshot at the start of
-  the tick), linked health to attack (`HEALTH_ATTACK_FLOOR`), added an `F` limit
-  on work, a two-tick preparation of a strong strike, observation fog
-  (`core41/intel.py`) and `info` reconnaissance with a weak point; the legacy
-  pair `DuelWorld`/`DuelEnv` keeps sequential resolution.
-- Campaign work is brought to canon: `campaign/work.py` builds `Work`,
-  `campaign/handlers.py` selects the recipient's JSON rule by `form`,
-  `WorkReport` computes `stored/loss/entropy`, and `campaign/effects.py::
-  apply_report` applies projections. The arena calls
-  `_receive_channel` from `resolve_work`. The daily world (phase 4b), the open
-  payload registry and quintuples remain: see
-  [`../history/WORK_MECHANIC_PLAN.md`](../history/WORK_MECHANIC_PLAN.md) §2.
-- Source reports are split along seams: `campaign/dispatch.py` — the
-  `ReportDispatcher` facade, the implementation — in `campaign/dispatch_core.py`,
-  `dispatch_news.py`, `dispatch_reports.py`, `dispatch_resolve.py`,
-  `dispatch_intercepts.py`, `dispatch_briefing.py`, `dispatch_effects.py`,
-  `dispatch_queue.py` and `dispatch_support.py`. The public API and snapshot
-  format have not changed; the full set as of 2026-12-03 — 2363 tests, green.
-- `WorldEngine` is split the same way: `campaign/world.py` — a facade
-  with `__init__`, loaders and `build_world`; the implementation — in
-  `campaign/world_core.py` (properties, tick, day, log, LOD),
-  `world_entities.py` (nodes, entities, scenes, characters),
-  `world_relations.py` (relations, obligations, values, coalitions),
-  `world_career.py` (offices, labor market, career, intents),
-  `world_actions.py` (actions, checks, effects, AI, strategies),
-  `world_day.py` (economy, health, items, storylines),
-  `world_snapshot.py` (`to_dict`/`load_snapshot`) and `world_support.py`
-  (constants, config loading and validation, profiles). The public API,
-  monkeypatch points of `campaign.world` and the snapshot format are preserved.
-- `AutomataCampaign` is split similarly: `campaign/automata.py` — a facade
-  with `__init__`; `automata_core.py` (initialization, factions, geometry,
-  clock, time), `automata_actions.py` (actions and interactions),
-  `automata_processes.py` (processes, slots, effects), `automata_ai.py`
-  (AI and autoplay), `automata_characters.py` (agency and goals),
-  `automata_orders.py` (faction orders), `automata_reports.py` (reports,
-  decisions, intercepts), `automata_snapshot.py` (snapshot, saving, audit),
-  `automata_support.py` (constants, helpers, `FactionRuntime`).
-  The aliases `interact_organ`/`interact_automaton`/`interact_character` and
-  `to_dict` are preserved as class attributes; the public API is the same, the
-  snapshot regained backward-compatible fields of post, organ, personal roles
-  and vacancies.
-- In the automata campaign there is a long-term transfer of personnel:
-  `character_interactions.transfer` requires a target organ (`target: organ`),
-  the duration is taken from `action_process.interaction_durations.transfer`,
-  on completion `campaign_organ_id`/`campaign_post_id` change, and the old
-  post goes to `vacancy_board(side)` and to the snapshot key `vacancies`.
-  Posts can declare `patron`/`rival`/`debt`; at start they are resolved into
-  character ids, enter `RelationStore` and `ObligationLedger` and are taken into
-  account by `_choose_executor`. In the network UI the transfer target is
-  chosen by clicking a node; the codex hides targeted actions.
-- The view layer is cut along the same seams. `view/app.py` — the `App` facade
-  and the `main` entry point; the implementation — in `app_core.py`
-  (initialization, window, input, loop), `app_storyline.py` (storyline launch),
-  `app_scenes.py` (scenes and transitions), `app_flow.py` (turns and outcomes),
-  `app_dialogue.py` (dialogue session), `app_saves.py` (saves) and `app_menu.py`;
-  shared helpers — in `app_support.py`. `view/screens/world_screen.py` — the
-  `WorldScreen` facade + `world_screen_{core,events,draw,detail,personality}.py`
-  and `world_screen_support.py`. `view/screens/automata_network.py` — the
-  `AutomataNetworkScreen` facade +
-  `automata_network_{core,selection,actions,events,draw}.py` and
-  `automata_network_support.py`. Public names, class attributes and the
-  order of `__init__` are preserved.
-- Legacy specifications [`../history/MODEL.md`](../history/MODEL.md),
-  [`../history/BASELINE.md`](../history/BASELINE.md),
-  [`../history/DESIGN_ADVANCED.md`](../history/DESIGN_ADVANCED.md),
-  [`../history/UI.md`](../history/UI.md) and the GAP audit
-  [`../history/WORK_MECHANIC_GAP.md`](../history/WORK_MECHANIC_GAP.md)
-  are moved to `docs/history/`; the §6 map and links are updated.
-- Health is implemented as a separate state in the duel slice `core41`:
-  death at `health <= 0`, damage overflow after `F=0`, rest/starvation and
-  multipliers `aging/illness/stress/care`; the duel slice is calibrated by the
-  experiment `experiments/exp_health_calibration.py`. In the world layer of the
-  campaign and in the automata layer (`campaign.agent_model.Character`) death
-  is determined by `health <= 0`; `force = 0` — loss of influence.
-- Sickness is implemented as a process: `sickness ∈ [0,1]`, progress without
-  rest, recovery by rest, damage to health and an addition to damage overflow,
-  API `infect()`/`treat()`. Treatment is built in as the sixth action `TREAT`
-  (`CORE_ACTIONS` of six), policies see `self_sickness`/`opponent_sickness`,
-  BDI and QTable take sickness into account; `TREAT` is offered only at
-  `sickness > 0`. The source is an explicit `--sickness`/`infect()`; a
-  successful `force` contact can transmit sickness asymmetrically
-  (`CONTAGION_CHANCE`/`CONTAGION_SEVERITY`). Initial sickness is set by
-  `--sickness` (both fighters) or `--sickness-rl`/`--sickness-ai`; `illness`
-  does not multiply damage from the current `sickness` again, and `SICKNESS_*`,
-  `TREAT_ENERGY_FRACTION` and `CONTAGION_*` are part of `CALIBRATABLE`.
-  Acute sickness reduces work success through `work_effectiveness` without
-  changing skill and `E` expenditure. `health`/`sickness` are character state:
-  `condition_state()`/`load_condition()` transfer it between matches; there are
-  no arena client saves anymore. In the campaign the character is
-  `CampaignActor` on the same core: `E` — the daily action budget
-  (`CAMPAIGN_ENERGY_MAX / actions_per_day` per action), `F` — `standing`,
-  `H`/`sickness` — shared with the arena; `actions_left` remains a projection of
-  `E`. There is a daily slice of sickness, death of the hero/characters, grace
-  collapse of the organization (`power`/`cohesion <= 0.05` two days in a row,
-  the check is idempotent within a day), role change on dismissal (no more than
-  once a day; loss of office without replacement ends the episode with a neutral
-  outcome), an infinite horizon and office income (`_apply_daily_income()`
-  returns influence/favors by authority and reputation so that `E` remains a
-  real action budget). The story chapter is set by the `storyline` block
-  (`min_day`, `deadline_day`, `win.standing_at_least`, `lose.standing_at_most`
-  + `lose.days`): `_check_storyline()` ends it with `win`/`lose`/`neutral`, and
-  without the block the world remains infinite. The production free-life world
-  does not set `days`: `sandbox` disables the chapter and the horizon.
-  Background and offline catch-up are limited by `campaign/clock.py` and
-  `saved_at`. In `CampaignEnv` there is `TREAT_SELF` (one action of the day,
-  removes `0.20` sickness) and `target_mode="all"` by default — actions on all
-  available addressees. The arena UI, the tactical field and the campaign header
-  show sickness; the environmental sickness reservoir and acute wounds are
-  closed by the first slice of `ArenaEnvironment` (§2.3.5), campaign
-  transmission — by contact in one node; persistent wounds are implemented by
-  slice A2 (`wound`). The first slice of the real-time planner is
-  `campaign/planner.py`: `schedule_intent()`/`IntentQueue` postpone events to
-  future days, they are executed at the start of `end_day()` before the AI move
-  and are included in the world snapshot; a character with `autonomous: true`
-  assigns contacts itself. Slice 2 (A4, 2026-10-31): intent priorities,
-  cancellation by condition (`cancel_when`/`condition_holds`) and the policy of
-  autonomous characters through a common `campaign_success_chance`. Intraday
-  ticks are closed by A5: `CampaignClock.slot` and `WorldEngine.tick(max_slot=...)`;
-  the production planner of the end-to-end player loop is open.
-- The second clock `core41.SimulationClock` is implemented: speeds
-  `pause/1x/2x/4x/8x/16x`, auto-pause (including `SICKNESS_CRITICAL`) and
-  limited catch-up; this is the **arena** clock. The automata campaign and free
-  mode live by physical time `1:1`, where acceleration is only an explicit
-  `speed` multiplier.
-- The `agents` layer is implemented: `BDIPolicy` with online update,
-  `QTablePolicy`, `MLPPolicy` (tanh-hidden=16, no PyTorch, with a target network)
-  and the CLI `python -m agents.train`. The feature
-  vector is 22 (18 previous, a stable action code and three environment features:
-  `env_pressure`, `env_season` and the vulnerability window `env_window` from
-  slice A1), checkpoints — `CHECKPOINT_VERSION = 3`; BDI
-  v0/v1/v2 and MLP v1/v2 migrate by zero-padding, an old MLP without a target
-  network copies online weights into the target. `--max-steps` by default
-  depends on the environment: `arena=2000`, `duel=160`, `campaign=30`; Python API
-  and CLI defaults are aligned. Held-out `qtable`/`mlp` without a checkpoint are
-  warmed up (`--eval-baseline-episodes`, default 50) and marked with
-  `trained_episodes`/`policy_source`; an explicit `--eval-checkpoint NAME=PATH`
-  disables warm-up. `win_rate` is accompanied by a Wilson CI
-  (`win_rate_ci`); for production selection there is `--save-best`/
-  `--best-every`/`--best-eval-episodes`, and `--eval-campaign-baselines` adds
-  warmed baseline rows to the campaign held-out matrix.
-- The environment actor `ArenaEnvironment` is implemented: with `with_env=True`
-  `ArenaMatch`/`BattlefieldModel` receive a real `env`, which by schedule adds
-  exhaustion/relief, an environmental source of sickness
-  (`ENV_ILLNESS_INTERVAL`/`ENV_SICKNESS`) and acute wounds
-  (`ENV_WOUND_INTERVAL`/`ENV_WOUND_DAMAGE`), takes into account seasonality
-  (`SEASONS`, `ENV_SEASON_LENGTH`) and asymmetry (the primary side receives the
-  full effect, the secondary — `ENV_SECONDARY_SHARE`). `public_state()` returns
-  the observable schedule in `Observation.env_pressure/env_season`, including
-  `illness`/`wound`. The environment has its own logistic economy with a goal:
-  `goal`/`collapse` are background events that change `work_bonus` and support
-  but do not end the match. `ArenaEnv` defaults to `with_env=True` (train/serve
-  alignment); with `with_env=False` there is no environment and the previous
-  calibration is preserved.
-- The arena client has been removed; `core41` remains the duel library, and the
-  legacy war core is available only in the archive `experiments/simulation.py`.
-- The dialogue layer `campaign/dialogue/` is implemented — read-only over BDI and
-  the campaign, without LLM and statistics. Data lives in `configs/dialogue/`,
-  Python interprets it. D0 (parsing), D1 (questions about the world), D1.5
-  (compositional synthesis), D2 (QUD, referents, memory), D3.1 (comparisons),
-  D4 (speech acts), D5.1–D5.4 (discourse, registers, aggregation,
-  `topics`), D3.2 (counterfactual engine), D6.1 (lexicon audit),
-  D6.2a–d (negation,
-  the "that" clause, `predicate_relations`, conditions/concessions, indirect and
-  direct speech), D6.3 (disclosure and lies), D6.4 (goals, planner,
-  bridge to actions, imperatives and aliases), D7.0 (history, rollback,
-  hints), D7.1 (social actions through the bridge), D7.2 (movement
-  along the player's geometry), D7.3 (time and pace through text) and D7.4
-  (scene description from visible story events, works and other events) are
-  done.
-  In chat, `DialogueChatScreen` selects the style
-  manually; the auto mode `DialogueSession(style_id=None)` is available
-  through the session API. End-to-end counterfactuals are reachable: `believe`,
-  `have` and `fight` yield `changed`. Tests — `tests/test_d3_counterfactual.py`,
-  `tests/test_d6_grammar.py`, `tests/test_d6_lexicon.py`,
-  `tests/test_d6_disclosure.py`,
-  `tests/test_d6_planner.py`, `tests/test_d6_bridge.py`,
-  `tests/test_d6_actions.py`, `tests/test_d7_console.py`,
-  `tests/test_d7_social.py`, `tests/test_d7_movement.py`,
-  `tests/test_d7_time.py`, `tests/test_d7_narrator.py`.
-- The full migration of the rest of the UI, saves and organizational scales of
-  the campaign is **not complete**: the character is already on `E/F/H`, but
-  `power/cohesion/...` remain legacy projections of the world. Persistent wounds
-  and intraday actions are closed; the full migration of organizational scales,
-  the link between campaign strategies and the arena plan, and the strategic
-  environment policy (`force/defense/in_open`) are open.
-  Health calibration must be repeated after the migration and a change of
-  policies. A BDI/QTable checkpoint is loaded into active scenes explicitly
-  (`--checkpoint`) or found automatically (`agents/checkpoints.py`:
-  `checkpoints/`, `best.json` → `latest.json` → fresh `*.json`,
-  `--no-auto-checkpoint`, `--list-checkpoints`); the campaign autopilot uses the
-  same path. `--save-best` selects the best held-out checkpoint during training.
-- The next step is the production planner of the end-to-end player loop,
-  the automatic career of the policy, the full migration of organizational
-  scales and the economy of collapse/legitimacy (see §7), without passing the
-  arena slice off as the whole world.
+- Ontology, one universal energy, BDI/non-BDI, real time, defeat and
+  projections of old scales are agreed; the target model is in
+  [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md).
+- `core41` provides a working slice: `Work`, `Automaton`, arena, environment,
+  clock, health, sickness, wounds and payload.
+- `agents` provides BDI/QTable/MLP policies, training, held-out evaluation and
+  checkpoints.
+- The automata campaign and the daily `WorldEngine` share the work pipeline;
+  free mode uses physical time and a sandbox.
+- Soar and RiveScript run in production modes; the layer map is
+  [`COGNITION.md`](COGNITION.md).
+- Open items — §7; the chronology of previous statuses is in
+  [`../history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md`](../history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md).

@@ -13,9 +13,9 @@
 > factions/organs/works, roles, storylines (including the free `agora_campaign`),
 > 12 character traits, 16 BDI desires, 15 divisions, the personality catalog,
 > archetypes, names, events and UI content.
-> The directories `configs/strategy/`, `configs/environments/`,
-> `configs/presets/`, `configs/classes/`, `configs/view/` so far contain
-> only `.gitkeep` — they are placeholders for their own data. The `campaigns/`
+> The directories `configs/strategy/`, `configs/automata/`, `configs/view/`
+> so far contain only `.gitkeep` — they are placeholders for their own data.
+> The `campaigns/`
 > directory remains the output directory of presets (`save_preset()`), empty in
 > the distribution.
 > `tests/fixtures/content/` remains an isolated set for tests and is
@@ -80,7 +80,7 @@ starts working without a code change if the loader scans the folder.
 | `configs/worlds/handlers/*.json` | day-world work handlers by form: `when.id` rules and `receiver`/`failure` effects; needs are written only to `needs`, assets — only to `assets` | `campaign.handlers.HandlerRegistry` in `WorldEngine` | new `*.json` with `form`/`rules` | `form`/`rules`/`default` | file (check `form`, duplicate `when.id`; `campaign.content_lint` forbids flat need keys) |
 | `configs/worlds/*_strategies.json` | long-term node strategies | `campaign.node_strategy.StrategyBook` | new file or `strategies` field | selectors/goal/weights | file |
 | `configs/knowledge/commonsense/*.jsonl` | curated common-sense facts: speech acts, modes, causes of emotions, item properties; `schema.json` sets relations, file rules and `style_hints` (mode → response style), `raw/` — raw LLM dumps; the `/смысл` hint, the register runtime hook and the paraphrase corpus take from here | `campaign.commonsense.load_commonsense` | new `*.jsonl` + entry in `schema.json.files` | `s`/`r`/`o`/`weight`/`lang`/`origin` | file (check `python -m campaign.commonsense --check`) |
-| `configs/environments/*.json` | multi-phase arena environment plans | `core41.environment.load_environment_plan()` | new file | `goals`/`ratio`/`horizon` | file |
+| environment plan (any path) | multi-phase arena environment plans; no files ship by default, an example is `tests/fixtures/content/configs/environments/agora_seasons.json` | `core41.environment.load_environment_plan()` | new file | `goals`/`ratio`/`horizon` | file |
 | `configs/worlds/biography.json` | biography tables | `load_biography()` | tables | values | file (if not needed) |
 | `configs/campaigns/*.json` | preset templates | `campaign.preset.load_template()` | new template | factions/scenario | file |
 | `configs/campaigns/forms.json` | manifest of 19 work forms: `payload_kinds`, `target_kinds`, `default_handler`, tags | `campaign.actions.FormCatalog.load()` | form in `forms` + handler `base/handlers/<id>.json` | recipients/handler | form (check handler and actions) |
@@ -109,8 +109,8 @@ starts working without a code change if the loader scans the folder.
 | `campaigns/*.json` | saved presets | `campaign.storage.list_presets()` | `save_preset()` | re-save | file |
 | `configs/view/presentation.json` | asset placeholders/labels; the file is not in the distribution, `AssetLoader` uses `use_placeholders=true` by default | `view.ui.asset_loader` | key | value | key |
 
-`configs/presets/` and `configs/classes/` belong to a separate
-experimental tree and are not used by the current game loader.
+`configs/view/` is a placeholder for UI data; current game loaders do not
+use it directly.
 
 ## 3. Minimal schemas
 
@@ -188,7 +188,7 @@ Node strategy (in the `strategies` file or an external `strategies_path`):
 ```
 
 Selectors: `ids`/`id`, `domains`, `levels`, `kinds`, `polities`, `tags`.
-Environment plan (`configs/environments/<name>.json`):
+Environment plan (the file is passed via `plan_path`; an example is `tests/fixtures/content/configs/environments/agora_seasons.json`):
 
 ```json
 {

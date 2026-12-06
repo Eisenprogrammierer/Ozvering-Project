@@ -50,8 +50,8 @@ configs/naming/
     └── negotiation.json      # negotiation
 ```
 
-`configs/classes/*.json` are the old game classes; they are **not** reused as a
-taxonomy of names. The new taxonomy lives only in `configs/naming/`.
+The old game classes are removed and are **not** reused as a taxonomy of
+names. The new taxonomy lives only in `configs/naming/`.
 
 ## 3. Classes: function + need + level
 
@@ -450,7 +450,7 @@ completeness of the ontology and the quintuple. A configuration error is a
   names built from the lexicon.
 * Character names are not declined by case; text templates must use neutral
   constructions. Cultures define pools, not ethnographically strict rules.
-* The layer does not import pygame and does not change `configs/classes/*.json`.
+* The layer does not import pygame and does not change game configs.
 
 ## 11. Tests
 

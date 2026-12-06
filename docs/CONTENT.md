@@ -13,9 +13,8 @@
 > фракции/органы/работы, роли, сюжеты (включая свободный `agora_campaign`),
 > 12 черт характера, 16 желаний BDI, 15 делений, каталог личности,
 > архетипы, имена, события и UI-контент.
-> Каталоги `configs/strategy/`, `configs/environments/`,
-> `configs/presets/`, `configs/classes/`, `configs/view/` пока содержат
-> только `.gitkeep` — это заготовки под свои данные. Каталог `campaigns/`
+> Каталоги `configs/strategy/`, `configs/automata/`, `configs/view/` пока
+> содержат только `.gitkeep` — это заготовки под свои данные. Каталог `campaigns/`
 > остаётся выходным каталогом пресетов (`save_preset()`), в поставке пуст.
 > `tests/fixtures/content/` остаётся изолированным набором для тестов и не
 > является игровым контентом.
@@ -79,7 +78,7 @@
 | `configs/worlds/handlers/*.json` | обработчики работ дневного мира по формам: правила `when.id` и эффекты `receiver`/`failure`; потребности пишутся только в `needs`, активы — только в `assets` | `campaign.handlers.HandlerRegistry` в `WorldEngine` | новый `*.json` с `form`/`rules` | `form`/`rules`/`default` | файл (проверить `form`, дубли `when.id`; `campaign.content_lint` запрещает плоские ключи-потребности) |
 | `configs/worlds/*_strategies.json` | долгосрочные стратегии узлов | `campaign.node_strategy.StrategyBook` | новый файл или поле `strategies` | селекторы/цель/веса | файл |
 | `configs/knowledge/commonsense/*.jsonl` | курированные факты здравого смысла: речевые акты, режимы, причины эмоций, свойства предметов; `schema.json` задаёт отношения, правила файлов и `style_hints` (режим → стиль ответа), `raw/` — исходные LLM-выгрузки; подсказка `/смысл`, runtime-хук регистра и корпус парафраз берут отсюда | `campaign.commonsense.load_commonsense` | новый `*.jsonl` + запись в `schema.json.files` | `s`/`r`/`o`/`weight`/`lang`/`origin` | файл (проверить `python -m campaign.commonsense --check`) |
-| `configs/environments/*.json` | многофазные планы среды арены | `core41.environment.load_environment_plan()` | новый файл | `goals`/`ratio`/`horizon` | файл |
+| план среды (любой путь) | многофазные планы среды арены; в поставке файлов нет, пример — `tests/fixtures/content/configs/environments/agora_seasons.json` | `core41.environment.load_environment_plan()` | новый файл | `goals`/`ratio`/`horizon` | файл |
 | `configs/worlds/biography.json` | таблицы биографии | `load_biography()` | таблицы | значения | файл (если не нужен) |
 | `configs/campaigns/*.json` | шаблоны пресетов | `campaign.preset.load_template()` | новый шаблон | фракции/сценарий | файл |
 | `configs/campaigns/forms.json` | манифест 19 форм работы: `payload_kinds`, `target_kinds`, `default_handler`, теги | `campaign.actions.FormCatalog.load()` | форма в `forms` + обработчик `base/handlers/<id>.json` | адресаты/обработчик | форма (проверить обработчик и действия) |
@@ -108,8 +107,8 @@
 | `campaigns/*.json` | сохранённые пресеты | `campaign.storage.list_presets()` | `save_preset()` | пересохранить | файл |
 | `configs/view/presentation.json` | плейсхолдеры/подписи ассетов; в поставке файла нет, `AssetLoader` использует `use_placeholders=true` по умолчанию | `view.ui.asset_loader` | ключ | значение | ключ |
 
-`configs/presets/` и `configs/classes/` относятся к отдельному
-экспериментальному дереву и текущим игровым загрузчиком не используются.
+`configs/view/` — заготовка для UI-данных; текущие игровые загрузчики
+не используют её напрямую.
 
 ## 3. Минимальные схемы
 
@@ -187,7 +186,7 @@
 ```
 
 Селекторы: `ids`/`id`, `domains`, `levels`, `kinds`, `polities`, `tags`.
-План среды (`configs/environments/<name>.json`):
+План среды (файл передаётся в `plan_path`; пример — `tests/fixtures/content/configs/environments/agora_seasons.json`):
 
 ```json
 {

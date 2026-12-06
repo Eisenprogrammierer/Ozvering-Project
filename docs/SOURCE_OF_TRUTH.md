@@ -6,7 +6,7 @@
 `agents` и диалоговый слой `campaign/dialogue/`; полная миграция мира ещё не
 завершена.
 
-**Дата:** 2026-11-19.
+**Дата:** 2026-12-06.
 
 **Формулы:** точные формулы, единицы, примеры и ссылки на код собраны в
 [`FORMULAS.md`](FORMULAS.md). Этот документ даёт только сводку и маршрут к
@@ -80,7 +80,7 @@
 | Действия, подготовка, давление | арена | `core41/arena.py` (`CORE_ACTIONS`, `work_amount`, `resolve_pair`) · — · `test_core41.py` · [`ALGORITHMS.md`](ALGORITHMS.md) §4 |
 | Захват и исход партии | арена | `core41/arena.py`, `check_capture()` · — · `test_core41.py` · [`FORMULAS.md`](FORMULAS.md) §4 |
 | Награда арены и профили | обучение | `core41/arena.py`, `reward_delta()` · — · `test_core41.py` · [`FORMULAS.md`](FORMULAS.md) §5 |
-| Среда арены, сезоны, окна | арена | `core41/environment.py` · `configs/environments/` (пуст) · `test_environment.py` · [`ALGORITHMS.md`](ALGORITHMS.md) §2.4 |
+| Среда арены, сезоны, окна | арена | `core41/environment.py` · — · `test_environment.py` · [`ALGORITHMS.md`](ALGORITHMS.md) §2.4 |
 | Типизированная нагрузка работы | ядро | `core41/payload.py`, `core41/types.py` · — · `test_payload.py` · [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Составной автомат | ядро | `core41/composite.py` · — · `test_composite.py` · [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) |
 
@@ -155,7 +155,7 @@
 | Отношения и эмоциональные оси | `campaign/relations.py`; блоки `relation_axes`/`relation_effect_weights`/`relation_effect_limit` мира; эффекты `target`/`relation_axes` в `configs/worlds/actions/`; `test_relation_axes_config.py` |
 | Факты здравого смысла | `configs/knowledge/commonsense/` (`schema.json` с `style_hints`, `speech_acts.jsonl`, `mode_markers.jsonl`, `social_causes.jsonl`, `entities.jsonl`; `raw/` — исходные LLM-выгрузки); `campaign/commonsense.py`; `python -m campaign.commonsense --check`; команда консоли `/смысл`; runtime-хук стиля в `DialogueSession`; корпус парафраз с `"source": "commonsense"`; `test_commonsense.py`, `test_d5_style_hints.py`, `test_d7_console.py` |
 | Живой мост действий | `campaign/dialogue/bridge.py` (`ActionBridge`, `ActionResult.work`/`.trace`); `campaign/actions.py` (`build_spec_work`, `improvised_work`); `test_d6_bridge.py` |
-| Когнитивный фасад и миграция ИИ | `campaign/cognition/` (`understand`, `decide`, `UtteranceFrame`, `soar_bridge.v1`, `GoldenCorpus`, parity, `rive_compiler` с `grammar_patterns`, `RiveNlu` с `report`, macros, `nlu_lint`, `corpus_builder`, `soar_compiler`, `intention_compiler`, `faction_compiler`, `reaction_compiler`, `pragmatics_compiler`, `inference_compiler`, `SoarNpcPolicy`, `SoarIntention`/`IntentionMonitor`/`SoarIntentionPool`, `SoarFactionPolicy`/`FactionDecisionMonitor`, `SoarReactionPolicy`/`ReactionDecisionMonitor`, `SoarAgent` с `soar_snapshot.v1`/`soar_snapshots.v1`, `soar_npc` (`bdi_memory`, `SoarNpcAgent`, `SoarNpcPool`), `SoarInference`, `NluBackend`, `InferenceBackend.for_knowledge` для контрфактов), `campaign/dialogue/state.py` (`ConversationState.to_dict/restore`) и `campaign/dialogue/stores.py` (`DialogueMemoryStore`, `DialogueStateStore`), `campaign/npc_decisions.py` (`NpcDecisionMonitor`), `mass_npc_report`/`intention_report` в `automata_characters.py`; `configs/cognition/backends.json` (включая `fallback_rate_max`) и `golden_corpus.json`; сгенерированные `configs/rive/` и `configs/soar/`; флаги `ai_backend`/`nlu_backend`/`dialogue_backend`/`inference_backend` и `npc_policy.backend`/`backends`/`agent_pool`, `character_agency.tick_budget_ms`, `faction_policy.backend`/`backends`, `reaction_policy.backend`/`backends`; `test_cognition_*.py`, `test_soar_full_runs.py`, `test_d2_state.py`, `test_soar_snapshot.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`, `test_nlu_backend.py`, `test_npc_decisions.py`, `test_soar_bridge.py`; [`SOAR_RIVESCRIPT_MIGRATION.md`](history/SOAR_RIVESCRIPT_MIGRATION.md) |
+| Когнитивный слой: Soar, RiveScript, NLU, решения | `campaign/cognition/` — единственное место импорта Soar/RiveScript; фасад `understand`/`decide`, `UtteranceFrame`, `soar_bridge.v1`, снимки `soar_snapshot.v1`/`soar_snapshots.v1`, компиляторы `--write`/`--check`, корпус и parity; диалоговые адаптеры — `campaign/dialogue/pragmatics.py`, `inference_backend.py`, `campaign/cognition/nlu_backend.py`; отчёты — `campaign/npc_decisions.py`, `automata_characters.py`; данные — `configs/cognition/`, `configs/rive/`, `configs/soar/`; тесты `test_cognition_*.py`, `test_soar_*.py`, `test_nlu_backend.py`, `test_npc_decisions.py`, `test_d6_pragmatics.py`, `test_d6_inference.py`; [`COGNITION.md`](COGNITION.md) |
 | Автоматы редактора | `configs/automata/*.json` (каталог пуст); `automata/storage.py`; `test_automata.py` |
 
 ### 0.8. Изменить имена и политики имён
@@ -240,8 +240,8 @@
 | `configs/knowledge/commonsense/` | курированные факты «субъект — отношение — объект»: речевые акты, режимы, причины эмоций, свойства предметов; `style_hints` связывают режим со стилем ответа; `raw/` — исходные LLM-выгрузки только для провенанса. Используется подсказкой `/смысл` и корпусом парафраз | `campaign/commonsense.py` |
 | `configs/strategy/` | **пуст** | `campaign/strategy.py` |
 | `configs/automata/` | **пуст** | `automata/storage.py` |
-| `configs/environments/` | **пуст** | `core41/environment.py` |
-| `configs/presets/`, `configs/classes/`, `configs/view/` | **пусты** | соответствующие слои |
+| `configs/schemas/` | JSON-схемы контента | `campaign/content_schema.py` |
+| `configs/view/` | **пуст** | UI-слой |
 | `configs/en/` | английские копии контента с той же структурой путей; при `language: en` загрузчики читают это дерево | `ozvering_i18n.config_root()`, `config_path()` |
 | `configs/i18n/en.json` | каталог переводов жёстко зашитых строк интерфейса, включая шаблоны с `%s`/`%d` | `ozvering_i18n.translate_text()` |
 | `checkpoints/` | production-чекпойнты | `agents/checkpoints.py` |
@@ -444,8 +444,10 @@ p = sigmoid(
 
 `resistance` — не только сила цели, но и её обработчик, состояние и вход.
 Один и тот же акт может быть принят, отторгнут, переработан или усилен.
-Точный список предикторов, коэффициенты и бинарность/маржа успеха ещё
-открыты.
+Действующие предикторы, именованные коэффициенты (`DEFAULT_SUCCESS_COEFFICIENTS`),
+предел `[-10, 10]`, переопределение на действии и бинарный успех с
+диагностической маржой — в [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) §2.11
+и [`FORMULAS.md`](FORMULAS.md) §2.
 
 ### 3.2. BDI и не-BDI
 
@@ -592,23 +594,13 @@ rewind отсутствует.
 
 | Область | Сейчас | Цель |
 |---|---|---|
-| `campaign/agent_model.py` | кампанийный персонаж: BDI, 16 потребностей, черты, мораль, паника, ролевые деления; смерть по здоровью, `force` — влияние | развитие автономии персонажа без легаси-боя |
-| `core41/` | срез 4-2-1: `Work`, `WorkReport`, `Automaton`, `DuelWorld`, `DuelEnv`, `ArenaAgent`, `ArenaMatch`, `run_duel_tick`, `SimulationClock`; одна универсальная энергия, обработчики, логистический успех, конверсии с потерями, здоровье/смерть, секундный тик и скорости | полный мир, кампанийный планировщик |
-| Кампания автоматов (работа) | `campaign/work.py` строит `WorkPlan`; `campaign/handlers.py` выбирает JSON-правило по `form`; `apply_report` применяет проекции; `trace` версии 1 | дневной мир на том же конвейере (фаза 4b), кампании автоматов и сцена P6 |
-| `campaign/actions.py` | манифест форм (`FormCatalog`), `ActionSpec`-нормализация и линтер, слияние каталогов по `id`, `entity_ref`, `build_spec_work`, выключенная по умолчанию импровизация | UI-адресация P6 |
-| `campaign/item_automaton.py` | предмет как автомат `I/O/H/S/F/E/W`: нормализация JSON, обработчики, `F/E/S`, журнал `W`, снимок и восстановление; эффекты применяет `WorldEngine` | автономные реакции предмета без действия игрока |
-| `agents/` | `BDIPolicy`, `QTablePolicy`, `ArenaAgent`-политики, `load_policy`, online-обновление и CLI обучения; у BDI отдельные `campaign_weights` | production-модель, оценка и кампанийная загрузка чекпойнтов |
-| Здоровье | `H=100`, отдых `+0.78/тик`, голод `-0.20/тик`, переполнение урона с коэффициентом `0.25` после `F=0`; факторы `aging/illness/stress/care`; болезнь `sickness ∈ [0,1]` с прогрессом, уроном, отдыхом, `treat()` и шестым действием `TREAT`; контактная передача `CONTAGION_*`; средовой резервуар болезни и острые раны `ArenaEnvironment`; кампанийная передача в одном узле; `condition_state()` и сейв текущих `health`/`sickness`; дневной срез болезни/смерти/распада в кампании; калибровка §2.3.2–2.3.5 | production-планировщик сквозного цикла игрока |
-| `campaign/world.py` | дневной ход; production-мир `configs/worlds/agora_world.json` (44 узла, 72 должности, 65 действий после слияния `action_catalogs`, `norms`, `sandbox`/`realtime`, без `days` и главы), тестовый мир в `tests/fixtures/content/configs/worlds/`; `power/wealth/...`, `CampaignActor` на `E/F/H`, planner, экономика, отношения, ценности, коалиции; `entity_ref`/`target_ref` для персонажа, предмета, нормы, обязательства и узла; эффекты `item`/`item_work`/`norm`/`obligation` и `cost.items`; `requires.target_status` для отмены нормы и `requires.item_handler` для предмета; `relation_axes`/`relation_effect_weights` из конфига мира, эмоциональные оси `romance/family/ritual/vassalage`; grace-распад, смена роли, бесконечный горизонт, ограниченный догон; `profile_from_identity` собирает профиль свободного режима без фракции; навыки растут от действий с насыщением `CAMPAIGN_SKILL_CAP`; доход должности возвращает влияние/связи; блок `storyline` задаёт главу с `deadline_day`, `sandbox` отключает её | полная миграция организационных шкал в `F/E/H`, автоматическая карьера политики |
-| `campaign/free_clock.py` | RTS-часы свободного режима: физические секунды, скорость `>= 1x`, без rewind, снимок часов | — |
-| `campaign/clock.py` | `CampaignClock`, `offline_days`, `background_pause_reason`; `86400` физических секунд в сутках, догон не больше 7 дней | production-планировщик сквозного цикла игрока |
-| `campaign/dialogue/` | read-only диалог над BDI и кампанией: разбор, вывод, планы, синтез, стили и дискурс D5.1–D5.4, сравнения D3.1, контрфакты D3.2/D6.2a–c, условия/уступки/косвенная и прямая речь, beam и корпус парафраз D6.2d, раскрытие и ложь D6.3, речевые действия D4 и 7 новых актов P5, память, цели/мост/императивы/псевдонимы D6.4, проекция каталога действий F-13, призма восприятия F-23, реестр типов ответа F-15, адаптеры мира F-16, живой мост F-17 (`declared`/`improvised`, `work`/`trace`), headless-текстовик D7.0, речевые акты как interactions кампании D7.1, перемещение по геометрии игрока D7.2, время и темп D7.3, описание сцены D7.4, аудит лексикона D6.1, `has_leverage`/`blackmail` D7.1 | — |
-| `WorldScreen` | бесконечный день, смена должности, фоновый догон, win/lose/neutral в авторских мирах; вкладки «Персонажи/Организации/Нормы/Личность», адресация персонажа, предмета и нормы через `entity_ref`; в свободном режиме — RTS-время, `−`/`+` скорости, песочница (`test_view_world_targets.py`) | бесконечная RTS, только поражения |
-| ИИ арены | `core41.ArenaAgent`: QTable/BDI-политики, `UtilityAI` — только baseline и эксперименты | BDI/не-BDI, стоимость работы, энергия |
-| ИИ кампании | рейтинг действий, стоимость `E`/ресурсов, отношения, стратегии и коалиции в `_ai_score` | BDI/не-BDI, полная стоимость работы и энергии |
-| Энергия | активные сцены — одна универсальная через `core41.arena`; легаси-типы энергии удалены | одна универсальная энергия во всём мире |
-| Предметы | автоматы `I/O/H/S/F/E/W` (`campaign/item_automaton.py`): `inputs`/`outputs`/`handlers`/`state`/`force`/`energy`/`work`, действие `use_item`, снимок состояния | расширение обработчиков и автономные реакции без игрока |
-| Персонажи | частично автономны | BDI-автоматы, действуют сами |
+| `core41/` | рабочий срез 4-2-1: `Work`, `Automaton`, арена, среда, клок, payload; одна энергия, обработчики, конверсии, здоровье и болезнь | полный мир |
+| Кампания автоматов | работа через `campaign/work.py` → `handlers.py` → `apply_report`; фракции, органы, доклады, снимок | дневной мир на том же конвейере |
+| `campaign/world.py` | дневной `WorldEngine`: `CampaignActor` на `E/F/H`, экономика, отношения, ценности, коалиции, карьера, сюжетные главы, ограниченный догон | полная миграция организационных шкал |
+| `campaign/cognition/` | Soar и RiveScript в production-режимах, JSON — источник истины, артефакты генерируются | полное покрытие грамматики и снижение fallback |
+| `agents/` | `BDIPolicy`, `QTablePolicy`, `MLPPolicy`, обучение и чекпойнты | production-модель и оценка |
+| `campaign/dialogue/` | read-only диалог над BDI и кампанией: разбор, вывод, планы, синтез, стили, дискурс, мост к действиям | — |
+| `view/` | кампанийный UI, бесконечный день, свободный режим с RTS-временем | бесконечная RTS, только поражения |
 | Старые шкалы | основные | проекции ядра |
 
 **Важно:** легаси-ядро `warfare*.py` удалено из дерева. Кампанийный
@@ -685,7 +677,8 @@ rewind отсутствует.
 | Документ | Роль | Статус |
 |---|---|---|
 | `SOURCE_OF_TRUTH.md` | главный источник истины и навигатор | канон |
-| [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) | целевая модель 4-2-1, реестр закрытых решений и открытых пунктов (§7.0) | канон целевой модели |
+| [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) | целевая модель 4-2-1: действующая семантика и открытые пункты (§7) | канон целевой модели |
+| [`COGNITION.md`](COGNITION.md) | Soar и RiveScript: флаги, рантаймы, компиляторы, снимки, корпус и тесты | текущая реализация |
 | [`NARRATIVE_INVARIANT.md`](NARRATIVE_INVARIANT.md) | сюжет — проекция симуляции; запрет авторских арок в automata-кампаниях | канон-инвариант |
 | [`FORMULAS.md`](FORMULAS.md) | формулы ядра, арены, кампании и легаси: обозначения, единицы, примеры | справочник текущего кода + целевых констант |
 | [`WORLD.md`](WORLD.md) | текущий поток дневного мира `WorldEngine` (`free_citizen`; в фикстурах `world_actor`) | текущая реализация |
@@ -748,6 +741,8 @@ rewind отсутствует.
 | [`history/DATA_DRIVEN_CORE_PLAN_FULL.md`](history/DATA_DRIVEN_CORE_PLAN_FULL.md) | полный план P0–P10 | исторический план |
 | [`history/WORK_MECHANIC_PLAN_FULL.md`](history/WORK_MECHANIC_PLAN_FULL.md) | полный план фаз 0–7 | исторический план |
 | [`history/CHAT_STYLES_PLAN_FULL.md`](history/CHAT_STYLES_PLAN_FULL.md) | первый подход и полный прогресс стилевого слоя | исторический план |
+| [`history/WORLD_CORE_MODEL_DECISIONS_2026-12-06.md`](history/WORLD_CORE_MODEL_DECISIONS_2026-12-06.md) | закрытые решения и калибровки модели мира | исторический архив |
+| [`history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md`](history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md) | прежний хронологический статус проекта | исторический архив |
 
 **Правило статусов.** Документ из §6.2 не является каноном и не обязан
 совпадать с кодом. Если его вывод нужен для решения, сначала проверьте
@@ -759,34 +754,23 @@ rewind отсутствует.
 
 ## 7. Открытые вопросы
 
-Реестр закрытых решений и открытых пунктов — [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md)
-§7, сводка открытых пунктов — §7.0 там же. **Не все пункты §7 являются
-блокерами:** большинство помечено «Закрыто» и фиксирует принятые решения.
-На 2026-11-28 действительно открыты:
+Единственный реестр открытых пунктов — [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md)
+§7.0. Здесь краткая сводка; закрытые пункты отдельным списком не ведутся —
+история остаётся в git и [`history/`](history/).
 
 | Пункт | Что уже есть | Что осталось |
 |---|---|---|
-| `WORLD_CORE_MODEL.md` §7 №28 | grace-распад, дрейф, восстановление легитимности | точная экономика распада; легитимность как самостоятельный критерий |
-| §7 №29 | рынок труда, очередь кандидатов, переговоры с соперником | автоматическая карьера политики; полная экономика распада коалиций |
-| §7 №30 | бесконечный горизонт, `win/lose/neutral`, рост навыков | калибровка темпа; полный набор сюжетных финалов; экономика распада |
-| §2.3.6 | JSON-стратегии узлов и бонус к `_ai_score()` (A10) | автоматическое порождение целей и планов без авторского JSON |
-| §2.3.5 | план среды арены (A12) | связь кампанийных стратегий узлов с аренным планом |
+| `WORLD_CORE_MODEL.md` §7.0 №1 | grace-распад, дрейф, восстановление легитимности | точная экономика распада; легитимность как самостоятельный критерий |
+| §7.0 №2 | рынок труда, очередь кандидатов, переговоры с соперником | автоматическая карьера политики; полная экономика распада коалиций |
+| §7.0 №3 | бесконечный горизонт, `win/lose/neutral`, рост навыков | калибровка темпа; полный набор сюжетных финалов |
+| §2.3.6 | JSON-стратегии узлов и бонус к `_ai_score()` | автоматическое порождение целей и планов без авторского JSON |
+| §2.3.5 | план среды арены | связь кампанийных стратегий с аренным планом |
 | §2.8 | `F/E/H` у персонажа, реестр проекций | полная миграция `power/cohesion/...` |
 | §2.10 | `relation_effect()` на приёме, `affinity` в автономии | полное влияние `trust/fear/respect` на обработчик и выход |
-| [`AGENTS.md`](AGENTS.md) §5 | `IntentQueue`, слоты, `tick()` (A5) | production-планировщик: сквозной игровой цикл игрока |
-| [`AGENTS.md`](AGENTS.md) §5 | многофазный план и цели среды — фон | полноценная стратегическая политика среды (`force/defense/in_open`) |
+| [`AGENTS.md`](AGENTS.md) §5 | `IntentQueue`, слоты, `tick()` | production-планировщик: сквозной игровой цикл игрока |
+| [`AGENTS.md`](AGENTS.md) §5 | многофазный план и цели среды — фон | стратегическая политика среды (`force/defense/in_open`) |
 
-Закрыты и не являются блокерами: единицы `E/F/W`, конверсии и энтропия,
-логистика и её коэффициенты, отношения и обязательства, проекции старых
-шкал, внутридневные тики, приоритеты/отмена намерений, устойчивые раны, LOD
-и журнал, а также диалоговые D0–D5.4, D3.2 (механизм), D6.2a–d
-(ядро), D6.3 (политика раскрытия и ложь), D6.4 (цели, мост к действиям,
-императивы и псевдонимы), D7.0–D7.1 (headless-текстовик и речевые
-действия через interactions кампании), D7.2 (перемещение по
-геометрии стороны игрока), D7.3 (ожидание, фазы суток и темп) и
-D7.4 (описание сцены из story/log/events).
-Детали формул — [`FORMULAS.md`](FORMULAS.md); текущий статус слоёв —
-§9 ниже.
+Детали формул — [`FORMULAS.md`](FORMULAS.md); текущее состояние слоёв — §9.
 
 ---
 
@@ -819,205 +803,18 @@ D7.4 (описание сцены из story/log/events).
 
 ---
 
-## 9. Ближайший статус
+## 9. Текущий статус
 
-- Онтология, одна энергия, BDI/не-BDI, реальное время, поражение и проекции
-  старых шкал согласованы.
-- Реализован вертикальный срез `core41`: одна универсальная энергия, форма
-  работы как канал, обработчики, логистический успех и `DuelEnv` для обучения.
-- Реализован runtime активной арены `core41.arena`: `ArenaAgent`,
-  `ArenaMatch`, `run_duel_tick`, `check_capture` и UI-совместимый фасад.
-- Срез A9 сделал такт одновременным (эффекты по снимку начала такта),
-  связал здоровье с нападением (`HEALTH_ATTACK_FLOOR`), добавил `F`-лимит
-  работы, двухтактную подготовку сильного удара, туман наблюдения
-  (`core41/intel.py`) и разведку `info` со слабой точкой; легаси-пара
-  `DuelWorld`/`DuelEnv` сохраняет последовательное разрешение.
-- Работа кампании приведена к канону: `campaign/work.py` строит `Work`,
-  `campaign/handlers.py` выбирает JSON-правило получателя по `form`,
-  `WorkReport` считает `stored/loss/entropy`, а `campaign/effects.py::
-  apply_report` применяет проекции. Арена вызывает
-  `_receive_channel` из `resolve_work`. Дневной мир (фаза 4b), открытый
-  payload-реестр и квинтуплы остаются остатком —
-  [`WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) §2.
-- Доклады источников разложены по швам: `campaign/dispatch.py` — фасад
-  `ReportDispatcher`, реализация — в `campaign/dispatch_core.py`,
-  `dispatch_news.py`, `dispatch_reports.py`, `dispatch_resolve.py`,
-  `dispatch_intercepts.py`, `dispatch_briefing.py`, `dispatch_effects.py`,
-  `dispatch_queue.py` и `dispatch_support.py`. Публичный API и формат
-  снимка не менялись; полный набор 2026-12-03 — 2363 теста, зелёный.
-- `WorldEngine` разложен тем же способом: `campaign/world.py` — фасад
-  с `__init__`, загрузчиками и `build_world`; реализация — в
-  `campaign/world_core.py` (свойства, такт, день, журнал, LOD),
-  `world_entities.py` (узлы, сущности, сцены, персонажи),
-  `world_relations.py` (отношения, обязательства, ценности, коалиции),
-  `world_career.py` (должности, рынок труда, карьера, намерения),
-  `world_actions.py` (действия, проверки, эффекты, ИИ, стратегии),
-  `world_day.py` (экономика, здоровье, предметы, сюжетные линии),
-  `world_snapshot.py` (`to_dict`/`load_snapshot`) и `world_support.py`
-  (константы, загрузка и валидация конфигов, профили). Публичный API,
-  monkeypatch-точки `campaign.world` и формат снимка сохранены.
-- `AutomataCampaign` разложен аналогично: `campaign/automata.py` — фасад
-  с `__init__`; `automata_core.py` (инициализация, фракции, геометрия,
-  часы, время), `automata_actions.py` (действия и взаимодействия),
-  `automata_processes.py` (процессы, слоты, эффекты), `automata_ai.py`
-  (ИИ и автоигра), `automata_characters.py` (агентность и цели),
-  `automata_orders.py` (заказы фракций), `automata_reports.py` (доклады,
-  решения, перехваты), `automata_snapshot.py` (снимок, сохранение, аудит),
-  `automata_support.py` (константы, помощники, `FactionRuntime`).
-  Алиасы `interact_organ`/`interact_automaton`/`interact_character` и
-  `to_dict` сохранены как атрибуты класса; публичный API прежний, снимок
-  получил обратносовместимые поля поста, органа, личных ролей и вакансий.
-- В кампании автоматов появился длительный перевод персонала:
-  `character_interactions.transfer` требует орган-цель (`target: organ`),
-  длительность берётся из `action_process.interaction_durations.transfer`,
-  по завершении меняются `campaign_organ_id`/`campaign_post_id`, а старый
-  пост уходит в `vacancy_board(side)` и в ключ снимка `vacancies`.
-  Посты могут объявлять `patron`/`rival`/`debt`; при старте они
-  разрешаются в id персонажей, попадают в `RelationStore` и
-  `ObligationLedger` и учитываются `_choose_executor`. В UI сети цель
-  перевода выбирается кликом по узлу; кодекс целевые действия скрывает.
-- View-слой разрезан по тем же швам. `view/app.py` — фасад `App` и точка
-  входа `main`; реализация — в `app_core.py` (инициализация, окно, ввод,
-  цикл), `app_storyline.py` (запуск сюжетов), `app_scenes.py` (сцены и
-  переходы), `app_flow.py` (ходы и исходы), `app_dialogue.py` (сессия
-  диалога), `app_saves.py` (сохранения) и `app_menu.py`; общие помощники —
-  в `app_support.py`. `view/screens/world_screen.py` — фасад
-  `WorldScreen` + `world_screen_{core,events,draw,detail,personality}.py`
-  и `world_screen_support.py`. `view/screens/automata_network.py` — фасад
-  `AutomataNetworkScreen` +
-  `automata_network_{core,selection,actions,events,draw}.py` и
-  `automata_network_support.py`. Публичные имена, атрибуты классов и
-  порядок `__init__` сохранены.
-- Легаси-спецификации [`history/MODEL.md`](history/MODEL.md),
-  [`history/BASELINE.md`](history/BASELINE.md),
-  [`history/DESIGN_ADVANCED.md`](history/DESIGN_ADVANCED.md),
-  [`history/UI.md`](history/UI.md) и GAP-аудит
-  [`history/WORK_MECHANIC_GAP.md`](history/WORK_MECHANIC_GAP.md)
-  перенесены в `docs/history/`; карта §6 и ссылки обновлены.
-- Реализовано здоровье как отдельное состояние в дуэльном срезе `core41`:
-  смерть при `health <= 0`, переполнение урона после `F=0`, отдых/голод и
-  множители `aging/illness/stress/care`; дуэльный срез откалиброван
-  экспериментом `experiments/exp_health_calibration.py`. В world-слое
-  кампании и в automata-слое (`campaign.agent_model.Character`) смерть
-  определяется `health <= 0`; `force = 0` — потеря влияния.
-- Реализована болезнь как процесс: `sickness ∈ [0,1]`, прогресс без отдыха,
-  восстановление отдыхом, урон здоровью и добавка к переполнению урона,
-  API `infect()`/`treat()`. Лечение встроено шестым действием `TREAT`
-  (`CORE_ACTIONS` из шести), политики видят `self_sickness`/
-  `opponent_sickness`, BDI и QTable учитывают болезнь; `TREAT` предлагается
-  только при `sickness > 0`. Источник — явное `--sickness`/`infect()`;
-  успешный `force`-контакт может передать болезнь асимметрично
-  (`CONTAGION_CHANCE`/`CONTAGION_SEVERITY`). Начальная болезнь задаётся
-  `--sickness` (оба бойца) или `--sickness-rl`/`--sickness-ai`; `illness` не
-  умножает урон от текущей `sickness` повторно, а `SICKNESS_*`,
-  `TREAT_ENERGY_FRACTION` и `CONTAGION_*` входят в `CALIBRATABLE`.
-  Острая болезнь снижает успех работы через `work_effectiveness`, не меняя
-  навык и расход `E`. `health`/`sickness` — состояние персонажа:
-  `condition_state()`/`load_condition()` переносят его между партиями;
-  клиентских сейвов арены больше нет. В кампании персонаж — `CampaignActor`
-  на том же ядре: `E` —
-  дневной бюджет действий (`CAMPAIGN_ENERGY_MAX / actions_per_day` на
-  действие), `F` — `standing`, `H`/`sickness` — общие с ареной;
-  `actions_left` остаётся проекцией `E`. Есть дневной срез болезни, смерти
-  героя/персонажей, grace-распад организации (`power`/`cohesion <= 0.05`
-  два дня подряд, проверка идемпотентна в пределах дня), смена роли при
-  увольнении (не чаще раза в день; потеря должности без замены завершает
-  эпизод нейтральным исходом), бесконечный горизонт и доход должности
-  (`_apply_daily_income()` возвращает влияние/связи по полномочиям и
-  репутации, чтобы `E` оставался реальным бюджетом действий). Сюжетная
-  глава задаётся блоком `storyline` (`min_day`, `deadline_day`,
-  `win.standing_at_least`, `lose.standing_at_most` + `lose.days`):
-  `_check_storyline()` завершает её `win`/`lose`/`neutral`, а без блока мир
-  остаётся бесконечным. Production-мир свободной жизни не задаёт `days`:
-  `sandbox` отключает главу и горизонт. Фон и
-  оффлайн-догон ограничены `campaign/clock.py` и `saved_at`. В
-  `CampaignEnv` есть `TREAT_SELF` (одно действие дня, снимает `0.20`
-  болезни) и `target_mode="all"` по умолчанию — действия по всем доступным
-  адресатам. UI арены,
-  тактического поля и шапки кампании показывает болезнь; средовой резервуар
-  болезни и острые раны закрыты первым срезом `ArenaEnvironment` (§2.3.5),
-  кампанийная передача — контактом в одном узле; устойчивые раны
-  реализованы срезом A2 (`wound`).
-  Первый срез real-time-планировщика —
-  `campaign/planner.py`: `schedule_intent()`/`IntentQueue` откладывают
-  события на будущие дни, исполняются в начале `end_day()` до хода ИИ и
-  входят в снимок мира; персонаж с `autonomous: true` сам назначает
-  контакты. Срез 2 (A4, 2026-10-31): приоритеты намерений, отмена по
-  условию (`cancel_when`/`condition_holds`) и политика автономных
-  персонажей через общую `campaign_success_chance`. Внутридневные тики
-  закрыты A5: `CampaignClock.slot` и `WorldEngine.tick(max_slot=...)`;
-  открыт production-планировщик сквозного цикла игрока.
-- Реализован секундный клок `core41.SimulationClock`: скорости
-  `pause/1x/2x/4x/8x/16x`, авто-пауза (включая `SICKNESS_CRITICAL`) и
-  ограниченный догон; это часы **арены**. Кампания автоматов и свободный
-  режим живут по физическому времени `1:1`, где ускорение — только явный
-  множитель `speed`.
-- Реализован слой `agents`: `BDIPolicy` с online-обновлением,
-  `QTablePolicy`, `MLPPolicy` (tanh-hidden=16, без PyTorch, с target-сетью)
-  и CLI `python -m agents.train`. Вектор
-  признаков — 22 (18 прежних, стабильный код действия и три признака среды:
-  `env_pressure`, `env_season` и окно уязвимости `env_window` из среза A1),
-  чекпойнты — `CHECKPOINT_VERSION = 3`; BDI
-  v0/v1/v2 и MLP v1/v2 мигрируют дополнением нулями, старый MLP без target-сети
-  копирует online-веса в target. `--max-steps` по умолчанию зависит от
-  среды: `arena=2000`, `duel=160`, `campaign=30`; defaults Python API и CLI
-  выровнены. Held-out `qtable`/`mlp` без чекпойнта прогреваются
-  (`--eval-baseline-episodes`, по умолчанию 50) и помечаются
-  `trained_episodes`/`policy_source`; явный `--eval-checkpoint NAME=PATH`
-  отключает прогрев. `win_rate` сопровождается Wilson CI
-  (`win_rate_ci`); для production-выбора есть `--save-best`/
-  `--best-every`/`--best-eval-episodes`, а `--eval-campaign-baselines`
-  добавляет warmed baseline-строки в кампанийную held-out матрицу.
-- Реализован актор среды `ArenaEnvironment`: при `with_env=True`
-  `ArenaMatch`/`BattlefieldModel` получают реальный `env`,
-  который по расписанию добавляет истощение/передышку, средовой источник
-  болезни (`ENV_ILLNESS_INTERVAL`/`ENV_SICKNESS`) и острые раны
-  (`ENV_WOUND_INTERVAL`/`ENV_WOUND_DAMAGE`), учитывает сезонность
-  (`SEASONS`, `ENV_SEASON_LENGTH`) и асимметрию (основная сторона получает
-  полный эффект, вторая — `ENV_SECONDARY_SHARE`). `public_state()` отдаёт
-  наблюдаемое расписание в `Observation.env_pressure/env_season`, включая
-  `illness`/`wound`. У среды есть собственная логистическая экономика с
-  целью: `goal`/`collapse` — события фона, которые меняют `work_bonus` и
-  поддержку, но не завершают партию. `ArenaEnv` по умолчанию `with_env=True`
-  (train/serve alignment); при `with_env=False` среды нет и прежняя
-  калибровка сохраняется.
-- Клиент арены удалён; `core41` остаётся библиотекой дуэли, а легаси-ядро
-  войны доступно только в архиве `experiments/simulation.py`.
-- Реализован диалоговый слой `campaign/dialogue/` — read-only над BDI и
-  кампанией, без LLM и статистики. Данные лежат в `configs/dialogue/`,
-  Python интерпретирует. Сделаны D0 (разбор), D1 (вопросы о мире), D1.5
-  (композиционный синтез), D2 (QUD, референты, память), D3.1 (сравнения),
-  D4 (речевые действия), D5.1–D5.4 (дискурс, регистры, агрегация,
-  `topics`), D3.2 (движок контрфактов), D6.1 (аудит лексикона),
-  D6.2a–d (отрицание,
-  «то»-клауза, `predicate_relations`, условия/уступки, косвенная и
-  прямая речь), D6.3 (раскрытие и ложь), D6.4 (цели, планировщик,
-  мост к действиям, императивы и псевдонимы), D7.0 (история, откат,
-  подсказки), D7.1 (social-действия через мост), D7.2 (перемещение
-  по геометрии игрока), D7.3 (время и темп через текст) и D7.4
-  (описание сцены из видимых story-событий, работ и прочих событий).
-  В чате `DialogueChatScreen` стиль
-  выбирается вручную; авторежим `DialogueSession(style_id=None)` доступен
-  через API сессии. Сквозные контрфакты достижимы: `believe`, `have` и
-  `fight` дают `changed`. Тесты — `tests/test_d3_counterfactual.py`,
-  `tests/test_d6_grammar.py`, `tests/test_d6_lexicon.py`,
-  `tests/test_d6_disclosure.py`,
-  `tests/test_d6_planner.py`, `tests/test_d6_bridge.py`,
-  `tests/test_d6_actions.py`, `tests/test_d7_console.py`,
-  `tests/test_d7_social.py`, `tests/test_d7_movement.py`,
-  `tests/test_d7_time.py`, `tests/test_d7_narrator.py`.
-- Полная миграция остального UI, сейвов и организационных шкал кампании
-  **не завершена**: персонаж уже на `E/F/H`, но `power/cohesion/...` остаются
-  легаси-проекциями мира. Устойчивые раны и внутридневные действия закрыты;
-  открыты полная миграция организационных шкал, связь кампанийных стратегий
-  с аренным планом и стратегическая политика среды (`force/defense/in_open`).
-  Калибровку здоровья нужно повторить после миграции и смены политик.
-  Чекпойнт BDI/QTable загружается в активные сцены явно (`--checkpoint`)
-  или находится автоматически (`agents/checkpoints.py`: `checkpoints/`,
-  `best.json` → `latest.json` → свежий `*.json`, `--no-auto-checkpoint`,
-  `--list-checkpoints`); тот же путь использует автопилот кампании.
-  `--save-best` выбирает лучший held-out чекпойнт во время обучения.
-- Следующий шаг — production-планировщик сквозного цикла игрока,
-  автоматическая карьера политики, полная миграция организационных шкал и
-  экономика распада/легитимности (см. §7), не выдавая аренный срез за весь
-  мир.
+- Онтология, одна универсальная энергия, BDI/не-BDI, реальное время,
+  поражение и проекции старых шкал согласованы; целевая модель — в
+  [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md).
+- `core41` даёт рабочий срез: `Work`, `Automaton`, арена, среда, клок,
+  здоровье, болезнь, раны и payload.
+- `agents` даёт BDI/QTable/MLP-политики, обучение, held-out-оценку и
+  чекпойнты.
+- Кампания автоматов и дневной `WorldEngine` работают на общем конвейере
+  работы; свободный режим использует физическое время и песочницу.
+- Soar и RiveScript работают в production-режимах; карта слоя —
+  [`COGNITION.md`](COGNITION.md).
+- Открытые пункты — §7; хронология прежних статусов — в
+  [`history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md`](history/SOURCE_OF_TRUTH_STATUS_2026-12-06.md).

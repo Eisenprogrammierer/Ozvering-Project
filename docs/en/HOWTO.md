@@ -292,9 +292,10 @@ core/GUI/experiments and runs `pytest`; `tests/test_docs_consistency.py` catches
 - **Node strategies** — `strategies` directly in the world or a separate
   `*_strategies.json`. An id, node/target selectors, `horizon_days`, `goal` and
   `actions` weights are enough; the code does not change.
-- **Environment plan** — a JSON of the form `configs/environments/<name>.json`
-  (`goals` with `ratio`/`horizon`/`label`); wired in via
-  `ArenaEnvironment(plan_path=...)` or `ArenaMatch(env_plan=...)`.
+- **Environment plan** — a JSON with `goals` (`ratio`/`horizon`/`label`); the
+  path is passed to `ArenaEnvironment(plan_path=...)` or
+  `ArenaMatch(env_plan=...)`; an example is
+  `tests/fixtures/content/configs/environments/agora_seasons.json`.
 - **Labor market** — the `labor_market` block in the world: `rivals`,
   `refresh_days`, `structure_quota`, `quota`, `weights`. New fields are preserved
   in the config, so the extension does not break old worlds.

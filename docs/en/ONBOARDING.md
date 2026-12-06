@@ -163,7 +163,7 @@ The game is launched via `main.py --view`, and help and the core demo — via
 | "I want to add a mechanic" | §5.5 | layer per §3.2 | profile tests |
 | "I want to understand saves" | §5.7 | `view/support/save_system.py` | `tests/test_save_system.py` |
 | "I want to understand dialogue with agents" | §5.9 | `campaign/dialogue/`, `configs/dialogue/` | `tests/test_d0*.py` … `tests/test_d5_*.py` |
-| "I want to understand the plan for moving AI to Soar + RiveScript" | [`SOAR_RIVESCRIPT_MIGRATION.md`](../history/SOAR_RIVESCRIPT_MIGRATION.md) | `campaign/cognition/` (facade, compilers, `RiveNlu`, `SoarNpcPolicy`, `SoarNpcPool`, `SoarIntentionPool`, `SoarRlTrainer`, macros, `corpus_builder`; legacy `ChartParser`/`InferenceEngine`/`NeedPolicy` — explicit fallback with `LEGACY_ROLE`), `campaign/npc_decisions.py`, `configs/rive/`, `configs/soar/` and `configs/cognition/golden_corpus.json` | `tests/test_cognition_*.py`, `tests/test_soar_full_runs.py`, `tests/test_npc_decisions.py`, `tests/test_soar_bridge.py`; `python -m campaign.cognition.rive_compiler --check`; `python -m campaign.cognition.nlu_lint`; `python -m campaign.cognition.corpus_builder --check`; `python -m campaign.cognition.soar_compiler --check`; `python -m campaign.cognition.intention_compiler --check`; `python -m campaign.cognition.faction_compiler --check`; `python -m campaign.cognition.reaction_compiler --check`; `python -m campaign.cognition.rl_compiler --check` |
+| "I want to understand how Soar and RiveScript work" | [`COGNITION.md`](COGNITION.md) | `campaign/cognition/` (facade, compilers, `RiveNlu`, `SoarNpcPolicy`, `SoarNpcPool`, `SoarIntentionPool`, `SoarRlTrainer`, macros, `corpus_builder`; legacy `ChartParser`/`InferenceEngine`/`NeedPolicy` — explicit fallback with `LEGACY_ROLE`), `campaign/npc_decisions.py`, `configs/rive/`, `configs/soar/` and `configs/cognition/golden_corpus.json` | `tests/test_cognition_*.py`, `tests/test_soar_full_runs.py`, `tests/test_npc_decisions.py`, `tests/test_soar_bridge.py`; `python -m campaign.cognition.rive_compiler --check`; `python -m campaign.cognition.nlu_lint`; `python -m campaign.cognition.corpus_builder --check`; `python -m campaign.cognition.soar_compiler --check`; `python -m campaign.cognition.intention_compiler --check`; `python -m campaign.cognition.faction_compiler --check`; `python -m campaign.cognition.reaction_compiler --check`; `python -m campaign.cognition.rl_compiler --check` |
 | "I want to check that I broke nothing" | §5.10 | `tests/` | `pytest -q` |
 
 ---
@@ -243,7 +243,7 @@ The state may change; look at the directory itself before editing.
 | `configs/worlds/` | production world: `agora_world.json` (44 nodes, 72 offices, 65 actions after merging the catalogs, 8 items, 6 scenes), `actions/`, `scenes/`, `handlers/` (70 rules), `agora_strategies.json`, `biography.json` | `campaign.world.load_world()`, `campaign.actions`, `campaign.scenes`, `campaign.node_strategy` |
 | `configs/automata/*.json` | **empty** (only `.gitkeep`): the editor reads the directory, but there are no automaton graphs in the package | `automata.storage.AutomataStore` |
 | `configs/campaigns/base/automata/*.json` | executable automata of factions and organs (schema 2) | `campaign.state_machine` |
-| `configs/strategy/`, `configs/environments/`, `configs/presets/`, `configs/classes/`, `configs/view/` | empty (`.gitkeep`) | the corresponding loaders |
+| `configs/strategy/`, `configs/automata/`, `configs/view/` | empty (`.gitkeep`) | the corresponding loaders |
 
 The content test suite lives separately: `tests/fixtures/content/`.
 `tests/conftest.py` substitutes the working directories with fixtures, so tests
@@ -807,6 +807,7 @@ it does so explicitly.
 |---|---|
 | [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | first; goal, ontology, decision priority |
 | [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md) | details of the target 4-2-1 model |
+| [`COGNITION.md`](COGNITION.md) | Soar and RiveScript: flags, runtimes, compilers, corpus and tests |
 | [`history/MODEL.md`](../history/MODEL.md) | historical specification of the legacy `simulation.py`, constants |
 | [`history/BASELINE.md`](../history/BASELINE.md), [`history/DESIGN_ADVANCED.md`](../history/DESIGN_ADVANCED.md) | historical baseline and design of lossy/LOD/entropy |
 | [`history/WARFARE.md`](../history/WARFARE.md) | archive: legacy squads, orders, simulation |

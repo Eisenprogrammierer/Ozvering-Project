@@ -385,7 +385,7 @@ player/UI decision, not an automatic policy step. The flag
 `CampaignEnv.state_dict()` saves the flag together with `target_mode`.
 `office_options()` returns `competition` — a deterministic queue of
 candidates; if the best rival is stronger than the player in skill, reputation and
-connections, the career action is unavailable and does not spend resources (§2.3.4, No. 29).
+connections, the career action is unavailable and does not spend resources (§2.3.6).
 The queue is refreshed in blocks of `labor_market.refresh_days`, rotates between
 generations and respects `structure_quota`/`quota`; the public API is
 `vacancy_board()`. Node strategies are read from `strategies_path`
@@ -789,6 +789,6 @@ the automatic career of the policy and the environment's own goals. Health
 calibration after the migration must be repeated on the new policies (`mlp`) and on
 long runs. Training readiness issues No. 1–7 are closed in order: ArenaEnv,
 reward, self-play/eval, policy capacity, checkpoint versioning, CampaignEnv (including
-the character's `E/F/H`), domain randomization. The first slice of §7 issues No. 28–31 is closed
-(grace collapse, role change, infinite horizon without `win`, limited
-background/offline catch-up); what remains — §7.0 `WORLD_CORE_MODEL.md`.
+the character's `E/F/H`), domain randomization. The first slice (grace collapse,
+role change, infinite horizon without `win`, limited background/offline
+catch-up) is implemented; what remains — §7.0 `WORLD_CORE_MODEL.md`.

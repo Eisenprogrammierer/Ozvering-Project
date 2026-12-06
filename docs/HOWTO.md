@@ -291,9 +291,9 @@ git diff --check
 - **Стратегии узлов** — `strategies` прямо в мире или отдельный
   `*_strategies.json`. Достаточно id, селекторов узлов/целей,
   `horizon_days`, `goal` и весов `actions`; код не меняется.
-- **План среды** — JSON вида `configs/environments/<name>.json`
-  (`goals` с `ratio`/`horizon`/`label`); подключается через
-  `ArenaEnvironment(plan_path=...)` или `ArenaMatch(env_plan=...)`.
+- **План среды** — JSON с `goals` (`ratio`/`horizon`/`label`), путь передаётся
+  в `ArenaEnvironment(plan_path=...)` или `ArenaMatch(env_plan=...)`; пример —
+  `tests/fixtures/content/configs/environments/agora_seasons.json`.
 - **Рынок труда** — блок `labor_market` в мире: `rivals`,
   `refresh_days`, `structure_quota`, `quota`, `weights`. Новые поля
   сохраняются в конфиге, поэтому расширение не ломает старые миры.
