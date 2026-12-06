@@ -416,7 +416,7 @@ class AutomataCoreMixin:
                 runtime_cfg.get("parameters")
             )
             organization = None
-            if specs:
+            if specs and not bool(faction.get("no_organization", False)):
                 organization = OrganizationRuntime(
                     name=str(
                         organization_record.get("name")
@@ -773,6 +773,43 @@ class AutomataCoreMixin:
         """
         self._activate_clock()
         return self.snapshot()
+
+    def _refresh_avatar_budget(self):
+        """Вернуть дневной бюджет аватара при смене цикла.
+
+        Бюджет живёт на общем ``CampaignActor``: один цикл кампании —
+        один день свободной жизни. Ленивое обновление не требует хука в
+        каждый шаг времени и одинаково работает для ``advance`` и
+        реального времени.
+        """
+        actor = getattr(self, "avatar_actor", None)
+        if actor is None:
+            return None
+        turn = int(self.turn)
+        if getattr(self, "_avatar_budget_turn", None) != turn:
+            actor.restore_day()
+            self._avatar_budget_turn = turn
+        return actor
+
+    def avatar_actions_left(self):
+        """Остаток действий аватара или ``None``, если бюджета нет."""
+        actor = self._refresh_avatar_budget()
+        if actor is None:
+            return None
+        return int(actor.actions_left)
+
+    def _avatar_can_act(self, side):
+        actor = self._refresh_avatar_budget()
+        if actor is None or str(side) != str(self.player_side):
+            return True
+        return int(actor.actions_left) > 0
+
+    def _spend_avatar_action(self, side):
+        """Списать действие дня; ``False``, если бюджет исчерпан."""
+        actor = self._refresh_avatar_budget()
+        if actor is None or str(side) != str(self.player_side):
+            return True
+        return bool(actor.spend_action())
 
     def _interval(self, name):
         """Положительный интервал реального времени из конфига.

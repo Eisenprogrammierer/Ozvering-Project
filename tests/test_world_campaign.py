@@ -149,6 +149,7 @@ def test_free_side_is_not_auto_played(world):
     )
     hero = campaign.avatar_character()
     assert hero is not None
+    assert hero.campaign_is_player is True
     used_before = dict(campaign.player.action_uses)
 
     campaign.advance()
@@ -183,6 +184,7 @@ def test_adapter_snapshot_roundtrip_keeps_free_avatar(world):
     assert restored.player_side == FREE_SIDE
     assert restored.avatar_character() is not None
     assert restored.turn == campaign.turn
+    assert restored.avatar_actions_left() == campaign.avatar_actions_left()
 
 
 def test_adapter_rejects_unknown_start_node(world):
@@ -270,3 +272,46 @@ def test_polity_factions_act_during_simulation(world):
     assert acted, "политии должны действовать в симуляции"
     assert FREE_SIDE not in acted
     assert dict(campaign.player.action_uses) == free_before
+
+
+def test_free_avatar_has_daily_action_budget(world):
+    """Дневной бюджет свободного жителя живёт на общем CampaignActor."""
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    per_day = int(world.get("actions_per_day") or 3)
+    assert campaign.avatar_actions_left() == per_day
+
+    for _ in range(per_day):
+        result = campaign.perform(FREE_SIDE, "inspect")
+        assert result["ok"] is True, result
+    assert campaign.avatar_actions_left() == 0
+
+    blocked = campaign.perform(FREE_SIDE, "inspect")
+    assert blocked["ok"] is False
+    assert "исчерпаны" in blocked["reason"]
+    options = campaign.action_options(FREE_SIDE)
+    assert all(
+        "исчерпаны" in item["reason"]
+        for item in options
+        if item["id"] == "inspect"
+    )
+
+    campaign.advance()
+    assert campaign.faction(FREE_SIDE).dissolved is False
+    assert campaign.avatar_actions_left() == per_day
+    assert campaign.perform(FREE_SIDE, "inspect")["ok"] is True
+
+    # Снимок хранит бюджет и день, поэтому загрузка не выдаёт лишние
+    # действия.
+    campaign.perform(FREE_SIDE, "inspect")
+    restored = type(campaign)(campaign.data, seed=7)
+    restored.load_snapshot(campaign.save_snapshot())
+    assert restored.avatar_actions_left() == campaign.avatar_actions_left()

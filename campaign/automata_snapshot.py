@@ -118,7 +118,7 @@ class AutomataSnapshotMixin:
                     )
 
     def snapshot(self):
-        return {
+        data = {
             "preset_id": self.preset_id,
             "title": self.title,
             "capability_schema": int(
@@ -185,6 +185,11 @@ class AutomataSnapshotMixin:
             "dispatch": self.dispatch.snapshot(),
             "intel": self.intel.as_dict(),
         }
+        # Бюджет аватара — состояние только тех партий, где он включён.
+        # У лидеров ключа нет, поэтому golden-срез не меняется.
+        if getattr(self, "avatar_actor", None) is not None:
+            data["avatar_actor"] = self.avatar_actor.state_dict()
+        return data
 
     def save_snapshot(self):
         """Полный снимок: журнал, организации и состояние ГСЧ."""
@@ -466,6 +471,10 @@ class AutomataSnapshotMixin:
                 saved_preference
             )
         self.turn = int(_number(snapshot.get("turn"), self.turn))
+        saved_actor = _as_mapping(snapshot.get("avatar_actor"))
+        if saved_actor and getattr(self, "avatar_actor", None) is not None:
+            self.avatar_actor.load_state_dict(saved_actor)
+            self._avatar_budget_turn = int(self.turn)
         saved_max = snapshot.get("cycle_limit")
         if saved_max is None:
             saved_max = snapshot.get("max_turns")

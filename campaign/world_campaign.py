@@ -299,6 +299,7 @@ def _avatar_character(
         "post_id": office_id,
         "office_id": office_id,
         "scene_id": node_id,
+        "is_player": True,
         "description": _text(profile.get("summary")),
         "needs": {},
         "personality": {},
@@ -397,6 +398,10 @@ def world_campaign_data(
             "id": FREE_SIDE,
             "name": free_name,
             "kind": "free",
+            # Свободный житель — не организация: у него нет коллективной
+            # воли, которую можно распустить. Без этого флага тик
+            # организации мог «распустить» одинокого героя.
+            "no_organization": True,
             "assets": _assets_from_nodes([start_node]),
             "organs": free_organs,
             "actions": (
@@ -433,11 +438,18 @@ def world_campaign_data(
         "player_side": FREE_SIDE,
         "enemy_side": start_polity,
         "free_avatar": True,
+        "avatar_actor": True,
+        "actions_per_day": max(
+            1, int(_number(world.get("actions_per_day"), 3))
+        ),
         "cycle_limit": 0,
         "rivals": {FREE_SIDE: start_polity},
         "realtime": {
             "cycle_seconds": cycle_seconds,
             "turn_seconds": cycle_seconds,
+            # Цикл кампании — день мира: от него зависит дневной бюджет
+            # действий аватара и смена суток.
+            "organization_interval_seconds": cycle_seconds,
             "speeds": speeds,
         },
         "ai_model": {"works_per_tick": 1},

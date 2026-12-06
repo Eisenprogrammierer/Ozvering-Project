@@ -55,6 +55,7 @@ from .automata_characters import AutomataCharactersMixin
 from .automata_orders import AutomataOrdersMixin
 from .automata_reports import AutomataReportsMixin
 from .automata_snapshot import AutomataSnapshotMixin
+from .actor import CampaignActor
 from .intel import IntelBook
 
 
@@ -184,6 +185,22 @@ class AutomataCampaign(
         # Свободный житель управляет только аватаром, а не всей стороной:
         # его сторона не автоиграется, остальные фракции живут сами.
         self.free_avatar = bool(scenario.get("free_avatar", False))
+        # Аватар на общем ядре 4-2-1 получает дневной бюджет действий.
+        # Лидеры кампаний пока идут без него: флаг включается данными.
+        self.avatar_actor = None
+        self._avatar_budget_turn = None
+        if self.free_avatar or bool(scenario.get("avatar_actor", False)):
+            self.avatar_actor = CampaignActor(
+                actions_per_day=max(
+                    1,
+                    int(
+                        _number(
+                            scenario.get("actions_per_day"),
+                            3,
+                        )
+                    ),
+                ),
+            )
         self.model = dict(MODEL_DEFAULTS)
         self.model.update(
             {

@@ -528,52 +528,6 @@ class AutomataProcessesMixin:
             return self._base_action_duration(action)
         return plan["duration"]
 
-    def action_routes(self, action, *, executor=None, actor=None):
-        """Оценки маршрутов работы для интерфейса.
-
-        Пустой список, если работа не описывает процедуры: старые работы
-        не получают лишних строк в карточке.
-        """
-        template = _as_mapping(action.get("template"))
-        if not (
-            template.get("procedures") or template.get("routes")
-        ):
-            return []
-        routes = _as_mapping(template.get("routes"))
-        ids = list(routes) or ["standard"]
-        result = []
-        for route_id in ids:
-            plan = self._route_plan(
-                action,
-                route=route_id,
-                executor=executor,
-                actor=actor,
-            )
-            if plan is None:
-                continue
-            result.append(
-                {
-                    "id": plan["route"],
-                    "label": plan["label"],
-                    "duration": round(plan["duration"], 6),
-                    "duration_label": self.duration_label(
-                        plan["duration"]
-                    ),
-                    "selected": [
-                        item["id"] for item in plan["selected"]
-                    ],
-                    "skipped": [
-                        item["id"] for item in plan["skipped"]
-                    ],
-                    "procedures": len(plan["selected"]),
-                    "total_procedures": len(plan["selected"])
-                    + len(plan["skipped"]),
-                    "consequences": dict(plan["consequences"]),
-                    "breakdown": dict(plan["breakdown"]),
-                }
-            )
-        return result
-
     def _interaction_duration(self, kind, interaction, duration=None):
         """Длительность влияния или команды с учётом политики видов.
 
@@ -659,8 +613,10 @@ class AutomataProcessesMixin:
 
         Эффект не применяется сразу. Процесс завершается в
         ``advance_time``; к этому моменту мир мог измениться, поэтому
-        предпосылки проверяются повторно. Бюджета действий нет:
-        ограничение — свободный личный слот исполнителя и время.
+        предпосылки проверяются повторно. Бюджета действий нет, если у
+        стороны не включён ``avatar_actor``: тогда старт работы тратит
+        одно действие дня. Иначе ограничение — свободный личный слот
+        исполнителя и время.
 
         ``executor_id`` фиксирует исполнителя (приказ подчинённому).
         Без него выбирается лучший персонаж со свободным слотом;
@@ -706,6 +662,12 @@ class AutomataProcessesMixin:
             return {
                 "ok": False,
                 "reason": "нет свободного исполнителя",
+                "slots": slots,
+            }
+        if not self._spend_avatar_action(actor.side):
+            return {
+                "ok": False,
+                "reason": "действия на сегодня исчерпаны",
                 "slots": slots,
             }
         cost = self._action_cost(actor, action)
