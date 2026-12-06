@@ -9,6 +9,7 @@
 
 * полития мира → фракция-сторона кампании;
 * узел мира → орган фракции своей политии и сцена для аватара;
+* должность мира → пост фракции (рабочее место без владельца);
 * стартовая должность мира → ``office_id`` аватара;
 * персонаж мира → ``Character`` кампании;
 * действие мира → работа фракции (в том числе свободного жителя).
@@ -179,6 +180,111 @@ def _scenes_from_world(nodes) -> List[dict]:
     return scenes
 
 
+def _office_applies(office: Mapping, node: Mapping) -> bool:
+    """Подходит ли должность узлу по домену и уровню."""
+    levels = [
+        _text(item) for item in (office.get("levels") or ())
+    ]
+    return (
+        _text(office.get("domain")) == _text(node.get("domain"))
+        and (
+            "*" in levels
+            or _text(node.get("level")) in levels
+        )
+    )
+
+
+def _post_from_office(
+    office: Mapping,
+    node: Mapping,
+    *,
+    post_id=None,
+) -> dict:
+    """Пост кампании из должности мира и узла-места.
+
+    Привязка к персонажу не выдумывается: пост лишь описывает рабочее
+    место. ``id`` по умолчанию включает узел, потому что одна должность
+    может действовать в нескольких узлах политии.
+    """
+    node_id = _node_id(node)
+    office_id = _text(office.get("id"))
+    return {
+        "id": post_id or ("%s:%s" % (node_id, office_id)),
+        "title": _text(office.get("label"), office_id),
+        "organ_id": node_id,
+        "node_id": node_id,
+        "node_name": _text(node.get("name"), node_id),
+        "office_id": office_id,
+        "domain": _text(office.get("domain")),
+        "level": _text(node.get("level")),
+        "levels": [
+            _text(item) for item in (office.get("levels") or ())
+        ],
+        "rank": int(_number(office.get("rank"), 0)),
+        "authority": round(
+            _clamp(_number(office.get("authority"), 0.0)), 6
+        ),
+        "skill": _text(office.get("skill")),
+        "requires": dict(_as_mapping(office.get("requires"))),
+        "connection_kinds": [
+            _text(item)
+            for item in (office.get("connection_kinds") or ())
+        ],
+    }
+
+
+def _posts_for_nodes(nodes, offices) -> List[dict]:
+    """Все рабочие места узлов: должность × подходящий узел."""
+    result = []
+    for node in nodes:
+        if not isinstance(node, Mapping) or not _node_id(node):
+            continue
+        for office in offices:
+            if not isinstance(office, Mapping):
+                continue
+            if not _text(office.get("id")):
+                continue
+            if _office_applies(office, node):
+                result.append(_post_from_office(office, node))
+    return result
+
+
+def _free_posts(start_node, offices, office_id) -> List[dict]:
+    """Рабочие места свободного жителя на стартовом узле.
+
+    У свободной стороны один человек, поэтому ``id`` поста — это id
+    должности: стартовая должность сразу считается занятой аватаром.
+    """
+    result = []
+    seen = set()
+    for post in _posts_for_nodes([start_node], offices):
+        item = dict(post)
+        item["id"] = item["office_id"]
+        if item["id"] in seen:
+            continue
+        seen.add(item["id"])
+        result.append(item)
+    start_office_id = _text(office_id)
+    if start_office_id and start_office_id not in seen:
+        office = next(
+            (
+                item
+                for item in offices
+                if isinstance(item, Mapping)
+                and _text(item.get("id")) == start_office_id
+            ),
+            None,
+        )
+        if office is not None:
+            result.insert(
+                0,
+                _post_from_office(
+                    office, start_node, post_id=start_office_id
+                ),
+            )
+    return result
+
+
 def _organ_from_node(
     node: Mapping,
     nodes_by_id: Mapping,
@@ -273,15 +379,20 @@ def _action_from_world(action: Mapping, organ_id: str) -> dict:
     action_id = _text(action.get("id"))
     target = _as_mapping(action.get("target"))
     chance = _clamp(_number(action.get("success_chance"), 0.5), 0.01, 0.99)
+    cost = _translate_cost(_as_mapping(action.get("cost")).get("player"))
+    template = {"form": _action_form(action), "duration": 1.0}
+    if not cost:
+        # У мира есть бесплатные действия: рутина, ремесло, карьера.
+        # Работе нужен ненулевой объём, иначе она не собирается; эффекты
+        # задаёт обработчик формы, а не стоимость.
+        template["amount"] = 1.0
     return {
         "id": action_id,
         "label": _text(action.get("label"), action_id),
         "description": _text(action.get("description")),
         "organ_id": organ_id,
         "target": "rival" if target.get("required") else "self",
-        "cost": _translate_cost(
-            _as_mapping(action.get("cost")).get("player")
-        ),
+        "cost": cost,
         "cooldown": int(_number(action.get("cooldown_days"), 0)),
         "once": bool(action.get("once", False)),
         "chance": {
@@ -290,10 +401,7 @@ def _action_from_world(action: Mapping, organ_id: str) -> dict:
             "attack": "influence",
             "defense": "cohesion",
         },
-        "template": {
-            "form": _action_form(action),
-            "duration": 1.0,
-        },
+        "template": template,
         "hints": {"essence": action_id},
         "ai": bool(action.get("ai", True)),
         "ai_priority": 1.0,
@@ -372,6 +480,11 @@ def world_campaign_data(
     if not nodes:
         raise ValueError("в мире нет узлов")
     nodes_by_id = {_node_id(item): item for item in nodes}
+    world_offices = [
+        dict(item)
+        for item in (world.get("offices") or ())
+        if isinstance(item, Mapping) and _text(item.get("id"))
+    ]
     polities = [
         dict(item)
         for item in (world.get("polities") or ())
@@ -419,6 +532,7 @@ def world_campaign_data(
                 "kind": _text(polity.get("kind"), "state"),
                 "assets": _assets_from_nodes(polity_nodes),
                 "organs": organs,
+                "posts": _posts_for_nodes(polity_nodes, world_offices),
                 "actions": (
                     _actions_for_faction(world_actions, organs)
                     if include_actions
@@ -444,6 +558,9 @@ def world_campaign_data(
             "no_organization": True,
             "assets": _assets_from_nodes([start_node]),
             "organs": free_organs,
+            "posts": _free_posts(
+                start_node, world_offices, office_id
+            ),
             "actions": (
                 _actions_for_faction(world_actions, free_organs)
                 if include_actions

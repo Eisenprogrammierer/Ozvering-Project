@@ -555,6 +555,13 @@ class AutomataActionsMixin(AutomataInteractionsMixin):
             effect,
             executor,
         )
+        # Карьера свободного аватара — следствие успешной работы, а не
+        # отдельная механика: должность меняется только после броска.
+        career = {}
+        if roll["success"]:
+            career = self._apply_free_career(action_id, actor.side)
+            if career:
+                result["career"] = career
         self._log_action(
             actor,
             action,

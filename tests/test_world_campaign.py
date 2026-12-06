@@ -384,3 +384,217 @@ def test_free_campaign_from_storyline_resolves_every_archetype(world):
         assert campaign.avatar.scene_id == entry["node_id"], archetype_id
         assert campaign.avatar.office_id == entry["office_id"], archetype_id
         assert campaign.scene(entry["node_id"]) is not None
+
+
+def test_adapter_builds_office_posts_without_holders(world):
+    from campaign.world_campaign import FREE_SIDE, world_campaign_data
+
+    start = _start(world)
+    data = world_campaign_data(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    node_ids = {item["id"] for item in world["nodes"]}
+    for faction in data["factions"]:
+        posts = faction["posts"]
+        assert posts, faction["side"]
+        post_ids = [item["id"] for item in posts]
+        assert len(post_ids) == len(set(post_ids)), faction["side"]
+        organ_ids = {item["id"] for item in faction["organs"]}
+        for post in posts:
+            assert post["title"], (faction["side"], post["id"])
+            assert post["office_id"]
+            assert post["organ_id"] in node_ids
+            assert post["organ_id"] in organ_ids, (
+                faction["side"],
+                post["id"],
+            )
+
+    free = next(
+        item for item in data["factions"] if item["side"] == FREE_SIDE
+    )
+    start_post = next(
+        item
+        for item in free["posts"]
+        if item["id"] == start["office_id"]
+    )
+    assert start_post["organ_id"] == start["node_id"]
+    assert start_post["office_id"] == start["office_id"]
+
+
+def test_free_avatar_occupies_start_post_and_can_move(world):
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    assert campaign.avatar_post()["id"] == start["office_id"]
+    assert campaign.post(FREE_SIDE, start["office_id"])["title"]
+
+    vacancies = {
+        row["post_id"]
+        for row in campaign.vacancy_board(FREE_SIDE)
+    }
+    assert start["office_id"] not in vacancies
+
+    free_posts = campaign.faction(FREE_SIDE).record["posts"]
+    other_id = next(
+        item["id"]
+        for item in free_posts
+        if item["id"] != start["office_id"]
+    )
+    campaign.assign_avatar_office(other_id)
+    assert campaign.avatar.office_id == other_id
+    assert campaign.avatar_post()["id"] == other_id
+    assert campaign.avatar_character().campaign_post_id == other_id
+
+    vacancies = {
+        row["post_id"]
+        for row in campaign.vacancy_board(FREE_SIDE)
+    }
+    assert other_id not in vacancies
+    assert start["office_id"] in vacancies
+    assert campaign.snapshot()["avatar"]["office_id"] == other_id
+
+
+def test_polity_posts_are_vacant_catalog(world):
+    from campaign.world_campaign import build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    posts = campaign.faction("agora").record["posts"]
+    assert posts
+    post = posts[0]
+    assert campaign.post("agora", post["id"])["title"] == post["title"]
+    vacancies = {
+        row["post_id"]
+        for row in campaign.vacancy_board("agora")
+    }
+    # Привязки персонаж→должность в контенте нет, поэтому пост остаётся
+    # вакансией, а не выдуманно занятым.
+    assert post["id"] in vacancies
+
+
+def test_free_avatar_resign_clears_post(world):
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    result = campaign.perform(FREE_SIDE, "resign")
+    assert result["ok"] is True
+    assert result["career"]["kind"] == "resign"
+    assert result["career"]["from"] == start["office_id"]
+    assert campaign.avatar.office_id == ""
+    assert campaign.avatar_post() is None
+    assert campaign.avatar_character().campaign_post_id == ""
+    assert start["office_id"] in {
+        row["post_id"] for row in campaign.vacancy_board(FREE_SIDE)
+    }
+
+
+def test_free_career_promotion_moves_to_higher_authority_post(world):
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    before = campaign.avatar_post()
+    assert before["id"] == start["office_id"]
+    outcome = campaign._apply_free_career("seek_promotion", FREE_SIDE)
+    assert outcome["kind"] == "promotion"
+    assert outcome["from"] == before["id"]
+    after = campaign.avatar_post()
+    assert after["id"] == outcome["to"]
+    assert after["organ_id"] == before["organ_id"]
+    assert after["authority"] > before["authority"]
+    assert after["rank"] < before["rank"]
+    vacancies = {
+        row["post_id"] for row in campaign.vacancy_board(FREE_SIDE)
+    }
+    assert after["id"] not in vacancies
+    assert before["id"] in vacancies
+    assert campaign.avatar_character().campaign_post_id == after["id"]
+
+
+def test_career_does_not_touch_polity_posts(world):
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    assert campaign._apply_free_career("seek_promotion", "agora") == {}
+    assert campaign._apply_free_career("resign", "agora") == {}
+    assert campaign.avatar.office_id == start["office_id"]
+    assert campaign.avatar.office_id == start["office_id"]
+
+
+def test_free_life_actions_without_cost_are_executable(world):
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    # Улица, учёба и ремесло не стоят активов, но должны собираться как
+    # работа: иначе основной цикл свободной жизни недоступен.
+    for action_id in ("perform", "study", "craft"):
+        result = campaign.perform(FREE_SIDE, action_id)
+        assert result["ok"] is True, (action_id, result.get("reason"))
+
+
+def test_free_career_survives_snapshot(world):
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    outcome = campaign._apply_free_career("seek_promotion", FREE_SIDE)
+    target = outcome["to"]
+
+    restored = type(campaign)(campaign.data, seed=7)
+    restored.load_snapshot(campaign.save_snapshot())
+    assert restored.avatar.office_id == target
+    assert restored.avatar_post()["id"] == target
+    assert restored.avatar_character().campaign_post_id == target
+    assert target not in {
+        row["post_id"] for row in restored.vacancy_board(FREE_SIDE)
+    }

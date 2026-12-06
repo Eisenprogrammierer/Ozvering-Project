@@ -835,6 +835,106 @@ class AutomataCharactersMixin:
         total["sides"] = sides
         return total
 
+    def post(self, side, post_id):
+        """Пост стороны по ``id`` или ``None``.
+
+        Пост — рабочее место из данных партии, а не персонаж. Занятость
+        отдельно показывает ``vacancy_board``.
+        """
+        faction = self.faction(side)
+        if faction is None:
+            return None
+        post_id = _text(post_id)
+        for item in faction.record.get("posts") or ():
+            if not isinstance(item, Mapping):
+                continue
+            if _text(item.get("id")) == post_id:
+                return dict(item)
+        return None
+
+    def avatar_post(self):
+        """Пост, на котором стоит аватар, или ``None``."""
+        if self.avatar is None:
+            return None
+        side = self.avatar.faction_id or self.player_side
+        return self.post(side, self.avatar.office_id)
+
+    def _vacant_posts(self, side):
+        """Посты стороны без живого владельца."""
+        faction = self.faction(side)
+        if faction is None:
+            return []
+        filled = {
+            _text(getattr(character, "campaign_post_id", ""))
+            for character in faction.characters
+            if not bool(
+                getattr(
+                    character,
+                    "is_dead",
+                    getattr(character, "dead", False),
+                )
+            )
+        }
+        return [
+            dict(post)
+            for post in faction.record.get("posts") or ()
+            if isinstance(post, Mapping)
+            and _text(post.get("id"))
+            and _text(post.get("id")) not in filled
+        ]
+
+    def _apply_free_career(self, action_id, side):
+        """Карьерный исход работы свободного аватара.
+
+        Пока поддержаны увольнение и повышение в том же узле. Перевод
+        между узлами требует общего каталога должностей поверх политий и
+        остаётся следующему срезу.
+        """
+        if not getattr(self, "free_avatar", False):
+            return {}
+        if str(side) != str(self.player_side):
+            return {}
+        current = self.avatar_post()
+        action_id = _text(action_id)
+        if action_id == "resign":
+            if current is None:
+                return {}
+            self.assign_avatar_office("")
+            return {
+                "kind": "resign",
+                "from": current["id"],
+                "title": _text(current.get("title")),
+            }
+        if action_id != "seek_promotion" or current is None:
+            return {}
+        organ_id = _text(current.get("organ_id"))
+        authority = _number(current.get("authority"), 0.0)
+        rank = int(_number(current.get("rank"), 99))
+        candidates = [
+            post
+            for post in self._vacant_posts(side)
+            if _text(post.get("organ_id")) == organ_id
+            and _number(post.get("authority"), 0.0) > authority + 1e-9
+            and int(_number(post.get("rank"), 99)) < rank
+        ]
+        if not candidates:
+            return {}
+        candidates.sort(
+            key=lambda post: (
+                -_number(post.get("authority"), 0.0),
+                int(_number(post.get("rank"), 99)),
+                _text(post.get("id")),
+            )
+        )
+        target = candidates[0]
+        self.assign_avatar_office(target["id"])
+        return {
+            "kind": "promotion",
+            "from": current["id"],
+            "to": target["id"],
+            "title": _text(target.get("title")),
+        }
+
     def vacancy_board(self, side=None):
         """Незанятые посты фракции: вакансии для найма и переводов.
 
