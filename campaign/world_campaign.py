@@ -193,6 +193,36 @@ def _action_form(action: Mapping) -> str:
     return "information"
 
 
+def _pick_organ(action: Mapping, organs) -> str:
+    """Выбрать орган-исполнитель работы мира.
+
+    Сначала ищется орган того же вида, что домен действия; иначе берётся
+    первый орган стороны. Пустой список органов возвращает пустую строку.
+    """
+    records = [dict(item) for item in organs if isinstance(item, Mapping)]
+    if not records:
+        return ""
+    domains = _as_mapping(action.get("actor")).get("domains") or ()
+    for domain in domains:
+        kind = ORGAN_KIND_BY_DOMAIN.get(_text(domain))
+        if not kind:
+            continue
+        for organ in records:
+            if _text(organ.get("kind")) == kind:
+                return _text(organ.get("id"))
+    return _text(records[0].get("id"))
+
+
+def _actions_for_faction(world_actions, organs) -> List[dict]:
+    if not organs:
+        return []
+    return [
+        _action_from_world(item, _pick_organ(item, organs))
+        for item in world_actions
+        if isinstance(item, Mapping) and _text(item.get("id"))
+    ]
+
+
 def _action_from_world(action: Mapping, organ_id: str) -> dict:
     """Перевести действие мира в работу кампании первого среза.
 
@@ -312,6 +342,11 @@ def world_campaign_data(
         fallback = _polity_side(nodes[0]) or "world"
         polities = [{"id": fallback, "label": fallback}]
     polity_ids = [_text(item.get("id")) for item in polities]
+    world_actions = [
+        dict(item)
+        for item in (world.get("actions") or ())
+        if isinstance(item, Mapping) and _text(item.get("id"))
+    ]
 
     start_node_id = _text(node_id) or _node_id(nodes[0])
     if start_node_id not in nodes_by_id:
@@ -322,7 +357,7 @@ def world_campaign_data(
         start_polity = polity_ids[0]
 
     factions: List[dict] = []
-    for polity in polities:
+    for index, polity in enumerate(polities):
         side = _text(polity.get("id"))
         polity_nodes = [
             item for item in nodes if _polity_side(item) == side
@@ -331,7 +366,10 @@ def world_campaign_data(
             _organ_from_node(item, nodes_by_id, side)
             for item in polity_nodes
         ]
-        rival = next((item for item in polity_ids if item != side), side)
+        # Соперник — следующая полития по порядку конфига. Мир не задаёт
+        # союз/вражду между политиями, поэтому цикл даёт каждому соседа и
+        # не сваливает все работы в одну сторону.
+        rival = polity_ids[(index + 1) % len(polity_ids)]
         factions.append(
             {
                 "side": side,
@@ -340,18 +378,18 @@ def world_campaign_data(
                 "kind": _text(polity.get("kind"), "state"),
                 "assets": _assets_from_nodes(polity_nodes),
                 "organs": organs,
-                "actions": [],
+                "actions": (
+                    _actions_for_faction(world_actions, organs)
+                    if include_actions
+                    else []
+                ),
                 "rival_side": rival,
             }
         )
 
-    free_actions = []
-    if include_actions:
-        free_actions = [
-            _action_from_world(item, start_node_id)
-            for item in (world.get("actions") or ())
-            if isinstance(item, Mapping) and _text(item.get("id"))
-        ]
+    free_organs = [
+        _organ_from_node(start_node, nodes_by_id, FREE_SIDE, isolate=True)
+    ]
     free_name = _text(profile.get("name"), "Свободный житель")
     factions.append(
         {
@@ -360,12 +398,12 @@ def world_campaign_data(
             "name": free_name,
             "kind": "free",
             "assets": _assets_from_nodes([start_node]),
-            "organs": [
-                _organ_from_node(
-                    start_node, nodes_by_id, FREE_SIDE, isolate=True
-                )
-            ],
-            "actions": free_actions,
+            "organs": free_organs,
+            "actions": (
+                _actions_for_faction(world_actions, free_organs)
+                if include_actions
+                else []
+            ),
             "rival_side": start_polity,
         }
     )

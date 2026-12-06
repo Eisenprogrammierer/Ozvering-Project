@@ -240,3 +240,33 @@ def test_mapped_action_keeps_static_world_chance(world):
     # в логистический ``base`` без наклона, поэтому шанс не меняется.
     assert result["chance"] == pytest.approx(0.78)
     assert isinstance(result["success"], bool)
+
+
+def test_polity_factions_act_during_simulation(world):
+    """Мир живёт сам, а свободный житель ждёт решений игрока."""
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    polity = campaign.faction("agora")
+    assert polity is not None
+    assert polity.actions, "у политии должны быть работы мира"
+    assert campaign.rival_of("agora") == "veren"
+
+    free_before = dict(campaign.player.action_uses)
+    campaign.advance_simulation(86400 * 4, tick=True)
+
+    acted = {
+        side
+        for side, faction in campaign.factions.items()
+        if faction.action_uses and side != FREE_SIDE
+    }
+    assert acted, "политии должны действовать в симуляции"
+    assert FREE_SIDE not in acted
+    assert dict(campaign.player.action_uses) == free_before
