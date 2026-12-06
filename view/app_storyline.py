@@ -416,10 +416,9 @@ class AppStorylineMixin:
                 )
                 or ""
             )
-        entry = data.get(archetype_id) or {}
-        if isinstance(entry, str):
-            return {"node_id": entry}
-        return dict(entry or {})
+        from campaign.world_campaign import free_start_entry
+
+        return free_start_entry({"free_start": data}, archetype_id)
 
     def _world_profile(self, storyline):
         """Профиль мира из личности; не требует пресета и фракции."""
