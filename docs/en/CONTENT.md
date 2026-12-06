@@ -88,7 +88,7 @@ starts working without a code change if the loader scans the folder.
 | `configs/campaigns/base/automata_defaults.json` | base automaton campaign data | `campaign.defaults.load_defaults()` | section in JSON | model, real-time intervals, speeds, interactions, needs, personal slots and process durations | section (the core reads it without hardcoding) |
 | `configs/campaigns/base/chronicle_phrases.json` | chronicle language templates: openings by significance, decision and cause templates | `campaign.chronicle.load_phrases()` | new template in the list | `openings`/`decision_patterns`/`cause_patterns` | template (check `python -m campaign.content_lint`: categories and placeholders) |
 | `configs/content/payload_kinds.json` | data-driven registry of `payload` kinds: required/default/numeric fields, signature and description template | `core41.payload.load_payload_kinds()` (by default on import; env `OZVERING_PAYLOAD_KINDS`) | new kind in `kinds` | `required`/`defaults`/`numeric`/`describe_defaults` | kind (check `python -m campaign.content_lint`) |
-| `configs/content/*.json` | named UI content | `view.support.content.Content` | new `*.json` available via `get(name)` | file contents | file |
+| `configs/content/*.json` | named UI content; production ships only `payload_kinds.json`, the legacy RTS files are removed | `view.support.content.Content` | new `*.json` available via `get(name)` | file contents | file |
 | `configs/cognition/backends.json` | flags and thresholds of the cognitive layer: `ai_backend`, `nlu_backend`, `dialogue_backend`, `inference_backend`, `shadow`, `thresholds` (including `fallback_rate_max`), `timeouts` | `campaign.cognition.load_flags()`; env `OZVERIN_AI_BACKEND`/`OZVERIN_NLU_BACKEND`/`OZVERIN_DIALOGUE_BACKEND`/`OZVERIN_INFERENCE_BACKEND` override only the backend | new key in JSON | backend/threshold/timeout | key (check `tests/test_cognition_backends.py`) |
 | `configs/cognition/golden_corpus.json` | golden dialogue corpus: 144 entries `(seed, snapshot, input) → frame` of legacy NLU (143 in the English copy); fixes behavior before migration | `python -m campaign.cognition.corpus_builder --write` | `configs/dialogue/*` (phrases and lexicon) | frame, slots, `intent`, `evidence` | `python -m campaign.cognition.corpus_builder --check` |
 | `configs/rive/` | generated `dialogue.rive` and `manifest.json` for RiveScript NLU: exact phrases plus grammatical triggers (closed classes — literals, open — slot `[*]`); **do not edit manually** | `python -m campaign.cognition.rive_compiler --write` | `configs/dialogue/lexicon.json`, `paraphrases.json`, `actions.json`, `grammar.json` | trigger, replacement, manifest | `python -m campaign.cognition.rive_compiler --check` |
@@ -280,15 +280,18 @@ a list of paths); the linter checks the structure, duplicates and empty works,
 
 ### UI content (`configs/content/<name>.json`)
 
-Any JSON in the folder is loaded into `Content.files`; the usual attributes
+Any JSON in the folder is loaded into `Content.files`; the attributes
 `order_types`, `notebook`, `documents`, `dialogues`, `decisions` —
-are simply `get("orders")`, `get("notebook")`, etc.
+are simply `get("orders")`, `get("notebook")`, etc. The production set now
+ships only `payload_kinds.json`; the legacy RTS files (`orders`, `documents`,
+`dialogues`, time, logistics, LOD) have been removed. The loader remains
+generic, so a new UI file can be added without a code change.
 
 ```python
 from view.support.content import Content
 
 content = Content("configs/content")
-tabs = content.get("notebook", {}).get("tabs", [])
+kinds = content.get("payload_kinds", {})
 custom = content.get("my_new_file", {})
 ```
 

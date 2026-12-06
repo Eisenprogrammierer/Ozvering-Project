@@ -805,8 +805,8 @@ class AutomataSnapshotMixin:
         ):
             try:
                 character.divisions.update(divisions)
-            except Exception:
-                pass
+            except (AttributeError, TypeError, ValueError) as exc:
+                logger.warning("Деления не восстановлены: %s", exc)
 
     def _restore_character_bdi(self, character, saved):
         bdi = getattr(character, "bdi", None)
@@ -826,15 +826,20 @@ class AutomataSnapshotMixin:
                         )
                         for item in saved["beliefs"]
                     ]
-                except Exception:
-                    pass
+                except (
+                    AttributeError,
+                    KeyError,
+                    TypeError,
+                    ValueError,
+                ) as exc:
+                    logger.warning("Убеждения не восстановлены: %s", exc)
             if saved.get("intentions") is not None:
                 try:
                     character.intentions = list(
                         saved["intentions"]
                     )
-                except Exception:
-                    pass
+                except (TypeError, ValueError) as exc:
+                    logger.warning("Намерения не восстановлены: %s", exc)
 
     def _restore_character_state(self, character, saved):
         if saved.get("force") is not None:
@@ -923,8 +928,14 @@ class AutomataSnapshotMixin:
             )
         try:
             character.desires = character.weighted_urgency()
-        except Exception:
-            pass
+        except (
+            AttributeError,
+            KeyError,
+            TypeError,
+            ValueError,
+            ZeroDivisionError,
+        ) as exc:
+            logger.warning("Желания не пересчитаны: %s", exc)
 
     def _load_snapshot_logs(self, snapshot):
         self.events = list(snapshot.get("events") or [])

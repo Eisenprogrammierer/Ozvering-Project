@@ -504,22 +504,9 @@ class CampaignPresetGenerator:
 
         return organizations, automata, factions
 
-    def _generate_automata(
-        self, role, seed, preset_id=None, player_faction_id=None
+    def _automata_characters(
+        self, template, sides, player_side, role, seed, default_population
     ):
-        template = self.template
-        scenario_cfg = template.get("scenario") or {}
-        player_side, enemy_side, default_player_side = self._resolve_sides(
-            template, role, player_faction_id
-        )
-        sides = _ordered_sides(template)
-        default_population = max(
-            1,
-            _as_int(
-                scenario_cfg.get("characters_per_faction"),
-                int(PRESET_DEFAULTS["characters_per_faction"]),
-            ),
-        )
         name_generator = PersonNameGenerator(seed=seed)
         characters = []
         side_characters = {side: [] for side in sides}
@@ -527,10 +514,7 @@ class CampaignPresetGenerator:
             cfg = template["factions"][side]
             count = max(
                 1,
-                _as_int(
-                    cfg.get("population"),
-                    default_population,
-                ),
+                _as_int(cfg.get("population"), default_population),
             )
             faction_policy = name_generator.policy(_text(cfg.get("id")))
             names = name_generator.generate_many(
@@ -573,7 +557,9 @@ class CampaignPresetGenerator:
                         "archetype": default_archetype,
                         "force": 1.0,
                     }
-                archetype = _text(post.get("archetype")) or default_archetype
+                archetype = (
+                    _text(post.get("archetype")) or default_archetype
+                )
                 force = post.get("force", 1.0)
                 char_id = "char_%s_%03d" % (side, index + 1)
                 char_seed = seed + side_offset + index * 37 + 17
@@ -599,7 +585,50 @@ class CampaignPresetGenerator:
                     character["campaign_role_id"] = role.id
                 characters.append(character)
                 side_characters[side].append(character)
+        return characters, side_characters
 
+    def _preset_id_for(
+        self,
+        template,
+        seed,
+        explicit_id,
+        player_side,
+        default_player_side,
+        player_faction,
+        default_template_id,
+    ):
+        explicit_id = _text(explicit_id).strip()
+        if explicit_id:
+            return explicit_id
+        preset_id = "%s_seed%d" % (
+            _text(template.get("template_id"), default_template_id),
+            seed,
+        )
+        if player_side != default_player_side:
+            preset_id += "_%s" % _text(player_faction["id"]).replace(
+                "faction_", ""
+            )
+        return preset_id
+
+    def _generate_automata(
+        self, role, seed, preset_id=None, player_faction_id=None
+    ):
+        template = self.template
+        scenario_cfg = template.get("scenario") or {}
+        player_side, enemy_side, default_player_side = self._resolve_sides(
+            template, role, player_faction_id
+        )
+        sides = _ordered_sides(template)
+        default_population = max(
+            1,
+            _as_int(
+                scenario_cfg.get("characters_per_faction"),
+                int(PRESET_DEFAULTS["characters_per_faction"]),
+            ),
+        )
+        characters, side_characters = self._automata_characters(
+            template, sides, player_side, role, seed, default_population
+        )
         organizations, automata, factions = self._build_factions(
             template, sides, side_characters, seed, player_side
         )
@@ -642,15 +671,15 @@ class CampaignPresetGenerator:
             "model": dict(scenario_cfg.get("model") or {}),
             "outcome": dict(scenario_cfg.get("outcome") or {}),
         }
-        explicit_id = _text(preset_id).strip()
-        preset_id = explicit_id or "%s_seed%d" % (
-            _text(template.get("template_id"), "automata_campaign"),
+        preset_id = self._preset_id_for(
+            template,
             seed,
+            preset_id,
+            player_side,
+            default_player_side,
+            player_faction,
+            "automata_campaign",
         )
-        if not explicit_id and player_side != default_player_side:
-            preset_id += "_%s" % _text(player_faction["id"]).replace(
-                "faction_", ""
-            )
         return CampaignPreset(
             schema=SCHEMA,
             template_id=_text(
@@ -674,19 +703,9 @@ class CampaignPresetGenerator:
             world_map=dict(template.get("map") or {}),
         )
 
-    def _generate_strategy(
-        self, role, seed, preset_id=None, player_faction_id=None
+    def _strategy_characters(
+        self, template, sides, player_side, role, seed, groups, per_group
     ):
-        template = self.template
-        scenario_cfg = template.get("scenario") or {}
-        player_side, enemy_side, default_player_side = self._resolve_sides(
-            template, role, player_faction_id
-        )
-        sides = _ordered_sides(template)
-        groups = scenario_cfg.get("groups") or {}
-        per_group = max(
-            1, _as_int(scenario_cfg.get("characters_per_group"), 4)
-        )
         name_generator = PersonNameGenerator(seed=seed)
         characters = []
         side_characters = {side: [] for side in sides}
@@ -756,6 +775,11 @@ class CampaignPresetGenerator:
                     character["campaign_role_id"] = role.id
                 characters.append(character)
                 side_characters[side].append(character)
+        return characters, side_characters
+
+    def _strategy_factions(
+        self, template, sides, side_characters, seed, player_side
+    ):
         organizations = []
         automata = []
         factions = []
@@ -780,7 +804,11 @@ class CampaignPresetGenerator:
                 }
             )
             leader = next(
-                (item for item in side_chars if item.get("is_faction_leader")),
+                (
+                    item
+                    for item in side_chars
+                    if item.get("is_faction_leader")
+                ),
                 side_chars[0],
             )
             priority = (cfg.get("priority_needs") or [""])[0]
@@ -810,6 +838,27 @@ class CampaignPresetGenerator:
                     "automaton": faction_automaton.to_dict(),
                 }
             )
+        return organizations, automata, factions
+
+    def _generate_strategy(
+        self, role, seed, preset_id=None, player_faction_id=None
+    ):
+        template = self.template
+        scenario_cfg = template.get("scenario") or {}
+        player_side, enemy_side, default_player_side = self._resolve_sides(
+            template, role, player_faction_id
+        )
+        sides = _ordered_sides(template)
+        groups = scenario_cfg.get("groups") or {}
+        per_group = max(
+            1, _as_int(scenario_cfg.get("characters_per_group"), 4)
+        )
+        characters, side_characters = self._strategy_characters(
+            template, sides, player_side, role, seed, groups, per_group
+        )
+        organizations, automata, factions = self._strategy_factions(
+            template, sides, side_characters, seed, player_side
+        )
         player_faction = next(
             item for item in factions if item["side"] == player_side
         )
@@ -846,15 +895,15 @@ class CampaignPresetGenerator:
             "characters_per_group": per_group,
             "units": [],
         }
-        explicit_id = _text(preset_id).strip()
-        preset_id = explicit_id or "%s_seed%d" % (
-            _text(template.get("template_id"), "agora_charter"),
+        preset_id = self._preset_id_for(
+            template,
             seed,
+            preset_id,
+            player_side,
+            default_player_side,
+            player_faction,
+            "agora_charter",
         )
-        if not explicit_id and player_side != default_player_side:
-            preset_id += "_%s" % _text(player_faction["id"]).replace(
-                "faction_", ""
-            )
         return CampaignPreset(
             schema=SCHEMA,
             template_id=_text(template.get("template_id"), "agora_charter"),

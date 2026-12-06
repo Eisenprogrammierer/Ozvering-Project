@@ -80,7 +80,14 @@ class DialogueChatScreen(BaseScreen):
 
             self.catalog = app._dialogue_catalog()
             self.style_engine = StyleEngine(self.catalog)
-        except Exception as exc:
+        except (
+            ImportError,
+            AttributeError,
+            KeyError,
+            TypeError,
+            ValueError,
+            OSError,
+        ) as exc:
             logger.warning("Стили диалога не загружены: %s", exc)
         self.side = ""
         self.character_id = ""
@@ -228,7 +235,14 @@ class DialogueChatScreen(BaseScreen):
             session = self.app.dialogue_session(
                 self.side, self.character_id
             )
-        except Exception as exc:
+        except (
+            AttributeError,
+            KeyError,
+            TypeError,
+            ValueError,
+            OSError,
+            RuntimeError,
+        ) as exc:
             logger.warning("Сессия чата не создана: %s", exc)
             self.message = "Не удалось установить связь: %s" % exc
             return None
@@ -288,7 +302,7 @@ class DialogueChatScreen(BaseScreen):
             return None
         try:
             return decision()
-        except Exception:
+        except (AttributeError, KeyError, TypeError, ValueError):
             return None
 
     def _style_spec(self):
@@ -445,13 +459,13 @@ class DialogueChatScreen(BaseScreen):
     def _start_text_input(self):
         try:
             pygame.key.start_text_input()
-        except Exception:
+        except (pygame.error, AttributeError):
             pass
 
     def _stop_text_input(self):
         try:
             pygame.key.stop_text_input()
-        except Exception:
+        except (pygame.error, AttributeError):
             pass
 
     def on_escape(self):
@@ -481,7 +495,7 @@ class DialogueChatScreen(BaseScreen):
                     self.input_text = (
                         self.input_text + pygame.scrap.get_text()
                     )[:MAX_INPUT]
-                except Exception:
+                except (pygame.error, AttributeError, TypeError):
                     pass
                 return
             return

@@ -377,7 +377,7 @@ view/
     text_layout.py       # перенос и автоподбор размера текста под окно
   support/
     save_system.py       # слоты <data-dir>/saves/campaign/*.json
-    content.py           # JSON-контент configs/content
+    content.py           # загрузчик JSON-контента; production — payload_kinds.json
     storyline.py         # декларативные сюжеты и условия режимов
     effects.py           # effect → сегмент/напряжение (если есть состояние)
     log_journal.py       # единая настройка журнала (--log)

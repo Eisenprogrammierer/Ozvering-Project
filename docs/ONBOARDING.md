@@ -231,7 +231,7 @@ main.py
 | `configs/roles/roles.json` | четыре роли лорных кампаний и `free_citizen` | `campaign.roles.RoleCatalog` |
 | `configs/storylines/*.json` | сюжеты четырёх фракций, `agora_campaign` и их сцены | `view.support.storyline` |
 | `configs/campaigns/*.json` | шаблоны кампаний автоматов | `campaign.preset` |
-| `configs/content/*.json` | приказы, документы, диалоги, время | `view.support.content.Content` |
+| `configs/content/payload_kinds.json` | реестр видов `payload`; остальной UI-контент — по необходимости через `Content` | `core41.payload`, `view.support.content.Content` |
 | `configs/characters/traits.json` | 12 черт, архетипы, влияние | `character_traits.load_traits()` |
 | `configs/characters/bdi.json` | 16 желаний | `bdi.py`, `campaign.agent_model` |
 | `configs/characters/divisions.json` | 15 делений | `campaign.divisions` |

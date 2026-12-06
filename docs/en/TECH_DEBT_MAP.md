@@ -1,6 +1,6 @@
 # Technical debt: map and order of fixes
 
-> **Date:** 2026-12-01. The document records debt in the code, not in the
+> **Date:** 2026-12-06. The document records debt in the code, not in the
 > design. It complements [`TODO.md`](TODO.md) (open tasks only) and
 > [`NARRATIVE_CONTENT_MAP.md`](NARRATIVE_CONTENT_MAP.md) (manual content
 > editing). Closed items are removed from here and remain in git.
@@ -25,11 +25,10 @@ Measurement boundaries: `campaign/`, `core41/`, `view/`, `systems/`, `agents/`,
 
 | Indicator | Value |
 |---|---|
-| Python files in the measurement scope | 281 |
-| Lines of Python (whole repository) | ~193 600 |
-| Broad `except Exception`/`BaseException`/`except:` | 127 |
+| Python files in the measurement scope | 261 |
+| Broad `except Exception`/`BaseException`/`except:` | 106 |
 | `TODO`/`FIXME`/`XXX`/`HACK` in code | 1 |
-| Functions of 180 lines or more in the measurement scope | 21 |
+| Functions of 180 lines or more in the measurement scope | 20 |
 
 ## 3. Categories of debt
 
@@ -62,30 +61,35 @@ without conditions. This is content, not code; the map is in
 
 ### 3.2. Broad `except`
 
-Currently 127 handlers catch everything. The campaign core, work, work
-handlers, presets, storage, strategy, perception and reports are already
+Measured on 2026-12-06: 106 handlers catch everything. The campaign core,
+work, work handlers, presets, storage, strategy, perception and reports are
 narrowed to specific exceptions (`KeyError`, `TypeError`, `ValueError`,
-`OSError`, `ImportError`, etc.); data errors are logged at the boundary. The
-remaining worst points:
+`OSError`, `ImportError`, etc.); data errors are logged at the boundary. In
+this pass `view/screens/dialogue_chat.py` (6 of 7),
+`view/app_support.py` (2), `view/support/save_system.py` (7) and
+`campaign/automata_snapshot.py` (4) were narrowed; silent skips in storage
+and snapshots now log a warning. The broad `except` left in
+`dialogue_chat.py` sits only on the dialogue-answer boundary and already uses
+`logger.exception`.
+
+Remaining worst points:
 
 | File | Broad `except` |
 |---|---|
-| `view/support/save_system.py` | 7 |
-| `view/screens/dialogue_chat.py` | 7 |
 | `campaign/cognition/rive_runtime.py` | 6 |
-| `campaign/automata_snapshot.py` | 4 |
 | `campaign/dialogue/inference_backend.py` | 4 |
-
-Not all of them are bad: the snapshot layer, the UI and frozen cognition must
-not fall on broken data and already log the refusal. The bad ones swallow an
-error and return `None`/`{}` without a log.
+| `campaign/dialogue/pragmatics.py` | 4 |
+| `view/screens/automata_screen_support.py` | 4 |
+| `view/screens/campaign_codex.py` | 4 |
+| `view/screens/world_screen_core.py` | 4 |
 
 **Steps.**
 
-1. `campaign/cognition/rive_runtime.py` — frozen AI, do not touch without a
-   separate decision.
-2. In `view/screens/dialogue_chat.py` and `view/app_support.py`, keep a broad
-   `except` only at the rendering/loading boundary, with `logger.exception`.
+1. `campaign/cognition/rive_runtime.py` and
+   `campaign/dialogue/inference_backend.py` — frozen cognition, do not touch
+   without a separate decision.
+2. In UI screens, keep a broad `except` only at the rendering/loading
+   boundary, with `logger.exception`.
 3. Criterion: the number of broad `except`s drops, tests do not change.
 
 ### 3.3. Remaining large functions
@@ -103,20 +107,22 @@ large functions remain:
 | `campaign/world.py:__init__` | 290 | World initialization. |
 | `campaign/content_lint.py:check_faction` | 281 | Faction check. |
 | `campaign/geometry.py:from_record` | 268 | Geometry parsing. |
-| `campaign/preset.py:_generate_strategy` | 201 | Strategic preset. |
+| `campaign/dispatch_resolve.py:resolve` | 246 | Work resolution. |
 
 `campaign/world_snapshot.load_snapshot` is already split by snapshot sections:
 each loader is shorter than 120 lines, and the order of field application is
-preserved. `campaign/preset._generate` (97), `_generate_automata` (169) and
-`_generate_strategy` (201) use the shared `_resolve_sides` and
-`_build_factions`; force assembly is moved into `_build_force` (118 lines).
+preserved. `campaign/preset._generate_strategy` (201) and `_generate_automata`
+(169) are split into `_strategy_characters`, `_strategy_factions`,
+`_automata_characters` and the shared `_preset_id_for`; the parent functions
+are now shorter than 100 lines. `_generate` (97) and `_build_force` (118)
+already meet the criterion.
 
 **Steps.**
 
-1. Further split `_generate_strategy` and `_generate_automata` by data
-   sections, not by entity types.
-2. `agents/train.main` and `dialogue/knowledge.build_knowledge` — after the
+1. `agents/train.main` and `dialogue/knowledge.build_knowledge` — after the
    corresponding tests stabilize.
+2. Further split `content_lint.check_faction` and `geometry.from_record` by
+   data sections.
 3. Criterion: each new function is ≤ 120 lines, behavior and snapshot do not
    change (golden tests).
 
@@ -168,7 +174,7 @@ numbers (tests, sizes) remain, and they cannot be kept in the text manually.
 |---|---|---|
 | P1 | Manual editing of `events.json` based on the audit | The player sees unrelated places and repeating crises. |
 | P2 | Broad `except` in the UI and frozen cognition | Rendering/decision errors disappear silently. |
-| P2 | Remaining large functions (`train.main`, `build_knowledge`, `preset._generate`) | Hard to change behavior without regressions. |
+| P2 | Remaining large functions (`train.main`, `build_knowledge`, `check_faction`) | Hard to change behavior without regressions. |
 | P3 | Types for `story_events`/`reports` | Fewer runtime errors. |
 | P3 | Move default values into JSON | One source of truth. |
 

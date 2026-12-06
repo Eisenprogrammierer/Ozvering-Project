@@ -65,7 +65,7 @@ def _find_first_valid_ttf():
                 font = pygame.font.Font(path, 12)
                 if font.render("Test", True, (255, 255, 255)) is not None:
                     return path
-            except Exception:
+            except (OSError, TypeError, pygame.error):
                 continue
     return None
 
@@ -101,7 +101,7 @@ def load_font(size):
     if FONT_PATH:
         try:
             return pygame.font.Font(FONT_PATH, size)
-        except Exception:
+        except (OSError, TypeError, pygame.error):
             pass
     logger.warning("Шрифт не найден или не работает, использую встроенный")
     return pygame.font.Font(None, size)

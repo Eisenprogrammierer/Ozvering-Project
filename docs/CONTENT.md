@@ -87,7 +87,7 @@
 | `configs/campaigns/base/automata_defaults.json` | базовые данные кампании автоматов | `campaign.defaults.load_defaults()` | секция в JSON | модель, интервалы реального времени, скорости, взаимодействия, потребности, личные слоты и длительности процессов | секция (ядро читает без хардкода) |
 | `configs/campaigns/base/chronicle_phrases.json` | языковые шаблоны хроники: открытия по значимости, шаблоны решения и причины | `campaign.chronicle.load_phrases()` | новый шаблон в списке | `openings`/`decision_patterns`/`cause_patterns` | шаблон (проверить `python -m campaign.content_lint`: категории и плейсхолдеры) |
 | `configs/content/payload_kinds.json` | data-driven реестр видов `payload`: обязательные/default/числовые поля, подпись и шаблон описания | `core41.payload.load_payload_kinds()` (по умолчанию при импорте; env `OZVERING_PAYLOAD_KINDS`) | новый вид в `kinds` | `required`/`defaults`/`numeric`/`describe_defaults` | вид (проверить `python -m campaign.content_lint`) |
-| `configs/content/*.json` | именованный UI-контент | `view.support.content.Content` | новый `*.json` доступен через `get(name)` | содержимое файла | файл |
+| `configs/content/*.json` | именованный UI-контент; в production остался только `payload_kinds.json`, легаси-RTS-файлы удалены | `view.support.content.Content` | новый `*.json` доступен через `get(name)` | содержимое файла | файл |
 | `configs/cognition/backends.json` | флаги и пороги когнитивного слоя: `ai_backend`, `nlu_backend`, `dialogue_backend`, `inference_backend`, `shadow`, `thresholds` (включая `fallback_rate_max`), `timeouts` | `campaign.cognition.load_flags()`; env `OZVERIN_AI_BACKEND`/`OZVERIN_NLU_BACKEND`/`OZVERIN_DIALOGUE_BACKEND`/`OZVERIN_INFERENCE_BACKEND` переопределяют только бэкенд | новый ключ в JSON | бэкенд/порог/таймаут | ключ (проверить `tests/test_cognition_backends.py`) |
 | `configs/cognition/golden_corpus.json` | золотой корпус диалога: 144 записи `(seed, snapshot, input) → кадр` legacy-NLU (в английской копии 143); фиксирует поведение до миграции | `python -m campaign.cognition.corpus_builder --write` | `configs/dialogue/*` (фразы и лексикон) | кадр, слоты, `intent`, `evidence` | `python -m campaign.cognition.corpus_builder --check` |
 | `configs/rive/` | сгенерированные `dialogue.rive` и `manifest.json` для RiveScript NLU: точные фразы плюс грамматические триггеры (закрытые классы — литералы, открытые — слот `[*]`); **не редактировать вручную** | `python -m campaign.cognition.rive_compiler --write` | `configs/dialogue/lexicon.json`, `paraphrases.json`, `actions.json`, `grammar.json` | триггер, замена, манифест | `python -m campaign.cognition.rive_compiler --check` |
@@ -279,15 +279,19 @@
 
 ### Контент UI (`configs/content/<name>.json`)
 
-Любой JSON в папке загружается в `Content.files`; привычные атрибуты
+Любой JSON в папке загружается в `Content.files`; атрибуты
 `order_types`, `notebook`, `documents`, `dialogues`, `decisions` —
-это просто `get("orders")`, `get("notebook")` и т.д.
+это просто `get("orders")`, `get("notebook")` и т.д. В production-поставке
+остался только `payload_kinds.json`; легаси-файлы RTS-экранов
+(`orders`, `documents`, `dialogues`, время, логистика, LOD) удалены.
+Загрузчик остаётся общим, поэтому новый UI-файл можно добавить без правки
+кода.
 
 ```python
 from view.support.content import Content
 
 content = Content("configs/content")
-tabs = content.get("notebook", {}).get("tabs", [])
+kinds = content.get("payload_kinds", {})
 custom = content.get("my_new_file", {})
 ```
 

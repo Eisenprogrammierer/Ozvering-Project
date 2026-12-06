@@ -375,7 +375,7 @@ view/
     text_layout.py       # text wrapping and auto-fitting to the window
   support/
     save_system.py       # slots <data-dir>/saves/campaign/*.json
-    content.py           # JSON content configs/content
+    content.py           # JSON content loader; production ships payload_kinds.json
     storyline.py         # declarative storylines and mode conditions
     effects.py           # effect → segment/tension (if state exists)
     log_journal.py       # unified log setup (--log)

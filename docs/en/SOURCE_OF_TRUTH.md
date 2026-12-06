@@ -62,7 +62,7 @@ verify it**. Row format:
 | Play the automata campaign | campaign | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Play the daily world of an official | world | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
 | Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/world.py` (`profile_from_identity`), `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
-| Library duel (arena) | arena | `core41/arena.py` · `configs/content/` · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
+| Library duel (arena) | arena | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Talk to an agent in chat | dialogue | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`../history/CHAT_STYLES_PLAN.md`](../history/CHAT_STYLES_PLAN.md) |
 
 `-m` takes a module name separated by dots, not a path. `python3 -m campaign`
@@ -95,7 +95,7 @@ The game is `python3 main.py --view`.
 | Add a new policy type | training | `agents/policies.py`, `agents/__init__.py` · — · `test_core41.py`, `test_train_cli.py` · [`AGENTS.md`](AGENTS.md) §4 |
 | Load/find a checkpoint | training | `agents/checkpoints.py`, `agents/__init__.py` · `checkpoints/` · `test_checkpoints.py` · [`AGENTS.md`](AGENTS.md) §3 |
 | Understand features and checkpoint versions | training | `agents/policies.py`, `core41/env.py` · — · `test_core41.py` · [`ALGORITHMS.md`](ALGORITHMS.md) §5–6 |
-| Domain randomization and held-out | training | `agents/train.py` · `configs/content/combat_defaults.json` · `test_train_cli.py` · [`AGENTS.md`](AGENTS.md) §3 |
+| Domain randomization and held-out | training | `agents/train.py` · — · `test_train_cli.py` · [`AGENTS.md`](AGENTS.md) §3 |
 
 ### 0.5. Change the automata campaign
 
@@ -148,7 +148,7 @@ The game is `python3 main.py --view`.
 | Faction asset formulas | `configs/campaigns/base/automata_defaults.json` → `faction_state`; `campaign/faction_state.py`; `test_automata_campaign.py` |
 | Environment, events, playwright | `configs/systems/`; `systems/`; `test_systems.py`, `test_events_runtime.py` |
 | Names and naming policies | `configs/naming/`; `naming/`; `test_naming.py`, `test_people.py`; [`NAMING.md`](NAMING.md) |
-| Orders, documents, dialogues, time | `configs/content/`; `view/support/content.py`; `test_content_pipeline.py` |
+| Registry of `payload` kinds | `configs/content/payload_kinds.json`; `core41/payload.py`; `test_payload.py` |
 | Dialogue: lexicon, grammar, plans, styles, discourse, counterfactuals | `configs/dialogue/`; `campaign/dialogue/loader.py`; `test_dialogue.py`, `test_d5_registers.py`; [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md) |
 | Dialogue action registry | manual `configs/dialogue/actions.json` (including `markers` for orders, threats and promises) + projection `campaign/dialogue/projection.py`; `test_d6_actions.py`, `test_dialogue_projection.py` |
 | Speech acts | `configs/dialogue/social.json`, `grammar.json`, `lexicon.json`; `test_d4_social.py`, `test_d7_social.py`, `test_d7_social_acts.py` |
@@ -230,7 +230,7 @@ alias table — [`NAMING.md`](NAMING.md); code — `naming/people.py`,
 | `configs/roles/` | `roles.json` — 5 roles (4 leaders + `free_citizen`) | `campaign/roles.py` |
 | `configs/storylines/` | 5 storylines + scenes (4 lore ones + `agora_campaign`), each with `storyline_tags`; the `mode` field (`free`/`chapter`/`auto`) sets the launch, and the role's `story_mode` overrides it. The 4 lore ones have only metadata and a `gameplay` scene, the storyline is assembled from `AutomataCampaign.narrative`; `agora_campaign` has `mode: free`, `world_briefing` + `world`, without a chapter and `days` | `view/support/storyline.py`, `view/app_storyline.py`, `campaign/chronicle.py` |
 | `configs/campaigns/` | 4 templates + `base/`; `base/handlers/*.json` — recipient rules by work form; `forms.json` — manifest of 19 forms; `base/chronicle_phrases.json` — language templates of the chronicle | `campaign/preset.py`, `campaign/defaults.py`, `campaign/handlers.py`, `campaign/actions.py`, `campaign/chronicle.py` |
-| `configs/content/` | orders, documents, dialogues, time, LOD | `view/support/content.py` |
+| `configs/content/` | registry of `payload` kinds (`payload_kinds.json`); legacy RTS texts removed | `core41/payload.py` |
 | `configs/characters/` | `traits.json` (12 traits), `bdi.json` (16 desires), `divisions.json` (15 divisions), `identity.json`, `archetypes.json` | `character_traits.py`, `bdi.py`, `campaign/divisions.py`, `campaign/identity.py` |
 | `configs/systems/` | `environment.json`, `events.json`, `playwright.json` | `systems/` |
 | `configs/dialogue/` | ontology, lexicon, grammar, rules, facts, plans, synthesis, styles, `style_context`, discourse, comparisons, counterfactuals, goals and steps, action aliases, text interface, bridge to the world | `campaign.dialogue.loader` |

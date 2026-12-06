@@ -1,6 +1,6 @@
 # Технический долг: карта и порядок исправлений
 
-> **Дата:** 2026-12-01. Документ фиксирует долг по коду, а не по
+> **Дата:** 2026-12-06. Документ фиксирует долг по коду, а не по
 > замыслу. Он дополняет [`TODO.md`](TODO.md) (только открытые задачи) и
 > [`NARRATIVE_CONTENT_MAP.md`](NARRATIVE_CONTENT_MAP.md) (ручная правка
 > контента). Закрытые пункты удаляются отсюда и остаются в git.
@@ -26,11 +26,10 @@ PY
 
 | Показатель | Значение |
 |---|---|
-| Python-файлов в области замера | 281 |
-| Строк Python (весь репозиторий) | ~193 600 |
-| Широких `except Exception`/`BaseException`/`except:` | 127 |
+| Python-файлов в области замера | 261 |
+| Широких `except Exception`/`BaseException`/`except:` | 106 |
 | `TODO`/`FIXME`/`XXX`/`HACK` в коде | 1 |
-| Функций от 180 строк в области замера | 21 |
+| Функций от 180 строк в области замера | 20 |
 
 ## 3. Категории долга
 
@@ -62,31 +61,35 @@ PY
 
 ### 3.2. Широкие `except`
 
-Сейчас 127 обработчиков ловит всё. Ядро кампании, работа, обработчики
-работ, пресеты, хранилище, стратегия, восприятие и доклады уже сужены
-до конкретных исключений (`KeyError`, `TypeError`, `ValueError`,
+Замер на 2026-12-06: 106 обработчиков ловит всё. Ядро кампании, работа,
+обработчики работ, пресеты, хранилище, стратегия, восприятие и доклады
+сужены до конкретных исключений (`KeyError`, `TypeError`, `ValueError`,
 `OSError`, `ImportError` и т.п.); ошибки данных логируются на границе.
+В этом проходе сужены `view/screens/dialogue_chat.py` (6 из 7),
+`view/app_support.py` (2), `view/support/save_system.py` (7) и
+`campaign/automata_snapshot.py` (4); молчаливые пропуски в хранилище и
+снимке теперь пишут предупреждение. Широкий `except` в
+`dialogue_chat.py` остался только на границе ответа диалога и уже
+использует `logger.exception`.
+
 Оставшиеся худшие точки:
 
 | Файл | Широких `except` |
 |---|---|
-| `view/support/save_system.py` | 7 |
-| `view/screens/dialogue_chat.py` | 7 |
 | `campaign/cognition/rive_runtime.py` | 6 |
-| `campaign/automata_snapshot.py` | 4 |
 | `campaign/dialogue/inference_backend.py` | 4 |
-
-Не все они плохи: слой снимка, UI и замороженная когниция обязаны не
-падать на битых данных и уже логируют отказ. Плохи те, что глотают
-ошибку и возвращают `None`/`{}` без лога.
+| `campaign/dialogue/pragmatics.py` | 4 |
+| `view/screens/automata_screen_support.py` | 4 |
+| `view/screens/campaign_codex.py` | 4 |
+| `view/screens/world_screen_core.py` | 4 |
 
 **Шаги.**
 
-1. `campaign/cognition/rive_runtime.py` — замороженный ИИ, не трогать
-   без отдельного решения.
-2. В `view/screens/dialogue_chat.py` и `view/app_support.py` оставить
-   широкий `except` только на границе отрисовки/загрузки, с
-   `logger.exception`.
+1. `campaign/cognition/rive_runtime.py` и
+   `campaign/dialogue/inference_backend.py` — замороженная когниция,
+   не трогать без отдельного решения.
+2. В UI-экранах оставлять широкий `except` только на границе
+   отрисовки/загрузки, с `logger.exception`.
 3. Критерий: число широких `except` падает, тесты не меняются.
 
 ### 3.3. Оставшиеся крупные функции
@@ -105,20 +108,22 @@ PY
 | `campaign/world.py:__init__` | 290 | Инициализация мира. |
 | `campaign/content_lint.py:check_faction` | 281 | Проверка фракции. |
 | `campaign/geometry.py:from_record` | 268 | Разбор геометрии. |
-| `campaign/preset.py:_generate_strategy` | 201 | Стратегический пресет. |
+| `campaign/dispatch_resolve.py:resolve` | 246 | Разрешение работ. |
 
 `campaign/world_snapshot.load_snapshot` уже разбит по секциям снимка:
 каждый загрузчик короче 120 строк, порядок применения полей сохранён.
-`campaign/preset._generate` (97), `_generate_automata` (169) и
-`_generate_strategy` (201) используют общие `_resolve_sides` и
-`_build_factions`; сборка силы вынесена в `_build_force` (118 строк).
+`campaign/preset._generate_strategy` (201) и `_generate_automata` (169)
+разбиты на `_strategy_characters`, `_strategy_factions`,
+`_automata_characters` и общий `_preset_id_for`; родительские функции
+стали короче 100 строк. `_generate` (97) и `_build_force` (118) уже
+укладываются в критерий.
 
 **Шаги.**
 
-1. Дальше делить `_generate_strategy` и `_generate_automata` по
-   секциям данных, а не по типам сущностей.
-2. `agents/train.main` и `dialogue/knowledge.build_knowledge` — после
+1. `agents/train.main` и `dialogue/knowledge.build_knowledge` — после
    стабилизации соответствующих тестов.
+2. Дальше делить `content_lint.check_faction` и `geometry.from_record`
+   по секциям данных.
 3. Критерий: каждая новая функция ≤ 120 строк, поведение и снимок
    не меняются (golden-тесты).
 
@@ -172,7 +177,7 @@ PY
 |---|---|---|
 | P1 | Ручная правка `events.json` по аудиту | Игрок видит несвязанные места и повторяющиеся кризисы. |
 | P2 | Широкие `except` в UI и замороженной когниции | Ошибки отрисовки/решений исчезают молча. |
-| P2 | Оставшиеся крупные функции (`train.main`, `build_knowledge`, `preset._generate`) | Сложно менять поведение без регрессий. |
+| P2 | Оставшиеся крупные функции (`train.main`, `build_knowledge`, `check_faction`) | Сложно менять поведение без регрессий. |
 | P3 | Типы для `story_events`/`reports` | Меньше рантайм-ошибок. |
 | P3 | Перенос значений по умолчанию в JSON | Один источник правды. |
 

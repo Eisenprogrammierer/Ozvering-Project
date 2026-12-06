@@ -49,10 +49,6 @@
 - [ ] **Content: replenish `order_words` and order phrases** from live player
   formulations; monitor `fallback_rate` and `unknown`. All 65 works are already
   reachable from dialogue (13 directly, 58 through orders).
-- [ ] **Content: decide the fate of the legacy text.** `configs/worlds/`,
-  `configs/content/`, `configs/storylines/` (~13k tokens) are read only by the
-  old free-mode screens; they do not participate in the automata campaign.
-  Connect, move to a separate directory, or delete.
 - [ ] **Content: manual editing of `configs/systems/events.json`.** Events
   already appear during the campaign, but 80 of 97 have no `conditions`, 44
   templates use a random `{place}`, 9 events use the old `cooldown` field.
@@ -71,11 +67,13 @@
 
 - [ ] **Technical debt: work through the map.** Order and criteria are in
   [`TECH_DEBT_MAP.md`](TECH_DEBT_MAP.md). Done:
-  `world_snapshot.load_snapshot` is split by sections, broad `except`s in the
-  campaign core are narrowed, `preset._generate`/`_generate_automata` use shared
-  sections. Next steps: `train.main`, `build_knowledge`,
-  `_generate_strategy`; broad `except`s remain only at the boundaries of the
-  UI, the snapshot and frozen cognition.
+  `world_snapshot.load_snapshot` is split by sections, broad `except`s are
+  narrowed in `dialogue_chat`, `app_support`, `save_system` and
+  `automata_snapshot` (silent skips now log a warning),
+  `_generate_automata`/`_generate_strategy` are split by data sections.
+  Next steps: `train.main`, `build_knowledge`, `check_faction`; broad
+  `except`s remain only at the boundaries of the UI, the snapshot and frozen
+  cognition.
 
 ## 5. Production: P0
 
@@ -105,26 +103,7 @@
   pages and delete confirmation, load/story-launch errors are shown on screen
   and do not crash the game.
 
-## 6. Production: P1
-
-- [ ] **Remove unused RTS configs. (content — owner)**
-  The old `configs/content/` files and the empty directories
-  `configs/classes/`, `configs/environments/`, `configs/presets/` no longer
-  participate in the production flow; they must be deleted by the content
-  owner. The code part is closed: `warfare*.py`, `lod.py`,
-  `agents/legacy.py` (`PolicyAgent`), the `exp_warfare` script and their tests
-  are removed; `campaign.agent_model.Character` replaced the character
-  contract; `organizations.runtime` no longer inherits the legacy environment;
-  `core41/__init__` exposes the arena/environment lazily, `campaign.economy`
-  does not import `core41.environment`, and a normal game launch does not load
-  the arena. The library arena `core41/arena.py` and `core41/duel.py` are kept
-  deliberately: they are used by `agents.train` and tests, but are not part of
-  the game flow. `agents/` remains a production dependency for checkpoints and
-  policies without a legacy bridge;
-  `test_architecture_boundaries.py` locks in the independence of imports for
-  `view`, the campaign and the economy.
-
-## 7. Deferred by owner decision
+## 6. Deferred by owner decision
 
 - Long soak runs of hours — only on a separate command.
 - Keep RL as is: a preference signal in Soar, without promotion to a
@@ -135,7 +114,7 @@
   and balance data are edited by the owner; code must not add or rewrite game
   content. P0 content items are marked "content — owner".
 
-## 8. Before commit
+## 7. Before commit
 
 ```bash
 venv/bin/python -m pytest -q

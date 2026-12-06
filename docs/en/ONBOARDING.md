@@ -233,7 +233,7 @@ The state may change; look at the directory itself before editing.
 | `configs/roles/roles.json` | four lore campaign roles and `free_citizen` | `campaign.roles.RoleCatalog` |
 | `configs/storylines/*.json` | storylines of four factions, `agora_campaign` and their scenes | `view.support.storyline` |
 | `configs/campaigns/*.json` | automata campaign templates | `campaign.preset` |
-| `configs/content/*.json` | orders, documents, dialogues, time | `view.support.content.Content` |
+| `configs/content/payload_kinds.json` | registry of `payload` kinds; other UI content — on demand via `Content` | `core41.payload`, `view.support.content.Content` |
 | `configs/characters/traits.json` | 12 traits, archetypes, influence | `character_traits.load_traits()` |
 | `configs/characters/bdi.json` | 16 desires | `bdi.py`, `campaign.agent_model` |
 | `configs/characters/divisions.json` | 15 divisions | `campaign.divisions` |

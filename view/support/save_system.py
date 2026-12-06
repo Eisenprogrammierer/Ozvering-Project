@@ -239,7 +239,7 @@ def save_game(
         from .product_metrics import save_loaded
 
         save_loaded(True, slot=path.stem)
-    except Exception:
+    except (ImportError, AttributeError, TypeError, ValueError, OSError):
         pass
     return str(path)
 
@@ -252,7 +252,7 @@ def load_game(slot_name):
             from .product_metrics import save_loaded
 
             save_loaded(False, slot=path.stem)
-        except Exception:
+        except (ImportError, AttributeError, TypeError, ValueError, OSError):
             pass
         return None
     try:
@@ -263,16 +263,16 @@ def load_game(slot_name):
             from .product_metrics import save_loaded
 
             save_loaded(result is not None, slot=path.stem)
-        except Exception:
+        except (ImportError, AttributeError, TypeError, ValueError, OSError):
             pass
         return result
-    except Exception as exc:
+    except (OSError, ValueError, TypeError, KeyError) as exc:
         logger.warning("Не удалось прочитать %s: %s", path, exc)
         try:
             from .product_metrics import save_loaded
 
             save_loaded(False, slot=path.stem)
-        except Exception:
+        except (ImportError, AttributeError, TypeError, ValueError, OSError):
             pass
         return None
 
@@ -293,7 +293,8 @@ def list_saves():
         try:
             with open(path, encoding="utf-8") as f:
                 data = json.load(f)
-        except Exception:
+        except (OSError, ValueError, TypeError) as exc:
+            logger.warning("Сохранение пропущено (%s): %s", path, exc)
             continue
         timestamp = (data or {}).get("updated") or _now()
         out.append(
@@ -321,6 +322,6 @@ def delete_save(slot_name):
         return True
     except FileNotFoundError:
         return False
-    except Exception as exc:
+    except (OSError, TypeError) as exc:
         logger.warning("Не удалось удалить %s: %s", path, exc)
         return False
