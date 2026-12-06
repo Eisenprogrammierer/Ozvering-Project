@@ -193,6 +193,10 @@ class AutomataSnapshotMixin:
         # вернула бы legacy-бэкенд вместо soar/shadow. В ``snapshot()``
         # его нет, чтобы паритет бэкендов сравнивал только симуляцию.
         data["ai_model"] = copy.deepcopy(self.ai_model)
+        # Режим свободного аватара — часть конфигурации партии, а не
+        # симуляции: в ``snapshot()`` его нет, чтобы golden-срез не
+        # менялся от добавления UI-режима.
+        data["free_avatar"] = bool(getattr(self, "free_avatar", False))
         if self.rl_enabled():
             data["rl_preference"] = self._rl_preferences().to_dict()
             pending = getattr(self, "_rl_pending", None)
@@ -405,6 +409,8 @@ class AutomataSnapshotMixin:
         return data
 
     def _load_snapshot_header(self, snapshot):
+        if "free_avatar" in snapshot:
+            self.free_avatar = bool(snapshot.get("free_avatar"))
         self.capability_schema = max(
             1,
             int(

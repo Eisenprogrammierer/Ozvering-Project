@@ -1,0 +1,242 @@
+"""Адаптер дневного мира к кампании автоматов.
+
+Первый срез единого 4-2-1-пути: ``agora_world.json`` превращается в
+данные кампании в памяти. Тесты используют production-контент явными
+путями, потому что общий ``conftest`` подменяет каталоги на фикстуры.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIGS = ROOT / "configs"
+WORLDS = CONFIGS / "worlds"
+
+
+@pytest.fixture
+def world():
+    from campaign.world import load_world
+
+    return load_world(WORLDS / "agora_world.json")
+
+
+def _profile(archetype_id="street_musician", name="Лира"):
+    return {
+        "name": name,
+        "archetype_id": archetype_id,
+        "summary": "Торговый дом · Свобода",
+        "traits": ["Творчество"],
+    }
+
+
+def _start(world):
+    return {
+        "node_id": "agora_street",
+        "office_id": "street_musician",
+    }
+
+
+def test_adapter_builds_campaign_data_from_production_world(world):
+    from campaign.world_campaign import (
+        FREE_AVATAR_ID,
+        FREE_SIDE,
+        world_campaign_data,
+    )
+
+    start = _start(world)
+    data = world_campaign_data(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+
+    scenario = data["scenario"]
+    assert scenario["player_side"] == FREE_SIDE
+    assert scenario["free_avatar"] is True
+    assert data["player_faction_id"] == FREE_SIDE
+    assert data["player_character_id"] == FREE_AVATAR_ID
+
+    polity_ids = {item["id"] for item in world["polities"]}
+    faction_sides = {item["side"] for item in data["factions"]}
+    assert polity_ids <= faction_sides
+    assert FREE_SIDE in faction_sides
+
+    free_faction = next(
+        item for item in data["factions"] if item["side"] == FREE_SIDE
+    )
+    assert [organ["id"] for organ in free_faction["organs"]] == [
+        start["node_id"]
+    ]
+    assert free_faction["organs"][0]["links"] == []
+    assert free_faction["actions"], "свободный житель должен иметь работы"
+
+    avatar = next(
+        item
+        for item in data["characters"]
+        if item["id"] == FREE_AVATAR_ID
+    )
+    assert avatar["side"] == FREE_SIDE
+    assert avatar["name"] == "Лира"
+    assert avatar["post_id"] == start["office_id"]
+    assert avatar["scene_id"] == start["node_id"]
+
+    node_ids = {item["id"] for item in world["nodes"]}
+    for faction in data["factions"]:
+        organ_ids = {organ["id"] for organ in faction["organs"]}
+        assert organ_ids <= node_ids
+        for organ in faction["organs"]:
+            assert set(organ["links"]) <= organ_ids, (
+                faction["side"],
+                organ["id"],
+            )
+
+
+def test_adapter_campaign_starts_and_advances(world):
+    from campaign.world_campaign import (
+        FREE_AVATAR_ID,
+        FREE_SIDE,
+        build_world_campaign,
+    )
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+
+    assert campaign.free_avatar is True
+    assert campaign.player_side == FREE_SIDE
+    assert campaign.player is not None
+    assert campaign.player.side == FREE_SIDE
+    assert campaign.avatar is not None
+    assert campaign.avatar.character_id == FREE_AVATAR_ID
+    assert campaign.avatar.faction_id == FREE_SIDE
+    assert campaign.avatar_character() is not None
+    assert campaign.player.organs
+    assert campaign.avatar_character().campaign_post_id == start["office_id"]
+
+    options = campaign.action_options(FREE_SIDE)
+    assert options, "у свободной стороны должны быть доступные работы"
+    assert any(item["id"] == "inspect" for item in options)
+
+    before = campaign.turn
+    campaign.advance()
+    assert campaign.turn >= before
+    assert campaign.save_snapshot()["free_avatar"] is True
+
+
+def test_free_side_is_not_auto_played(world):
+    from campaign.world_campaign import (
+        FREE_SIDE,
+        build_world_campaign,
+    )
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    hero = campaign.avatar_character()
+    assert hero is not None
+    used_before = dict(campaign.player.action_uses)
+
+    campaign.advance()
+
+    assert campaign.player.side == FREE_SIDE
+    assert dict(campaign.player.action_uses) == used_before
+
+
+def test_adapter_snapshot_roundtrip_keeps_free_avatar(world):
+    from campaign.world_campaign import (
+        FREE_SIDE,
+        build_world_campaign,
+    )
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    campaign.advance()
+    snapshot = campaign.save_snapshot()
+
+    from campaign.automata import AutomataCampaign
+
+    restored = AutomataCampaign(campaign.data, seed=7)
+    restored.load_snapshot(snapshot)
+
+    assert restored.free_avatar is True
+    assert restored.player_side == FREE_SIDE
+    assert restored.avatar_character() is not None
+    assert restored.turn == campaign.turn
+
+
+def test_adapter_rejects_unknown_start_node(world):
+    from campaign.world_campaign import world_campaign_data
+
+    with pytest.raises(ValueError):
+        world_campaign_data(
+            world,
+            profile=_profile(),
+            node_id="missing_node",
+            office_id="street_musician",
+        )
+
+
+def test_adapter_starts_every_archetype_from_free_storyline(world):
+    import json
+
+    from campaign.world_campaign import build_world_campaign
+
+    data = json.loads(
+        (CONFIGS / "storylines" / "agora_campaign.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    entries = data.get("free_start") or {}
+    assert entries
+    for archetype_id, entry in entries.items():
+        campaign = build_world_campaign(
+            world,
+            profile=_profile(archetype_id=archetype_id),
+            node_id=entry["node_id"],
+            office_id=entry["office_id"],
+            seed=7,
+        )
+        hero = campaign.avatar_character()
+        assert hero is not None, archetype_id
+        assert hero.campaign_post_id == entry["office_id"], archetype_id
+        assert campaign.player.organs, archetype_id
+
+
+def test_mapped_action_keeps_static_world_chance(world):
+    from campaign.world_campaign import FREE_SIDE, build_world_campaign
+
+    start = _start(world)
+    campaign = build_world_campaign(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    result = campaign.perform(FREE_SIDE, "inspect")
+    assert result["ok"] is True, result
+    # У ``inspect`` в мире success_chance = 0.78; адаптер переносит его
+    # в логистический ``base`` без наклона, поэтому шанс не меняется.
+    assert result["chance"] == pytest.approx(0.78)
+    assert isinstance(result["success"], bool)

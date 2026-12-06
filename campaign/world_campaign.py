@@ -1,0 +1,477 @@
+"""Адаптер дневного мира к данным кампании автоматов.
+
+Первый срез перехода на единый 4-2-1-движок: содержимое
+``agora_world.json`` превращается в данные кампании (фракции, органы,
+персонажи, работы) **в памяти**. Файлы контента не переписываются, а
+``WorldEngine`` пока остаётся совместимым слоем.
+
+Соответствие сущностей первого среза:
+
+* полития мира → фракция-сторона кампании;
+* узел мира → орган фракции своей политии;
+* должность мира → ``post_id``/``office_id`` персонажа;
+* персонаж мира → ``Character`` кампании;
+* действие мира → работа фракции свободного жителя.
+
+Свободный житель не имеет мандата и лидерства, поэтому получает
+отдельную одноимённую сторону ``free``: в ней только он сам и один
+орган — узел старта. Остальные стороны живут сами, а сторона ``free``
+не автоиграется. Это и есть «бесфракционный аватар» внутри общей
+модели кампании.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Dict, List, Mapping
+
+FREE_SIDE = "free"
+FREE_AVATAR_ID = "free_avatar"
+
+# Домен мира → вид органа кампании. Виды берутся из
+# ``configs/campaigns/base/organ_kinds.json``; неизвестный домен
+# становится ``support``, а не ошибкой контента.
+ORGAN_KIND_BY_DOMAIN = {
+    "order": "command",
+    "meaning": "meaning",
+    "provision": "maintenance",
+    "status": "legitimacy",
+    "knowledge": "information",
+    "care": "care",
+    "exchange": "exchange",
+}
+
+# Домен мира → форма работы кампании. Формы перечислены в
+# ``configs/campaigns/forms.json``.
+FORM_BY_DOMAIN = {
+    "order": "information",
+    "meaning": "meaning",
+    "provision": "provision",
+    "status": "information",
+    "knowledge": "knowledge",
+    "care": "care",
+    "exchange": "exchange",
+}
+
+# Стоимость мира считается в правах/состояниях актора, а кампания — в
+# активах фракции. Первый срез переводит только представимые ключи;
+# остальные не выдумываются и отбрасываются.
+COST_KEY_MAP = {
+    "influence": "influence",
+    "favor": "morale",
+    "evidence": "influence",
+}
+ASSET_KEYS = {
+    "legitimacy",
+    "influence",
+    "cohesion",
+    "supply",
+    "fear",
+    "morale",
+    "energy",
+    "myth",
+}
+
+
+def _as_mapping(value) -> Mapping:
+    return value if isinstance(value, Mapping) else {}
+
+
+def _text(value, default="") -> str:
+    if value is None:
+        return str(default)
+    text = str(value).strip()
+    return text or str(default)
+
+
+def _number(value, default=0.0) -> float:
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return float(default)
+    if math.isnan(result) or math.isinf(result):
+        return float(default)
+    return result
+
+
+def _clamp(value, low=0.0, high=1.0) -> float:
+    return max(low, min(high, _number(value, low)))
+
+
+def _logit(probability) -> float:
+    p = _clamp(probability, 0.01, 0.99)
+    return math.log(p / (1.0 - p))
+
+
+def _node_id(node) -> str:
+    return _text(_as_mapping(node).get("id"))
+
+
+def _polity_side(node) -> str:
+    return _text(_as_mapping(node).get("polity"))
+
+
+def _assets_from_nodes(nodes) -> Dict[str, float]:
+    """Свести статистику узлов в стартовые активы фракции.
+
+    Это проекция первого среза, а не новый баланс: сила узлов мира
+    становится влиянием, легитимность и сцепка переносятся напрямую,
+    богатство — в снабжение. Пустой список даёт нейтральные значения.
+    """
+    items = [dict(node) for node in nodes if isinstance(node, Mapping)]
+    if not items:
+        return {}
+
+    def average(key):
+        values = [
+            _clamp(_as_mapping(node.get("stats")).get(key))
+            for node in items
+        ]
+        return sum(values) / len(values)
+
+    return {
+        "influence": round(average("power"), 6),
+        "legitimacy": round(average("legitimacy"), 6),
+        "cohesion": round(average("cohesion"), 6),
+        "supply": round(average("wealth"), 6),
+        "morale": round(average("cohesion"), 6),
+        "energy": 1.0,
+    }
+
+
+def _organ_from_node(
+    node: Mapping,
+    nodes_by_id: Mapping,
+    side: str,
+    *,
+    isolate: bool = False,
+) -> dict:
+    """Собрать орган кампании из узла мира.
+
+    ``isolate`` обнуляет связи: сторона ``free`` состоит из одного узла и
+    не должна тянуть рёбра в чужую политию.
+    """
+    node_id = _node_id(node)
+    links: List[str] = []
+    if not isolate:
+        parent = _text(node.get("parent"))
+        parent_node = nodes_by_id.get(parent)
+        if parent_node is not None and _polity_side(parent_node) == side:
+            links.append(parent)
+        for other_id, other in nodes_by_id.items():
+            if _text(other.get("parent")) != node_id:
+                continue
+            if _polity_side(other) == side and other_id != node_id:
+                links.append(other_id)
+    return {
+        "id": node_id,
+        "name": _text(node.get("name"), node_id),
+        "kind": ORGAN_KIND_BY_DOMAIN.get(
+            _text(node.get("domain")), "support"
+        ),
+        "description": _text(node.get("description")),
+        "links": sorted(set(links)),
+    }
+
+
+def _translate_cost(raw) -> Dict[str, float]:
+    cost: Dict[str, float] = {}
+    for key, value in _as_mapping(raw).items():
+        mapped = COST_KEY_MAP.get(str(key), str(key))
+        if mapped not in ASSET_KEYS:
+            continue
+        cost[mapped] = cost.get(mapped, 0.0) + _number(value)
+    return {key: round(value, 6) for key, value in cost.items() if value}
+
+
+def _action_form(action: Mapping) -> str:
+    domains = _as_mapping(action.get("actor")).get("domains") or ()
+    for domain in domains:
+        form = FORM_BY_DOMAIN.get(_text(domain))
+        if form:
+            return form
+    return "information"
+
+
+def _action_from_world(action: Mapping, organ_id: str) -> dict:
+    """Перевести действие мира в работу кампании первого среза.
+
+    ``success_chance`` мира — статическая вероятность. В кампании шанс
+    логистический, поэтому она переносится в ``base`` того же значения
+    (``slope = 0``), а не теряется.
+    """
+    action_id = _text(action.get("id"))
+    target = _as_mapping(action.get("target"))
+    chance = _clamp(_number(action.get("success_chance"), 0.5), 0.01, 0.99)
+    return {
+        "id": action_id,
+        "label": _text(action.get("label"), action_id),
+        "description": _text(action.get("description")),
+        "organ_id": organ_id,
+        "target": "rival" if target.get("required") else "self",
+        "cost": _translate_cost(
+            _as_mapping(action.get("cost")).get("player")
+        ),
+        "cooldown": int(_number(action.get("cooldown_days"), 0)),
+        "once": bool(action.get("once", False)),
+        "chance": {
+            "base": round(_logit(chance), 6),
+            "slope": 0.0,
+            "attack": "influence",
+            "defense": "cohesion",
+        },
+        "template": {
+            "form": _action_form(action),
+            "duration": 1.0,
+        },
+        "hints": {"essence": action_id},
+        "ai": bool(action.get("ai", True)),
+        "ai_priority": 1.0,
+    }
+
+
+def _character_from_world(
+    character: Mapping,
+    nodes_by_id: Mapping,
+    fallback_side: str,
+) -> dict:
+    node_id = _text(character.get("node_id"))
+    node = nodes_by_id.get(node_id)
+    side = _polity_side(node) or fallback_side
+    character_id = _text(character.get("id"))
+    return {
+        "id": "world_%s" % character_id,
+        "name": _text(character.get("name"), character_id),
+        "side": side,
+        "archetype": "citizen",
+        "force": 5.0,
+        "post_id": _text(character.get("role")),
+        "scene_id": node_id,
+        "description": _text(character.get("description")),
+        "needs": {},
+        "personality": {},
+    }
+
+
+def _avatar_character(
+    profile: Mapping,
+    *,
+    node_id: str,
+    office_id: str,
+) -> dict:
+    name = _text(profile.get("name"), "Свободный житель")
+    return {
+        "id": FREE_AVATAR_ID,
+        "name": name,
+        "side": FREE_SIDE,
+        "archetype": _text(profile.get("archetype_id"), "citizen"),
+        "force": 10.0,
+        "post_id": office_id,
+        "office_id": office_id,
+        "scene_id": node_id,
+        "description": _text(profile.get("summary")),
+        "needs": {},
+        "personality": {},
+    }
+
+
+def world_campaign_data(
+    world,
+    *,
+    profile=None,
+    node_id=None,
+    office_id=None,
+    seed=7,
+    include_actions=True,
+):
+    """Собрать данные кампании из конфига дневного мира.
+
+    Функция не меняет ``world`` и не читает файлы: это чистый адаптер
+    между двумя формами контента. Ошибки формы (нет узлов, нет стартового
+    узла) поднимаются как ``ValueError``, чтобы тест или загрузчик не
+    играли в молча другой мир.
+    """
+    world = dict(world or {})
+    profile = dict(profile or {})
+    nodes = [
+        dict(item)
+        for item in (world.get("nodes") or ())
+        if isinstance(item, Mapping) and _node_id(item)
+    ]
+    if not nodes:
+        raise ValueError("в мире нет узлов")
+    nodes_by_id = {_node_id(item): item for item in nodes}
+    polities = [
+        dict(item)
+        for item in (world.get("polities") or ())
+        if isinstance(item, Mapping) and _text(item.get("id"))
+    ]
+    if not polities:
+        # Мир без политий всё равно должен подниматься: единственная
+        # сторона собирается из polity первого узла или из ``world``.
+        fallback = _polity_side(nodes[0]) or "world"
+        polities = [{"id": fallback, "label": fallback}]
+    polity_ids = [_text(item.get("id")) for item in polities]
+
+    start_node_id = _text(node_id) or _node_id(nodes[0])
+    if start_node_id not in nodes_by_id:
+        raise ValueError("стартовый узел %r отсутствует" % start_node_id)
+    start_node = nodes_by_id[start_node_id]
+    start_polity = _polity_side(start_node)
+    if start_polity not in polity_ids:
+        start_polity = polity_ids[0]
+
+    factions: List[dict] = []
+    for polity in polities:
+        side = _text(polity.get("id"))
+        polity_nodes = [
+            item for item in nodes if _polity_side(item) == side
+        ]
+        organs = [
+            _organ_from_node(item, nodes_by_id, side)
+            for item in polity_nodes
+        ]
+        rival = next((item for item in polity_ids if item != side), side)
+        factions.append(
+            {
+                "side": side,
+                "id": side,
+                "name": _text(polity.get("label"), side),
+                "kind": _text(polity.get("kind"), "state"),
+                "assets": _assets_from_nodes(polity_nodes),
+                "organs": organs,
+                "actions": [],
+                "rival_side": rival,
+            }
+        )
+
+    free_actions = []
+    if include_actions:
+        free_actions = [
+            _action_from_world(item, start_node_id)
+            for item in (world.get("actions") or ())
+            if isinstance(item, Mapping) and _text(item.get("id"))
+        ]
+    free_name = _text(profile.get("name"), "Свободный житель")
+    factions.append(
+        {
+            "side": FREE_SIDE,
+            "id": FREE_SIDE,
+            "name": free_name,
+            "kind": "free",
+            "assets": _assets_from_nodes([start_node]),
+            "organs": [
+                _organ_from_node(
+                    start_node, nodes_by_id, FREE_SIDE, isolate=True
+                )
+            ],
+            "actions": free_actions,
+            "rival_side": start_polity,
+        }
+    )
+
+    characters: List[dict] = [
+        _character_from_world(item, nodes_by_id, start_polity)
+        for item in (world.get("characters") or ())
+        if isinstance(item, Mapping) and _text(item.get("id"))
+    ]
+    avatar = _avatar_character(
+        profile, node_id=start_node_id, office_id=_text(office_id)
+    )
+    characters.append(avatar)
+
+    speeds = []
+    for value in world.get("time_speeds") or (1, 2, 4, 8):
+        speed = _number(value, 0.0)
+        if speed >= 1.0 and speed not in speeds:
+            speeds.append(speed)
+    if not speeds:
+        speeds = [1.0]
+    cycle_seconds = max(
+        1.0, _number(world.get("seconds_per_day"), 86400.0)
+    )
+    scenario = {
+        "mode": "automata",
+        "player_side": FREE_SIDE,
+        "enemy_side": start_polity,
+        "free_avatar": True,
+        "cycle_limit": 0,
+        "rivals": {FREE_SIDE: start_polity},
+        "realtime": {
+            "cycle_seconds": cycle_seconds,
+            "turn_seconds": cycle_seconds,
+            "speeds": speeds,
+        },
+        "ai_model": {"works_per_tick": 1},
+    }
+    return {
+        "schema": 1,
+        "template_id": "agora_free",
+        "preset_id": "agora_free",
+        "title": _text(world.get("title"), "Свободный мир"),
+        "description": _text(world.get("subtitle")),
+        "seed": int(_number(seed, 7)),
+        "role_id": "free_citizen",
+        "leadership": "none",
+        "player": {
+            "role_id": "free_citizen",
+            "faction_id": FREE_SIDE,
+            "character_id": FREE_AVATAR_ID,
+            "leadership": "none",
+        },
+        "player_faction_id": FREE_SIDE,
+        "player_character_id": FREE_AVATAR_ID,
+        "player_identity": dict(profile),
+        "avatar": {
+            "schema": 1,
+            "character_id": FREE_AVATAR_ID,
+            "faction_id": FREE_SIDE,
+            "office_id": _text(office_id),
+            "scene_id": start_node_id,
+            "control_mode": "direct",
+        },
+        "factions": factions,
+        "characters": characters,
+        "organizations": [],
+        "automata": [],
+        "environment": {},
+        "events": {},
+        "playwright": {},
+        "scenario": scenario,
+        "map": {},
+    }
+
+
+def build_world_campaign(
+    world,
+    *,
+    profile=None,
+    node_id=None,
+    office_id=None,
+    seed=7,
+    include_actions=True,
+):
+    """Собрать ``AutomataCampaign`` из дневного мира.
+
+    Импорт ленивый: адаптер данных не должен тянуть движок кампании в
+    тестах и инструментах, которым нужна только форма.
+    """
+    from .automata import AutomataCampaign
+
+    data = world_campaign_data(
+        world,
+        profile=profile,
+        node_id=node_id,
+        office_id=office_id,
+        seed=seed,
+        include_actions=include_actions,
+    )
+    return AutomataCampaign(data, seed=seed)
+
+
+__all__ = [
+    "FREE_AVATAR_ID",
+    "FREE_SIDE",
+    "build_world_campaign",
+    "world_campaign_data",
+]

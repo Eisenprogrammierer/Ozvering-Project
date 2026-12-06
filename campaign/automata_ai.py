@@ -1424,7 +1424,9 @@ class AutomataAIMixin:
                 )
         if player_action:
             self.perform(self.player_side, player_action, target=target)
-        else:
+        elif not getattr(self, "free_avatar", False):
+            # Свободный житель управляет только аватаром: в его отсутствие
+            # сторона ждёт решения игрока, а не действует сама.
             self._auto_play_side(self.player_side)
         return self._resolve_cycle()
 

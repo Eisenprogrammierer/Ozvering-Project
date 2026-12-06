@@ -181,6 +181,9 @@ class AutomataCampaign(
         self._npc_tick_spent_ms = 0.0
         self.player_side = str(scenario.get("player_side") or "red")
         self.rival_side = str(scenario.get("enemy_side") or "blue")
+        # Свободный житель управляет только аватаром, а не всей стороной:
+        # его сторона не автоиграется, остальные фракции живут сами.
+        self.free_avatar = bool(scenario.get("free_avatar", False))
         self.model = dict(MODEL_DEFAULTS)
         self.model.update(
             {
