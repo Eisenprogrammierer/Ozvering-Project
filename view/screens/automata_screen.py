@@ -12,6 +12,7 @@ import pygame
 
 from ..ui.screen_manager import BaseScreen
 from ..ui.text_layout import fit_line, wrap_text
+from ozvering_i18n import tr
 from view.support.log_journal import get_logger
 from view.support.metrics import (
     amount_phrase,
@@ -115,7 +116,9 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         rival = self.campaign.rival
         basis = str(rules.get("score_basis") or "assets")
         basis_label = (
-            "прогрессу" if basis == "progress" else "взвешенной оценке"
+            tr("прогрессу", "progress")
+            if basis == "progress"
+            else tr("взвешенной оценке", "weighted score")
         )
         if rival is not None and rules.get("score_margin") is not None:
             parts.append(
@@ -132,7 +135,7 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         ) or {}
         labels = _asset_labels(self._player())
         limits = [
-            "%s ≤ %.2f" % (labels.get(str(key), key), float(value))
+            "%s <= %.2f" % (labels.get(str(key), key), float(value))
             for key, value in defeat.items()
         ]
         if limits:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ozvering_i18n import translate_text
+
 from .dispatch_support import (
     _as_mapping,
     _clamp,
@@ -76,7 +78,9 @@ class BriefingMixin:
                 )
                 if _number(value) >= threshold:
                     heavy.append(
-                        str(getattr(meta, "label", key) or key)
+                        translate_text(
+                            str(getattr(meta, "label", key) or key)
+                        )
                     )
             if heavy:
                 lines.append("Тяготит: %s." % ", ".join(heavy[:2]))

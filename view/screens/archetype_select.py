@@ -376,7 +376,7 @@ class ArchetypeSelectScreen(BaseScreen):
         )
         screen.blit(title, title.get_rect(center=(640, 94)))
         subtitle = self.app.font_small.render(
-            "Кем был герой до власти? TAB — фильтр, ↑/↓ — выбор.",
+            "Кем был герой до власти? TAB — фильтр, стрелки — выбор.",
             True,
             MUTED,
         )

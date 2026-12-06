@@ -495,7 +495,7 @@ class RoleSelectScreen(BaseScreen):
         title = self.app.font_title.render("Выбор роли", True, (220, 220, 230))
         screen.blit(title, title.get_rect(center=(640, 94)))
         subtitle = self.app.font_small.render(
-            "Кем вы входите в кампанию? TAB — фильтр, ↑/↓ — выбор.",
+            "Кем вы входите в кампанию? TAB — фильтр, стрелки — выбор.",
             True,
             MUTED,
         )

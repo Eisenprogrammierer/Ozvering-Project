@@ -205,13 +205,27 @@ def translate_text(text):
         for regex, tokens, target, _length in _patterns or ():
             result = _apply_pattern(regex, tokens, target, text)
             if result is not None:
-                return result
-    for separator in (": ", " — ", " – "):
-        if separator in text:
-            head, tail = text.split(separator, 1)
-            head_translated = catalog.get(head)
-            if head_translated is not None:
-                return "%s%s%s" % (head_translated, separator, tail)
+                if not _CYRILLIC.search(result):
+                    return result
+                text = result
+                break
+    split = None
+    for separator in (": ", " — ", " – ", " · "):
+        index = text.find(separator)
+        if index > 0 and (split is None or index < split[0]):
+            split = (index, separator)
+    if split is not None:
+        index, separator = split
+        head = text[:index]
+        tail = text[index + len(separator):]
+        head_translated = translate_text(head)
+        tail_translated = translate_text(tail)
+        if head_translated != head or tail_translated != tail:
+            return "%s%s%s" % (
+                head_translated,
+                separator,
+                tail_translated,
+            )
     parts = text.rsplit(" ", 1)
     if len(parts) == 2 and parts[1].replace(".", "", 1).isdigit():
         head_translated = catalog.get(parts[0])
