@@ -8,6 +8,12 @@
 > and [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md). The current flow is not the
 > target one. Day and organization formulas are in
 > [`FORMULAS.md`](FORMULAS.md) §6–§9.
+>
+> Free life can already be assembled on the shared campaign:
+> `campaign/world_campaign.py` turns the world config into `AutomataCampaign`
+> data, and `campaign/free_facade.py` repeats the `WorldEngine` API needed by
+> the screen. The screens still run on `WorldEngine`; switching them is a
+> separate slice.
 
 The document describes the main flow of the day-based world: the player creates
 a person, takes an office inside a chosen automaton and acts in a world where
@@ -30,6 +36,17 @@ strategy "Charter of Agora"; that flow remains legacy.
   The production world is `configs/worlds/agora_world.json` (44 nodes,
   72 offices, 65 actions after merging `action_catalogs`, `norms`,
   `sandbox`).
+* **Transition to the shared campaign.** `campaign/world_campaign.py`
+  assembles `AutomataCampaign` from `agora_world.json`: polity → side,
+  node → organ and scene, office → post, character → `Character`, action →
+  work. The free resident gets the `free` side, which is not auto-played.
+  `campaign/free_facade.py` (characters — `campaign/free_characters.py`)
+  repeats the API the screen needs: day, scenes, posts, actions, items,
+  journal, relations, cards and conversations, snapshot. Parity with
+  `WorldEngine` is locked by `tests/test_world_campaign.py` and
+  `tests/test_free_facade.py`. The screens are still on `WorldEngine`;
+  the intraday `tick`, coalitions, LOD and storyline chapters are not
+  ported yet.
 * `world_actor` is the role of the test fixtures
   (`tests/fixtures/content/configs/roles/roles.json`): full biography,
   choice of automaton and office, the same `WorldEngine`. The compact test
@@ -346,6 +363,9 @@ Storyline conditions read the world snapshot:
 | `configs/campaigns/forms.json` | manifest of work forms and allowed addressees |
 | `configs/worlds/biography.json` | tables of origin, skills, traits and relations |
 | `campaign/world.py` | profile, hierarchy, validator, world turn, characters, items, scenes, career, snapshots |
+| `campaign/world_campaign.py` | world-to-campaign adapter and the `free` side |
+| `campaign/free_facade.py` | free-life facade over `AutomataCampaign` |
+| `campaign/free_characters.py` | cards, relations and conversations of the facade |
 | `campaign/scenes.py` | `SceneSpec`/`LocalPublic`/`SceneCatalog`: scene loading, entry/exit, time |
 | `campaign/clock.py` | campaign background clock, offline catch-up and auto-pause reasons |
 | `view/screens/character_creation.py` | biography and profile assembly |
@@ -405,12 +425,15 @@ icons follow the same rules. File names are described in
 
 ```bash
 pytest -q tests/test_world.py
+pytest -q tests/test_world_campaign.py tests/test_free_facade.py
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
   python -m pytest -q tests/test_view_world.py
 ```
 
-The tests check the seven domains, several polities and different hierarchy
-depths, profile assembly, office availability, refusal reasons, powers, resources,
+The adapter and the facade are checked against `WorldEngine` on nodes,
+posts, characters and conversations. The tests check the seven domains,
+several polities and different hierarchy depths, profile assembly, office
+availability, refusal reasons, powers, resources,
 actions of all nodes per turn, determinism, promotion/transfer, dismissal as a
 role change, grace collapse, the infinite horizon, narrative endings,
 `advance_days`, the background clock and offline catch-up, character

@@ -21,6 +21,10 @@
 | Кампания автоматов | фракции, органы, работы, BDI персонажей, реальное время | `campaign/automata.py`, `configs/campaigns/` |
 | Дневной мир (`free_citizen`/`world_actor`) | должности, свободная жизнь, `WorldEngine` | `campaign/world.py`, `configs/worlds/` |
 
+Свободный режим переводится на общую кампанию: `campaign/world_campaign.py`
+собирает её данные, `campaign/free_facade.py` повторяет API; экраны пока
+работают на `WorldEngine`.
+
 Боевые `warfare*.py` и `lod.py` удалены. Полный легаси-движок архивно лежит
 в `experiments/simulation.py` и активными слоями не используется; персонаж
 кампании живёт в `campaign/agent_model.py`. Целевая модель и текущая

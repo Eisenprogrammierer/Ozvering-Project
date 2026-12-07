@@ -11,6 +11,12 @@
 
 ## 1. Campaign, time and work
 
+- [ ] **Move the free-mode screens to the shared campaign.**
+  `campaign/world_campaign.py` and `campaign/free_facade.py` already repeat
+  nodes, posts, scenes, items, journal, characters and conversations. What
+  remains is to switch `WorldScreen` and saving to the facade, then take
+  `WorldEngine` out of free mode. Criterion: a free game runs through
+  `AutomataCampaign`, and `test_free_mode.py` plus the parity tests are green.
 - [ ] Fill `assets/images/characters/` with real portraits; for now these are
   placeholders.
 

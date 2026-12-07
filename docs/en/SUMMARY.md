@@ -23,6 +23,10 @@ Three layers coexist and do not mix:
 | Automata campaign | factions, organs, works, character BDI, real time | `campaign/automata.py`, `configs/campaigns/` |
 | Day world (`free_citizen`/`world_actor`) | positions, free life, `WorldEngine` | `campaign/world.py`, `configs/worlds/` |
 
+Free mode is being moved to the shared campaign: `campaign/world_campaign.py`
+assembles its data, `campaign/free_facade.py` repeats the API; the screens
+still run on `WorldEngine`.
+
 The combat `warfare*.py` and `lod.py` are removed. The full legacy engine is
 archived in `experiments/simulation.py` and is not used by the active layers;
 the campaign character lives in `campaign/agent_model.py`. The target model and

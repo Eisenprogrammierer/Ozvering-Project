@@ -3,10 +3,12 @@
 **Status:** the main project document and navigation map. The decisions below
 are agreed with the project author. Implementation of the target model has
 begun: there is a vertical slice `core41`, the active arena runtime, the layer
-of trainable agents `agents` and the dialogue layer `campaign/dialogue/`; the
-full migration of the world is not yet complete.
+of trainable agents `agents` and the dialogue layer `campaign/dialogue/`; free
+mode is already assembled by the `campaign/world_campaign.py` adapter and the
+`campaign/free_facade.py` facade, but the screens still run on `WorldEngine`,
+and the full migration of the world is not yet complete.
 
-**Date:** 2026-12-06.
+**Date:** 2026-12-07.
 
 **Formulas:** exact formulas, units, examples and code references are collected
 in [`FORMULAS.md`](FORMULAS.md). This document gives only a summary and a route
@@ -121,6 +123,7 @@ The game is `python3 main.py --view`.
 | Nodes, offices, world actions | world | `campaign/world.py`, `campaign/actions.py` · `configs/worlds/agora_world.json`, `configs/worlds/actions/*.json`, `configs/campaigns/forms.json`, `configs/worlds/agora_strategies.json`, fixtures · `test_world.py`, `test_action_catalog.py`, `test_world_primitives.py`, `test_items.py`, `test_free_mode.py` · [`WORLD.md`](WORLD.md), [`CONTENT.md`](CONTENT.md) |
 | World canon of forms: kinds, social strata, personality sections, skills, circles | world | `campaign/canon.py` (single source), `campaign/world_support.py` (re-export) · skill labels and world data in `configs/worlds/*.json` · `test_canon.py` · [`WORLD.md`](WORLD.md) |
 | Character `E/F/H`, BDI and action budget | world | `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`, `campaign/projections.py` · `bdi_routine` in `configs/worlds/agora_world.json` · `test_projections.py`, `test_campaign_energy.py`, `test_world_needs.py` · [`WORLD.md`](WORLD.md) |
+| Transition of free mode to the campaign | world | `campaign/world_campaign.py`, `campaign/free_facade.py`, `campaign/free_characters.py` · `configs/worlds/agora_world.json` · `test_world_campaign.py`, `test_free_facade.py` · [`WORLD.md`](WORLD.md) §1 |
 | Relations and obligations | world | `campaign/relations.py`, `campaign/obligations.py` · — · `test_campaign_relations.py` · [`FORMULAS.md`](FORMULAS.md) §2.3 |
 | Values and coalitions | world | `campaign/values.py`, `campaign/coalitions.py` · `values`/`coalitions` blocks of the world · `test_campaign_values.py`, `test_campaign_coalitions.py` · [`FORMULAS.md`](FORMULAS.md) §8 |
 | Economy, poverty, credit | world | `campaign/economy.py` · `economy` block of the world · `test_campaign_economy.py` · [`FORMULAS.md`](FORMULAS.md) §7 |

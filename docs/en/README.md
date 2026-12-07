@@ -50,7 +50,9 @@ SDL drivers.
 * **Day-based world.** An infinite sandbox of an officeholder on `WorldEngine`:
   seven domains — order, meaning, provision, status, knowledge, care and
   exchange. Time moves on its own, the career includes promotion, transfer and
-  dismissal, and unavailable actions are labelled with their reason.
+  dismissal, and unavailable actions are labelled with their reason. Free mode
+  is being moved to the shared campaign (`campaign/world_campaign.py`,
+  `campaign/free_facade.py`).
 * **LINK chat.** Free text is parsed locally, with no cloud and no external
   models. The interlocutor answers using relations, beliefs, conversation
   memory and their own position; key phrases are translated into English.

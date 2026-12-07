@@ -8,7 +8,9 @@
 > capability → `Work` → обработчик получателя → `WorkReport` →
 > проекции. Именованные работы сохраняются как шаблоны возможностей;
 > эффект вычисляет `configs/campaigns/base/handlers/*.json`. Дневной мир
-> пока остаётся отдельным конвейером (фаза 4b). Статус —
+> пока остаётся отдельным конвейером (фаза 4b). Свободный режим уже
+> собирается на кампании адаптером `campaign/world_campaign.py` и фасадом
+> `campaign/free_facade.py`; экраны пока работают на `WorldEngine`. Статус —
 > [`WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) §2, разбор —
 > [`WORK_MECHANIC_GAP.md`](history/WORK_MECHANIC_GAP.md) §0.1.
 
@@ -889,7 +891,9 @@ capability (JSON)
 износ органа расходуются независимо от исхода.
 
 **Что осталось.** Дневной мир (`WorldEngine.execute`) сохраняет отдельный
-конвейер `immediate/success/failure` — это фаза 4b и GAP-11. Квинтуплы
+конвейер `immediate/success/failure` — это фаза 4b и GAP-11. Экраны
+свободного режима ещё не переключены на `FreeWorldFacade`, поэтому
+`WorldEngine` остаётся рабочим слоем. Квинтуплы
 `configs/naming/interactions` не подключены (GAP-12); шанс по-прежнему
 считается по паре активов из блока `chance` плюс сдвигу отношений
 (GAP-05, частично). Реестр `PAYLOAD_KINDS` уже читается из

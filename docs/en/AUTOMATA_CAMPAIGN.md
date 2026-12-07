@@ -7,8 +7,11 @@
 > [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) §2.1/§2.2/§3.3/§5:
 > capability → `Work` → recipient's handler → `WorkReport` →
 > projections. Named works are preserved as capability templates;
-> the effect is computed by `configs/campaigns/base/handlers/*.json`. The daily world
-> so far remains a separate pipeline (phase 4b). Status —
+> the effect is computed by
+> `configs/campaigns/base/handlers/*.json`. The daily world so far remains a
+> separate pipeline (phase 4b). Free mode is already assembled on the campaign
+> by `campaign/world_campaign.py` and `campaign/free_facade.py`; the screens
+> still run on `WorldEngine`. Status —
 > [`WORK_MECHANIC_PLAN.md`](../history/WORK_MECHANIC_PLAN.md) §2, analysis —
 > [`WORK_MECHANIC_GAP.md`](../history/WORK_MECHANIC_GAP.md) §0.1.
 
@@ -887,7 +890,9 @@ on success and takes `essence` from the trace (§3.0.1). The price, cooldown, li
 wear of the organ are spent regardless of the outcome.
 
 **What remains.** The daily world (`WorldEngine.execute`) keeps a separate
-pipeline `immediate/success/failure` — this is phase 4b and GAP-11. The quintuples
+pipeline `immediate/success/failure` — this is phase 4b and GAP-11. The free
+mode screens are not switched to `FreeWorldFacade` yet, so `WorldEngine`
+remains the working layer. The quintuples
 `configs/naming/interactions` are not connected (GAP-12); the chance is still
 computed from a pair of assets from the `chance` block plus a relation shift
 (GAP-05, partially). The registry `PAYLOAD_KINDS` is already read from
