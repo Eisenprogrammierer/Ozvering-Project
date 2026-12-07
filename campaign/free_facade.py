@@ -13,18 +13,18 @@
 
 Персонажи и разговоры живут в ``free_characters.FreeCharacterMixin``:
 фасад подмешивает слой, а контент и чувства читает из мира и общего
-``RelationStore``. Внутридневной ``tick`` — следующий слой.
+``RelationStore``. ``tick`` реализует внутридневной слот A5 с очередью
+намерений ``IntentQueue`` и автономными ходами узлов.
 """
 
 from __future__ import annotations
 
 import math
-import time
 from typing import Mapping
 
 from . import logbook as _logbook
 from .clock import SLOTS_PER_DAY
-from .planner import SLOTS_MAX, _as_slot
+from .planner import IntentQueue, SLOTS_MAX
 from .relations import (
     relation_axis_labels_from_config,
     relation_axis_short_labels_from_config,
@@ -38,6 +38,7 @@ from .free_characters import (
     PERSONAL_RESOURCES,
     FreeCharacterMixin,
 )
+from .free_time import FreeTimeMixin
 from .world_campaign import (
     FREE_SIDE,
     build_world_campaign,
@@ -90,7 +91,7 @@ def _number(value, default=0.0) -> float:
     return result
 
 
-class FreeWorldFacade(FreeCharacterMixin):
+class FreeWorldFacade(FreeCharacterMixin, FreeTimeMixin):
     """Свободная жизнь на общей модели кампании.
 
     Конструктор принимает уже проверенный конфиг мира (``load_world``),
@@ -146,6 +147,13 @@ class FreeWorldFacade(FreeCharacterMixin):
             "nodes_skipped": 0,
             "nodes_acted": 0,
         }
+        # Очередь намерений (IntentQueue): отложенные действия игрока/NPC,
+        # исполняемые в начале соответствующего дня. Независима от такта
+        # организаций AutomataCampaign.
+        self.intents = IntentQueue()
+        # Узлы, которые уже совершили автономный ход в текущий день,
+        # чтобы не опрашивать их повторно в рамках одного дня.
+        self.node_action_day: dict = {}
         if snapshot:
             self.load_snapshot(snapshot)
 
@@ -1200,14 +1208,24 @@ class FreeWorldFacade(FreeCharacterMixin):
         """Прожить один день кампании и вернуть сводку для экрана."""
         if self.finished:
             return {"ok": False, "reason": "кампания завершена"}
+        events = []
+        # 1. Просроченные намерения (долг) — исполняются первыми.
+        events.extend(self._run_overdue())
+        # 2. Все намерения на текущий день (полный слот).
+        events.extend(self._run_intents(max_slot=SLOTS_MAX))
+        # 3. Автономные ходы всех узлов за день.
+        events.extend(self._run_node_actions(max_slot=None))
+        # 4. Такт кампании (организации, ИИ фракций, события, процессы).
         before = len(self.campaign.events)
         self.campaign.advance_simulation(
             self.seconds_per_day, tick=True
         )
+        events.extend(list(self.campaign.events[before:]))
         # Материализуем дневной сброс сразу: иначе снимок до первого
         # чтения ``actions_left`` сохранил бы вчерашний остаток.
         self.campaign.avatar_actions_left()
-        events = list(self.campaign.events[before:])
+        # Сброс отслеживания автономных ходов узлов на следующий день.
+        self.node_action_day = {}
         summary = "Мир сделал ход: %d событий." % len(events)
         result = {
             "ok": True,
@@ -1251,35 +1269,6 @@ class FreeWorldFacade(FreeCharacterMixin):
                 break
         return results
 
-    def tick(self, max_slot=SLOTS_MAX):
-        """Внутридневной тик планировщика (A5) для свободного режима.
-
-        Продвигает кампанию на один внутридневной слот (доля суток) и
-        исполняет намерения игрока/NPC плюс автономные ходы узлов за этот
-        период. Не двигает сутки — полный цикл дня делает
-        ``end_day()``. Возвращает список событий за слот, чтобы
-        ``WorldScreen`` мог отразить их в сообщении «Внутри дня».
-
-        Статистика ``tick_stats`` дублирует contract ``WorldEngine.tick``
-        для наблюдаемости UI: ``ticks``, ``intents``, ``last_cost``,
-        ``last_slot``. Кампания не моделирует слоты явно (организационный
-        интервал = сутки), поэтому ``nodes_considered`` /
-        ``nodes_skipped`` / ``nodes_acted`` остаются нулевыми — автономные
-        ходы узлов обрабатываются внутри ``campaign.advance_simulation``.
-        """
-        if self.finished:
-            return []
-        started = time.perf_counter()
-        self.tick_stats["ticks"] += 1
-        self.tick_stats["last_slot"] = _as_slot(max_slot)
-        slot_seconds = self.seconds_per_day / max(SLOTS_PER_DAY, 1)
-        before = len(self.campaign.events)
-        self.campaign.advance_simulation(slot_seconds, tick=True)
-        events = list(self.campaign.events[before:])
-        self.tick_stats["intents"] += len(events)
-        self.tick_stats["last_cost"] = time.perf_counter() - started
-        return events
-
     # ------------------------------------------------------------------
     # Снимок
     # ------------------------------------------------------------------
@@ -1297,6 +1286,8 @@ class FreeWorldFacade(FreeCharacterMixin):
             "dismissed": self._dismissed,
             "horizon_passed": self._horizon_passed,
             "day_override": self._day_override,
+            "intents": self.intents.to_list(),
+            "node_action_day": dict(self.node_action_day),
             "campaign": self.campaign.save_snapshot(),
         }
 
@@ -1317,6 +1308,17 @@ class FreeWorldFacade(FreeCharacterMixin):
         self._dismissed = bool(data.get("dismissed", False))
         self._horizon_passed = bool(data.get("horizon_passed", False))
         self._day_override = data.get("day_override")
+        # Восстановить очередь намерений и отслеживание узлов.
+        intents_data = data.get("intents")
+        if isinstance(intents_data, list):
+            self.intents.load(intents_data)
+        node_action_day = data.get("node_action_day")
+        if isinstance(node_action_day, dict):
+            self.node_action_day = {
+                str(k): int(v) for k, v in node_action_day.items()
+            }
+        else:
+            self.node_action_day = {}
         self._items = None
         self._invalidate()
         return self
