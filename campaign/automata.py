@@ -254,6 +254,7 @@ class AutomataCampaign(
             self.story_engine = None
         self.obligations = ObligationLedger()
         self.relations = RelationStore.from_config(_relation_model(data))
+        self._seed_scene_relations()
         self.dispatch = ReportDispatcher(self, _dispatch_config(data))
         self.order_model = _order_model(data)
         self.last_order_result = None

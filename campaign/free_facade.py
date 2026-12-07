@@ -35,6 +35,14 @@ from .world_campaign import (
 
 SCHEMA = 1
 
+ORGANIZATION_CATEGORIES = {
+    "allied": "союзные",
+    "hostile": "враждебные",
+    "neutral": "нейтральные",
+}
+RELATION_ALLIED = 0.22
+RELATION_HOSTILE = -0.15
+
 DEFAULT_STAT_LABELS = {
     "power": "сила",
     "wealth": "казна",
@@ -261,6 +269,9 @@ class FreeWorldFacade:
     def node_order(self):
         return [item["id"] for item in self._node_catalog()]
 
+    def sorted_nodes(self):
+        return list(self._node_catalog())
+
     def node(self, node_id):
         node_id = _text(node_id)
         for item in self._node_catalog():
@@ -359,6 +370,78 @@ class FreeWorldFacade:
 
     def relation_axes(self, source_id, target_id):
         return self.campaign.relations.axes_for(source_id, target_id)
+
+    def relation(self, source_id, target_id):
+        """Скалярная близость узлов (ось ``affinity``)."""
+        return round(
+            _number(
+                self.campaign.relations.value(
+                    source_id, target_id, "affinity"
+                )
+            ),
+            6,
+        )
+
+    def node_path(self, node_id):
+        """Путь от корня до узла; пустой список для неизвестного id."""
+        path = []
+        seen = set()
+        node = self.node(node_id)
+        while node is not None and node["id"] not in seen:
+            path.append(node)
+            seen.add(node["id"])
+            node = self.node(node.get("parent"))
+        return list(reversed(path))
+
+    def node_depth(self, node_id):
+        return max(0, len(self.node_path(node_id)) - 1)
+
+    def is_descendant(self, node_id, ancestor_id):
+        node = self.node(node_id)
+        while node is not None:
+            if node["id"] == ancestor_id:
+                return _text(node_id) != _text(ancestor_id)
+            node = self.node(node.get("parent"))
+        return False
+
+    def organization_category(self, node_id):
+        """Категория узла для таба организаций.
+
+        Правила те же, что в ``WorldEngine``: своя структура и потомки
+        союзны, близкая связь делает союз, враждебная — врагом, остальное
+        нейтрально. Связи читаются из общего ``RelationStore``.
+        """
+        node = self.node(node_id)
+        if node is None:
+            return ""
+        if not self.attached:
+            return "neutral"
+        if node["id"] == self.player_node_id:
+            return "allied"
+        if _text(node.get("kind")) == "asset":
+            return ""
+        if self.is_descendant(node["id"], self.player_node_id):
+            return "allied"
+        relation = self.relation(self.player_node_id, node["id"])
+        if relation >= RELATION_ALLIED:
+            return "allied"
+        if relation <= RELATION_HOSTILE:
+            return "hostile"
+        return "neutral"
+
+    def organization_groups(self):
+        groups = {key: [] for key in ORGANIZATION_CATEGORIES}
+        for node_id in self.node_order:
+            node = self.node(node_id)
+            if (
+                _text(node.get("kind")) == "asset"
+                and node["id"] != self.player_node_id
+            ):
+                continue
+            category = self.organization_category(node["id"])
+            if category:
+                groups[category].append(node)
+        return groups
 
     def domain_label(self, domain_id):
         domain_id = _text(domain_id)

@@ -98,6 +98,40 @@ class AutomataCoreMixin:
             if machines:
                 self.organ_machines[side] = machines
 
+    def _seed_scene_relations(self):
+        """Перенести отношения узлов мира в общее хранилище связей.
+
+        Сцены — статичные места, но связи между ними живут в том же
+        ``RelationStore``, что и личные отношения персонажей: узел и
+        персонаж — просто разные идентификаторы субъекта. Повторная
+        загрузка снимка перезаписывает эти значения сохранёнными.
+        """
+        for scene in self.data.get("scenes") or ():
+            if not isinstance(scene, Mapping):
+                continue
+            source = _text(scene.get("id"))
+            if not source:
+                continue
+            scalar = _as_mapping(scene.get("relations"))
+            axes = _as_mapping(scene.get("relation_axes"))
+            targets = list(axes) + [
+                key for key in scalar if key not in axes
+            ]
+            for target in targets:
+                target = _text(target)
+                if not target or target == source:
+                    continue
+                values = {
+                    str(axis): _number(value)
+                    for axis, value in _as_mapping(
+                        axes.get(target)
+                    ).items()
+                }
+                if "affinity" not in values and target in scalar:
+                    values["affinity"] = _number(scalar.get(target))
+                if values:
+                    self.relations.set(source, target, values)
+
     def _seed_personal_relations(self):
         """Развернуть личные роли персонажей в отношения и обязательства.
 

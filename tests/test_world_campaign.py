@@ -598,3 +598,45 @@ def test_free_career_survives_snapshot(world):
     assert target not in {
         row["post_id"] for row in restored.vacancy_board(FREE_SIDE)
     }
+
+
+def test_scenes_keep_world_relations(world):
+    from campaign.world_campaign import _scenes_from_world
+
+    nodes = [dict(node) for node in world["nodes"]]
+    source = nodes[0]["id"]
+    nodes[0]["relations"] = {"agora_watch": 0.3}
+    nodes[0]["relation_axes"] = {
+        "agora_watch": {"affinity": 0.3, "trust": 0.2}
+    }
+
+    scenes = {scene["id"]: scene for scene in _scenes_from_world(nodes)}
+    scene = scenes[source]
+    assert scene["relations"] == {"agora_watch": 0.3}
+    assert scene["relation_axes"]["agora_watch"]["trust"] == 0.2
+
+
+def test_campaign_seeds_node_relations_into_shared_store(world):
+    import copy
+
+    from campaign.world_campaign import build_world_campaign
+
+    config = copy.deepcopy(world)
+    for node in config["nodes"]:
+        if node["id"] == "agora_street":
+            node["relations"] = {"agora_watch": 0.4}
+            node["relation_axes"] = {
+                "agora_watch": {"affinity": 0.4, "trust": 0.25}
+            }
+    start = _start(config)
+    campaign = build_world_campaign(
+        config,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+
+    axes = campaign.relations.axes_for("agora_street", "agora_watch")
+    assert axes["affinity"] == pytest.approx(0.4)
+    assert axes["trust"] == pytest.approx(0.25)

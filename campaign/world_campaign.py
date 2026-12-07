@@ -175,6 +175,21 @@ def _scenes_from_world(nodes) -> List[dict]:
                     if str(item).strip()
                 ],
                 "description": _text(node.get("description")),
+                "relations": {
+                    str(key): _number(value)
+                    for key, value in _as_mapping(
+                        node.get("relations")
+                    ).items()
+                },
+                "relation_axes": {
+                    str(target): {
+                        str(axis): _number(value)
+                        for axis, value in _as_mapping(axes).items()
+                    }
+                    for target, axes in _as_mapping(
+                        node.get("relation_axes")
+                    ).items()
+                },
             }
         )
     return scenes

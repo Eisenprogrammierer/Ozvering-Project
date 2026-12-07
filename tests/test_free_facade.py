@@ -57,14 +57,14 @@ def _facade(world, **kwargs):
     return FreeWorldFacade(world, **options)
 
 
-def _engine(world):
+def _engine(world, node_id=NODE_ID, office_id=OFFICE_ID):
     from campaign.world import WorldEngine
 
     return WorldEngine(
         world,
         profile=_profile(),
-        node_id=NODE_ID,
-        office_id=OFFICE_ID,
+        node_id=node_id,
+        office_id=office_id,
         seed=7,
     )
 
@@ -83,6 +83,9 @@ def test_facade_static_surface_matches_world_engine(world):
     assert facade.max_offline_days == engine.max_offline_days
     assert facade.time_speeds == engine.time_speeds
     assert facade.node_order == engine.node_order
+    assert [node["id"] for node in facade.sorted_nodes()] == [
+        node["id"] for node in engine.sorted_nodes()
+    ]
     assert set(facade.nodes) == set(engine.nodes)
     assert set(facade.actions) == set(engine.actions)
     assert facade.node(NODE_ID)["name"] == engine.node(NODE_ID)["name"]
@@ -180,6 +183,62 @@ def test_facade_scenes_and_move(world):
     assert facade.current_scene()["id"] == target
     assert facade.move_to("missing") is None
     assert facade.player_node_id == target
+
+
+def test_facade_organization_categories_match_engine(world):
+    facade = _facade(
+        copy.deepcopy(world),
+        node_id="agora_government",
+        office_id="state_secretary",
+    )
+    engine = _engine(
+        copy.deepcopy(world),
+        node_id="agora_government",
+        office_id="state_secretary",
+    )
+
+    for node_id in facade.node_order:
+        assert facade.organization_category(node_id) == (
+            engine.organization_category(node_id)
+        ), node_id
+
+    assert facade.organization_category("agora_watch") == "allied"
+    assert facade.organization_category("agora_government") == "allied"
+    groups = facade.organization_groups()
+    assert set(groups) == {"allied", "hostile", "neutral"}
+    assert "agora_watch" in {node["id"] for node in groups["allied"]}
+    assert "agora_watch" not in {
+        node["id"] for node in groups["neutral"]
+    }
+
+
+def test_facade_relations_drive_organization_verdicts(world):
+    from campaign.free_facade import FreeWorldFacade
+
+    facade = _facade(world)
+    facade.campaign.relations.set(
+        NODE_ID, "agora_watch", {"affinity": 0.5}
+    )
+    facade.campaign.relations.set(
+        NODE_ID, "veren_crown", {"affinity": -0.5}
+    )
+
+    assert facade.relation(NODE_ID, "agora_watch") == pytest.approx(0.5)
+    assert facade.organization_category("agora_watch") == "allied"
+    assert facade.organization_category("veren_crown") == "hostile"
+    assert facade.node_depth("agora_watch") > 0
+    assert facade.node_path("agora_watch")[0]["id"] == "agora_government"
+
+    restored = FreeWorldFacade(
+        world,
+        profile=_profile(),
+        node_id=NODE_ID,
+        office_id=OFFICE_ID,
+        seed=7,
+        snapshot=facade.to_dict(),
+    )
+    assert restored.relation(NODE_ID, "agora_watch") == pytest.approx(0.5)
+    assert restored.organization_category("veren_crown") == "hostile"
 
 
 def test_facade_from_storyline_resolves_archetypes(world, storyline):
