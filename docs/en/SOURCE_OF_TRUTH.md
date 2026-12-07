@@ -4,9 +4,10 @@
 are agreed with the project author. Implementation of the target model has
 begun: there is a vertical slice `core41`, the active arena runtime, the layer
 of trainable agents `agents` and the dialogue layer `campaign/dialogue/`; free
-mode is already assembled by the `campaign/world_campaign.py` adapter and the
-`campaign/free_facade.py` facade, but the screens still run on `WorldEngine`,
-and the full migration of the world is not yet complete.
+life is already assembled by the `campaign/world_campaign.py` adapter and the
+`campaign/free_facade.py` facade; the screens are switched to `FreeWorldFacade`;
+`WorldEngine` is not used in free mode; the full migration of the world is not
+yet complete.
 
 **Date:** 2026-12-07.
 
@@ -63,7 +64,7 @@ verify it**. Row format:
 | Enable the file log | entry | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Play the automata campaign | campaign | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Play the daily world of an official | world | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/world.py` (`profile_from_identity`), `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/free_facade.py`, `campaign/free_characters.py`, `campaign/world_campaign.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Library duel (arena) | arena | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Talk to an agent in chat | dialogue | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`../history/CHAT_STYLES_PLAN.md`](../history/CHAT_STYLES_PLAN.md) |
 
@@ -125,13 +126,13 @@ The game is `python3 main.py --view`.
 | Character `E/F/H`, BDI and action budget | world | `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`, `campaign/projections.py` · `bdi_routine` in `configs/worlds/agora_world.json` · `test_projections.py`, `test_campaign_energy.py`, `test_world_needs.py` · [`WORLD.md`](WORLD.md) |
 | Transition of free mode to the campaign | world | `campaign/world_campaign.py`, `campaign/free_facade.py`, `campaign/free_characters.py` · `configs/worlds/agora_world.json` · `test_world_campaign.py`, `test_free_facade.py` · [`WORLD.md`](WORLD.md) §1 |
 | Relations and obligations | world | `campaign/relations.py`, `campaign/obligations.py` · — · `test_campaign_relations.py` · [`FORMULAS.md`](FORMULAS.md) §2.3 |
-| Values and coalitions | world | `campaign/values.py`, `campaign/coalitions.py` · `values`/`coalitions` blocks of the world · `test_campaign_values.py`, `test_campaign_coalitions.py` · [`FORMULAS.md`](FORMULAS.md) §8 |
+| Values and coalitions | world | `campaign/values.py` · `values` block of the world · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; coalitions cancelled as a free-mode layer (`campaign/coalitions.py` not used) |
 | Economy, poverty, credit | world | `campaign/economy.py` · `economy` block of the world · `test_campaign_economy.py` · [`FORMULAS.md`](FORMULAS.md) §7 |
 | Planner and autonomy | world | `campaign/planner.py`, `campaign/control.py` · — · `test_campaign_planner.py`, `test_campaign_control.py` · [`WORLD.md`](WORLD.md) |
-| Log and LOD | world | `campaign/logbook.py`, `campaign/lod.py` · `logging`/`lod` blocks · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md) |
+| Log and LOD | world | `campaign/logbook.py` · `logging` block of the world · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md); LOD deferred indefinitely (`campaign/lod.py` not used) |
 | Drift, collapse, role change | world | `campaign/world.py` (`_apply_organizational_drift`, `_check_dismissal`) · world thresholds · `test_campaign.py`, `test_campaign_clock.py` · [`FORMULAS.md`](FORMULAS.md) §6 |
 | Background and offline catch-up | world | `campaign/clock.py` · — · `test_campaign_clock.py` · [`WORLD.md`](WORLD.md) |
-| Story chapter and finale | world | `campaign/world.py` (`_check_storyline`) · `storyline` block · `test_story_arcs.py` · [`WORLD.md`](WORLD.md) |
+| Story chapter and finale | world | not implemented for free mode (project invariant — no finale scenes); `campaign/world.py` (`_check_storyline`) kept for lore campaigns · `test_story_arcs.py` · [`WORLD.md`](WORLD.md) |
 | Career and labor market | world | `campaign/world.py` (`office_options`) · `labor_market` block · `test_campaign.py` · [`WORLD.md`](WORLD.md) |
 | Node strategies | world | `campaign/node_strategy.py` · `configs/worlds/*_strategies.json` · `test_node_strategy.py` · [`CONTENT.md`](CONTENT.md) |
 
@@ -502,9 +503,15 @@ Removed:
 
 - objective victory;
 - the condition "survived to day 31 — won";
-- the final `win` as a goal.
+- the final `win` as a goal;
+- any finale scenes (`win`, `lose`, `neutral`) — project invariant.
 
-Only defeats remain:
+**Project invariant: no finale scenes.** No victory scene, no defeat scene,
+no neutral outcome scene is implemented. The game stops only on character
+death (`health <= 0`) or organization collapse; dismissal is a role change,
+not game end.
+
+Only game stops remain:
 
 - in the world campaign and the quick campaign (`CampaignActor`/
   `CampaignCharacter`), death at `health <= 0`: neglect of needs accelerates
@@ -516,29 +523,26 @@ Only defeats remain:
 For a start, organization collapse is considered a loss of force: the hero's
 node `power` or `cohesion` is not above `0.05` for `COLLAPSE_GRACE_DAYS = 2`
 days in a row (a full zero of both scales — immediately). Legitimacy below
-`0.02` for now only strengthens the fragility signal from
-`organization_status()`, but does not end the game by itself. A deeper criterion
-(legitimacy, handlers, coalitions, energy) remains open.
+`0.02` only strengthens the fragility signal from `organization_status()`,
+but does not end the game by itself.
 
 Dismissal is not a defeat, but a transition to another role. At
-`standing <= 0.05` or structure legitimacy `<= 0.08`, the hero loses the office
-and gets another available role in the same structure; if there is no role, they
-remain outside service and choose it through the UI. Voluntary resignation
-(`resign`) uses the same path. The player can continue after losing the office;
-after death — no. The labor market, the candidate queue and negotiations with a
-rival are implemented; automatic career of the policy and the full economy of
-coalition collapse are open.
+`standing <= 0.05` or structure legitimacy `<= 0.08`, the hero loses the
+office and gets another available role in the same structure; if there is no
+role, they remain outside service and choose it through the UI. Voluntary
+resignation (`resign`) uses the same path. The player can continue after
+losing the office; after death — no.
 
 Infinite frame: `WorldEngine.infinite = True` by default, passing `days` only
-marks `horizon_passed`; the narrative finale is set by
-`end_storyline()`/`effects["ending"]` (`win`, `lose`, `neutral`), where
-`neutral` does not give an objective victory and a terminal bonus. The
-`storyline` block in the world config adds a chapter: `deadline_day` and
-thresholds `win.standing_at_least` / `lose.standing_at_most` + `lose.days`;
-without the block the world remains infinite. In free mode `sandbox: true`
-disables the chapter and the horizon, the production world `agora_world.json`
-does not set `days`, and `realtime: true` enables `FreeClock`; the speed does
-not drop below `1x`, there is no rewind.
+marks `horizon_passed`; **storyline chapters and finales are not implemented**
+(project invariant). The `storyline` block in the world config does not add
+a chapter for free mode. In free mode `sandbox: true` disables the chapter
+and the horizon, the production world `agora_world.json` does not set
+`days`, and `realtime: true` enables `FreeClock`; the speed does not drop
+below `1x`, there is no rewind.
+
+Coalitions are cancelled as a free-mode layer (`campaign/coalitions.py`
+not used). LOD is deferred indefinitely (`campaign/lod.py` not used).
 
 ### 3.5. Old scales are projections
 

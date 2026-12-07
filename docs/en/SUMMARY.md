@@ -21,11 +21,13 @@ Three layers coexist and do not mix:
 |---|---|---|
 | `core41/` + `agents/` | target 4-2-1 slice and trainable arena policies | `core41/`, `agents/` |
 | Automata campaign | factions, organs, works, character BDI, real time | `campaign/automata.py`, `configs/campaigns/` |
-| Day world (`free_citizen`/`world_actor`) | positions, free life, `WorldEngine` | `campaign/world.py`, `configs/worlds/` |
+| Day world (`free_citizen`/`world_actor`) | positions, free life, `FreeWorldFacade` | `campaign/world.py`, `campaign/free_facade.py`, `campaign/world_campaign.py`, `configs/worlds/` |
 
-Free mode is being moved to the shared campaign: `campaign/world_campaign.py`
-assembles its data, `campaign/free_facade.py` repeats the API; the screens
-still run on `WorldEngine`.
+Free mode runs on the shared campaign via `campaign/free_facade.py`;
+`WorldEngine` is not used in free mode. Coalitions are cancelled as a
+free-mode layer; LOD is deferred indefinitely; storyline chapters and
+finale scenes are not implemented (project invariant — no win/lose/neutral
+scenes).
 
 The combat `warfare*.py` and `lod.py` are removed. The full legacy engine is
 archived in `experiments/simulation.py` and is not used by the active layers;

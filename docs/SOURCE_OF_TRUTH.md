@@ -3,10 +3,11 @@
 **Статус:** главный проектный документ и навигационная карта. Решения ниже
 согласованы с автором проекта. Реализация целевой модели начата: есть
 вертикальный срез `core41`, runtime активной арены, слой обучаемых агентов
-`agents` и диалоговый слой `campaign/dialogue/`; свободный режим уже
-собирается адаптером `campaign/world_campaign.py` и фасадом
-`campaign/free_facade.py`, но экраны пока работают на `WorldEngine`, и
-полная миграция мира не завершена.
+`agents` и диалоговый слой `campaign/dialogue/`; свободная жизнь уже
+собрана адаптером `campaign/world_campaign.py` и фасадом
+`campaign/free_facade.py`; экраны переключены на `FreeWorldFacade`,
+`WorldEngine` не используется в свободном режиме; полная миграция мира
+не завершена.
 
 **Дата:** 2026-12-07.
 
@@ -61,7 +62,7 @@
 | Включить файловый журнал | вход | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Играть в кампанию автоматов | кампания | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/world.py` (`profile_from_identity`), `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/free_facade.py`, `campaign/free_characters.py`, `campaign/world_campaign.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Библиотечная дуэль (арена) | арена | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Говорить с агентом в чате | диалог | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md) |
 
@@ -123,13 +124,13 @@
 | Персонаж `E/F/H`, BDI и бюджет действий | мир | `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`, `campaign/projections.py` · `bdi_routine` в `configs/worlds/agora_world.json` · `test_projections.py`, `test_campaign_energy.py`, `test_world_needs.py` · [`WORLD.md`](WORLD.md) |
 | Переход свободного режима на кампанию | мир | `campaign/world_campaign.py`, `campaign/free_facade.py`, `campaign/free_characters.py` · `configs/worlds/agora_world.json` · `test_world_campaign.py`, `test_free_facade.py` · [`WORLD.md`](WORLD.md) §1 |
 | Отношения и обязательства | мир | `campaign/relations.py`, `campaign/obligations.py` · — · `test_campaign_relations.py` · [`FORMULAS.md`](FORMULAS.md) §2.3 |
-| Ценности и коалиции | мир | `campaign/values.py`, `campaign/coalitions.py` · блоки `values`/`coalitions` мира · `test_campaign_values.py`, `test_campaign_coalitions.py` · [`FORMULAS.md`](FORMULAS.md) §8 |
+| Ценности и коалиции | мир | `campaign/values.py` · блок `values` мира · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; коалиции отменены как слой свободного режима (`campaign/coalitions.py` не используется) |
 | Экономика, бедность, кредит | мир | `campaign/economy.py` · блок `economy` мира · `test_campaign_economy.py` · [`FORMULAS.md`](FORMULAS.md) §7 |
 | Планировщик и автономия | мир | `campaign/planner.py`, `campaign/control.py` · — · `test_campaign_planner.py`, `test_campaign_control.py` · [`WORLD.md`](WORLD.md) |
-| Журнал и LOD | мир | `campaign/logbook.py`, `campaign/lod.py` · блоки `logging`/`lod` · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md) |
+| Журнал и LOD | мир | `campaign/logbook.py` · блок `logging` мира · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md); LOD отложен на неопределённый срок (`campaign/lod.py` не используется) |
 | Дрейф, распад, смена роли | мир | `campaign/world.py` (`_apply_organizational_drift`, `_check_dismissal`) · пороги мира · `test_campaign.py`, `test_campaign_clock.py` · [`FORMULAS.md`](FORMULAS.md) §6 |
 | Фон и оффлайн-догон | мир | `campaign/clock.py` · — · `test_campaign_clock.py` · [`WORLD.md`](WORLD.md) |
-| Сюжетная глава и финал | мир | `campaign/world.py` (`_check_storyline`) · блок `storyline` · `test_story_arcs.py` · [`WORLD.md`](WORLD.md) |
+| Сюжетная глава и финал | мир | не реализуются для свободного режима (инвариант проекта — нет финальных сцен); `campaign/world.py` (`_check_storyline`) оставлен для лорных кампаний · `test_story_arcs.py` · [`WORLD.md`](WORLD.md) |
 | Карьера и рынок труда | мир | `campaign/world.py` (`office_options`) · блок `labor_market` · `test_campaign.py` · [`WORLD.md`](WORLD.md) |
 | Стратегии узлов | мир | `campaign/node_strategy.py` · `configs/worlds/*_strategies.json` · `test_node_strategy.py` · [`CONTENT.md`](CONTENT.md) |
 
@@ -502,9 +503,15 @@ BDI — не третий тип и не отдельная онтология. 
 
 - объективная победа;
 - условие «дожил до 31 дня — победил»;
-- финальный `win` как цель.
+- финальный `win` как цель;
+- любые финальные сцены (`win`, `lose`, `neutral`) — инвариант проекта.
 
-Остаются только поражения:
+**Инвариант проекта: нет финальных сцен.** Ни сцены победы, ни сцены
+поражения, ни сцены нейтрального исхода не реализуются. Игра stops
+только при смерти персонажа (`health <= 0`) или распаде организации;
+увольнение — смена роли, не завершение.
+
+Остаются только остановки игры:
 
 - в world-кампании и быстрой кампании (`CampaignActor`/`CampaignCharacter`)
   смерть при `health <= 0`: пренебрежение потребностями ускоряет распад
@@ -517,28 +524,26 @@ BDI — не третий тип и не отдельная онтология. 
 `cohesion` узла героя не выше `0.05` в течение `COLLAPSE_GRACE_DAYS = 2`
 дней подряд (полный ноль обеих шкал — сразу). Легитимность ниже `0.02` пока
 только усиливает сигнал хрупкости от `organization_status()`, а не завершает
-игру сама. Более глубокий критерий (легитимность, обработчики, коалиции,
-энергия) остаётся открытым.
+игру сама.
 
 Увольнение — не поражение, а переход в другую роль. При `standing <= 0.05`
 или легитимности структуры `<= 0.08` герой теряет должность и получает
 другую доступную роль в той же структуре; если роли нет, остаётся вне
 службы и выбирает её через UI. Добровольная отставка (`resign`) использует
 тот же путь. Игрок может продолжать после потери должности; после смерти —
-нет. Рынок труда, очередь кандидатов и переговоры с соперником реализованы;
-открыты автоматическая карьера политики и полная экономика распада
-коалиций.
+нет.
 
 Бесконечная рамка: `WorldEngine.infinite = True` по умолчанию, прохождение
-`days` только помечает `horizon_passed`; нарративный финал задаётся
-`end_storyline()`/`effects["ending"]` (`win`, `lose`, `neutral`), причём
-`neutral` не даёт объективной победы и терминального бонуса. Блок
-`storyline` в конфиге мира добавляет главу: `deadline_day` и пороги
-`win.standing_at_least` / `lose.standing_at_most` + `lose.days`; без блока
-мир остаётся бесконечным. В свободном режиме `sandbox: true` отключает
-главу и горизонт, production-мир `agora_world.json` не задаёт `days`, а
-`realtime: true` включает `FreeClock`; скорость не опускается ниже `1x`,
-rewind отсутствует.
+`days` только помечает `horizon_passed`; **сюжетные главы и финалы не
+реализуются** (инвариант проекта). Блок `storyline` в конфиге мира не
+добавляет главу для свободного режима. В свободном режиме `sandbox: true`
+отключает главу и горизонт, production-мир `agora_world.json` не задаёт
+`days`, а `realtime: true` включает `FreeClock`; скорость не опускается
+ниже `1x`, rewind отсутствует.
+
+Коалиции отменены как слой свободного режима (`campaign/coalitions.py`
+не используется). LOD отложен на неопределённый срок
+(`campaign/lod.py` не используется).
 
 ### 3.5. Старые шкалы — проекции
 

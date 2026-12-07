@@ -11,12 +11,23 @@
 
 ## 1. Campaign, time and work
 
-- [ ] **Move the free-mode screens to the shared campaign.**
-  `campaign/world_campaign.py` and `campaign/free_facade.py` already repeat
-  nodes, posts, scenes, items, journal, characters and conversations. What
-  remains is to switch `WorldScreen` and saving to the facade, then take
-  `WorldEngine` out of free mode. Criterion: a free game runs through
-  `AutomataCampaign`, and `test_free_mode.py` plus the parity tests are green.
+- [x] **Move the free-mode screens to the shared campaign.**
+  `campaign/world_campaign.py`, `campaign/free_facade.py` and
+  `campaign/free_characters.py` already repeat nodes, posts, scenes,
+  items, journal, characters and conversations. The screens are switched
+  to `FreeWorldFacade`; `WorldEngine` is not used in free mode.
+  Criterion: a free game runs through `AutomataCampaign`, and
+  `test_free_mode.py` plus the parity tests are green.
+- [ ] **Cancel coalitions as a free-mode layer.**
+  `campaign/coalitions.py` is not used; coalitions are cancelled as a
+  free-mode layer (decided by the author).
+- [ ] **Defer LOD indefinitely.**
+  `campaign/lod.py` is not used; LOD implementation for free mode is
+  deferred indefinitely.
+- [ ] **Reject storyline chapters and finale scenes.**
+  Storyline chapters and win/lose/neutral finale scenes are not
+  implemented for free mode — project invariant. No victory or defeat
+  scenes.
 - [ ] Fill `assets/images/characters/` with real portraits; for now these are
   placeholders.
 

@@ -9,11 +9,13 @@
 > target one. Day and organization formulas are in
 > [`FORMULAS.md`](FORMULAS.md) §6–§9.
 >
-> Free life can already be assembled on the shared campaign:
+> Free life already runs on the shared campaign:
 > `campaign/world_campaign.py` turns the world config into `AutomataCampaign`
 > data, and `campaign/free_facade.py` repeats the `WorldEngine` API needed by
-> the screen. The screens still run on `WorldEngine`; switching them is a
-> separate slice.
+> the screen. The screens are already on `FreeWorldFacade`; `WorldEngine` is
+> not used in free mode. Coalitions are cancelled as a free-mode layer, LOD is
+> deferred indefinitely, storyline chapters are not implemented. There are no
+> finale scenes (win/lose/neutral) — this is a project invariant.
 
 The document describes the main flow of the day-based world: the player creates
 a person, takes an office inside a chosen automaton and acts in a world where
@@ -42,11 +44,12 @@ strategy "Charter of Agora"; that flow remains legacy.
   work. The free resident gets the `free` side, which is not auto-played.
   `campaign/free_facade.py` (characters — `campaign/free_characters.py`)
   repeats the API the screen needs: day, scenes, posts, actions, items,
-  journal, relations, cards and conversations, snapshot. Parity with
+  journal, relations, cards and conversations, snapshot. The screens are
+  already on `FreeWorldFacade`; `WorldEngine` is not used in free mode.
+  Coalitions are cancelled as a free-mode layer; LOD is deferred
+  indefinitely; storyline chapters are not implemented. Parity with
   `WorldEngine` is locked by `tests/test_world_campaign.py` and
-  `tests/test_free_facade.py`. The screens are still on `WorldEngine`;
-  the intraday `tick`, coalitions, LOD and storyline chapters are not
-  ported yet.
+  `tests/test_free_facade.py`.
 * `world_actor` is the role of the test fixtures
   (`tests/fixtures/content/configs/roles/roles.json`): full biography,
   choice of automaton and office, the same `WorldEngine`. The compact test
@@ -56,8 +59,9 @@ strategy "Charter of Agora"; that flow remains legacy.
 * `agora_campaign` is an infinite RTS sandbox: time runs in physical
   seconds, speed is not below `1x`, without rewind; `days`, the world chapter
   and `world_outcome` are disabled by the `sandbox`/`realtime` flags, and the
-  production world does not define `days`. Details are in §5 and invariant 16
-  of [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md).
+  production world does not define `days`. Storyline chapters are not
+  implemented for free mode (project invariant — no finale scenes). Details
+  are in §5 and invariant 16 of [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md).
 * `faction_leader` remains only in the test fixtures and the legacy
   "Charter of Agora" flow; it is absent from the production catalog
   `configs/roles/roles.json`. The role has the `legacy` tag, so
@@ -92,8 +96,8 @@ choice of the free_citizen role
   -> WorldScreen: the archetype has set the starting office
      (without an archetype — choice of an office in the world)
   -> role change on dismissal or when choosing a new office
-  -> defeat: death or collapse of the organization
-  -> narrative ending without an objective victory (win/lose/neutral)
+  -> defeat: death or collapse of the organization (game stops)
+  -> infinite play without finale scenes (project invariant)
 ```
 
 The test/legacy `world_actor` flow differs only in the entry point:
@@ -105,13 +109,14 @@ office -> intro -> WorldScreen`.
 > infinite RTS with real time in seconds and acceleration, as in Uboat. In free
 > mode this already works: `FreeClock` converts physical seconds into days and
 > slots, speed can be raised and lowered back, but not below `1x` and without
-> rewind. Only defeats remain: character death at `health <= 0`
-> (`force = 0` — loss of influence) or collapse of the organization; dismissal —
-> a role change. `WorldEngine` works in an
-> infinite frame (`infinite=True`), and the day boundary is supplemented by
-> intraday slots A5 (`WorldEngine.tick()`, `IntentQueue`).
-> The production world of free mode declares `sandbox`/`realtime`;
-> authored worlds with a `storyline` may still have a chapter. The target
+> rewind. **Project invariant: there are no finale scenes (win/lose/neutral) —
+> no victory or defeat scenes at all.** The game stops only on character death
+> (`health <= 0`) or organization collapse; dismissal is a role change.
+> `WorldEngine` is not used in free mode; clock and intraday slots work
+> through `FreeWorldFacade`. `FreeClock` converts physical seconds into days
+> and slots via `FreeWorldFacade.tick()`/`advance_days()`. The production world
+> of free mode declares `sandbox`/`realtime`; authored worlds with `storyline`
+> do not get chapters — storyline chapters are not implemented. The target
 > model is described in [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md).
 
 `CharacterCreationScreen` assembles a profile from answers: origin, family,
@@ -267,9 +272,9 @@ a separate currency.
 `actions_per_day` actions are available per day. In an authored world the
 "End day" button calls `WorldEngine.end_day()`. In free mode time runs by itself:
 `FreeClock` converts physical seconds into days and calls
-`WorldEngine.tick()`/`advance_days()`; there is no "End day" button.
+`FreeWorldFacade.tick()`/`advance_days()`; there is no "End day" button.
 
-`WorldEngine.end_day()`:
+`FreeWorldFacade.end_day()`:
 
 1. each node chooses an action by interests, resources, relations,
    polity and hierarchy;
@@ -287,9 +292,9 @@ a separate currency.
 Background (§7 No. 31): when the window is inactive, `WorldScreen.update(dt)`
 accumulates real seconds in `CampaignClock` (86400 physical seconds per day, i.e.
 at `1x` one real day, catch-up no more than 7 days) and calls
-`WorldEngine.advance_days()`. After loading, `App` performs a limited
+`FreeWorldFacade.advance_days()`. After loading, `App` performs a limited
 offline catch-up by `saved_at` and `max_offline_days`. The clock is paused on
-death, critical `H`/`sickness`, a finished storyline and absence of an office.
+death, critical `H`/`sickness` and absence of an office.
 
 The roll depends on the seed, day, node, action and target. The same seed and
 the same sequence of decisions yield the same world.
@@ -326,9 +331,8 @@ Career actions use the same validator and journal:
 
 A successful transition changes `player_node_id`, `player_office_id`, powers and
 adds a record to `career_history`. `resign` and dismissal do not end the
-campaign. The outcome `win`/`lose` is passed to the storyline via
-`App.finish_storyline_outcome()`; `ending="neutral"` ends the chapter without a
-terminal bonus.
+campaign. **There are no finale scenes: outcomes `win`/`lose`/`neutral` are
+not implemented as a project invariant.**
 
 ## 8. Saving and storyline conditions
 
@@ -342,16 +346,22 @@ offline catch-up; on load `WorldScreen` is restored from it.
 Old snapshots without `characters` and `player.items` get starting values
 from the config, and without `saved_at` — zero days of offline progress.
 
-Storyline conditions read the world snapshot:
+## 8. Saving and state snapshot
 
-* `world_outcome`, `world_ending`, `world_infinite`, `world_dismissed`;
-* `world_day_above`, `world_day_at_least`;
-* `world_standing_at_least`;
-* `world_node_stat_at_least`, `world_node_stat_at_most`.
+`FreeWorldFacade.to_dict()` saves the day, profile, office, resources,
+career history, personal items, character relations, statistics and relations
+of all nodes, cooldowns, journal, last result, `dismissed`,
+`dismissal_count`, `collapsed`, `collapse_days` and the current scene
+(`scene.id`/`scene.entered_day`). `App` puts the snapshot into
+`storyline_snapshot["state"]["world"]` and adds `saved_at` for
+offline catch-up; on load `WorldScreen` is restored from it.
+Old snapshots without `characters` and `player.items` get starting values
+from the config, and without `saved_at` — zero days of offline progress.
+
+Storyline conditions are not used for free mode (no storyline chapters and
+no finale scenes).
 
 ## 9. Configs and code
-
-| Path | Purpose |
 |---|---|
 | `configs/roles/*.json` | roles; `free_citizen` leads into the world, four leaders — into automaton campaigns; `faction_leader` — only a legacy tag in the test fixtures |
 | `configs/storylines/<id>.json` | storyline, world and biography binding |
@@ -390,7 +400,7 @@ does not appear in the list. The full map of JSON content is
 
 ## 10. World interface
 
-`WorldScreen` is a view over the same `WorldEngine`, without a separate
+`WorldScreen` is a view over `FreeWorldFacade`, without a separate
 simulation. The top panel shows the day, remaining actions, office and
 qualitative personal resources; in free mode the time of day and
 speed are shown there as well. The main field consists of four tabs:
@@ -435,9 +445,9 @@ posts, characters and conversations. The tests check the seven domains,
 several polities and different hierarchy depths, profile assembly, office
 availability, refusal reasons, powers, resources,
 actions of all nodes per turn, determinism, promotion/transfer, dismissal as a
-role change, grace collapse, the infinite horizon, narrative endings,
+role change, grace collapse, the infinite horizon,
 `advance_days`, the background clock and offline catch-up, character
 relations, personal actions, items, the skill tree, organization grouping, the
-world snapshot, storyline conditions, qualitative forecasts, asset-first loading
-with a placeholder and the day-based world flow up to `WorldScreen` (in tests —
-through the `world_actor` role, in the distribution — through `free_citizen`).
+world snapshot, qualitative forecasts, asset-first loading with a placeholder
+and the day-based world flow up to `WorldScreen` (in tests — through the
+`world_actor` role, in the distribution — through `free_citizen`).
