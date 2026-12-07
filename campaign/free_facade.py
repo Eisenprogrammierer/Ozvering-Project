@@ -22,6 +22,7 @@ import math
 from typing import Mapping
 
 from . import logbook as _logbook
+from .clock import SLOTS_PER_DAY
 from .planner import SLOTS_MAX, _as_slot
 from .relations import (
     relation_axis_labels_from_config,
@@ -291,7 +292,8 @@ class FreeWorldFacade(FreeCharacterMixin):
     @property
     def horizon_passed(self):
         return bool(
-            self._horizon_passed or getattr(self.campaign, "horizon_passed", False)
+            self._horizon_passed
+            or getattr(self.campaign, "horizon_passed", False)
         )
 
     @horizon_passed.setter
@@ -1249,14 +1251,25 @@ class FreeWorldFacade(FreeCharacterMixin):
     def tick(self, max_slot=SLOTS_MAX):
         """Внутридневной тик планировщика (A5) для свободного режима.
 
-        Пока это заглушка: свободный режим не исполняет внутридневные
-        намерения и автономные ходы узлов — это следующий слой. Возвращает
-        пустой список событий, чтобы RTS-часы не падали при вызове
-        ``engine.tick(max_slot=...)`` из ``WorldScreen``.
+        Продвигает кампанию на один внутридневной слот (доля суток) и
+        исполняет намерения игрока/NPC плюс автономные ходы узлов за этот
+        период. Не двигает сутки — полный цикл дня делает
+        ``end_day()``. Возвращает список событий за слот, чтобы
+        ``WorldScreen`` мог отразить их в сообщении «Внутри дня».
         """
+        if self.finished:
+            return []
         self.tick_stats["ticks"] += 1
         self.tick_stats["last_slot"] = _as_slot(max_slot)
-        return []
+        # Один слот — доля суток. Кампания не моделирует слоты явно:
+        # organisational interval = сутки, поэтому слот — малый шаг,
+        # достаточный для шага ИИ, но не для полного тика организаций.
+        slot_seconds = self.seconds_per_day / max(SLOTS_PER_DAY, 1)
+        before = len(self.campaign.events)
+        self.campaign.advance_simulation(slot_seconds, tick=True)
+        events = list(self.campaign.events[before:])
+        self.tick_stats["intents"] += len(events)
+        return events
 
     # ------------------------------------------------------------------
     # Снимок
@@ -1270,6 +1283,11 @@ class FreeWorldFacade(FreeCharacterMixin):
             "kind": "free_facade",
             "seed": self.seed,
             "profile": dict(self.profile),
+            "outcome": self._outcome,
+            "ending": self._ending,
+            "dismissed": self._dismissed,
+            "horizon_passed": self._horizon_passed,
+            "day_override": self._day_override,
             "campaign": self.campaign.save_snapshot(),
         }
 
@@ -1285,6 +1303,11 @@ class FreeWorldFacade(FreeCharacterMixin):
         profile = data.get("profile")
         if isinstance(profile, Mapping) and profile:
             self.profile = dict(profile)
+        self._outcome = data.get("outcome")
+        self._ending = data.get("ending")
+        self._dismissed = bool(data.get("dismissed", False))
+        self._horizon_passed = bool(data.get("horizon_passed", False))
+        self._day_override = data.get("day_override")
         self._items = None
         self._invalidate()
         return self
