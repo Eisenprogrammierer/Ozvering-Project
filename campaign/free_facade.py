@@ -1,0 +1,795 @@
+"""Тонкий фасад свободного режима поверх ``AutomataCampaign``.
+
+Экран мира исторически говорил с ``WorldEngine``. Этот фасад повторяет
+только то подмножество его API, которое нужно свободной жизни: день,
+сцены, посты, работы, дневной бюджет и снимок. Состояние живёт в
+кампании, контент берётся из ``agora_world.json``; ``WorldEngine`` здесь
+не создаётся.
+
+Фасад намеренно не притворяется всем движком: тяжёлые проекции UI
+(коалиции, LOD, сюжетные главы, круги персонажей) остаются следующему
+срезу. Зато всё, что уже перенесено в кампанию, доступно через привычные
+имена и не требует второго источника истины.
+
+Для полного перевода экрана ещё нужны: группы организаций, журнал,
+предметы, внутридневной ``tick`` и взаимодействия с персонажами
+(``character_preview``, ``character_action_options``,
+``execute_character_action``). Это следующий слой, а не часть текущего.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Mapping
+
+from .relations import (
+    relation_axis_labels_from_config,
+    relation_axis_short_labels_from_config,
+    relation_axes_from_config,
+)
+from .world_campaign import (
+    FREE_SIDE,
+    build_world_campaign,
+    free_start_entry,
+)
+
+SCHEMA = 1
+
+DEFAULT_STAT_LABELS = {
+    "power": "сила",
+    "wealth": "казна",
+    "legitimacy": "легитимность",
+    "cohesion": "сплочённость",
+    "reach": "охват",
+    "capacity": "дееспособность",
+    "influence": "влияние",
+    "favor": "связи",
+    "evidence": "доказательства",
+    "standing": "репутация",
+}
+
+
+def _as_mapping(value) -> Mapping:
+    return value if isinstance(value, Mapping) else {}
+
+
+def _text(value, default="") -> str:
+    if value is None:
+        return str(default)
+    text = str(value).strip()
+    return text or str(default)
+
+
+def _number(value, default=0.0) -> float:
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return float(default)
+    if math.isnan(result) or math.isinf(result):
+        return float(default)
+    return result
+
+
+class FreeWorldFacade:
+    """Свободная жизнь на общей модели кампании.
+
+    Конструктор принимает уже проверенный конфиг мира (``load_world``),
+    профиль героя и стартовые узел/должность. Снимок — свой формат с
+    вложенным снимком кампании: так состояние свободного мира можно
+    сохранять, не смешивая его с форматом ``WorldEngine``.
+    """
+
+    def __init__(
+        self,
+        config,
+        *,
+        profile=None,
+        node_id=None,
+        office_id=None,
+        seed=None,
+        snapshot=None,
+        campaign=None,
+    ):
+        self.config = dict(config or {})
+        self.profile = dict(profile or {})
+        self.seed = int(
+            seed
+            if seed is not None
+            else _number(self.config.get("seed"), 7)
+        )
+        self.campaign = campaign or build_world_campaign(
+            self.config,
+            profile=self.profile,
+            node_id=node_id,
+            office_id=office_id,
+            seed=self.seed,
+        )
+        self.last_result = None
+        self._nodes = None
+        self._actions = None
+        self._characters = None
+        if snapshot:
+            self.load_snapshot(snapshot)
+
+    # ------------------------------------------------------------------
+    # Сборка из сюжета
+    # ------------------------------------------------------------------
+    @classmethod
+    def from_storyline(
+        cls,
+        storyline,
+        config,
+        *,
+        profile=None,
+        archetype_id=None,
+        seed=None,
+        snapshot=None,
+    ):
+        """Собрать фасад по архетипу из ``free_start`` сюжета."""
+        storyline = dict(storyline or {})
+        profile = dict(profile or {})
+        archetype = (
+            _text(archetype_id) or _text(profile.get("archetype_id"))
+        )
+        entry = free_start_entry(storyline, archetype)
+        return cls(
+            config,
+            profile=profile,
+            node_id=entry.get("node_id"),
+            office_id=entry.get("office_id"),
+            seed=(
+                seed
+                if seed is not None
+                else storyline.get("campaign_seed", 7)
+            ),
+            snapshot=snapshot,
+        )
+
+    # ------------------------------------------------------------------
+    # Время и состояние
+    # ------------------------------------------------------------------
+    @property
+    def turn(self):
+        return int(self.campaign.turn)
+
+    @property
+    def day(self):
+        # День считается по прожитому времени, а не по ``turn``: первый
+        # ход кампании активирует часы и поднимает ``turn`` до 1, но
+        # свободный мир при открытии всё ещё находится в первом дне.
+        return int(self.campaign.elapsed // self.seconds_per_day) + 1
+
+    @property
+    def days(self):
+        return max(1, int(_number(self.config.get("days"), 30)))
+
+    @property
+    def infinite(self):
+        return bool(self.config.get("infinite", True))
+
+    @property
+    def realtime(self):
+        return bool(self.config.get("realtime", True))
+
+    @property
+    def seconds_per_day(self):
+        return max(
+            1.0, _number(self.config.get("seconds_per_day"), 86400.0)
+        )
+
+    @property
+    def max_offline_days(self):
+        return max(
+            1, int(_number(self.config.get("max_offline_days"), 7))
+        )
+
+    @property
+    def time_speeds(self):
+        speeds = []
+        for value in self.config.get("time_speeds") or (1, 2, 4, 8):
+            speed = _number(value, 0.0)
+            if speed >= 1.0 and speed not in speeds:
+                speeds.append(speed)
+        return tuple(sorted(speeds or [1.0]))
+
+    @property
+    def actions_per_day(self):
+        actor = getattr(self.campaign, "avatar_actor", None)
+        if actor is not None:
+            return int(actor.actions_per_day)
+        return max(1, int(_number(self.config.get("actions_per_day"), 3)))
+
+    @property
+    def actions_left(self):
+        value = self.campaign.avatar_actions_left()
+        return int(value) if value is not None else self.actions_per_day
+
+    @property
+    def finished(self):
+        return bool(getattr(self.campaign, "finished", False))
+
+    @property
+    def outcome(self):
+        return getattr(self.campaign, "outcome", None)
+
+    @property
+    def ending(self):
+        return getattr(self.campaign, "ending", None)
+
+    @property
+    def dismissed(self):
+        return bool(getattr(self.campaign, "dismissed", False))
+
+    @property
+    def horizon_passed(self):
+        return bool(getattr(self.campaign, "horizon_passed", False))
+
+    @property
+    def attached(self):
+        return bool(
+            self.campaign.avatar is not None
+            and self.campaign.avatar.office_id
+        )
+
+    @property
+    def player_node_id(self):
+        if self.campaign.avatar is None:
+            return ""
+        return _text(self.campaign.avatar.scene_id)
+
+    @property
+    def player_office_id(self):
+        if self.campaign.avatar is None:
+            return ""
+        return _text(self.campaign.avatar.office_id)
+
+    # ------------------------------------------------------------------
+    # Сцены и узлы
+    # ------------------------------------------------------------------
+    def _config_nodes(self):
+        return {
+            _text(item.get("id")): item
+            for item in self.config.get("nodes") or ()
+            if isinstance(item, Mapping) and _text(item.get("id"))
+        }
+
+    @property
+    def nodes(self):
+        return {item["id"]: item for item in self._node_catalog()}
+
+    @property
+    def node_order(self):
+        return [item["id"] for item in self._node_catalog()]
+
+    def node(self, node_id):
+        node_id = _text(node_id)
+        for item in self._node_catalog():
+            if item["id"] == node_id:
+                return item
+        return None
+
+    def node_label(self, node_id):
+        node = self.node(node_id)
+        return _text(node.get("name"), "—") if node else "—"
+
+    def node_level_label(self, node):
+        if not node:
+            return "—"
+        return self.level_label(node.get("domain"), node.get("level"))
+
+    def current_scene(self):
+        return self.node(self.player_node_id)
+
+    def scene_for_node(self, node_id):
+        return self.node(node_id)
+
+    def move_to(self, node_id):
+        """Перевести героя в другой узел; неизвестный узел не меняет мир."""
+        node = self.node(node_id)
+        if node is None:
+            return None
+        return self.campaign.move_avatar(node["id"])
+
+    def attach(self, node_id, office_id):
+        """Поставить героя на узел и должность (совместимо с WorldEngine)."""
+        self.move_to(node_id)
+        return self.campaign.assign_avatar_office(office_id)
+
+    def _node_catalog(self):
+        if self._nodes is None:
+            raw = self._config_nodes()
+            result = []
+            for scene in self.campaign.scene_catalog():
+                item = dict(scene)
+                source = raw.get(item["id"]) or {}
+                item["stats"] = dict(source.get("stats") or {})
+                item["interests"] = dict(source.get("interests") or {})
+                result.append(item)
+            self._nodes = result
+        return self._nodes
+
+    # ------------------------------------------------------------------
+    # Подписи и справочники
+    # ------------------------------------------------------------------
+    @property
+    def stat_labels(self):
+        labels = dict(DEFAULT_STAT_LABELS)
+        labels.update(
+            {
+                str(key): _text(value, str(key))
+                for key, value in _as_mapping(
+                    self.config.get("stat_labels")
+                ).items()
+            }
+        )
+        return labels
+
+    def stat_label(self, key):
+        key = _text(key)
+        return self.stat_labels.get(key, key)
+
+    @property
+    def skill_labels(self):
+        return {
+            str(key): _text(value, str(key))
+            for key, value in _as_mapping(
+                self.config.get("skill_labels")
+            ).items()
+        }
+
+    @property
+    def skill_tree(self):
+        return dict(_as_mapping(self.config.get("skill_tree")))
+
+    @property
+    def relation_axis_ids(self):
+        return relation_axes_from_config(self.config)
+
+    @property
+    def relation_axis_labels(self):
+        return relation_axis_labels_from_config(
+            self.config, self.relation_axis_ids
+        )
+
+    @property
+    def relation_axis_short_labels(self):
+        return relation_axis_short_labels_from_config(
+            self.config, self.relation_axis_ids
+        )
+
+    def relation_axes(self, source_id, target_id):
+        return self.campaign.relations.axes_for(source_id, target_id)
+
+    def domain_label(self, domain_id):
+        domain_id = _text(domain_id)
+        for domain in self.config.get("domains") or ():
+            if _text(_as_mapping(domain).get("id")) == domain_id:
+                return _text(
+                    _as_mapping(domain).get("label"), domain_id
+                )
+        return domain_id
+
+    def level_label(self, domain_id, level_id):
+        domain_id = _text(domain_id)
+        level_id = _text(level_id)
+        for domain in self.config.get("domains") or ():
+            domain = _as_mapping(domain)
+            if _text(domain.get("id")) != domain_id:
+                continue
+            for level in domain.get("levels") or ():
+                level = _as_mapping(level)
+                if _text(level.get("id")) == level_id:
+                    return _text(level.get("label"), level_id)
+        return level_id
+
+    @property
+    def polities(self):
+        return [dict(item) for item in self.config.get("polities") or ()]
+
+    @property
+    def norms(self):
+        return {
+            _text(_as_mapping(item).get("id")): dict(item)
+            for item in self.config.get("norms") or ()
+            if isinstance(item, Mapping)
+            and _text(item.get("id"))
+        }
+
+    @property
+    def norm_entries(self):
+        return [dict(item) for item in self.config.get("norms") or ()]
+
+    # ------------------------------------------------------------------
+    # Посты и персонажи
+    # ------------------------------------------------------------------
+    def player_post(self):
+        return self.campaign.avatar_post()
+
+    def player_office(self):
+        post = self.campaign.avatar_post()
+        node = self.node(self.player_node_id) or {}
+        if post is None:
+            return {
+                "id": "",
+                "title": "—",
+                "node_id": _text(node.get("id")),
+                "node_name": _text(node.get("name"), "—"),
+                "domain": _text(node.get("domain")),
+                "domain_label": self.domain_label(node.get("domain")),
+                "level": _text(node.get("level")),
+                "level_label": self.node_level_label(node),
+                "authority": 0.0,
+                "rank": 99,
+            }
+        return {
+            "id": _text(post.get("id")),
+            "title": _text(post.get("title"), "—"),
+            "node_id": _text(post.get("node_id")),
+            "node_name": _text(post.get("node_name"), "—"),
+            "domain": _text(post.get("domain")),
+            "domain_label": self.domain_label(post.get("domain")),
+            "level": _text(post.get("level")),
+            "level_label": self.level_label(
+                post.get("domain"), post.get("level")
+            ),
+            "authority": round(
+                _number(post.get("authority"), 0.0), 6
+            ),
+            "rank": int(_number(post.get("rank"), 99)),
+        }
+
+    def vacancies(self):
+        return self.campaign.vacancy_board(FREE_SIDE)
+
+    @property
+    def characters(self):
+        if self._characters is None:
+            result = {}
+            for faction in self.campaign.factions.values():
+                for character in faction.characters:
+                    view = faction.character_snapshot(character) or {}
+                    character_id = _text(view.get("id"))
+                    if not character_id:
+                        continue
+                    view["node_id"] = _text(
+                        getattr(character, "scene_id", "")
+                    )
+                    result[character_id] = view
+            self._characters = result
+        return self._characters
+
+    def character(self, character_id):
+        return self.characters.get(_text(character_id))
+
+    def _invalidate(self):
+        self._nodes = None
+        self._characters = None
+        self.last_result = None
+
+    # ------------------------------------------------------------------
+    # Ресурсы и состояние героя
+    # ------------------------------------------------------------------
+    @property
+    def player_resources(self):
+        """Личные ресурсы в именах мира плюс активы свободной стороны."""
+        result = {}
+        faction = self.campaign.faction(FREE_SIDE)
+        if faction is not None:
+            result.update(
+                {
+                    str(key): round(_number(value), 6)
+                    for key, value in faction.assets.items()
+                }
+            )
+        actor = getattr(self.campaign, "avatar_actor", None)
+        if actor is not None:
+            result["standing"] = round(float(actor.force), 6)
+        return result
+
+    def player_condition(self):
+        actor = getattr(self.campaign, "avatar_actor", None)
+        if actor is None:
+            return {
+                "health": 0.0,
+                "max_health": 100.0,
+                "sickness": 0.0,
+                "wound": 0.0,
+                "alive": False,
+                "energy": 0.0,
+                "max_energy": 100.0,
+                "actions_left": self.actions_left,
+                "actions_per_day": self.actions_per_day,
+                "force": 0.0,
+                "max_force": 1.0,
+            }
+        return {
+            "health": float(actor.health),
+            "max_health": float(actor.max_health),
+            "sickness": float(actor.sickness),
+            "wound": float(actor.wound),
+            "alive": bool(actor.alive),
+            "energy": float(actor.energy),
+            "max_energy": float(actor.max_energy),
+            "actions_left": int(self.actions_left),
+            "actions_per_day": int(self.actions_per_day),
+            "force": float(actor.force),
+            "max_force": float(actor.max_force),
+        }
+
+    # ------------------------------------------------------------------
+    # Работы
+    # ------------------------------------------------------------------
+    @property
+    def actions(self):
+        if self._actions is None:
+            self._actions = {
+                _text(item.get("id")): dict(item)
+                for item in self.config.get("actions") or ()
+                if isinstance(item, Mapping) and _text(item.get("id"))
+            }
+        return self._actions
+
+    def action_options(
+        self, target_id=None, include_disabled=True, target_ref=None
+    ):
+        """Опции работ с подписями, совместимыми с ``WorldEngine``.
+
+        Доступность, причина и шанс берутся из кампании, а карточка
+        действия (текст, цель, эффекты) остаётся контентной: экран
+        показывает то же, что и раньше.
+        """
+        result = []
+        for option in self.campaign.action_options(FREE_SIDE):
+            action = self.actions.get(_text(option.get("id"))) or {}
+            if not include_disabled and not option.get("enabled"):
+                continue
+            target = self._option_target(action, target_id, target_ref)
+            result.append(
+                {
+                    "action": action,
+                    "id": _text(option.get("id")),
+                    "label": _text(
+                        option.get("label"), option.get("id")
+                    ),
+                    "enabled": bool(option.get("enabled")),
+                    "reason": _text(option.get("reason")),
+                    "self": bool(
+                        _as_mapping(action.get("target")).get("self")
+                    ),
+                    "target_id": _text(target.get("id")),
+                    "target_ref": dict(target_ref or {}),
+                    "cost": self._cost_text(action),
+                    "chance": self._option_chance(action),
+                    "uses": int(_number(option.get("uses"), 0)),
+                    "max_uses": int(
+                        _number(option.get("max_uses"), 0)
+                    ),
+                    "duration": _number(option.get("duration"), 0.0),
+                }
+            )
+        return result
+
+    def available_actions(self, target_id=None, target_ref=None):
+        return [
+            item["id"]
+            for item in self.action_options(
+                target_id,
+                include_disabled=False,
+                target_ref=target_ref,
+            )
+        ]
+
+    def _option_target(self, action, target_id, target_ref):
+        if _as_mapping(action.get("target")).get("self"):
+            return self.node(self.player_node_id) or {}
+        ref = _as_mapping(target_ref)
+        if ref:
+            return self.campaign.faction(_text(ref.get("id"))) or {}
+        return self.node(target_id) or {}
+
+    def _option_chance(self, action):
+        success = _as_mapping(action.get("success"))
+        return _number(
+            success.get("chance"),
+            _number(action.get("success_chance"), 0.6),
+        )
+
+    def preview(self, action_id, target_id=None, target_ref=None):
+        """Карточка прогноза действия в форме ``WorldEngine``."""
+        action = self.actions.get(_text(action_id))
+        if action is None:
+            return None
+        option = next(
+            (
+                item
+                for item in self.action_options(target_ref=target_ref)
+                if item["id"] == _text(action_id)
+            ),
+            {},
+        )
+        success = _as_mapping(action.get("success"))
+        failure = _as_mapping(action.get("failure"))
+        target = self._option_target(action, target_id, target_ref)
+        chance = self._option_chance(action)
+        return {
+            "action": action,
+            "target": target,
+            "target_label": _text(
+                target.get("name") or target.get("label"),
+                "своя должность",
+            ),
+            "enabled": bool(option.get("enabled")),
+            "reason": _text(option.get("reason")),
+            "cost": self._cost_text(action),
+            "immediate": [],
+            "success_chance": chance,
+            "success_text": _text(success.get("text")),
+            "success_effects": [],
+            "success_effects_map": dict(
+                _as_mapping(success.get("effects"))
+            ),
+            "failure_chance": _number(
+                failure.get("chance"), max(0.0, 1.0 - chance)
+            ),
+            "failure_text": _text(failure.get("text")),
+            "failure_effects": [],
+            "failure_effects_map": dict(
+                _as_mapping(failure.get("effects"))
+            ),
+            "immediate_map": dict(_as_mapping(action.get("immediate"))),
+        }
+
+    def _cost_text(self, action):
+        cost = _as_mapping(action.get("cost"))
+        parts = []
+        for key, value in _as_mapping(cost.get("player")).items():
+            parts.append(
+                "%s: %s" % (self.stat_label(key), _number(value))
+            )
+        if cost.get("node"):
+            parts.append("ресурсы структуры")
+        return ", ".join(parts) or "без прямой платы"
+
+    def execute(self, action_id, target_id=None, target_ref=None):
+        """Выполнить работу героя и вернуть результат для экрана."""
+        if self.finished:
+            return {"ok": False, "reason": "кампания завершена"}
+        action = self.actions.get(_text(action_id))
+        if action is None:
+            return {"ok": False, "reason": "неизвестное действие"}
+        result = self.campaign.perform(
+            FREE_SIDE,
+            action["id"],
+            target=self._target_param(action, target_id, target_ref),
+        )
+        if not result.get("ok"):
+            return result
+        view = self._result_view(result, action)
+        self.last_result = view
+        return view
+
+    def _target_param(self, action, target_id, target_ref):
+        target = _as_mapping(action.get("target"))
+        if target.get("self") or not target.get("required"):
+            return "self"
+        ref = _as_mapping(target_ref)
+        for candidate in (
+            ref.get("side"),
+            ref.get("faction_id"),
+            target_id,
+        ):
+            candidate = _text(candidate)
+            if candidate and self.campaign.faction(candidate) is not None:
+                return candidate
+        # Соперник по умолчанию уже задан данными партии.
+        return None
+
+    def _result_view(self, result, action):
+        success = bool(result.get("success"))
+        branch = _as_mapping(
+            action.get("success" if success else "failure")
+        )
+        changes = []
+        for scope in ("self", "target"):
+            for key, value in _as_mapping(
+                _as_mapping(result.get("asset_deltas")).get(scope)
+            ).items():
+                changes.append((self.stat_label(key), _number(value)))
+        return dict(
+            result,
+            outcome="success" if success else "failure",
+            action_label=_text(
+                result.get("label"), action.get("id", "")
+            ),
+            text=_text(branch.get("text")),
+            changes=changes,
+        )
+
+    # ------------------------------------------------------------------
+    # Время
+    # ------------------------------------------------------------------
+    def end_day(self):
+        """Прожить один день кампании и вернуть сводку для экрана."""
+        if self.finished:
+            return {"ok": False, "reason": "кампания завершена"}
+        before = len(self.campaign.events)
+        self.campaign.advance_simulation(
+            self.seconds_per_day, tick=True
+        )
+        # Материализуем дневной сброс сразу: иначе снимок до первого
+        # чтения ``actions_left`` сохранил бы вчерашний остаток.
+        self.campaign.avatar_actions_left()
+        events = list(self.campaign.events[before:])
+        summary = "Мир сделал ход: %d событий." % len(events)
+        result = {
+            "ok": True,
+            "day": self.day,
+            "text": summary,
+            "events": events,
+            "changes": [],
+        }
+        self.last_result = {
+            "ok": True,
+            "action": "end_day",
+            "action_label": "Завершение дня",
+            "target": "",
+            "target_label": "",
+            "outcome": "day",
+            "text": summary,
+            "changes": [],
+            "day": self.day,
+        }
+        self._invalidate()
+        return result
+
+    def advance_days(self, days, max_days=None):
+        try:
+            limit = max(0, int(days))
+        except (TypeError, ValueError):
+            limit = 0
+        if max_days is not None:
+            limit = min(limit, max(0, int(max_days)))
+        results = []
+        for _ in range(limit):
+            if self.finished:
+                break
+            result = self.end_day()
+            if not result.get("ok"):
+                break
+            results.append(result)
+            if self.finished:
+                break
+        return results
+
+    # ------------------------------------------------------------------
+    # Снимок
+    # ------------------------------------------------------------------
+    def to_dict(self):
+        # Снимок должен содержать уже сброшенный бюджет нового дня, даже
+        # если UI ещё не успел прочитать ``actions_left``.
+        self.campaign.avatar_actions_left()
+        return {
+            "schema": SCHEMA,
+            "kind": "free_facade",
+            "seed": self.seed,
+            "profile": dict(self.profile),
+            "campaign": self.campaign.save_snapshot(),
+        }
+
+    def save_snapshot(self):
+        return self.to_dict()
+
+    def load_snapshot(self, snapshot):
+        data = _as_mapping(snapshot)
+        payload = data.get("campaign")
+        if not isinstance(payload, Mapping):
+            payload = data
+        self.campaign.load_snapshot(dict(payload))
+        profile = data.get("profile")
+        if isinstance(profile, Mapping) and profile:
+            self.profile = dict(profile)
+        self._invalidate()
+        return self
+
+
+__all__ = ["FreeWorldFacade", "SCHEMA"]

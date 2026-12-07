@@ -1,0 +1,219 @@
+"""Фасад свободного режима: привычный API поверх кампании.
+
+Тесты сверяют статический срез с production-``WorldEngine``, а состояние
+проверяют на самой кампании: день, бюджет, работы, посты и снимок.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIGS = ROOT / "configs"
+WORLDS = CONFIGS / "worlds"
+STORYLINES = CONFIGS / "storylines"
+
+NODE_ID = "agora_street"
+OFFICE_ID = "street_musician"
+
+
+@pytest.fixture
+def world():
+    from campaign.world import load_world
+
+    return load_world(WORLDS / "agora_world.json")
+
+
+@pytest.fixture
+def storyline():
+    return json.loads(
+        (STORYLINES / "agora_campaign.json").read_text(encoding="utf-8")
+    )
+
+
+def _profile(archetype_id="street_musician", name="Лира"):
+    return {
+        "name": name,
+        "archetype_id": archetype_id,
+        "summary": "Торговый дом · Свобода",
+        "traits": ["Творчество"],
+    }
+
+
+def _facade(world, **kwargs):
+    from campaign.free_facade import FreeWorldFacade
+
+    options = {
+        "profile": _profile(),
+        "node_id": NODE_ID,
+        "office_id": OFFICE_ID,
+        "seed": 7,
+    }
+    options.update(kwargs)
+    return FreeWorldFacade(world, **options)
+
+
+def _engine(world):
+    from campaign.world import WorldEngine
+
+    return WorldEngine(
+        world,
+        profile=_profile(),
+        node_id=NODE_ID,
+        office_id=OFFICE_ID,
+        seed=7,
+    )
+
+
+def test_facade_static_surface_matches_world_engine(world):
+    facade = _facade(copy.deepcopy(world))
+    engine = _engine(copy.deepcopy(world))
+
+    assert facade.day == engine.day == 1
+    assert facade.attached is True and engine.attached is True
+    assert facade.player_node_id == engine.player_node_id == NODE_ID
+    assert facade.player_office_id == engine.player_office_id == OFFICE_ID
+    assert facade.actions_per_day == engine.actions_per_day
+    assert facade.actions_left == engine.actions_left
+    assert facade.seconds_per_day == engine.seconds_per_day
+    assert facade.max_offline_days == engine.max_offline_days
+    assert facade.time_speeds == engine.time_speeds
+    assert facade.node_order == engine.node_order
+    assert set(facade.nodes) == set(engine.nodes)
+    assert set(facade.actions) == set(engine.actions)
+    assert facade.node(NODE_ID)["name"] == engine.node(NODE_ID)["name"]
+
+
+def test_facade_office_and_posts(world):
+    facade = _facade(world)
+
+    office = facade.player_office()
+    assert office["id"] == OFFICE_ID
+    assert office["node_id"] == NODE_ID
+    assert office["node_name"] == "Улица Агоры"
+    assert office["domain_label"] == "Статус"
+    assert office["level_label"] == "Дом"
+    assert 0.0 <= office["authority"] <= 1.0
+    assert facade.player_post()["id"] == OFFICE_ID
+    vacancies = {row["post_id"] for row in facade.vacancies()}
+    assert OFFICE_ID not in vacancies
+    assert vacancies
+
+
+def test_facade_execute_spends_budget_and_end_day_restores(world):
+    facade = _facade(world)
+    before = facade.actions_left
+    day = facade.day
+
+    result = facade.execute("perform")
+    assert result["ok"] is True
+    assert result["outcome"] in ("success", "failure")
+    assert result["text"]
+    assert facade.actions_left == before - 1
+
+    ended = facade.end_day()
+    assert ended["ok"] is True
+    assert facade.day == day + 1
+    assert facade.actions_left == facade.actions_per_day
+
+
+def test_facade_blocks_action_beyond_daily_budget(world):
+    facade = _facade(world)
+    for action_id in ("perform", "study", "craft"):
+        assert facade.execute(action_id)["ok"] is True
+    assert facade.actions_left == 0
+
+    blocked = facade.execute("inspect")
+    assert blocked["ok"] is False
+    assert "исчерпан" in blocked["reason"]
+
+
+def test_facade_preview_uses_content_chance(world):
+    facade = _facade(world)
+    content = facade.actions["perform"]
+
+    preview = facade.preview("perform")
+    assert preview["enabled"] is True
+    assert preview["target_label"] == "Улица Агоры"
+    assert preview["success_chance"] == pytest.approx(
+        content["success"]["chance"]
+    )
+    assert preview["success_text"] == content["success"]["text"]
+    assert preview["failure_chance"] == pytest.approx(
+        1.0 - content["success"]["chance"]
+    )
+    assert preview["success_effects_map"] == content["success"]["effects"]
+
+
+def test_facade_career_resign_and_promotion(world):
+    facade = _facade(world)
+
+    resigned = facade.execute("resign")
+    assert resigned["ok"] is True
+    assert resigned["career"]["kind"] == "resign"
+    assert facade.attached is False
+    assert facade.player_office()["id"] == ""
+    assert OFFICE_ID in {row["post_id"] for row in facade.vacancies()}
+
+    promoted = _facade(world)
+    outcome = promoted.campaign._apply_free_career(
+        "seek_promotion", promoted.campaign.player_side
+    )
+    assert outcome["kind"] == "promotion"
+    assert promoted.player_office()["id"] == outcome["to"]
+    assert promoted.player_office()["authority"] > 0.08
+
+
+def test_facade_scenes_and_move(world):
+    facade = _facade(world)
+    target = next(
+        node_id for node_id in facade.node_order if node_id != NODE_ID
+    )
+
+    assert facade.current_scene()["id"] == NODE_ID
+    facade.move_to(target)
+    assert facade.player_node_id == target
+    assert facade.current_scene()["id"] == target
+    assert facade.move_to("missing") is None
+    assert facade.player_node_id == target
+
+
+def test_facade_from_storyline_resolves_archetypes(world, storyline):
+    from campaign.free_facade import FreeWorldFacade
+
+    for archetype_id, entry in storyline["free_start"].items():
+        facade = FreeWorldFacade.from_storyline(
+            storyline,
+            world,
+            profile=_profile(archetype_id=archetype_id),
+        )
+        assert facade.player_node_id == entry["node_id"]
+        assert facade.player_office_id == entry["office_id"]
+        assert facade.player_post()["title"]
+
+
+def test_facade_snapshot_roundtrip_keeps_day_budget_and_post(world):
+    from campaign.free_facade import FreeWorldFacade
+
+    facade = _facade(world)
+    facade.execute("perform")
+    facade.end_day()
+    post = facade.player_office()["id"]
+
+    restored = FreeWorldFacade(
+        world,
+        profile=_profile(),
+        node_id=NODE_ID,
+        office_id=OFFICE_ID,
+        seed=7,
+        snapshot=facade.to_dict(),
+    )
+    assert restored.day == facade.day
+    assert restored.actions_left == facade.actions_left
+    assert restored.player_node_id == facade.player_node_id
+    assert restored.player_office()["id"] == post
+    assert restored.player_post()["id"] == post
