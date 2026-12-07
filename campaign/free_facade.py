@@ -7,14 +7,13 @@
 не создаётся.
 
 Фасад намеренно не притворяется всем движком: тяжёлые проекции UI
-(коалиции, LOD, сюжетные главы, круги персонажей) остаются следующему
-срезу. Зато всё, что уже перенесено в кампанию, доступно через привычные
-имена и не требует второго источника истины.
+(коалиции, LOD, сюжетные главы) остаются следующему срезу. Зато всё, что
+уже перенесено в кампанию, доступно через привычные имена и не требует
+второго источника истины.
 
-Для полного перевода экрана ещё нужны: группы организаций, журнал,
-предметы, внутридневной ``tick`` и взаимодействия с персонажами
-(``character_preview``, ``character_action_options``,
-``execute_character_action``). Это следующий слой, а не часть текущего.
+Персонажи и разговоры живут в ``free_characters.FreeCharacterMixin``:
+фасад подмешивает слой, а контент и чувства читает из мира и общего
+``RelationStore``. Внутридневной ``tick`` — следующий слой.
 """
 
 from __future__ import annotations
@@ -27,6 +26,12 @@ from .relations import (
     relation_axis_labels_from_config,
     relation_axis_short_labels_from_config,
     relation_axes_from_config,
+    relation_effect_limit_from_config,
+    relation_effect_weights_from_config,
+)
+from .free_characters import (
+    PERSONAL_RESOURCES,
+    FreeCharacterMixin,
 )
 from .world_campaign import (
     FREE_SIDE,
@@ -80,7 +85,7 @@ def _number(value, default=0.0) -> float:
     return result
 
 
-class FreeWorldFacade:
+class FreeWorldFacade(FreeCharacterMixin):
     """Свободная жизнь на общей модели кампании.
 
     Конструктор принимает уже проверенный конфиг мира (``load_world``),
@@ -118,6 +123,8 @@ class FreeWorldFacade:
         self._nodes = None
         self._actions = None
         self._characters = None
+        self._character_objects = None
+        self._character_actions = None
         self._items = None
         self._log_rules = None
         if snapshot:
@@ -376,6 +383,14 @@ class FreeWorldFacade:
             self.config, self.relation_axis_ids
         )
 
+    @property
+    def _relation_effect_weights(self):
+        return relation_effect_weights_from_config(self.config)
+
+    @property
+    def _relation_effect_limit(self):
+        return relation_effect_limit_from_config(self.config)
+
     def relation_axes(self, source_id, target_id):
         return self.campaign.relations.axes_for(source_id, target_id)
 
@@ -532,29 +547,10 @@ class FreeWorldFacade:
     def vacancies(self):
         return self.campaign.vacancy_board(FREE_SIDE)
 
-    @property
-    def characters(self):
-        if self._characters is None:
-            result = {}
-            for faction in self.campaign.factions.values():
-                for character in faction.characters:
-                    view = faction.character_snapshot(character) or {}
-                    character_id = _text(view.get("id"))
-                    if not character_id:
-                        continue
-                    view["node_id"] = _text(
-                        getattr(character, "scene_id", "")
-                    )
-                    result[character_id] = view
-            self._characters = result
-        return self._characters
-
-    def character(self, character_id):
-        return self.characters.get(_text(character_id))
-
     def _invalidate(self):
         self._nodes = None
         self._characters = None
+        self._character_objects = None
         self.last_result = None
 
     # ------------------------------------------------------------------
@@ -562,19 +558,21 @@ class FreeWorldFacade:
     # ------------------------------------------------------------------
     @property
     def player_resources(self):
-        """Личные ресурсы в именах мира плюс активы свободной стороны."""
-        result = {}
-        faction = self.campaign.faction(FREE_SIDE)
-        if faction is not None:
+        """Личные ресурсы мира: влияние, связи, доказательства, репутация."""
+        actor = getattr(self.campaign, "avatar_actor", None)
+        result = {key: 0.0 for key in PERSONAL_RESOURCES}
+        if actor is not None:
             result.update(
                 {
-                    str(key): round(_number(value), 6)
-                    for key, value in faction.assets.items()
+                    key: round(
+                        float((actor.resources or {}).get(key, 0.0)), 6
+                    )
+                    for key in PERSONAL_RESOURCES
                 }
             )
-        actor = getattr(self.campaign, "avatar_actor", None)
-        if actor is not None:
             result["standing"] = round(float(actor.force), 6)
+        else:
+            result["standing"] = 0.0
         return result
 
     def player_condition(self):
@@ -629,6 +627,9 @@ class FreeWorldFacade:
         return _text(item.get("label"), _text(item_id))
 
     def _item_skills(self):
+        return self._profile_skills()
+
+    def _profile_skills(self):
         profile = dict(self.profile)
         if not profile:
             profile = dict(_as_mapping(self.config.get("default_profile")))
@@ -788,9 +789,11 @@ class FreeWorldFacade:
             entries.append(
                 {
                     "day": max(1, int(_number(result.get("turn"), 1))),
-                    "kind": "work",
-                    "text": self._work_log_text(result),
-                    "side": _text(result.get("actor_side")),
+                    "kind": _text(result.get("kind"), "work"),
+                    "text": _text(result.get("text"))
+                    or self._work_log_text(result),
+                    "side": _text(result.get("actor_side"))
+                    or _text(result.get("side")),
                 }
             )
         for event in self.campaign.events or ():

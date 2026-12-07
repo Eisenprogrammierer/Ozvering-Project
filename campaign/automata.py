@@ -190,6 +190,7 @@ class AutomataCampaign(
         self.avatar_actor = None
         self._avatar_budget_turn = None
         if self.free_avatar or bool(scenario.get("avatar_actor", False)):
+            avatar_resources = _as_mapping(data.get("avatar_resources"))
             self.avatar_actor = CampaignActor(
                 actions_per_day=max(
                     1,
@@ -200,6 +201,14 @@ class AutomataCampaign(
                         )
                     ),
                 ),
+                standing=_number(
+                    avatar_resources.get("standing"), 0.0
+                ),
+                resources={
+                    key: value
+                    for key, value in avatar_resources.items()
+                    if key != "standing"
+                },
             )
         self.model = dict(MODEL_DEFAULTS)
         self.model.update(
@@ -283,6 +292,7 @@ class AutomataCampaign(
         self._build_factions(data)
         for faction in self.factions.values():
             self._init_character_agency(faction)
+        self._seed_character_relations()
         self._seed_obligations()
         self._seed_personal_relations()
         self._build_machines()

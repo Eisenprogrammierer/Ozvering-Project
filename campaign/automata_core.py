@@ -132,6 +132,37 @@ class AutomataCoreMixin:
                 if values:
                     self.relations.set(source, target, values)
 
+    def _seed_character_relations(self):
+        """Засеять чувства персонажей мира к герою.
+
+        Контент задаёт начальные ``affinity/trust/romance/...`` каждого
+        персонажа. Они живут в том же ``RelationStore``, что и связи
+        узлов, направлением ``персонаж → герой``. Обратное направление
+        остаётся нейтральным: отношение героя к человеку меняют только
+        его собственные шаги.
+        """
+        player_id = _text(
+            getattr(getattr(self, "avatar", None), "character_id", "")
+            or self.data.get("player_character_id")
+        )
+        if not player_id:
+            return
+        for faction in self.factions.values():
+            for character in faction.characters:
+                character_id = _text(
+                    getattr(character, "campaign_id", "")
+                )
+                values = _as_mapping(
+                    getattr(character, "campaign_relations", {})
+                )
+                if (
+                    not character_id
+                    or character_id == player_id
+                    or not values
+                ):
+                    continue
+                self.relations.set(character_id, player_id, values)
+
     def _seed_personal_relations(self):
         """Развернуть личные роли персонажей в отношения и обязательства.
 

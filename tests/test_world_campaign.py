@@ -658,3 +658,64 @@ def test_adapter_carries_items_and_limit(world):
         item["id"] for item in world["items"]
     }
     assert data["max_items"] == world.get("max_items", 6)
+
+
+def test_adapter_carries_character_content_and_relations(world):
+    from campaign.world_campaign import world_campaign_data
+
+    start = _start(world)
+    data = world_campaign_data(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    by_world_id = {
+        item.get("world_id"): item
+        for item in data["characters"]
+        if item.get("world_id")
+    }
+    # Персонажи из ``world["characters"]`` и локальная публика сцен.
+    assert "mira_svet" in by_world_id
+    assert "street_piper" in by_world_id
+
+    mira = by_world_id["mira_svet"]
+    source = next(
+        item for item in world["characters"] if item["id"] == "mira_svet"
+    )
+    assert mira["circle"] == source["circle"]
+    assert mira["tags"] == source["tags"]
+    assert mira["description"] == source["description"]
+    assert mira["scene_id"] == source["node_id"]
+    for axis in world["relation_axes"]:
+        if axis in source:
+            assert mira["relations"][axis] == pytest.approx(
+                source[axis]
+            )
+
+    piper = by_world_id["street_piper"]
+    scene_source = next(
+        person
+        for scene in world["scenes"]
+        for person in scene.get("public") or ()
+        if person["id"] == "street_piper"
+    )
+    assert piper["circle"] == scene_source["circle"]
+    assert piper["scene_id"] == scene_source["node_id"]
+
+
+def test_adapter_carries_world_relation_model(world):
+    from campaign.world_campaign import world_campaign_data
+
+    start = _start(world)
+    data = world_campaign_data(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    model = data["scenario"]["relation_model"]
+    assert set(model["axes"]) == set(world["relation_axes"])
+    assert model["effect_weights"] == world["relation_effect_weights"]

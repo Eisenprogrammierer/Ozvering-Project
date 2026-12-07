@@ -505,6 +505,14 @@ def _character_from_record(record, seed):
     )
     # Кампанийный контракт: смерть по здоровью; сила — влияние.
     character.death_metric = "health"
+    # Мир хранит здоровье/болезнь/рану отдельными полями. Переносим их в
+    # BDI-проекции, чтобы карточка и бросок видели то же состояние, что
+    # ``WorldEngine``, а не стартовые 95 из умолчаний агента.
+    for key in ("health", "sickness", "wound"):
+        if record.get(key) is not None:
+            setattr(character, key, _number(record.get(key), 0.0))
+    if record.get("alive") is False:
+        character.dead = True
     # Пресет хранит силу поста отдельно от BDI-персонажа. Без переноса
     # все кампанийные люди стартовали с одинаковой силой 10, хотя у
     # лидера Империи в контенте 26, а у главы собора — 2.
@@ -569,6 +577,23 @@ def _character_from_record(record, seed):
             pass
     character.campaign_post = record.get("post")
     character.campaign_post_id = record.get("post_id", "")
+    # Контент мира для экрана: круг, подпись роли, сцена и стартовые
+    # чувства к герою. Это не новая механика кампании, а перенос полей.
+    character.campaign_world_id = record.get("world_id") or record.get("id")
+    character.campaign_circle = record.get("circle") or ""
+    character.campaign_role = record.get("role") or record.get("post") or ""
+    character.campaign_tags = [
+        str(tag).strip()
+        for tag in record.get("tags") or ()
+        if str(tag).strip()
+    ]
+    character.campaign_description = record.get("description") or ""
+    character.campaign_relations = {
+        str(axis): _clamp(value, -1.0, 1.0)
+        for axis, value in _as_mapping(record.get("relations")).items()
+        if str(axis).strip()
+    }
+    character.scene_id = record.get("scene_id") or ""
     # Личные слоты персонажа: сколько работ он ведёт одновременно.
     character.campaign_slots = max(
         0, int(_number(record.get("slots"), 1))

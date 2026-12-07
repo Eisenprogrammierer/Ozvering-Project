@@ -27,6 +27,8 @@ from __future__ import annotations
 import math
 from typing import Dict, List, Mapping
 
+from .canon import DOMAIN_SKILLS, SKILL_ORDER
+
 FREE_SIDE = "free"
 FREE_AVATAR_ID = "free_avatar"
 
@@ -98,6 +100,58 @@ def _number(value, default=0.0) -> float:
 
 def _clamp(value, low=0.0, high=1.0) -> float:
     return max(low, min(high, _number(value, low)))
+
+
+def _profile_skills(profile) -> Dict[str, float]:
+    """Навыки профиля с теми же умолчаниями, что у ``WorldEngine``."""
+    raw = _as_mapping(profile.get("skills"))
+    return {
+        key: _clamp(raw.get(key, 0.08)) for key in SKILL_ORDER
+    }
+
+
+def _profile_aptitude(profile, domain) -> float:
+    aptitudes = _as_mapping(profile.get("aptitudes"))
+    if domain in aptitudes:
+        return _clamp(aptitudes.get(domain))
+    keys = DOMAIN_SKILLS.get(_text(domain)) or ()
+    if not keys:
+        return 0.0
+    skills = _profile_skills(profile)
+    return _clamp(
+        sum(skills.get(key, 0.0) for key in keys) / max(1, len(keys))
+    )
+
+
+def _connection_strength(profile, kinds) -> float:
+    kinds = {_text(kind) for kind in (kinds or ()) if _text(kind)}
+    best = 0.0
+    for connection in profile.get("connections") or ():
+        if not isinstance(connection, Mapping):
+            continue
+        if kinds and _text(connection.get("kind")) not in kinds:
+            continue
+        best = max(best, _clamp(connection.get("strength", 0.0)))
+    return best
+
+
+def _avatar_resources(profile, node, office) -> Dict[str, float]:
+    """Личные ресурсы на старте: та же формула, что при приёме на пост."""
+    domain = _text((node or {}).get("domain"))
+    aptitude = _profile_aptitude(profile, domain)
+    connection = _connection_strength(
+        profile, (office or {}).get("connection_kinds") or ()
+    )
+    return {
+        "influence": round(
+            _clamp(0.22 + 0.25 * aptitude + 0.10 * connection), 6
+        ),
+        "favor": round(_clamp(0.18 + 0.20 * connection), 6),
+        "evidence": 0.0,
+        "standing": round(
+            _clamp(0.28 + 0.25 * aptitude + 0.10 * connection), 6
+        ),
+    }
 
 
 def _logit(probability) -> float:
@@ -427,20 +481,45 @@ def _character_from_world(
     character: Mapping,
     nodes_by_id: Mapping,
     fallback_side: str,
+    axes=(),
 ) -> dict:
     node_id = _text(character.get("node_id"))
     node = nodes_by_id.get(node_id)
     side = _polity_side(node) or fallback_side
     character_id = _text(character.get("id"))
+    # Кампанийный персонаж — не только BDI: для экрана и разговоров
+    # нужны круг общения, подпись должности и стартовые чувства к герою.
+    # Всё это остаётся контентом и переносится в запись как есть.
+    relations = {
+        _text(axis): _number(character.get(axis), 0.0)
+        for axis in axes
+        if _text(axis) and character.get(axis) is not None
+    }
+    portrait = _text(
+        character.get("portrait"), "characters/%s" % character_id
+    )
+    health = _number(character.get("health"), 100.0)
     return {
         "id": "world_%s" % character_id,
+        "world_id": character_id,
         "name": _text(character.get("name"), character_id),
         "side": side,
         "archetype": "citizen",
         "force": 5.0,
         "post_id": _text(character.get("role")),
+        "role": _text(character.get("role")),
+        "circle": _text(character.get("circle"), "acquaintance"),
+        "tags": [
+            _text(tag) for tag in character.get("tags") or () if _text(tag)
+        ],
         "scene_id": node_id,
+        "portrait": portrait,
         "description": _text(character.get("description")),
+        "health": health,
+        "sickness": _number(character.get("sickness"), 0.0),
+        "wound": _number(character.get("wound"), 0.0),
+        "alive": bool(character.get("alive", health > 0.0)),
+        "relations": relations,
         "needs": {},
         "personality": {},
     }
@@ -585,11 +664,41 @@ def world_campaign_data(
         }
     )
 
+    relation_axes = world.get("relation_axes")
+    axes = tuple(
+        str(axis)
+        for axis in (
+            relation_axes
+            if isinstance(relation_axes, Mapping)
+            else {"affinity": 1.0, "trust": 1.0, "fear": 1.0, "respect": 1.0}
+        )
+    )
     characters: List[dict] = [
-        _character_from_world(item, nodes_by_id, start_polity)
+        _character_from_world(item, nodes_by_id, start_polity, axes)
         for item in (world.get("characters") or ())
         if isinstance(item, Mapping) and _text(item.get("id"))
     ]
+    # Локальная публика сцен — те же люди мира, только объявленные в
+    # сценах. Без переноса улица, школа и храм оставались пустыми.
+    known_characters = {item["world_id"] for item in characters}
+    for scene in world.get("scenes") or ():
+        if not isinstance(scene, Mapping):
+            continue
+        location = _text(scene.get("location"))
+        for person in scene.get("public") or ():
+            if not isinstance(person, Mapping):
+                continue
+            person_id = _text(person.get("id"))
+            if not person_id or person_id in known_characters:
+                continue
+            entry = dict(person)
+            entry.setdefault("node_id", location)
+            characters.append(
+                _character_from_world(
+                    entry, nodes_by_id, start_polity, axes
+                )
+            )
+            known_characters.add(person_id)
     avatar = _avatar_character(
         profile, node_id=start_node_id, office_id=_text(office_id)
     )
@@ -626,6 +735,20 @@ def world_campaign_data(
         },
         "ai_model": {"works_per_tick": 1},
     }
+    # Оси и веса отношений — данные мира. Без переноса кампания знала
+    # только четыре легаси-оси и теряла романтику, родство, обряд и
+    # вассальную верность из разговоров.
+    relation_model = {}
+    for source_key, target_key in (
+        ("relation_axes", "axes"),
+        ("relation_effect_weights", "effect_weights"),
+        ("relation_forms", "forms"),
+    ):
+        value = world.get(source_key)
+        if isinstance(value, Mapping) and value:
+            relation_model[target_key] = dict(value)
+    if relation_model:
+        scenario["relation_model"] = relation_model
     return {
         "schema": 1,
         "template_id": "agora_free",
@@ -660,6 +783,21 @@ def world_campaign_data(
         "events": {},
         "playwright": {},
         "scenario": scenario,
+        # Стартовые личные ресурсы героя считаются по должности и
+        # профилю мира, чтобы влияние/связи/репутация не начинались с
+        # нуля там, где WorldEngine их уже выдавал.
+        "avatar_resources": _avatar_resources(
+            profile,
+            start_node,
+            next(
+                (
+                    item
+                    for item in world_offices
+                    if _text(item.get("id")) == _text(office_id)
+                ),
+                {},
+            ),
+        ),
         "scenes": _scenes_from_world(nodes),
         # Личные предметы мира остаются контентом: кампания хранит
         # каталог, а состояние героя — только идентификаторы.

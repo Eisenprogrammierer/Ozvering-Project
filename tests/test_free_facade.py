@@ -374,3 +374,168 @@ def test_facade_journal_uses_campaign_events(world):
     assert facade.log_digest()["total"] >= 2
     assert facade.log_stats()["total"] >= 2
     assert facade.critical_pause_reason() == ""
+
+
+def test_facade_characters_match_engine(world):
+    facade = _facade(copy.deepcopy(world))
+    engine = _engine(copy.deepcopy(world))
+
+    assert set(facade.characters) == set(engine.characters)
+    assert list(facade.characters) == list(engine.characters)
+    for character_id in engine.characters:
+        expected = engine.character(character_id)
+        actual = facade.character(character_id)
+        assert actual is not None, character_id
+        for key in (
+            "id",
+            "name",
+            "circle",
+            "node_id",
+            "role",
+            "description",
+            "tags",
+            "alive",
+        ):
+            assert actual[key] == expected[key], (character_id, key)
+        assert facade.character_circle_label(actual["circle"]) == (
+            engine.character_circle_label(expected["circle"])
+        )
+        assert actual["portrait"] == "characters/%s" % character_id
+        for axis in engine.relation_axis_ids:
+            assert actual[axis] == pytest.approx(expected[axis]), (
+                character_id,
+                axis,
+            )
+
+
+def test_facade_characters_by_circle_match_engine(world):
+    facade = _facade(copy.deepcopy(world))
+    engine = _engine(copy.deepcopy(world))
+
+    for circle in ("close", "companion", "acquaintance"):
+        assert {
+            item["id"] for item in facade.characters_by_circle(circle)
+        } == {
+            item["id"] for item in engine.characters_by_circle(circle)
+        }
+        assert [
+            item["id"] for item in facade.characters_by_circle(circle)
+        ] == [
+            item["id"] for item in engine.characters_by_circle(circle)
+        ]
+
+
+def test_facade_character_relations_share_one_store(world):
+    facade = _facade(world)
+    relations = facade.character_relations("mira_svet")
+
+    assert relations["character_to_player"]["affinity"] == pytest.approx(
+        facade.character("mira_svet")["affinity"]
+    )
+    assert relations["player_to_character"]["affinity"] == pytest.approx(
+        facade.player_relation("mira_svet")
+    )
+
+
+def test_facade_character_options_match_engine(world):
+    facade = _facade(copy.deepcopy(world))
+    engine = _engine(copy.deepcopy(world))
+
+    for character_id in ("mira_svet", "street_piper", "temple_keeper"):
+        expected = {
+            item["id"]: item
+            for item in engine.character_action_options(character_id)
+        }
+        actual = {
+            item["id"]: item
+            for item in facade.character_action_options(character_id)
+        }
+        assert set(actual) == set(expected), character_id
+        for action_id, item in expected.items():
+            assert actual[action_id]["enabled"] is item["enabled"], (
+                character_id,
+                action_id,
+            )
+            assert actual[action_id]["chance"] == pytest.approx(
+                item["chance"]
+            ), (character_id, action_id)
+
+
+def test_facade_character_preview_matches_content(world):
+    facade = _facade(world)
+    content = facade.character_actions["heart_to_heart"]
+
+    preview = facade.character_preview("heart_to_heart", "mira_svet")
+    assert preview["enabled"] is True
+    assert preview["target_label"] == "Мира Свет"
+    assert preview["success_text"] == content["success"]["text"]
+    assert preview["failure_text"] == content["failure"]["text"]
+    assert preview["success_effects_map"] == content["success"]["effects"]
+    assert preview["failure_effects_map"] == content["failure"]["effects"]
+
+
+def test_facade_character_execution_matches_engine(world, tmp_path):
+    from campaign.handlers import HandlerRegistry
+
+    facade = _facade(copy.deepcopy(world))
+    engine = _engine(copy.deepcopy(world))
+    # Разговоры в ``agora`` описаны ветками действий, а обработчики
+    # ``world.json`` их дублируют. Тестовые фикстуры подменяют каталог
+    # обработчиков урезанными правилами, поэтому сверяем механику с
+    # откатом на ветки — тем же путём, что и в production.
+    engine.world_handlers = HandlerRegistry(tmp_path / "handlers")
+
+    for action_id, character_id in (
+        ("heart_to_heart", "mira_svet"),
+        ("offer_help", "mira_svet"),
+        ("ask_favor", "temple_keeper"),
+    ):
+        expected = engine.execute_character_action(action_id, character_id)
+        actual = facade.execute_character_action(action_id, character_id)
+        assert actual["ok"] is expected["ok"]
+        if not expected["ok"]:
+            continue
+        for key in ("outcome", "chance", "roll", "text", "day"):
+            assert actual[key] == pytest.approx(expected[key]), (
+                action_id,
+                key,
+            )
+        assert actual["changes"] == [
+            (label, pytest.approx(amount))
+            for label, amount in expected["changes"]
+        ]
+
+    for character_id in engine.characters:
+        expected = engine.character(character_id)
+        actual = facade.character(character_id)
+        for axis in engine.relation_axis_ids:
+            assert actual[axis] == pytest.approx(expected[axis]), (
+                character_id,
+                axis,
+            )
+    assert facade.player_resources == pytest.approx(engine.player_resources)
+
+
+def test_facade_character_snapshot_keeps_history_and_resources(world):
+    from campaign.free_facade import FreeWorldFacade
+
+    facade = _facade(world)
+    facade.execute_character_action("heart_to_heart", "mira_svet")
+    before = facade.character("mira_svet")["affinity"]
+    resources = facade.player_resources
+
+    restored = FreeWorldFacade(
+        copy.deepcopy(world),
+        profile=_profile(),
+        node_id=NODE_ID,
+        office_id=OFFICE_ID,
+        seed=7,
+        snapshot=facade.to_dict(),
+    )
+    assert restored.character("mira_svet")["affinity"] == pytest.approx(
+        before
+    )
+    assert restored.player_resources == pytest.approx(resources)
+    actor = restored.campaign.avatar_actor
+    assert actor.character_action_count == 1
+    assert restored.log_view(limit=1)[-1]["kind"] == "success"

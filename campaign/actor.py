@@ -89,8 +89,26 @@ class CampaignActor:
         items=None,
         granted_items=None,
         consumed_items=None,
+        resources=None,
+        character_cooldowns=None,
+        used_character_actions=None,
+        character_action_count=0,
     ):
         self.actions_per_day = max(1, int(actions_per_day))
+        # Личные ресурсы мира (влияние, связи, доказательства). Это не
+        # активы стороны: по ним платят разговоры и личные шаги.
+        self.resources = {
+            str(key): _clamp(value)
+            for key, value in dict(resources or {}).items()
+        }
+        self.character_cooldowns = {
+            str(key): int(value)
+            for key, value in dict(character_cooldowns or {}).items()
+        }
+        self.used_character_actions = [
+            str(value) for value in (used_character_actions or ())
+        ]
+        self.character_action_count = max(0, int(character_action_count))
         # Личные предметы — перенос в кампанию мира, где они были полем
         # ``player_item_ids``. Наборы ``granted``/``consumed`` отделяют
         # выданные сюжетом вещи от подобранных по месту и профилю.
@@ -358,6 +376,16 @@ class CampaignActor:
             "items": list(self.item_ids),
             "granted_items": sorted(self.granted_items),
             "consumed_items": sorted(self.consumed_items),
+            "resources": {
+                key: round(float(value), 6)
+                for key, value in self.resources.items()
+            },
+            "character_cooldowns": {
+                key: int(value)
+                for key, value in self.character_cooldowns.items()
+            },
+            "used_character_actions": list(self.used_character_actions),
+            "character_action_count": int(self.character_action_count),
         }
 
     def load_state_dict(self, state):
@@ -389,5 +417,28 @@ class CampaignActor:
         if "consumed_items" in state:
             self.consumed_items = set(
                 self._item_ids(state.get("consumed_items"))
+            )
+        if "resources" in state:
+            self.resources = {
+                str(key): _clamp(value)
+                for key, value in dict(
+                    state.get("resources") or {}
+                ).items()
+            }
+        if "character_cooldowns" in state:
+            self.character_cooldowns = {
+                str(key): int(value)
+                for key, value in dict(
+                    state.get("character_cooldowns") or {}
+                ).items()
+            }
+        if "used_character_actions" in state:
+            self.used_character_actions = [
+                str(value)
+                for value in (state.get("used_character_actions") or ())
+            ]
+        if "character_action_count" in state:
+            self.character_action_count = max(
+                0, int(state.get("character_action_count") or 0)
             )
         return self.state_dict()
