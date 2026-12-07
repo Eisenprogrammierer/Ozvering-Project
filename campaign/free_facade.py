@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import math
+import time
 from typing import Mapping
 
 from . import logbook as _logbook
@@ -1187,9 +1188,11 @@ class FreeWorldFacade(FreeCharacterMixin):
     def _check_storyline(self):
         """Проверка сюжетных условий для свободного режима.
 
-        Sandbox-мир без сюжета не имеет терминальных условий: ничего не
-        делает и не меняет ``finished``. Реальная проверка остаётся на
-        ``WorldEngine`` до полного переключения экранов.
+        По инварианту проекта в свободном режиме нет финальных сцен
+        (win/lose/neutral). Sandbox-мир без сюжета не имеет терминальных
+        условий: ничего не делает и не меняет ``finished``. Метод оставлен
+        для совместимости с API экрана, который может вызывать его при
+        проверке исходов дня.
         """
         return None
 
@@ -1256,19 +1259,25 @@ class FreeWorldFacade(FreeCharacterMixin):
         период. Не двигает сутки — полный цикл дня делает
         ``end_day()``. Возвращает список событий за слот, чтобы
         ``WorldScreen`` мог отразить их в сообщении «Внутри дня».
+
+        Статистика ``tick_stats`` дублирует contract ``WorldEngine.tick``
+        для наблюдаемости UI: ``ticks``, ``intents``, ``last_cost``,
+        ``last_slot``. Кампания не моделирует слоты явно (организационный
+        интервал = сутки), поэтому ``nodes_considered`` /
+        ``nodes_skipped`` / ``nodes_acted`` остаются нулевыми — автономные
+        ходы узлов обрабатываются внутри ``campaign.advance_simulation``.
         """
         if self.finished:
             return []
+        started = time.perf_counter()
         self.tick_stats["ticks"] += 1
         self.tick_stats["last_slot"] = _as_slot(max_slot)
-        # Один слот — доля суток. Кампания не моделирует слоты явно:
-        # organisational interval = сутки, поэтому слот — малый шаг,
-        # достаточный для шага ИИ, но не для полного тика организаций.
         slot_seconds = self.seconds_per_day / max(SLOTS_PER_DAY, 1)
         before = len(self.campaign.events)
         self.campaign.advance_simulation(slot_seconds, tick=True)
         events = list(self.campaign.events[before:])
         self.tick_stats["intents"] += len(events)
+        self.tick_stats["last_cost"] = time.perf_counter() - started
         return events
 
     # ------------------------------------------------------------------
