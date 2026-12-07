@@ -16,6 +16,9 @@
 > not used in free mode. Coalitions are cancelled as a free-mode layer, LOD is
 > deferred indefinitely, storyline chapters are not implemented. There are no
 > finale scenes (win/lose/neutral) — this is a project invariant.
+> The intraday tick A5 is implemented via `campaign/free_time.py`:
+> the `IntentQueue` of intentions and autonomous node actions on
+> deterministic slots.
 
 The document describes the main flow of the day-based world: the player creates
 a person, takes an office inside a chosen automaton and acts in a world where

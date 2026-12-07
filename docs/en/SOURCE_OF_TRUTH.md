@@ -64,7 +64,7 @@ verify it**. Row format:
 | Enable the file log | entry | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Play the automata campaign | campaign | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Play the daily world of an official | world | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/free_facade.py`, `campaign/free_characters.py`, `campaign/world_campaign.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/free_facade.py`, `campaign/free_characters.py`, `campaign/free_time.py`, `campaign/world_campaign.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Library duel (arena) | arena | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Talk to an agent in chat | dialogue | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`../history/CHAT_STYLES_PLAN.md`](../history/CHAT_STYLES_PLAN.md) |
 
@@ -539,7 +539,9 @@ marks `horizon_passed`; **storyline chapters and finales are not implemented**
 a chapter for free mode. In free mode `sandbox: true` disables the chapter
 and the horizon, the production world `agora_world.json` does not set
 `days`, and `realtime: true` enables `FreeClock`; the speed does not drop
-below `1x`, there is no rewind.
+below `1x`, there is no rewind. The intraday tick A5 is implemented via
+`campaign/free_time.py` with the `IntentQueue` of intentions and autonomous
+node actions on deterministic slots.
 
 Coalitions are cancelled as a free-mode layer (`campaign/coalitions.py`
 not used). LOD is deferred indefinitely (`campaign/lod.py` not used).

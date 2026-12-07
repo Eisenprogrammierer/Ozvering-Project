@@ -13,7 +13,9 @@
 > `campaign/free_facade.py`; `WorldEngine` is not used in free mode.
 > Coalitions are cancelled as a free-mode layer; LOD is deferred
 > indefinitely; storyline chapters are not implemented. There are no
-> finale scenes (win/lose/neutral) — project invariant. Status —
+> finale scenes (win/lose/neutral) — project invariant. The intraday
+> tick A5 is implemented via `campaign/free_time.py` with the
+> `IntentQueue` of intentions. Status —
 > [`WORK_MECHANIC_PLAN.md`](../history/WORK_MECHANIC_PLAN.md) §2, analysis —
 > [`WORK_MECHANIC_GAP.md`](../history/WORK_MECHANIC_GAP.md) §0.1.
 
