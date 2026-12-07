@@ -351,4 +351,5 @@ class FreeTimeMixin:
         self.tick_stats["last_cost"] = time.perf_counter() - started
         return events
 
+
 __all__ = ["FreeTimeMixin"]

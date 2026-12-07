@@ -734,4 +734,3 @@ class FreeCharacterMixin:
         self._characters = None
         self._character_objects = None
         return result
-

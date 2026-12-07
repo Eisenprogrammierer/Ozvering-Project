@@ -81,7 +81,8 @@ def test_world_role_reaches_automaton_and_world_screens():
     offices = {item["id"]: item for item in automaton.office_rows}
     assert offices["printer"]["enabled"] is True
     assert offices["editor"]["enabled"] is False
-    assert "media" in offices["editor"]["reason"] or "30%" in offices["editor"]["reason"]
+    reason = offices["editor"]["reason"]
+    assert "media" in reason or "30%" in reason
     assert automaton.selected_office_id == "printer"
     automaton._start()
     assert app.world is not None
