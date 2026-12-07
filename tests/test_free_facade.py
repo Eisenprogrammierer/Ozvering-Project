@@ -276,3 +276,101 @@ def test_facade_snapshot_roundtrip_keeps_day_budget_and_post(world):
     assert restored.player_node_id == facade.player_node_id
     assert restored.player_office()["id"] == post
     assert restored.player_post()["id"] == post
+
+
+def test_facade_items_match_engine_on_available_posts(world):
+    for node_id, office_id in (
+        (NODE_ID, OFFICE_ID),
+        ("agora_government", "state_secretary"),
+    ):
+        facade = _facade(
+            copy.deepcopy(world), node_id=node_id, office_id=office_id
+        )
+        engine = _engine(
+            copy.deepcopy(world), node_id=node_id, office_id=office_id
+        )
+        assert facade.attached is engine.attached is True
+        assert [item["id"] for item in facade.player_items()] == [
+            item["id"] for item in engine.player_items()
+        ]
+
+
+def test_facade_items_follow_scene_and_profile(world):
+    facade = _facade(world)
+    ids = {item["id"] for item in facade.player_items()}
+    assert "street_lute" in ids
+    assert "charter_draft" not in ids
+
+    # Домен сцены важнее навыка: в правительстве хартия доступна и так.
+    facade.move_to("agora_government")
+    assert "charter_draft" in {
+        item["id"] for item in facade.player_items()
+    }
+
+    # А на улице — только по навыку из профиля.
+    skilled = _facade(
+        world,
+        profile={
+            "name": "Лира",
+            "skills": {"administration": 0.5},
+        },
+    )
+    assert "charter_draft" in {
+        item["id"] for item in skilled.player_items()
+    }
+
+
+def test_facade_item_grants_survive_snapshot_and_consumption(world):
+    from campaign.free_facade import FreeWorldFacade
+
+    facade = _facade(world)
+    assert facade.grant_item("charter_draft") is True
+    assert facade.grant_item("missing") is False
+    assert "charter_draft" in {
+        item["id"] for item in facade.player_items()
+    }
+
+    assert facade.consume_item("charter_draft") is True
+    assert "charter_draft" not in {
+        item["id"] for item in facade.player_items()
+    }
+    assert facade.consume_item("charter_draft") is False
+
+    restored = FreeWorldFacade(
+        world,
+        profile=_profile(),
+        node_id=NODE_ID,
+        office_id=OFFICE_ID,
+        seed=7,
+        snapshot=facade.to_dict(),
+    )
+    assert "charter_draft" not in {
+        item["id"] for item in restored.player_items()
+    }
+    assert "charter_draft" in restored.campaign.avatar_actor.consumed_items
+
+    assert restored.grant_item("charter_draft") is True
+    assert "charter_draft" in {
+        item["id"] for item in restored.player_items()
+    }
+
+
+def test_facade_journal_uses_campaign_events(world):
+    facade = _facade(world)
+    assert facade.log_view(limit=5) == []
+
+    result = facade.execute("perform")
+    entries = facade.log_view(limit=5)
+    assert entries[-1]["kind"] == "work"
+    assert entries[-1]["day"] == facade.day
+    assert entries[-1]["text"] == result["text"]
+
+    facade.end_day()
+    entries = facade.log_view(limit=5)
+    assert entries[-1]["kind"] == "day"
+    assert entries[-1]["day"] == facade.day
+    assert "Мир сделал ход" in entries[-1]["text"]
+    assert facade.log_summary()
+    assert facade.log_digest()["total"] >= 2
+    assert facade.log_stats()["total"] >= 2
+    assert facade.critical_pause_reason() == ""

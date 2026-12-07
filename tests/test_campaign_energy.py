@@ -128,3 +128,27 @@ def test_campaign_features_prefer_energy_over_legacy_actions_left():
     action = CampaignAction("inspect", target="n")
     assert campaign_features(legacy, action)[1] == pytest.approx(1 / 3)
     assert campaign_features(energy, action)[1] == pytest.approx(0.5)
+
+
+def test_actor_items_roundtrip_through_state_dict():
+    actor = CampaignActor(
+        items=["seal"],
+        granted_items=["orders"],
+        consumed_items=["ledger"],
+    )
+    assert actor.item_ids == ["seal"]
+    assert actor.granted_items == {"orders"}
+    assert actor.consumed_items == {"ledger"}
+
+    restored = CampaignActor()
+    restored.load_state_dict(actor.state_dict())
+    assert restored.item_ids == ["seal"]
+    assert restored.granted_items == {"orders"}
+    assert restored.consumed_items == {"ledger"}
+
+    assert restored.grant_item("orders") is True
+    assert "orders" in restored.item_ids
+    assert "orders" not in restored.consumed_items
+    assert restored.consume_item("orders") is True
+    assert "orders" not in restored.item_ids
+    assert restored.consume_item("orders") is False

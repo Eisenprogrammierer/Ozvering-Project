@@ -86,8 +86,17 @@ class CampaignActor:
         standing=0.0,
         energy=CAMPAIGN_ENERGY_MAX,
         wound=0.0,
+        items=None,
+        granted_items=None,
+        consumed_items=None,
     ):
         self.actions_per_day = max(1, int(actions_per_day))
+        # Личные предметы — перенос в кампанию мира, где они были полем
+        # ``player_item_ids``. Наборы ``granted``/``consumed`` отделяют
+        # выданные сюжетом вещи от подобранных по месту и профилю.
+        self.item_ids = self._item_ids(items)
+        self.granted_items = set(self._item_ids(granted_items))
+        self.consumed_items = set(self._item_ids(consumed_items))
         self.unit = Automaton(
             id="player",
             force=_clamp(standing),
@@ -105,6 +114,39 @@ class CampaignActor:
         )
         self.bdi = BDIState(character_id="player")
         self._sync_bdi_conditions()
+
+    @staticmethod
+    def _item_ids(values):
+        result = []
+        for value in values or ():
+            item_id = str(value).strip()
+            if item_id and item_id not in result:
+                result.append(item_id)
+        return result
+
+    def grant_item(self, item_id):
+        """Выдать личный предмет; возвращает, появился ли он впервые."""
+        item_id = str(item_id or "").strip()
+        if not item_id:
+            return False
+        added = item_id not in self.item_ids
+        if added:
+            self.item_ids.append(item_id)
+        self.granted_items.add(item_id)
+        self.consumed_items.discard(item_id)
+        return added
+
+    def consume_item(self, item_id):
+        """Израсходовать личный предмет, если он есть при герое."""
+        item_id = str(item_id or "").strip()
+        if not item_id or item_id not in self.item_ids:
+            return False
+        self.item_ids = [
+            value for value in self.item_ids if value != item_id
+        ]
+        self.granted_items.discard(item_id)
+        self.consumed_items.add(item_id)
+        return True
 
     @property
     def needs(self):
@@ -313,6 +355,9 @@ class CampaignActor:
             "wound": self.wound,
             "alive": self.alive,
             "needs": dict(self.needs),
+            "items": list(self.item_ids),
+            "granted_items": sorted(self.granted_items),
+            "consumed_items": sorted(self.consumed_items),
         }
 
     def load_state_dict(self, state):
@@ -335,4 +380,14 @@ class CampaignActor:
             self.actions_left = state["actions_left"]
         if "needs" in state:
             self.load_needs(state.get("needs"))
+        if "items" in state:
+            self.item_ids = self._item_ids(state.get("items"))
+        if "granted_items" in state:
+            self.granted_items = set(
+                self._item_ids(state.get("granted_items"))
+            )
+        if "consumed_items" in state:
+            self.consumed_items = set(
+                self._item_ids(state.get("consumed_items"))
+            )
         return self.state_dict()

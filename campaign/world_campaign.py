@@ -661,6 +661,14 @@ def world_campaign_data(
         "playwright": {},
         "scenario": scenario,
         "scenes": _scenes_from_world(nodes),
+        # Личные предметы мира остаются контентом: кампания хранит
+        # каталог, а состояние героя — только идентификаторы.
+        "items": [
+            dict(item)
+            for item in world.get("items") or ()
+            if isinstance(item, Mapping) and _text(item.get("id"))
+        ],
+        "max_items": max(1, int(_number(world.get("max_items"), 6))),
         "map": {},
     }
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 import math
 from typing import Mapping
 
+from . import logbook as _logbook
 from .relations import (
     relation_axis_labels_from_config,
     relation_axis_short_labels_from_config,
@@ -42,6 +43,7 @@ ORGANIZATION_CATEGORIES = {
 }
 RELATION_ALLIED = 0.22
 RELATION_HOSTILE = -0.15
+ITEM_DEFAULT_SKILL = 0.08
 
 DEFAULT_STAT_LABELS = {
     "power": "сила",
@@ -116,6 +118,8 @@ class FreeWorldFacade:
         self._nodes = None
         self._actions = None
         self._characters = None
+        self._items = None
+        self._log_rules = None
         if snapshot:
             self.load_snapshot(snapshot)
 
@@ -299,12 +303,16 @@ class FreeWorldFacade:
         node = self.node(node_id)
         if node is None:
             return None
-        return self.campaign.move_avatar(node["id"])
+        result = self.campaign.move_avatar(node["id"])
+        self.refresh_items()
+        return result
 
     def attach(self, node_id, office_id):
         """Поставить героя на узел и должность (совместимо с WorldEngine)."""
         self.move_to(node_id)
-        return self.campaign.assign_avatar_office(office_id)
+        result = self.campaign.assign_avatar_office(office_id)
+        self.refresh_items()
+        return result
 
     def _node_catalog(self):
         if self._nodes is None:
@@ -600,6 +608,259 @@ class FreeWorldFacade:
         }
 
     # ------------------------------------------------------------------
+    # Предметы
+    # ------------------------------------------------------------------
+    @property
+    def item_catalog(self):
+        """Каталог предметов кампании, собранный из контента мира."""
+        if self._items is None:
+            raw = self.campaign.data.get("items")
+            if not isinstance(raw, (list, tuple)):
+                raw = self.config.get("items") or ()
+            self._items = {
+                _text(item.get("id")): dict(item)
+                for item in raw
+                if isinstance(item, Mapping) and _text(item.get("id"))
+            }
+        return self._items
+
+    def item_label(self, item_id):
+        item = self.item_catalog.get(_text(item_id)) or {}
+        return _text(item.get("label"), _text(item_id))
+
+    def _item_skills(self):
+        profile = dict(self.profile)
+        if not profile:
+            profile = dict(_as_mapping(self.config.get("default_profile")))
+        return dict(_as_mapping(profile.get("skills")))
+
+    @staticmethod
+    def _skill_value(skills, key):
+        return _number(skills.get(key), ITEM_DEFAULT_SKILL)
+
+    def refresh_items(self):
+        """Пересобрать наличные предметы по месту и профилю.
+
+        Правила те же, что в ``WorldEngine``: предмет с ``always`` или
+        доменом текущей сцены доступен сразу, предмет с ``min_skills`` —
+        при достаточных навыках, выданные сюжетом вещи возвращаются даже
+        после расхода. Список ограничен ``max_items``.
+        """
+        actor = getattr(self.campaign, "avatar_actor", None)
+        if actor is None:
+            return []
+        if not self.attached:
+            actor.item_ids = []
+            return []
+        node = self.current_scene() or {}
+        domain = _text(node.get("domain"))
+        skills = self._item_skills()
+        result = []
+        for item_id, item in self.item_catalog.items():
+            if (
+                item_id in actor.consumed_items
+                and item_id not in actor.granted_items
+            ):
+                continue
+            domains = {
+                _text(value) for value in item.get("domains") or ()
+            }
+            if item.get("always") or (domains and domain in domains):
+                result.append(item_id)
+                continue
+            min_skills = _as_mapping(item.get("min_skills"))
+            if min_skills and all(
+                self._skill_value(skills, key) + 1e-9
+                >= _number(value)
+                for key, value in min_skills.items()
+            ):
+                result.append(item_id)
+        for item_id in sorted(actor.granted_items):
+            if item_id in self.item_catalog and item_id not in result:
+                result.append(item_id)
+        limit = max(
+            1,
+            int(
+                _number(
+                    self.campaign.data.get("max_items"),
+                    _number(self.config.get("max_items"), 6),
+                )
+            ),
+        )
+        actor.item_ids = result[:limit]
+        return list(actor.item_ids)
+
+    def player_items(self):
+        self.refresh_items()
+        actor = getattr(self.campaign, "avatar_actor", None)
+        if actor is None:
+            return []
+        return [
+            dict(self.item_catalog[item_id])
+            for item_id in actor.item_ids
+            if item_id in self.item_catalog
+        ]
+
+    def grant_item(self, item_id):
+        actor = getattr(self.campaign, "avatar_actor", None)
+        item_id = _text(item_id)
+        if actor is None or item_id not in self.item_catalog:
+            return False
+        added = actor.grant_item(item_id)
+        self.refresh_items()
+        return added
+
+    def consume_item(self, item_id):
+        actor = getattr(self.campaign, "avatar_actor", None)
+        if actor is None or not actor.consume_item(_text(item_id)):
+            return False
+        self.refresh_items()
+        return True
+
+    def _apply_item_effects(self, spec):
+        """Выдать или забрать предметы из эффектов успеха/неудачи."""
+        entries = spec if isinstance(spec, (list, tuple)) else [spec]
+        for entry in entries:
+            if not entry:
+                continue
+            if isinstance(entry, str):
+                action, item_id = "grant", entry
+            elif isinstance(entry, Mapping):
+                action = _text(entry.get("action"), "grant")
+                item_id = _text(
+                    entry.get("id") or entry.get("item_id")
+                )
+            else:
+                continue
+            if not item_id or item_id not in self.item_catalog:
+                continue
+            if action in ("grant", "add"):
+                if self.grant_item(item_id):
+                    self._journal_event(
+                        "item", "получен предмет: %s"
+                        % self.item_label(item_id)
+                    )
+            elif action in ("take", "consume", "remove"):
+                if self.consume_item(item_id):
+                    self._journal_event(
+                        "item", "израсходован предмет: %s"
+                        % self.item_label(item_id)
+                    )
+
+    # ------------------------------------------------------------------
+    # Журнал
+    # ------------------------------------------------------------------
+    def log_rules(self):
+        if self._log_rules is None:
+            raw = self.config.get("logging")
+            if not isinstance(raw, Mapping) or not raw:
+                raw = self.campaign.data.get("logging")
+            self._log_rules = _logbook.rules_from_config(raw or {})
+        return self._log_rules
+
+    @staticmethod
+    def _work_log_text(result):
+        text = _text(result.get("text"))
+        if text:
+            return text
+        actor = _text(result.get("actor_name"), "герой")
+        target = _text(result.get("target_name"))
+        label = _text(
+            result.get("label"), _text(result.get("action_id"), "работа")
+        )
+        outcome = "успех" if result.get("success") else "неудача"
+        if target and target != actor:
+            return "%s → %s: %s — %s" % (
+                actor,
+                target,
+                label,
+                outcome,
+            )
+        return "%s: %s — %s" % (actor, label, outcome)
+
+    @property
+    def log(self):
+        """Журнал в формате ``{day, kind, text}`` из событий кампании."""
+        entries = []
+        for result in self.campaign.log or ():
+            if not isinstance(result, Mapping):
+                continue
+            entries.append(
+                {
+                    "day": max(1, int(_number(result.get("turn"), 1))),
+                    "kind": "work",
+                    "text": self._work_log_text(result),
+                    "side": _text(result.get("actor_side")),
+                }
+            )
+        for event in self.campaign.events or ():
+            if not isinstance(event, Mapping):
+                continue
+            kind = _text(event.get("kind"), "event")
+            if kind == "work":
+                # Работы уже пришли из ``campaign.log`` с подписью действия.
+                continue
+            entries.append(
+                {
+                    "day": max(1, int(_number(event.get("turn"), 1))),
+                    "kind": kind,
+                    "text": _text(event.get("text")),
+                    "side": _text(event.get("side")),
+                }
+            )
+        entries.sort(key=lambda item: item["day"])
+        return entries
+
+    def log_view(self, **kwargs):
+        return _logbook.log_view(
+            self.log, rules=self.log_rules(), **kwargs
+        )
+
+    def log_digest(self, day=None):
+        return _logbook.digest(
+            self.log,
+            day=self.day if day is None else day,
+            rules=self.log_rules(),
+        )
+
+    def log_summary(self):
+        return _logbook.summary_text(
+            self.log, day=self.day, rules=self.log_rules()
+        )
+
+    def log_stats(self):
+        return {
+            "total": len(self.campaign.log or ())
+            + len(self.campaign.events or ()),
+            "trimmed": 0,
+            "digest": self.log_digest(),
+        }
+
+    def critical_pause_reason(self):
+        reason = _logbook.pause_reason(
+            self.log, day=self.day, rules=self.log_rules()
+        )
+        if reason:
+            return reason
+        if self.finished:
+            return "finished"
+        if not self.attached:
+            return "unattached"
+        if not self.player_condition()["alive"]:
+            return "dead"
+        return ""
+
+    def _journal_event(self, kind, text):
+        self.campaign.events.append(
+            {
+                "turn": max(1, int(self.turn)),
+                "kind": _text(kind, "event"),
+                "text": _text(text),
+                "side": FREE_SIDE,
+            }
+        )
+
+    # ------------------------------------------------------------------
     # Работы
     # ------------------------------------------------------------------
     @property
@@ -748,6 +1009,21 @@ class FreeWorldFacade:
         if not result.get("ok"):
             return result
         view = self._result_view(result, action)
+        branch = _as_mapping(
+            action.get("success" if result.get("success") else "failure")
+        )
+        effects = _as_mapping(branch.get("effects"))
+        self._apply_item_effects(
+            effects.get("item") or effects.get("items")
+        )
+        # Подпись ветки — часть журнала: кампания хранит результат работы,
+        # а фасад добавляет к нему человеческий текст контента.
+        if self.campaign.log and isinstance(
+            self.campaign.log[-1], dict
+        ):
+            entry = self.campaign.log[-1]
+            if not _text(entry.get("text")):
+                entry["text"] = view["text"]
         self.last_result = view
         return view
 
@@ -822,6 +1098,8 @@ class FreeWorldFacade:
             "changes": [],
             "day": self.day,
         }
+        self._journal_event("day", summary)
+        self.refresh_items()
         self._invalidate()
         return result
 
@@ -871,6 +1149,7 @@ class FreeWorldFacade:
         profile = data.get("profile")
         if isinstance(profile, Mapping) and profile:
             self.profile = dict(profile)
+        self._items = None
         self._invalidate()
         return self
 

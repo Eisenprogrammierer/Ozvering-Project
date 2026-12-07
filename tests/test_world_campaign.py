@@ -640,3 +640,21 @@ def test_campaign_seeds_node_relations_into_shared_store(world):
     axes = campaign.relations.axes_for("agora_street", "agora_watch")
     assert axes["affinity"] == pytest.approx(0.4)
     assert axes["trust"] == pytest.approx(0.25)
+
+
+def test_adapter_carries_items_and_limit(world):
+    from campaign.world_campaign import world_campaign_data
+
+    start = _start(world)
+    data = world_campaign_data(
+        world,
+        profile=_profile(),
+        node_id=start["node_id"],
+        office_id=start["office_id"],
+        seed=7,
+    )
+    assert len(data["items"]) == len(world["items"])
+    assert {item["id"] for item in data["items"]} == {
+        item["id"] for item in world["items"]
+    }
+    assert data["max_items"] == world.get("max_items", 6)
