@@ -22,6 +22,7 @@ import math
 from typing import Mapping
 
 from . import logbook as _logbook
+from .planner import SLOTS_MAX, _as_slot
 from .relations import (
     relation_axis_labels_from_config,
     relation_axis_short_labels_from_config,
@@ -29,6 +30,8 @@ from .relations import (
     relation_effect_limit_from_config,
     relation_effect_weights_from_config,
 )
+from .roles import _as_int
+from .world_support import _profile_skill, office_profile_status
 from .free_characters import (
     PERSONAL_RESOURCES,
     FreeCharacterMixin,
@@ -127,6 +130,20 @@ class FreeWorldFacade(FreeCharacterMixin):
         self._character_actions = None
         self._items = None
         self._log_rules = None
+        self._outcome = None
+        self._ending = None
+        self._dismissed = False
+        self._horizon_passed = False
+        self._day_override = None
+        self.tick_stats = {
+            "ticks": 0,
+            "intents": 0,
+            "last_cost": 0.0,
+            "last_slot": 0,
+            "nodes_considered": 0,
+            "nodes_skipped": 0,
+            "nodes_acted": 0,
+        }
         if snapshot:
             self.load_snapshot(snapshot)
 
@@ -173,10 +190,16 @@ class FreeWorldFacade(FreeCharacterMixin):
 
     @property
     def day(self):
+        if self._day_override is not None:
+            return self._day_override
         # День считается по прожитому времени, а не по ``turn``: первый
         # ход кампании активирует часы и поднимает ``turn`` до 1, но
         # свободный мир при открытии всё ещё находится в первом дне.
         return int(self.campaign.elapsed // self.seconds_per_day) + 1
+
+    @day.setter
+    def day(self, value):
+        self._day_override = int(value)
 
     @property
     def days(self):
@@ -185,6 +208,14 @@ class FreeWorldFacade(FreeCharacterMixin):
     @property
     def infinite(self):
         return bool(self.config.get("infinite", True))
+
+    @property
+    def sandbox(self):
+        return bool(self.config.get("sandbox", True))
+
+    @property
+    def offline_progress(self):
+        return bool(self.config.get("offline_progress", True))
 
     @property
     def realtime(self):
@@ -229,19 +260,43 @@ class FreeWorldFacade(FreeCharacterMixin):
 
     @property
     def outcome(self):
-        return getattr(self.campaign, "outcome", None)
+        return self._outcome if self._outcome is not None else getattr(
+            self.campaign, "outcome", None
+        )
+
+    @outcome.setter
+    def outcome(self, value):
+        self._outcome = value
 
     @property
     def ending(self):
-        return getattr(self.campaign, "ending", None)
+        return self._ending if self._ending is not None else getattr(
+            self.campaign, "ending", None
+        )
+
+    @ending.setter
+    def ending(self, value):
+        self._ending = value
 
     @property
     def dismissed(self):
-        return bool(getattr(self.campaign, "dismissed", False))
+        return bool(
+            self._dismissed or getattr(self.campaign, "dismissed", False)
+        )
+
+    @dismissed.setter
+    def dismissed(self, value):
+        self._dismissed = bool(value)
 
     @property
     def horizon_passed(self):
-        return bool(getattr(self.campaign, "horizon_passed", False))
+        return bool(
+            self._horizon_passed or getattr(self.campaign, "horizon_passed", False)
+        )
+
+    @horizon_passed.setter
+    def horizon_passed(self, value):
+        self._horizon_passed = bool(value)
 
     @property
     def attached(self):
@@ -293,6 +348,59 @@ class FreeWorldFacade(FreeCharacterMixin):
     def node_label(self, node_id):
         node = self.node(node_id)
         return _text(node.get("name"), "—") if node else "—"
+
+    def office_options(self, node_id):
+        """Доступные должности узла для экрана выбора automatica.
+
+        Формат совместим с ``WorldEngine.office_options``: ``id``,
+        ``label``, ``enabled``, ``reason``, ``rank``. Должность принадлежит
+        узлу, если её домен совпадает с доменом узла и уровень узла входит
+        в допустимые уровни должности (или у должности ``levels: ["*"]``).
+        Доступность проверяется через ``office_profile_status``: для
+        свободного режима все подходящие должности считаются доступными,
+        если профиль подходит под требования (следующий срез — полная
+        проверка квалификаций).
+        """
+        node = self.node(node_id)
+        if not node:
+            return []
+        domain = _text(node.get("domain"))
+        level = _text(node.get("level"))
+        skill_labels = {
+            _text(item.get("id")): _text(item.get("label"), item.get("id"))
+            for item in self.config.get("skills") or ()
+        }
+        result = []
+        for office in self.config.get("offices") or ():
+            if not isinstance(office, Mapping):
+                continue
+            if _text(office.get("domain")) != domain:
+                continue
+            levels = office.get("levels") or []
+            if level not in levels and "*" not in levels:
+                continue
+            office_id = _text(office.get("id"))
+            if not office_id:
+                continue
+            enabled, reason = office_profile_status(
+                self.profile, office, skill_labels
+            )
+            result.append(
+                {
+                    "office": dict(office),
+                    "id": office_id,
+                    "label": _text(
+                        office.get("label"), office_id
+                    ),
+                    "enabled": enabled,
+                    "reason": reason,
+                    "authority": 0,
+                    "rank": _as_int(office.get("rank"), 99),
+                    "competition": 0,
+                }
+            )
+        result.sort(key=lambda item: (item["rank"], item["id"]))
+        return result
 
     def node_level_label(self, node):
         if not node:
@@ -488,9 +596,13 @@ class FreeWorldFacade(FreeCharacterMixin):
                     return _text(level.get("label"), level_id)
         return level_id
 
-    @property
-    def polities(self):
-        return [dict(item) for item in self.config.get("polities") or ()]
+    polities = property(
+        lambda self: {
+            _text(item.get("id")): dict(item)
+            for item in self.config.get("polities") or ()
+            if isinstance(item, Mapping) and _text(item.get("id"))
+        }
+    )
 
     @property
     def norms(self):
@@ -1070,6 +1182,15 @@ class FreeWorldFacade(FreeCharacterMixin):
     # ------------------------------------------------------------------
     # Время
     # ------------------------------------------------------------------
+    def _check_storyline(self):
+        """Проверка сюжетных условий для свободного режима.
+
+        Sandbox-мир без сюжета не имеет терминальных условий: ничего не
+        делает и не меняет ``finished``. Реальная проверка остаётся на
+        ``WorldEngine`` до полного переключения экранов.
+        """
+        return None
+
     def end_day(self):
         """Прожить один день кампании и вернуть сводку для экрана."""
         if self.finished:
@@ -1124,6 +1245,18 @@ class FreeWorldFacade(FreeCharacterMixin):
             if self.finished:
                 break
         return results
+
+    def tick(self, max_slot=SLOTS_MAX):
+        """Внутридневной тик планировщика (A5) для свободного режима.
+
+        Пока это заглушка: свободный режим не исполняет внутридневные
+        намерения и автономные ходы узлов — это следующий слой. Возвращает
+        пустой список событий, чтобы RTS-часы не падали при вызове
+        ``engine.tick(max_slot=...)`` из ``WorldScreen``.
+        """
+        self.tick_stats["ticks"] += 1
+        self.tick_stats["last_slot"] = _as_slot(max_slot)
+        return []
 
     # ------------------------------------------------------------------
     # Снимок

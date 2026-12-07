@@ -275,7 +275,8 @@ class AppSavesMixin:
                         storyline_snapshot
                     )
         if world_snapshot is not None or self._is_world_campaign():
-            from campaign.world import WorldEngine, load_world
+            from campaign.free_facade import FreeWorldFacade
+            from campaign.world import load_world
             from .screens.automaton_select import AutomatonSelectScreen
             from .screens.world_screen import WorldScreen
 
@@ -291,7 +292,7 @@ class AppSavesMixin:
                 else None
             )
             self.player_profile = profile
-            self.world = WorldEngine(
+            self.world = FreeWorldFacade(
                 self.world_config,
                 profile=profile,
                 seed=self._campaign_seed(storyline),
