@@ -178,7 +178,7 @@ class AppScenesMixin:
         ))
 
     def _play_world(self, scene):
-        from campaign.free_facade import FreeWorldFacade
+        from campaign.core41_world import Core41WorldEngine
         from campaign.world import apply_storyline_overrides, load_world
         from .screens.world_screen import WorldScreen
 
@@ -205,7 +205,7 @@ class AppScenesMixin:
             scene.get("office_id") or entry.get("office_id") or ""
         )
         if self.world is None:
-            self.world = FreeWorldFacade(
+            self.world = Core41WorldEngine(
                 config,
                 profile=profile,
                 node_id=node_id,

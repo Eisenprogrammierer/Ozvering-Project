@@ -11,13 +11,14 @@
 
 ## 1. Campaign, time and work
 
-- [x] **Move the free-mode screens to the shared campaign.**
-  `campaign/world_campaign.py`, `campaign/free_facade.py` and
-  `campaign/free_characters.py` already repeat nodes, posts, scenes,
-  items, journal, characters and conversations. The screens are switched
-  to `FreeWorldFacade`; `WorldEngine` is not used in free mode.
-  Criterion: a free game runs through `AutomataCampaign`, and
-  `test_free_mode.py` plus the parity tests are green.
+- [x] **Move the day world to the `core41` engine.**
+  `campaign/core41_world.py` implements the world on `core41` automata
+  4-2-1: nodes, offices, characters and actions are ``core41.Automaton``,
+  ``core41.Work`` and ``core41.resolve_work``. ``WorldEngine`` and the
+  transitional facades (``free_facade``, ``free_characters``,
+  ``free_time``, ``world_campaign``) are removed. Criterion: a free game
+  runs through `Core41WorldEngine`, and `test_free_mode.py` plus the
+  parity tests are green.
 - [ ] **Cancel coalitions as a free-mode layer.**
   `campaign/coalitions.py` is not used; coalitions are cancelled as a
   free-mode layer (decided by the author).

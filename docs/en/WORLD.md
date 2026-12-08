@@ -1,24 +1,23 @@
 # WORLD.md — the shared world of an officeholder
 
 > **Scope.** The document describes the **current** implementation of the
-> day-based world `WorldEngine`. In the distribution it is opened by the
-> `free_citizen` role through the `agora_campaign` storyline; in test fixtures
-> the same engine runs the `world_actor` role. The target model is an infinite
+> day-based world on ``core41`` (``Core41WorldEngine`` in
+> ``campaign/core41_world.py``). In the distribution it is opened by the
+> ``free_citizen`` role through the ``agora_campaign`` storyline; in test fixtures
+> the same engine runs the ``world_actor`` role. The target model is an infinite
 > RTS with real time and 4-2-1; see [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md)
 > and [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md). The current flow is not the
 > target one. Day and organization formulas are in
 > [`FORMULAS.md`](FORMULAS.md) §6–§9.
 >
-> Free life already runs on the shared campaign:
-> `campaign/world_campaign.py` turns the world config into `AutomataCampaign`
-> data, and `campaign/free_facade.py` repeats the `WorldEngine` API needed by
-> the screen. The screens are already on `FreeWorldFacade`; `WorldEngine` is
-> not used in free mode. Coalitions are cancelled as a free-mode layer, LOD is
+> The day world works on ``core41`` automata 4-2-1: nodes, offices,
+> characters and factions are ``core41.Automaton`` instances, actions are
+> ``core41.Work``, resolution is ``core41.resolve_work``, relations are
+> ``Automaton.relations``. ``WorldEngine`` and the transitional facades
+> (``free_facade``, ``free_characters``, ``free_time``, ``world_campaign``)
+> have been removed. Coalitions are cancelled as a free-mode layer, LOD is
 > deferred indefinitely, storyline chapters are not implemented. There are no
 > finale scenes (win/lose/neutral) — this is a project invariant.
-> The intraday tick A5 is implemented via `campaign/free_time.py`:
-> the `IntentQueue` of intentions and autonomous node actions on
-> deterministic slots.
 
 The document describes the main flow of the day-based world: the player creates
 a person, takes an office inside a chosen automaton and acts in a world where
@@ -36,26 +35,22 @@ strategy "Charter of Agora"; that flow remains legacy.
   declares `mode: free`, and the role's `story_mode` confirms the choice; the
   same scheme with `mode: chapter` starts a campaign chapter. The starting
   point is chosen by the archetype's `free_start` (`street_musician`,
-  `school_student`, `artisan` and others), and the game runs on `WorldEngine`,
-  without legacy RTS state.
+  `school_student`, `artisan` and others), and the game runs on
+  `Core41WorldEngine` (`campaign/core41_world.py`) on the basis of
+  `core41` automata 4-2-1, without legacy RTS state.
   The production world is `configs/worlds/agora_world.json` (44 nodes,
   72 offices, 65 actions after merging `action_catalogs`, `norms`,
   `sandbox`).
-* **Transition to the shared campaign.** `campaign/world_campaign.py`
-  assembles `AutomataCampaign` from `agora_world.json`: polity → side,
-  node → organ and scene, office → post, character → `Character`, action →
-  work. The free resident gets the `free` side, which is not auto-played.
-  `campaign/free_facade.py` (characters — `campaign/free_characters.py`)
-  repeats the API the screen needs: day, scenes, posts, actions, items,
-  journal, relations, cards and conversations, snapshot. The screens are
-  already on `FreeWorldFacade`; `WorldEngine` is not used in free mode.
-  Coalitions are cancelled as a free-mode layer; LOD is deferred
-  indefinitely; storyline chapters are not implemented. Parity with
-  `WorldEngine` is locked by `tests/test_world_campaign.py` and
-  `tests/test_free_facade.py`.
+* **World on core41.** `campaign/core41_world.py` assembles `Core41WorldEngine`
+  from `agora_world.json`: node → `core41.Automaton`, office → post automaton,
+  character → automaton with relations to the hero, action → `core41.Work`.
+  The free resident is a separate player automaton that is not auto-played.
+  The screen uses `Core41WorldEngine` directly. Coalitions are cancelled as a
+  free-mode layer; LOD is deferred indefinitely; storyline chapters are not
+  implemented.
 * `world_actor` is the role of the test fixtures
   (`tests/fixtures/content/configs/roles/roles.json`): full biography,
-  choice of automaton and office, the same `WorldEngine`. The compact test
+  choice of automaton and office, the same `Core41WorldEngine`. The compact test
   world lies in `tests/fixtures/content/`.
 * The storylines of the four factions lie in `configs/storylines/` and lead
   into automaton campaigns, not into the day-based world.
@@ -71,22 +66,22 @@ strategy "Charter of Agora"; that flow remains legacy.
   `RoleSelectScreen` does not show it in the ordinary list.
 * The legacy combat layer (`warfare*.py`, `lod.py`) has been removed.
   `campaign/world.py` does not import pygame and does not depend on RTS state.
-* **`campaign/world.py` is a library module, not an entry point.** The game
+* **`campaign/core41_world.py` is a library module, not an entry point.** The game
   must be launched via `venv/bin/python main.py --view` (or `--campaign`), and
   presets via `venv/bin/python -m campaign ...`. A direct
-  `python3 campaign/world.py` is not supported: when a file is launched, Python
+  `python3 campaign/core41_world.py` is not supported: when a file is launched, Python
   puts the `campaign/` directory into `sys.path`, and the package imports
   `core41`/`campaign` are not found. For access from code use
-  `from campaign.world import WorldEngine, load_world`.
+  `from campaign.core41_world import Core41WorldEngine`.
 * **The `-m` notation is a dotted module name, not a path.** The command
-  `python3 -m campaign/world` fails with
-  `No module named campaign/world`: a slash separates directories, while `-m`
-  expects `campaign.world`. The correct library form
-  `python3 -m campaign.world` prints a hint about launching the game, because
+  `python3 -m campaign/core41_world` fails with
+  `No module named campaign/core41_world`: a slash separates directories, while `-m`
+  expects `campaign.core41_world`. The correct library form
+  `python3 -m campaign.core41_world` prints a hint about launching the game, because
   it is a module, not a CLI. Similarly `python3 -m core41/arena` is an error,
   while `python3 -m core41.arena` is a hint: this is the duel library, not a
   client. There is no separate arena client any more.
-* The world screen is a view over `campaign/world.py`. World data lies in
+* The world screen is a view over `campaign/core41_world.py`. World data lies in
   JSON; action validation and the world turn are in pure Python.
 
 ## 2. Game flow
@@ -273,11 +268,11 @@ a separate currency.
 ## 5. World turn
 
 `actions_per_day` actions are available per day. In an authored world the
-"End day" button calls `WorldEngine.end_day()`. In free mode time runs by itself:
+"End day" button calls `Core41WorldEngine.end_day()`. In free mode time runs by itself:
 `FreeClock` converts physical seconds into days and calls
-`FreeWorldFacade.tick()`/`advance_days()`; there is no "End day" button.
+`Core41WorldEngine.tick()`/`advance_days()`; there is no "End day" button.
 
-`FreeWorldFacade.end_day()`:
+`Core41WorldEngine.end_day()`:
 
 1. each node chooses an action by interests, resources, relations,
    polity and hierarchy;
@@ -295,7 +290,7 @@ a separate currency.
 Background (§7 No. 31): when the window is inactive, `WorldScreen.update(dt)`
 accumulates real seconds in `CampaignClock` (86400 physical seconds per day, i.e.
 at `1x` one real day, catch-up no more than 7 days) and calls
-`FreeWorldFacade.advance_days()`. After loading, `App` performs a limited
+`Core41WorldEngine.advance_days()`. After loading, `App` performs a limited
 offline catch-up by `saved_at` and `max_offline_days`. The clock is paused on
 death, critical `H`/`sickness` and absence of an office.
 
@@ -337,21 +332,9 @@ adds a record to `career_history`. `resign` and dismissal do not end the
 campaign. **There are no finale scenes: outcomes `win`/`lose`/`neutral` are
 not implemented as a project invariant.**
 
-## 8. Saving and storyline conditions
-
-`WorldEngine.to_dict()` saves the day, profile, office, resources, career
-history, personal items, character relations, statistics and relations of all
-nodes, cooldowns, journal, last result, outcome/ending, `dismissed`,
-`dismissal_count`, `collapsed`, `collapse_days` and the current scene
-(`scene.id`/`scene.entered_day`). `App` puts the snapshot into
-`storyline_snapshot["state"]["world"]` and adds `saved_at` for
-offline catch-up; on load `WorldScreen` is restored from it.
-Old snapshots without `characters` and `player.items` get starting values
-from the config, and without `saved_at` — zero days of offline progress.
-
 ## 8. Saving and state snapshot
 
-`FreeWorldFacade.to_dict()` saves the day, profile, office, resources,
+`Core41WorldEngine.to_dict()` saves the day, profile, office, resources,
 career history, personal items, character relations, statistics and relations
 of all nodes, cooldowns, journal, last result, `dismissed`,
 `dismissal_count`, `collapsed`, `collapse_days` and the current scene
@@ -375,10 +358,7 @@ no finale scenes).
 | `configs/worlds/scenes/*.json` | local scenes: public, works, entry/exit and time |
 | `configs/campaigns/forms.json` | manifest of work forms and allowed addressees |
 | `configs/worlds/biography.json` | tables of origin, skills, traits and relations |
-| `campaign/world.py` | profile, hierarchy, validator, world turn, characters, items, scenes, career, snapshots |
-| `campaign/world_campaign.py` | world-to-campaign adapter and the `free` side |
-| `campaign/free_facade.py` | free-life facade over `AutomataCampaign` |
-| `campaign/free_characters.py` | cards, relations and conversations of the facade |
+| `campaign/core41_world.py` | profile, hierarchy, validator, world turn, characters, items, scenes, career, snapshots on `core41` |
 | `campaign/scenes.py` | `SceneSpec`/`LocalPublic`/`SceneCatalog`: scene loading, entry/exit, time |
 | `campaign/clock.py` | campaign background clock, offline catch-up and auto-pause reasons |
 | `view/screens/character_creation.py` | biography and profile assembly |
@@ -403,7 +383,7 @@ does not appear in the list. The full map of JSON content is
 
 ## 10. World interface
 
-`WorldScreen` is a view over `FreeWorldFacade`, without a separate
+`WorldScreen` is a view over `Core41WorldEngine`, without a separate
 simulation. The top panel shows the day, remaining actions, office and
 qualitative personal resources; in free mode the time of day and
 speed are shown there as well. The main field consists of four tabs:
@@ -438,12 +418,12 @@ icons follow the same rules. File names are described in
 
 ```bash
 pytest -q tests/test_world.py
-pytest -q tests/test_world_campaign.py tests/test_free_facade.py
+pytest -q tests/test_view_world.py
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
   python -m pytest -q tests/test_view_world.py
 ```
 
-The adapter and the facade are checked against `WorldEngine` on nodes,
+`Core41WorldEngine` is checked against `WorldEngine` on nodes,
 posts, characters and conversations. The tests check the seven domains,
 several polities and different hierarchy depths, profile assembly, office
 availability, refusal reasons, powers, resources,

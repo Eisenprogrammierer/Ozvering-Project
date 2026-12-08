@@ -4,10 +4,10 @@
 согласованы с автором проекта. Реализация целевой модели начата: есть
 вертикальный срез `core41`, runtime активной арены, слой обучаемых агентов
 `agents` и диалоговый слой `campaign/dialogue/`; свободная жизнь уже
-собрана адаптером `campaign/world_campaign.py` и фасадом
-`campaign/free_facade.py`; экраны переключены на `FreeWorldFacade`,
-`WorldEngine` не используется в свободном режиме; полная миграция мира
-не завершена.
+собрана движком ``campaign/core41_world.py`` на базе ``core41``
+автоматов 4-2-1; ``WorldEngine`` и промежуточные фасады
+(``free_facade``, ``free_characters``, ``free_time``, ``world_campaign``)
+удалены; полная миграция мира не завершена.
 
 **Дата:** 2026-12-07.
 
@@ -62,7 +62,7 @@
 | Включить файловый журнал | вход | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Играть в кампанию автоматов | кампания | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/free_facade.py`, `campaign/free_characters.py`, `campaign/free_time.py`, `campaign/world_campaign.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/core41_world.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Библиотечная дуэль (арена) | арена | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Говорить с агентом в чате | диалог | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md) |
 
@@ -122,7 +122,7 @@
 | Узлы, должности, действия мира | мир | `campaign/world.py`, `campaign/actions.py` · `configs/worlds/agora_world.json`, `configs/worlds/actions/*.json`, `configs/campaigns/forms.json`, `configs/worlds/agora_strategies.json`, фикстуры · `test_world.py`, `test_action_catalog.py`, `test_world_primitives.py`, `test_items.py`, `test_free_mode.py` · [`WORLD.md`](WORLD.md), [`CONTENT.md`](CONTENT.md) |
 | Канон форм мира: виды, соцслои, разделы личности, навыки, круги | мир | `campaign/canon.py` (единственный источник), `campaign/world_support.py` (реэкспорт) · подписи навыков и мировые данные в `configs/worlds/*.json` · `test_canon.py` · [`WORLD.md`](WORLD.md) |
 | Персонаж `E/F/H`, BDI и бюджет действий | мир | `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`, `campaign/projections.py` · `bdi_routine` в `configs/worlds/agora_world.json` · `test_projections.py`, `test_campaign_energy.py`, `test_world_needs.py` · [`WORLD.md`](WORLD.md) |
-| Переход свободного режима на кампанию | мир | `campaign/world_campaign.py`, `campaign/free_facade.py`, `campaign/free_characters.py` · `configs/worlds/agora_world.json` · `test_world_campaign.py`, `test_free_facade.py` · [`WORLD.md`](WORLD.md) §1 |
+| Переход свободного режима на кампанию | мир | `campaign/core41_world.py` · `configs/worlds/agora_world.json` · `test_free_mode.py` · [`WORLD.md`](WORLD.md) §1 |
 | Отношения и обязательства | мир | `campaign/relations.py`, `campaign/obligations.py` · — · `test_campaign_relations.py` · [`FORMULAS.md`](FORMULAS.md) §2.3 |
 | Ценности и коалиции | мир | `campaign/values.py` · блок `values` мира · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; коалиции отменены как слой свободного режима (`campaign/coalitions.py` не используется) |
 | Экономика, бедность, кредит | мир | `campaign/economy.py` · блок `economy` мира · `test_campaign_economy.py` · [`FORMULAS.md`](FORMULAS.md) §7 |
@@ -533,15 +533,15 @@ BDI — не третий тип и не отдельная онтология. 
 тот же путь. Игрок может продолжать после потери должности; после смерти —
 нет.
 
-Бесконечная рамка: `WorldEngine.infinite = True` по умолчанию, прохождение
+Бесконечная рамка: `Core41WorldEngine.infinite = True` по умолчанию, прохождение
 `days` только помечает `horizon_passed`; **сюжетные главы и финалы не
 реализуются** (инвариант проекта). Блок `storyline` в конфиге мира не
 добавляет главу для свободного режима. В свободном режиме `sandbox: true`
 отключает главу и горизонт, production-мир `agora_world.json` не задаёт
 `days`, а `realtime: true` включает `FreeClock`; скорость не опускается
 ниже `1x`, rewind отсутствует. Внутридневной тик A5 реализован через
-`campaign/free_time.py` с очередью намерений `IntentQueue` и автономными
-ходами узлов по детерминированным слотам.
+`campaign/core41_world.py` — очередь намерений и автономные ходы узлов
+по детерминированным слотам.
 
 Коалиции отменены как слой свободного режима (`campaign/coalitions.py`
 не используется). LOD отложен на неопределённый срок
@@ -606,7 +606,7 @@ BDI — не третий тип и не отдельная онтология. 
 |---|---|---|
 | `core41/` | рабочий срез 4-2-1: `Work`, `Automaton`, арена, среда, клок, payload; одна энергия, обработчики, конверсии, здоровье и болезнь | полный мир |
 | Кампания автоматов | работа через `campaign/work.py` → `handlers.py` → `apply_report`; фракции, органы, доклады, снимок | дневной мир на том же конвейере |
-| `campaign/world.py` | дневной `WorldEngine`: `CampaignActor` на `E/F/H`, экономика, отношения, ценности, коалиции, карьера, сюжетные главы, ограниченный догон | полная миграция организационных шкал |
+| `campaign/core41_world.py` | дневной мир на `core41` (`Core41WorldEngine`): `CampaignActor` на `E/F/H`, экономика, отношения, ценности, карьера, сюжетные главы, ограниченный догон | полная миграция организационных шкал |
 | `campaign/cognition/` | Soar и RiveScript в production-режимах, JSON — источник истины, артефакты генерируются | полное покрытие грамматики и снижение fallback |
 | `agents/` | `BDIPolicy`, `QTablePolicy`, `MLPPolicy`, обучение и чекпойнты | production-модель и оценка |
 | `campaign/dialogue/` | read-only диалог над BDI и кампанией: разбор, вывод, планы, синтез, стили, дискурс, мост к действиям | — |
@@ -691,7 +691,7 @@ BDI — не третий тип и не отдельная онтология. 
 | [`COGNITION.md`](COGNITION.md) | Soar и RiveScript: флаги, рантаймы, компиляторы, снимки, корпус и тесты | текущая реализация |
 | [`NARRATIVE_INVARIANT.md`](NARRATIVE_INVARIANT.md) | сюжет — проекция симуляции; запрет авторских арок в automata-кампаниях | канон-инвариант |
 | [`FORMULAS.md`](FORMULAS.md) | формулы ядра, арены, кампании и легаси: обозначения, единицы, примеры | справочник текущего кода + целевых констант |
-| [`WORLD.md`](WORLD.md) | текущий поток дневного мира `WorldEngine` (`free_citizen`; в фикстурах `world_actor`) | текущая реализация |
+| [`WORLD.md`](WORLD.md) | текущий поток дневного мира `Core41WorldEngine` (`free_citizen`; в фикстурах `world_actor`) | текущая реализация |
 | [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) | кампании автоматов: фракции, органы, темп, исходы, конвейер работы | текущая реализация |
 | [`CAMPAIGN_EVENTS_BDI.md`](CAMPAIGN_EVENTS_BDI.md) | BDI, доклады, слухи, перехваты, контрмеры и лента событий кампании | текущая реализация |
 | [`AUTOMATA_GEOMETRY.md`](AUTOMATA_GEOMETRY.md) | семантическая геометрия автоматов: расстояния, углы, ориентация из JSON | текущая реализация (этап A) + план |

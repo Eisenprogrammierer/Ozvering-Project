@@ -4,10 +4,10 @@
 are agreed with the project author. Implementation of the target model has
 begun: there is a vertical slice `core41`, the active arena runtime, the layer
 of trainable agents `agents` and the dialogue layer `campaign/dialogue/`; free
-life is already assembled by the `campaign/world_campaign.py` adapter and the
-`campaign/free_facade.py` facade; the screens are switched to `FreeWorldFacade`;
-`WorldEngine` is not used in free mode; the full migration of the world is not
-yet complete.
+life is already assembled by the `campaign/core41_world.py` engine on the basis
+of `core41` automata 4-2-1; `WorldEngine` and the transitional facades
+(``free_facade``, ``free_characters``, ``free_time``, ``world_campaign``)
+have been removed; the full migration of the world is not yet complete.
 
 **Date:** 2026-12-07.
 
@@ -64,7 +64,7 @@ verify it**. Row format:
 | Enable the file log | entry | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Play the automata campaign | campaign | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
 | Play the daily world of an official | world | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/free_facade.py`, `campaign/free_characters.py`, `campaign/free_time.py`, `campaign/world_campaign.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/core41_world.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Library duel (arena) | arena | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Talk to an agent in chat | dialogue | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`../history/CHAT_STYLES_PLAN.md`](../history/CHAT_STYLES_PLAN.md) |
 
@@ -124,7 +124,7 @@ The game is `python3 main.py --view`.
 | Nodes, offices, world actions | world | `campaign/world.py`, `campaign/actions.py` · `configs/worlds/agora_world.json`, `configs/worlds/actions/*.json`, `configs/campaigns/forms.json`, `configs/worlds/agora_strategies.json`, fixtures · `test_world.py`, `test_action_catalog.py`, `test_world_primitives.py`, `test_items.py`, `test_free_mode.py` · [`WORLD.md`](WORLD.md), [`CONTENT.md`](CONTENT.md) |
 | World canon of forms: kinds, social strata, personality sections, skills, circles | world | `campaign/canon.py` (single source), `campaign/world_support.py` (re-export) · skill labels and world data in `configs/worlds/*.json` · `test_canon.py` · [`WORLD.md`](WORLD.md) |
 | Character `E/F/H`, BDI and action budget | world | `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`, `campaign/projections.py` · `bdi_routine` in `configs/worlds/agora_world.json` · `test_projections.py`, `test_campaign_energy.py`, `test_world_needs.py` · [`WORLD.md`](WORLD.md) |
-| Transition of free mode to the campaign | world | `campaign/world_campaign.py`, `campaign/free_facade.py`, `campaign/free_characters.py` · `configs/worlds/agora_world.json` · `test_world_campaign.py`, `test_free_facade.py` · [`WORLD.md`](WORLD.md) §1 |
+| Transition of free mode to the campaign | world | `campaign/core41_world.py` · `configs/worlds/agora_world.json` · `test_free_mode.py` · [`WORLD.md`](WORLD.md) §1 |
 | Relations and obligations | world | `campaign/relations.py`, `campaign/obligations.py` · — · `test_campaign_relations.py` · [`FORMULAS.md`](FORMULAS.md) §2.3 |
 | Values and coalitions | world | `campaign/values.py` · `values` block of the world · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; coalitions cancelled as a free-mode layer (`campaign/coalitions.py` not used) |
 | Economy, poverty, credit | world | `campaign/economy.py` · `economy` block of the world · `test_campaign_economy.py` · [`FORMULAS.md`](FORMULAS.md) §7 |
@@ -533,15 +533,15 @@ role, they remain outside service and choose it through the UI. Voluntary
 resignation (`resign`) uses the same path. The player can continue after
 losing the office; after death — no.
 
-Infinite frame: `WorldEngine.infinite = True` by default, passing `days` only
+Infinite frame: `Core41WorldEngine.infinite = True` by default, passing `days` only
 marks `horizon_passed`; **storyline chapters and finales are not implemented**
 (project invariant). The `storyline` block in the world config does not add
 a chapter for free mode. In free mode `sandbox: true` disables the chapter
 and the horizon, the production world `agora_world.json` does not set
 `days`, and `realtime: true` enables `FreeClock`; the speed does not drop
 below `1x`, there is no rewind. The intraday tick A5 is implemented via
-`campaign/free_time.py` with the `IntentQueue` of intentions and autonomous
-node actions on deterministic slots.
+`campaign/core41_world.py` — the intent queue and autonomous node actions
+on deterministic slots.
 
 Coalitions are cancelled as a free-mode layer (`campaign/coalitions.py`
 not used). LOD is deferred indefinitely (`campaign/lod.py` not used).
@@ -606,7 +606,7 @@ it must have an explicit override, not two independent copies.
 |---|---|---|
 | `core41/` | working 4-2-1 slice: `Work`, `Automaton`, arena, environment, clock, payload; one energy, handlers, conversions, health and sickness | full world |
 | Automata campaign | work through `campaign/work.py` → `handlers.py` → `apply_report`; factions, organs, reports, snapshot | daily world on the same pipeline |
-| `campaign/world.py` | daily `WorldEngine`: `CampaignActor` on `E/F/H`, economy, relations, values, coalitions, career, story chapters, limited catch-up | full migration of organizational scales |
+| `campaign/core41_world.py` | daily `Core41WorldEngine`: `CampaignActor` on `E/F/H`, economy, relations, values, coalitions, career, story chapters, limited catch-up | full migration of organizational scales |
 | `campaign/cognition/` | Soar and RiveScript in production modes; JSON is the source of truth, artifacts are generated | full grammar coverage and lower fallback |
 | `agents/` | `BDIPolicy`, `QTablePolicy`, `MLPPolicy`, training and checkpoints | production model and evaluation |
 | `campaign/dialogue/` | read-only dialogue over BDI and the campaign: parsing, inference, plans, synthesis, styles, discourse, action bridge | — |
@@ -693,7 +693,7 @@ Statuses mean:
 | [`COGNITION.md`](COGNITION.md) | Soar and RiveScript: flags, runtimes, compilers, snapshots, corpus and tests | current implementation |
 | [`NARRATIVE_INVARIANT.md`](NARRATIVE_INVARIANT.md) | storyline is a projection of the simulation; ban on authored arcs in automata campaigns | canon-invariant |
 | [`FORMULAS.md`](FORMULAS.md) | formulas of the core, arena, campaign and legacy: notation, units, examples | reference of current code + target constants |
-| [`WORLD.md`](WORLD.md) | current daily world flow of `WorldEngine` (`free_citizen`; in fixtures `world_actor`) | current implementation |
+| [`WORLD.md`](WORLD.md) | current daily world flow of `Core41WorldEngine` (`free_citizen`; in fixtures `world_actor`) | current implementation |
 | [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) | automata campaigns: factions, organs, pace, outcomes, work pipeline | current implementation |
 | [`CAMPAIGN_EVENTS_BDI.md`](CAMPAIGN_EVENTS_BDI.md) | BDI, reports, rumors, intercepts, countermeasures and the campaign event feed | current implementation |
 | [`AUTOMATA_GEOMETRY.md`](AUTOMATA_GEOMETRY.md) | semantic geometry of automata: distances, angles, orientation from JSON | current implementation (stage A) + plan |
