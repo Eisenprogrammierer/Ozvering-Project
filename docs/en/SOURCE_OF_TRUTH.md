@@ -5,11 +5,15 @@ are agreed with the project author. Implementation of the target model has
 begun: there is a vertical slice `core41`, the active arena runtime, the layer
 of trainable agents `agents` and the dialogue layer `campaign/dialogue/`; free
 life is already assembled by the `campaign/core41_world.py` engine on the basis
-of `core41` automata 4-2-1; `WorldEngine` and the transitional facades
-(``free_facade``, ``free_characters``, ``free_time``, ``world_campaign``)
-have been removed; the full migration of the world is not yet complete.
+of `core41` automata 4-2-1; the main free mode runs through
+`Core41WorldEngine`, while the quick campaign from the menu remains on
+`CampaignEnv`/`WorldEngine`. The transitional facades (``free_facade``,
+``free_characters``, ``free_time``) have been removed. The compatible
+`WorldEngine` (`campaign/world.py` + `world_*.py`) and the
+`world_campaign.py` adapter remain for `CampaignEnv`, parity tests and
+`free_start_entry`; the full migration of the world is not yet complete.
 
-**Date:** 2026-12-07.
+**Date:** 2026-12-08.
 
 **Formulas:** exact formulas, units, examples and code references are collected
 in [`FORMULAS.md`](FORMULAS.md). This document gives only a summary and a route
@@ -63,8 +67,8 @@ verify it**. Row format:
 | Run a specific mode | entry | `main.py --view/--automata` · — · `test_view_strategy.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
 | Enable the file log | entry | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Play the automata campaign | campaign | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
-| Play the daily world of an official | world | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/core41_world.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Play the daily world of an official | world | `campaign/core41_world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py`, `test_free_mode.py` · [`WORLD.md`](WORLD.md) |
+| Play a free resident without a mandate | world | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/core41_world.py` · `view/app_storyline.py` (`_free_start_entry`), `view/app_saves.py` (`_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Library duel (arena) | arena | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Talk to an agent in chat | dialogue | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`../history/CHAT_STYLES_PLAN.md`](../history/CHAT_STYLES_PLAN.md) |
 
@@ -126,10 +130,10 @@ The game is `python3 main.py --view`.
 | Character `E/F/H`, BDI and action budget | world | `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`, `campaign/projections.py` · `bdi_routine` in `configs/worlds/agora_world.json` · `test_projections.py`, `test_campaign_energy.py`, `test_world_needs.py` · [`WORLD.md`](WORLD.md) |
 | Transition of free mode to the campaign | world | `campaign/core41_world.py` · `configs/worlds/agora_world.json` · `test_free_mode.py` · [`WORLD.md`](WORLD.md) §1 |
 | Relations and obligations | world | `campaign/relations.py`, `campaign/obligations.py` · — · `test_campaign_relations.py` · [`FORMULAS.md`](FORMULAS.md) §2.3 |
-| Values and coalitions | world | `campaign/values.py` · `values` block of the world · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; coalitions cancelled as a free-mode layer (`campaign/coalitions.py` not used) |
+| Values and coalitions | world | `campaign/values.py` · `values` block of the world · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; coalitions cancelled as a free-mode layer (not used by `Core41WorldEngine`; `campaign/coalitions.py` remains for the compatible `WorldEngine`) |
 | Economy, poverty, credit | world | `campaign/economy.py` · `economy` block of the world · `test_campaign_economy.py` · [`FORMULAS.md`](FORMULAS.md) §7 |
 | Planner and autonomy | world | `campaign/planner.py`, `campaign/control.py` · — · `test_campaign_planner.py`, `test_campaign_control.py` · [`WORLD.md`](WORLD.md) |
-| Log and LOD | world | `campaign/logbook.py` · `logging` block of the world · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md); LOD deferred indefinitely (`campaign/lod.py` not used) |
+| Log and LOD | world | `campaign/logbook.py` · `logging` block of the world · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md); LOD deferred for free mode (`campaign/lod.py` remains in the compatible `WorldEngine`) |
 | Drift, collapse, role change | world | `campaign/world.py` (`_apply_organizational_drift`, `_check_dismissal`) · world thresholds · `test_campaign.py`, `test_campaign_clock.py` · [`FORMULAS.md`](FORMULAS.md) §6 |
 | Background and offline catch-up | world | `campaign/clock.py` · — · `test_campaign_clock.py` · [`WORLD.md`](WORLD.md) |
 | Story chapter and finale | world | not implemented for free mode (project invariant — no finale scenes); `campaign/world.py` (`_check_storyline`) kept for lore campaigns · `test_story_arcs.py` · [`WORLD.md`](WORLD.md) |
@@ -214,7 +218,7 @@ alias table — [`NAMING.md`](NAMING.md); code — `naming/people.py`,
 | `main.py` | single entry point | active |
 | `core41/` | 4-2-1 core: `Work`, `Automaton`, arena, environment, clock, payload | active slice |
 | `agents/` | policies, training, checkpoints | active |
-| `campaign/` | automata campaigns (work: `work.py` → `handlers.py` → `work_trace.py`, projections `effects.py`, open forms/actions `actions.py`, source reports `dispatch.py` + `dispatch_*.py`, engine `automata.py` + `automata_*.py`), daily world (`free_citizen`/`world_actor`: `world.py` — facade, implementation in `world_*.py`), local scenes `scenes.py`, daily routine `routine.py`, qualitative levels `qualitative.py`, audit `audit.py`, perception `perception.py`, item automata `item_automaton.py`, free clock `free_clock.py` | active |
+| `campaign/` | automata campaigns (work: `work.py` → `handlers.py` → `work_trace.py`, projections `effects.py`, open forms/actions `actions.py`, source reports `dispatch.py` + `dispatch_*.py`, engine `automata.py` + `automata_*.py`), free-mode daily world (`free_citizen`/`world_actor`: `core41_world.py`, `Core41WorldEngine`), compatible `WorldEngine` (`world.py` + `world_*.py`) for `CampaignEnv`/parity tests, local scenes `scenes.py`, daily routine `routine.py`, qualitative levels `qualitative.py`, audit `audit.py`, perception `perception.py`, item automata `item_automaton.py`, free clock `free_clock.py` | active |
 | `campaign/dialogue/` | deterministic dialogue: parser, inference, plans, synthesis, styles, discourse, comparisons, counterfactuals, speech acts; `ChartParser`/`InferenceEngine` — explicit deep fallback (`LEGACY_ROLE = "deep-fallback"`) | active |
 | `campaign/cognition/` | cognitive facade: `understand`/`decide`, `UtteranceFrame`, `soar_bridge.v1`, golden corpus, parity; the only place for future Soar/RiveScript imports | active foundation |
 | `automata/` | automata editor | active tool |
@@ -543,8 +547,10 @@ below `1x`, there is no rewind. The intraday tick A5 is implemented via
 `campaign/core41_world.py` — the intent queue and autonomous node actions
 on deterministic slots.
 
-Coalitions are cancelled as a free-mode layer (`campaign/coalitions.py`
-not used). LOD is deferred indefinitely (`campaign/lod.py` not used).
+Coalitions are cancelled as a free-mode layer (not used by
+`Core41WorldEngine`; `campaign/coalitions.py` remains for the compatible
+`WorldEngine`). LOD is deferred for free mode (`campaign/lod.py` remains in
+the compatible `WorldEngine`).
 
 ### 3.5. Old scales are projections
 

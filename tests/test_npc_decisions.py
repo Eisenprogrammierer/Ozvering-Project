@@ -150,6 +150,9 @@ def test_campaign_shadow_matches_legacy_on_long_run():
         campaign,
         backend="legacy",
         backends={side: "shadow" for side in sides},
+        # Теневой прогон проверяет совпадение решений, а не тайминг.
+        # Щедрый бюджет убирает ложные таймауты под полной нагрузкой.
+        timeout_ms=5000,
     )
     campaign.run(turns=20)
     report = campaign.npc_decision_report()
@@ -169,6 +172,7 @@ def test_campaign_shadow_does_not_change_state():
         shadow,
         backend="legacy",
         backends={side: "shadow" for side in sides},
+        timeout_ms=5000,
     )
     _enable(legacy, backend="legacy")
     shadow.run(turns=12)

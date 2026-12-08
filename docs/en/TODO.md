@@ -1,6 +1,6 @@
 # TODO: open tasks only
 
-> **Date:** 2026-12-03. Closed items are removed from the tracker; their history
+> **Date:** 2026-12-08. Closed items are removed from the tracker; their history
 > remains in git and in [`history/`](../history/). The canon and boundaries are
 > in [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md).
 
@@ -14,17 +14,20 @@
 - [x] **Move the day world to the `core41` engine.**
   `campaign/core41_world.py` implements the world on `core41` automata
   4-2-1: nodes, offices, characters and actions are ``core41.Automaton``,
-  ``core41.Work`` and ``core41.resolve_work``. ``WorldEngine`` and the
-  transitional facades (``free_facade``, ``free_characters``,
-  ``free_time``, ``world_campaign``) are removed. Criterion: a free game
-  runs through `Core41WorldEngine`, and `test_free_mode.py` plus the
-  parity tests are green.
+  ``core41.Work`` and ``core41.resolve_work``. The transitional facades
+  (``free_facade``, ``free_characters``, ``free_time``) are removed; the
+  compatible ``WorldEngine`` (``world.py`` + ``world_*.py``) and the
+  ``world_campaign.py`` adapter remain for ``CampaignEnv``, parity tests and
+  ``free_start_entry``. Criterion: a free game runs through
+  `Core41WorldEngine`, and `test_free_mode.py` plus the parity tests are
+  green.
 - [ ] **Cancel coalitions as a free-mode layer.**
-  `campaign/coalitions.py` is not used; coalitions are cancelled as a
-  free-mode layer (decided by the author).
+  `campaign/coalitions.py` is not used by `Core41WorldEngine`; coalitions
+  are cancelled as a free-mode layer (decided by the author). The compatible
+  `WorldEngine` keeps the layer.
 - [ ] **Defer LOD indefinitely.**
-  `campaign/lod.py` is not used; LOD implementation for free mode is
-  deferred indefinitely.
+  `campaign/lod.py` is not used in free mode; LOD implementation is deferred
+  indefinitely. The compatible `WorldEngine` keeps the module.
 - [ ] **Reject storyline chapters and finale scenes.**
   Storyline chapters and win/lose/neutral finale scenes are not
   implemented for free mode — project invariant. No victory or defeat

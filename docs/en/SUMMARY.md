@@ -23,13 +23,16 @@ Three layers coexist and do not mix:
 | Automata campaign | factions, organs, works, character BDI, real time | `campaign/automata.py`, `configs/campaigns/` |
 | Day world (`free_citizen`/`world_actor`) | positions, free life, `Core41WorldEngine` | `campaign/core41_world.py`, `configs/worlds/` |
 
-Free mode runs on `Core41WorldEngine` on the basis of `core41` automata
-4-2-1; `WorldEngine` is not used in free mode. Coalitions are cancelled as a
-free-mode layer; LOD is deferred indefinitely; storyline chapters and
-finale scenes are not implemented (project invariant — no win/lose/neutral
-scenes).
+The main free mode runs on `Core41WorldEngine` on the basis of `core41`
+automata 4-2-1; `WorldEngine` is not used there, but remains a compatibility
+layer for `CampaignEnv` and parity tests, and `campaign/world_campaign.py` is
+a data adapter. The quick campaign from the menu still goes through
+`CampaignEnv`/`WorldEngine`. Coalitions are cancelled as a free-mode layer;
+LOD is deferred indefinitely; storyline chapters and finale scenes are not
+implemented (project invariant — no win/lose/neutral scenes).
 
-The combat `warfare*.py` and `lod.py` are removed. The full legacy engine is
+The combat modules `warfare*.py` are removed; `campaign/lod.py` remains in the tree,
+but in free mode LOD is deferred and the layer is not used. The full legacy engine is
 archived in `experiments/simulation.py` and is not used by the active layers;
 the campaign character lives in `campaign/agent_model.py`. The target model and
 the current implementation differ deliberately; the differences are recorded

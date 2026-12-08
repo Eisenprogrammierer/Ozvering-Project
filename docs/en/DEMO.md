@@ -1,6 +1,6 @@
 # Demo: launch and readiness
 
-> **Check date:** 2026-12-02.
+> **Check date:** 2026-12-08.
 > The project canon is [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md), open tasks
 > are in [`TODO.md`](TODO.md).
 
@@ -69,8 +69,9 @@ Priorities and details are in [`TODO.md`](TODO.md). In short:
 ### 4.1. Legacy layer (done)
 
 The legacy client `ui/` is removed, the UI kit is moved to `automata/kit/`; the
-full legacy engine is archived in `experiments/simulation.py`, and the combat
-`warfare*.py` and `lod.py` are removed; the legacy client flags are gone;
+full legacy engine is archived in `experiments/simulation.py`, the combat
+modules `warfare*.py` are removed, and `campaign/lod.py` remains in the tree but is
+unused in free mode until LOD is implemented; the legacy client flags are gone;
 `scenarios/maps/` is no longer needed by `view/`, and `campaigns/` remains the
 output directory for `save_preset()` presets. The free mode is reduced to the
 specifics of the campaign story: `agora_campaign` declares `mode: free`, and

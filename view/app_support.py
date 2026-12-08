@@ -34,8 +34,9 @@ class _AutomataSaveState:
 class _WorldSaveState:
     """Адаптер мира: состояние живёт в ``storyline.state.world``.
 
-    ``WorldEngine`` не требует отдельного состояния кампании. Контейнер
-    помечает режим, а полный снимок мира лежит в ``storyline.state.world``.
+    ``Core41WorldEngine`` не требует отдельного состояния кампании.
+    Контейнер помечает режим, а полный снимок мира лежит в
+    ``storyline.state.world``.
     """
 
     def to_snapshot(self):

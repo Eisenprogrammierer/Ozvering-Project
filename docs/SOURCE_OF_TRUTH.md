@@ -5,11 +5,15 @@
 вертикальный срез `core41`, runtime активной арены, слой обучаемых агентов
 `agents` и диалоговый слой `campaign/dialogue/`; свободная жизнь уже
 собрана движком ``campaign/core41_world.py`` на базе ``core41``
-автоматов 4-2-1; ``WorldEngine`` и промежуточные фасады
-(``free_facade``, ``free_characters``, ``free_time``, ``world_campaign``)
-удалены; полная миграция мира не завершена.
+автоматов 4-2-1; основной свободный режим работает через
+``Core41WorldEngine``, а быстрая кампания из меню остаётся на
+``CampaignEnv``/``WorldEngine``. Промежуточные фасады (``free_facade``,
+``free_characters``, ``free_time``) удалены; совместимый ``WorldEngine``
+(``campaign/world.py`` + ``world_*.py``) и адаптер ``world_campaign.py``
+остаются для ``CampaignEnv``, parity-тестов и ``free_start_entry``;
+полная миграция мира не завершена.
 
-**Дата:** 2026-12-07.
+**Дата:** 2026-12-08.
 
 **Формулы:** точные формулы, единицы, примеры и ссылки на код собраны в
 [`FORMULAS.md`](FORMULAS.md). Этот документ даёт только сводку и маршрут к
@@ -61,8 +65,8 @@
 | Запустить конкретный режим | вход | `main.py --view/--automata` · — · `test_view_strategy.py` · [`ONBOARDING.md`](ONBOARDING.md) §1.4 |
 | Включить файловый журнал | вход | `main.py --log` / `--log-file PATH`, `view/support/log_journal.py` · — · `test_logging_setup.py` · [`ONBOARDING.md`](ONBOARDING.md) §5.8 |
 | Играть в кампанию автоматов | кампания | `campaign/automata.py`, `campaign/fractal.py`, `campaign/faction_state.py`, `campaign/preset.py` · `configs/campaigns/`, `configs/characters/` · `test_automata_campaign.py`, `test_automata_network.py` · [`AUTOMATA_CAMPAIGN.md`](AUTOMATA_CAMPAIGN.md) |
-| Играть в дневной мир должностного лица | мир | `campaign/world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py` · [`WORLD.md`](WORLD.md) |
-| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/core41_world.py` · `view/app.py` (`_free_start_entry`, `_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
+| Играть в дневной мир должностного лица | мир | `campaign/core41_world.py`, `view/screens/world_screen.py` · `configs/roles/`, `configs/storylines/`, `configs/worlds/agora_world.json` · `test_campaign.py`, `test_world.py`, `test_view_world.py`, `test_free_mode.py` · [`WORLD.md`](WORLD.md) |
+| Играть свободным жителем без мандата | мир | `configs/roles/roles.json` (`free_citizen`), `configs/storylines/agora_campaign.json`, `configs/characters/archetypes.json`, `view/screens/archetype_select.py` · `campaign/core41_world.py` · `view/app_storyline.py` (`_free_start_entry`), `view/app_saves.py` (`_save_world_game`) · `test_free_mode.py`, `test_archetypes.py`, `test_player_avatar.py` · [`WORLD.md`](WORLD.md) §1 |
 | Библиотечная дуэль (арена) | арена | `core41/arena.py` · — · `test_health.py`, `test_core41.py` · [`AGENTS.md`](AGENTS.md), [`ALGORITHMS.md`](ALGORITHMS.md) |
 | Говорить с агентом в чате | диалог | `view/screens/dialogue_chat.py`, `campaign/dialogue/` · `configs/dialogue/` · `test_dialogue.py`, `test_d1_dialogue.py`, `test_d5_registers.py`, `test_d5_style_hints.py`, `test_view_dialogue_chat.py` · [`DIALOGUE_NLG.md`](DIALOGUE_NLG.md), [`CHAT_STYLES_PLAN.md`](history/CHAT_STYLES_PLAN.md) |
 
@@ -124,10 +128,10 @@
 | Персонаж `E/F/H`, BDI и бюджет действий | мир | `campaign/actor.py`, `campaign/character.py`, `campaign/routine.py`, `campaign/projections.py` · `bdi_routine` в `configs/worlds/agora_world.json` · `test_projections.py`, `test_campaign_energy.py`, `test_world_needs.py` · [`WORLD.md`](WORLD.md) |
 | Переход свободного режима на кампанию | мир | `campaign/core41_world.py` · `configs/worlds/agora_world.json` · `test_free_mode.py` · [`WORLD.md`](WORLD.md) §1 |
 | Отношения и обязательства | мир | `campaign/relations.py`, `campaign/obligations.py` · — · `test_campaign_relations.py` · [`FORMULAS.md`](FORMULAS.md) §2.3 |
-| Ценности и коалиции | мир | `campaign/values.py` · блок `values` мира · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; коалиции отменены как слой свободного режима (`campaign/coalitions.py` не используется) |
+| Ценности и коалиции | мир | `campaign/values.py` · блок `values` мира · `test_campaign_values.py` · [`FORMULAS.md`](FORMULAS.md) §8; коалиции отменены как слой свободного режима (в `Core41WorldEngine` не используются; `campaign/coalitions.py` остаётся для совместимого `WorldEngine`) |
 | Экономика, бедность, кредит | мир | `campaign/economy.py` · блок `economy` мира · `test_campaign_economy.py` · [`FORMULAS.md`](FORMULAS.md) §7 |
 | Планировщик и автономия | мир | `campaign/planner.py`, `campaign/control.py` · — · `test_campaign_planner.py`, `test_campaign_control.py` · [`WORLD.md`](WORLD.md) |
-| Журнал и LOD | мир | `campaign/logbook.py` · блок `logging` мира · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md); LOD отложен на неопределённый срок (`campaign/lod.py` не используется) |
+| Журнал и LOD | мир | `campaign/logbook.py` · блок `logging` мира · `test_campaign_logbook.py` · [`WORLD.md`](WORLD.md); LOD отложен для свободного режима (`campaign/lod.py` остаётся в совместимом `WorldEngine`) |
 | Дрейф, распад, смена роли | мир | `campaign/world.py` (`_apply_organizational_drift`, `_check_dismissal`) · пороги мира · `test_campaign.py`, `test_campaign_clock.py` · [`FORMULAS.md`](FORMULAS.md) §6 |
 | Фон и оффлайн-догон | мир | `campaign/clock.py` · — · `test_campaign_clock.py` · [`WORLD.md`](WORLD.md) |
 | Сюжетная глава и финал | мир | не реализуются для свободного режима (инвариант проекта — нет финальных сцен); `campaign/world.py` (`_check_storyline`) оставлен для лорных кампаний · `test_story_arcs.py` · [`WORLD.md`](WORLD.md) |
@@ -212,7 +216,7 @@
 | `main.py` | единая точка входа | активный |
 | `core41/` | ядро 4-2-1: `Work`, `Automaton`, арена, среда, клок, payload | активный срез |
 | `agents/` | политики, обучение, чекпойнты | активный |
-| `campaign/` | кампании автоматов (работа: `work.py` → `handlers.py` → `work_trace.py`, проекции `effects.py`, открытые формы/действия `actions.py`, доклады источников `dispatch.py` + `dispatch_*.py`, движок `automata.py` + `automata_*.py`), дневной мир (`free_citizen`/`world_actor`: `world.py` — фасад, реализация в `world_*.py`), локальные сцены `scenes.py`, суточная рутина `routine.py`, качественные уровни `qualitative.py`, аудит `audit.py`, восприятие `perception.py`, предметы-автоматы `item_automaton.py`, свободные часы `free_clock.py` | активный |
+| `campaign/` | кампании автоматов (работа: `work.py` → `handlers.py` → `work_trace.py`, проекции `effects.py`, открытые формы/действия `actions.py`, доклады источников `dispatch.py` + `dispatch_*.py`, движок `automata.py` + `automata_*.py`), дневной мир свободного режима (`free_citizen`/`world_actor`: `core41_world.py`, `Core41WorldEngine`), совместимый `WorldEngine` (`world.py` + `world_*.py`) для `CampaignEnv`/parity-тестов, локальные сцены `scenes.py`, суточная рутина `routine.py`, качественные уровни `qualitative.py`, аудит `audit.py`, восприятие `perception.py`, предметы-автоматы `item_automaton.py`, свободные часы `free_clock.py` | активный |
 | `campaign/dialogue/` | детерминированный диалог: парсер, вывод, планы, синтез, стили, дискурс, сравнения, контрфакты, речевые действия; `ChartParser`/`InferenceEngine` — явный глубокий fallback (`LEGACY_ROLE = "deep-fallback"`) | активный |
 | `campaign/cognition/` | когнитивный фасад: `understand`/`decide`, `UtteranceFrame`, `soar_bridge.v1`, золотой корпус, parity; единственное место для будущих импортов Soar/RiveScript | активный фундамент |
 | `automata/` | редактор автоматов | активный инструмент |
@@ -543,9 +547,10 @@ BDI — не третий тип и не отдельная онтология. 
 `campaign/core41_world.py` — очередь намерений и автономные ходы узлов
 по детерминированным слотам.
 
-Коалиции отменены как слой свободного режима (`campaign/coalitions.py`
-не используется). LOD отложен на неопределённый срок
-(`campaign/lod.py` не используется).
+Коалиции отменены как слой свободного режима (в `Core41WorldEngine` не
+используются; `campaign/coalitions.py` остаётся для совместимого
+`WorldEngine`). LOD отложен для свободного режима (`campaign/lod.py`
+остаётся в совместимом `WorldEngine`).
 
 ### 3.5. Старые шкалы — проекции
 

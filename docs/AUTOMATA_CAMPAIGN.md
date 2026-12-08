@@ -8,14 +8,16 @@
 > capability → `Work` → обработчик получателя → `WorkReport` →
 > проекции. Именованные работы сохраняются как шаблоны возможностей;
 > эффект вычисляет `configs/campaigns/base/handlers/*.json`. Дневной мир
-> так же остаётся отдельным конвейером (фаза 4b). Экраны свободного
-> режима переключены на `campaign/core41_world.py` на базе `core41`
-> автоматов 4-2-1; `WorldEngine` и промежуточные фасады (``free_facade``,
-> ``free_characters``, ``free_time``, ``world_campaign``) удалены.
-> Коалиции отменены как слой свободного режима; LOD отложен на
-> неопределённый срок; сюжетные главы не реализуются. Финальных сцен
-> (win/lose/neutral) нет — инвариант проекта. Внутридневной тик A5
-> реализован через `campaign/core41_world.py`. Статус —
+> так же остаётся отдельным конвейером (фаза 4b). Основной поток свободного
+> режима переключён на `campaign/core41_world.py` на базе `core41`
+> автоматов 4-2-1; промежуточные фасады (``free_facade``,
+> ``free_characters``, ``free_time``) удалены, а совместимый ``WorldEngine``
+> (`world.py` + `world_*.py`) и адаптер ``world_campaign.py`` остаются для
+> ``CampaignEnv``, parity-тестов и ``free_start_entry``. Коалиции отменены
+> как слой свободного режима; LOD отложен на неопределённый срок;
+> сюжетные главы не реализуются. Финальных сцен (win/lose/neutral) нет —
+> инвариант проекта. Внутридневной тик A5 реализован через
+> `campaign/core41_world.py`. Статус —
 > [`WORK_MECHANIC_PLAN.md`](history/WORK_MECHANIC_PLAN.md) §2, разбор —
 > [`WORK_MECHANIC_GAP.md`](history/WORK_MECHANIC_GAP.md) §0.1.
 
@@ -896,9 +898,12 @@ capability (JSON)
 износ органа расходуются независимо от исхода.
 
 **Что осталось.** Дневной мир (`Core41WorldEngine`) работает на `core41`
-автоматах 4-2-1; ``WorldEngine`` и промежуточные фасады (``free_facade``,
-``free_characters``, ``free_time``, ``world_campaign``) удалены. Экраны
-свободного режима используют `Core41WorldEngine`. Коалиции отменены как
+автоматах 4-2-1; промежуточные фасады (``free_facade``,
+``free_characters``, ``free_time``) удалены, а совместимый ``WorldEngine``
+(``world.py`` + ``world_*.py``) и адаптер ``world_campaign.py`` остаются для
+``CampaignEnv``, parity-тестов и ``free_start_entry``. Основной поток
+свободного режима использует `Core41WorldEngine`, быстрая кампания из меню —
+`CampaignEnv`/`WorldEngine`. Коалиции отменены как
 слой свободного режима; LOD отложен на неопределённый срок; сюжетные
 главы не реализуются. Финальных сцен (win/lose/neutral) нет —
 инвариант проекта. Квинтуплы

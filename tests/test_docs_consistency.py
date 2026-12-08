@@ -21,6 +21,7 @@ PATH_ALLOWLIST = {
     "map_screen.py",  # удалён
     "my_screen.py",  # пример нового экрана в ONBOARDING.md
     "test_data_driven_core.py",  # планируемый тест
+    "warfare.py",  # удалён, FORMULAS.md упоминает исторически
     "warfare_support.py",  # удалён, документы упоминают исторически
     "nlu_frame.py",
     "nlu_entities.py",
@@ -29,6 +30,21 @@ PATH_ALLOWLIST = {
     "lint_nlu.py",
     "soar_agent.py",
 }
+
+# Локальные артефакты сборки не должны влиять на проверку: в чистом CI
+# каталогов build/ и dist/ нет, а в рабочем дереве там остаются старые
+# копии модулей (например, build/lib/warfare.py), из-за которых тест
+# ложно проходил.
+IGNORED_PARTS = {"venv", "__pycache__", "build", "dist", ".git"}
+
+
+def _project_python_files():
+    return (
+        path
+        for path in ROOT.rglob("*.py")
+        if not IGNORED_PARTS.intersection(path.relative_to(ROOT).parts)
+    )
+
 
 FLAG_ALLOWLIST = {"--debug-dialogue"}  # документ явно говорит, что флага нет
 
@@ -100,11 +116,7 @@ def test_no_stale_test_counts_or_versions():
 
 def test_documented_python_paths_exist():
     pattern = re.compile(r"`([A-Za-z0-9_./-]+\.py)`")
-    names = {
-        path.name
-        for path in ROOT.rglob("*.py")
-        if "venv" not in path.parts and "__pycache__" not in path.parts
-    }
+    names = {path.name for path in _project_python_files()}
     missing = []
     for path, text in _docs():
         for match in pattern.finditer(text):
@@ -120,9 +132,7 @@ def test_documented_python_paths_exist():
 
 def test_documented_cli_flags_exist():
     code_flags = set()
-    for path in ROOT.rglob("*.py"):
-        if "venv" in path.parts or "__pycache__" in path.parts:
-            continue
+    for path in _project_python_files():
         text = path.read_text(encoding="utf-8", errors="ignore")
         code_flags.update(
             re.findall(r"(?<![\w-])(--[a-z][a-z0-9-]+)", text)

@@ -5,8 +5,8 @@
 > документы читать. Документ не заменяет канон и спецификации, а помогает
 > быстро найти нужный из них.
 >
-> **Дата сверки:** 2026-12-03. Проверялось по коду и тестам, а не только
-> по README. Полный набор — 2363 теста, прогон зелёный (тайминг-тест
+> **Дата сверки:** 2026-12-08. Проверялось по коду и тестам, а не только
+> по README. Полный набор — 2408 тестов, прогон зелёный (тайминг-тест
 > Soar под полной нагрузкой нестабилен и проходит отдельно). Если документ
 > расходится с кодом, доверяйте коду и тестам; расхождение лучше сразу
 > исправлять.
@@ -152,7 +152,7 @@ venv/bin/python main.py
 |---|---|---|---|
 | «Хочу просто поиграть» | §1.3, [`HOWTO.md`](HOWTO.md) §1 | `main.py`, `view/app.py` | `tests/test_gui_smoke.py` |
 | «Хочу запустить конкретный режим» | §1.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `main.py` | `tests/test_view_strategy.py` |
-| «Хочу понять модель мира» | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/`, `campaign/agent_model.py` | `tests/test_core41.py`, `tests/test_lore_characters.py` |
+| «Хочу понять модель мира» | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/core41_world.py`, `campaign/agent_model.py` | `tests/test_core41.py`, `tests/test_lore_characters.py`, `tests/test_free_mode.py` |
 | «Хочу понять формулы» | [`FORMULAS.md`](FORMULAS.md) | `core41/model.py`, `core41/arena.py`, `campaign/` | `tests/test_math_model.py`, профильные тесты |
 | «Хочу править контент без кода» | §5.2, [`CONTENT.md`](CONTENT.md) | `configs/` | `tests/test_content_pipeline.py` |
 | «Хочу править современный GUI» | §5.3, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `view/` | `tests/test_gui_smoke.py`, `tests/test_view_*.py` |
@@ -179,7 +179,7 @@ venv/bin/python main.py
 | `view/` | современный клиент | меню, роли, новелла, кампания автоматов, гражданская стратегия, дневной мир, чат, сейвы |
 | `automata/` | редактор автоматов | граф состояний/переходов, JSON-хранилище, без игровой модели |
 | `core41/` | целевой срез 4-2-1 | арена, дуэль, здоровье/болезнь/раны, часы, среда |
-| `campaign/` | дневной мир и кампания | роли, пресеты, `WorldEngine`, `CampaignEnv`, `AutomataCampaign`, BDI игрока и NPC (`actor.py`, `character.py`), суточная рутина `routine.py`, политика NPC `npc_policy.py` и метрики решений `npc_decisions.py`, сеть органов `fractal.py`, производные активы `faction_state.py`, доклады (`dispatch.py` + `dispatch_*.py`), метрики `qualitative.py`, аудит `audit.py`, сейвы |
+| `campaign/` | дневной мир и кампания | роли, пресеты, активный `Core41WorldEngine` (`core41_world.py`), совместимый `WorldEngine` (`world.py` + `world_*.py`) для `CampaignEnv` и parity-тестов, `CampaignEnv`, `AutomataCampaign`, BDI игрока и NPC (`actor.py`, `character.py`), суточная рутина `routine.py`, политика NPC `npc_policy.py` и метрики решений `npc_decisions.py`, сеть органов `fractal.py`, производные активы `faction_state.py`, доклады (`dispatch.py` + `dispatch_*.py`), метрики `qualitative.py`, аудит `audit.py`, сейвы |
 | `campaign/dialogue/` | детерминированный диалог | парсер, вывод, план ответа, синтез, стили, дискурс, сравнения, контрфакты, речевые действия, память |
 | `agents/` | обучаемые политики | BDI/QTable/MLP, чекпойнты, `agents.train` |
 | `campaign/agent_model.py` | кампанийный персонаж-агент | BDI, 16 потребностей, черты, мораль, паника, ролевые деления; смерть по здоровью |
@@ -192,7 +192,7 @@ venv/bin/python main.py
 ```text
 main.py
   ├─ view/        современный GUI + сюжет
-  │    ├─ campaign/  мир, пресеты, кампания автоматов
+  │    ├─ campaign/  дневной мир (core41_world.py), пресеты, кампания автоматов
   │    │    ├─ campaign/dialogue/  диалоговый слой (D0–D5.4, D3.2, D6.2a–d, D6.3, D6.4, D7.0–D7.4)
   │    │    └─ agent_model.py / core41
   │    ├─ view/support/  адаптеры, сейвы, время, эффекты
@@ -205,6 +205,12 @@ main.py
 * `core41/` — целевое ядро 4-2-1; менять физику арены нужно здесь.
 * `campaign/` — дневной мир и кампанийные правила; не переписывайте аренные
   константы без перекалибровки.
+* `campaign/core41_world.py` — активный дневной мир свободного режима
+  (`Core41WorldEngine`); именно его открывает основной поток «Новая игра».
+  Быстрая кампания из меню остаётся на `CampaignEnv`/`WorldEngine`. Файлы
+  `campaign/world.py` и `world_*.py` остаются совместимым `WorldEngine` для
+  `CampaignEnv` и parity-тестов, а `campaign/world_campaign.py` — адаптер
+  данных (в частности `free_start_entry`); это не второй игровой движок.
 * `campaign/dialogue/` — диалоговый слой: парсер, вывод, планы, синтез,
   стили, состояние, речевые действия, дискурсивный слой, сравнения,
   контрфакты, цели/мост к действиям и headless-текстовик. Полностью
@@ -265,7 +271,7 @@ GUI существует и играется, но это **рабочий пе�
 * `tests/test_view_world.py`, `tests/test_view_strategy.py`,
   `tests/test_campaign.py` содержат
   headless-проверки современного клиента.
-* Полный набор 2026-12-03: **2363 теста**, зелёный (тайминг-тест
+* Полный набор 2026-12-08: **2408 тестов**, зелёный (тайминг-тест
   Soar под полной нагрузкой нестабилен и проходит отдельно).
 * Профильные диалоговые тесты D0–D5.4 зелёные: `test_dialogue.py`,
   `test_d1_dialogue.py`, `test_d1_5_synthesis.py`, `test_d2_state.py`,
@@ -309,6 +315,9 @@ GUI существует и играется, но это **рабочий пе�
   запускается сразу. Если файл удалён, появится просьба добавить мир в
   `configs/worlds/*.json`. «Новая игра» от этого не зависит: она идёт
   через кампании автоматов или свободный режим `agora_campaign`.
+* **Быстрая кампания остаётся на совместимом `WorldEngine`.**
+  `CampaignQuickScreen` использует `CampaignEnv` (слой обучения), а
+  основной свободный поток «Новая игра» — `Core41WorldEngine`.
 * **Ассеты — плейсхолдеры.** `configs/view/presentation.json` в поставке
   отсутствует, поэтому `AssetLoader` использует процедурные заглушки;
   реальные JPG/PNG не обязательны для запуска.
@@ -381,12 +390,18 @@ GUI существует и играется, но это **рабочий пе�
   библиотечная арена;
 * `campaign/agent_model.py` — кампанийный персонаж: BDI, потребности,
   черты, мораль и паника; смерть по здоровью;
-* `campaign/world.py` — дневной мир должностного лица: фасад
-  `WorldEngine`, реализация — в `world_core.py`, `world_entities.py`,
-  `world_relations.py`, `world_career.py`, `world_actions.py`,
-  `world_day.py`, `world_snapshot.py`, общие примитивы — в
-  `world_support.py` (библиотечный модуль; запуск игры — `main.py --view`,
-  не `python3 campaign/world.py`);
+* `campaign/core41_world.py` — активный дневной мир должностного лица
+  (`Core41WorldEngine`) на `core41`: узлы, должности и персонажи —
+  автоматы, действия — `Work`, разрешение — `resolve_work`. Это движок
+  экранов `view/`; библиотечный модуль, запуск игры — `main.py --view`,
+  не `python3 campaign/core41_world.py`;
+* `campaign/world.py` — совместимый `WorldEngine` (реализация — в
+  `world_core.py`, `world_entities.py`, `world_relations.py`,
+  `world_career.py`, `world_actions.py`, `world_day.py`,
+  `world_snapshot.py`, общие примитивы — в `world_support.py`). Его
+  используют `CampaignEnv`, parity-тесты и быстрая кампания из меню;
+  основной свободный поток `view/` на него больше не опирается. Запуск
+  игры — `main.py --view`, не `python3 campaign/world.py`;
 * `campaign/automata.py` — кампания фракций-автоматов: фасад
   `AutomataCampaign`, реализация — в `automata_core.py`,
   `automata_actions.py`, `automata_processes.py`, `automata_ai.py`,
@@ -761,7 +776,7 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 | Ядро 4-2-1 и арена | `test_core41.py`, `test_clock.py`, `test_health.py`, `test_sickness.py`, `test_environment.py` | энергия/сила/здоровье, болезнь, раны, часы, среда |
 | Кампанийный персонаж | `test_lore_characters.py`, `test_archetypes.py` | потребности, черты, ролевые деления, мораль |
 | Границы архитектуры | `test_architecture_boundaries.py` | в `campaign/` нет верхнеуровневых импортов легаси; `campaign.automata` не грузит легаси-бой |
-| Дневной мир | `test_world.py`, `test_campaign_env.py`, `test_campaign_planner.py`, `test_campaign_clock.py`, `test_campaign_energy.py` | `WorldEngine`, `CampaignEnv`, планировщик, время |
+| Дневной мир | `test_world.py`, `test_campaign_env.py`, `test_campaign_planner.py`, `test_campaign_clock.py`, `test_campaign_energy.py`, `test_free_mode.py`, `test_view_world.py`, `test_world_campaign.py` | `Core41WorldEngine`, совместимый `WorldEngine`, `CampaignEnv`, планировщик, время |
 | Кампания автоматов | `test_automata_campaign.py`, `test_identity.py` | работы, кулдауны, исходы, органы, личность, кодекс, детерминизм, снимки |
 | Доклады и вести | `test_campaign_dispatch.py`, `test_campaign_reports_overlay.py`, `test_campaign_overlays.py` | очередь докладов, искажение, выбор игрока, память источника, слухи, перехваты и контрмеры |
 | Рутина, метрики, аудит | `test_campaign_routine.py`, `test_campaign_stats.py` | суточная рутина BDI, `CampaignStats`, качественные уровни, сводки |

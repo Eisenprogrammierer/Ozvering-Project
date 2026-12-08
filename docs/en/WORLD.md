@@ -13,11 +13,18 @@
 > The day world works on ``core41`` automata 4-2-1: nodes, offices,
 > characters and factions are ``core41.Automaton`` instances, actions are
 > ``core41.Work``, resolution is ``core41.resolve_work``, relations are
-> ``Automaton.relations``. ``WorldEngine`` and the transitional facades
-> (``free_facade``, ``free_characters``, ``free_time``, ``world_campaign``)
-> have been removed. Coalitions are cancelled as a free-mode layer, LOD is
-> deferred indefinitely, storyline chapters are not implemented. There are no
-> finale scenes (win/lose/neutral) — this is a project invariant.
+> ``Automaton.relations``. The transitional facades ``free_facade``,
+> ``free_characters`` and ``free_time`` have been removed. The compatible
+> ``WorldEngine`` (``campaign/world.py`` + ``world_*.py``) and the
+> ``campaign/world_campaign.py`` adapter remain in the tree:
+> ``WorldEngine`` is used by ``CampaignEnv``, parity tests and the quick
+> campaign, and the screen takes ``free_start_entry`` from
+> ``world_campaign``. The main free mode in
+> ``view/`` runs only through ``Core41WorldEngine``; the quick campaign from
+> the menu remains on ``CampaignEnv``/``WorldEngine``. Coalitions are
+> cancelled as a free-mode layer, LOD is deferred indefinitely, storyline
+> chapters are not implemented. There are no finale scenes
+> (win/lose/neutral) — this is a project invariant.
 
 The document describes the main flow of the day-based world: the player creates
 a person, takes an office inside a chosen automaton and acts in a world where
@@ -25,7 +32,7 @@ all structures move by themselves. In the distribution this flow is opened by
 `free_citizen`: the archetype sets the starting office, and without an archetype
 the player chooses it themselves. The `world_actor` role with a full biography
 and a separate automaton choice remains in the test fixtures and runs the same
-`WorldEngine`. This is not a separate simulator per role and not the civic
+`Core41WorldEngine`. This is not a separate simulator per role and not the civic
 strategy "Charter of Agora"; that flow remains legacy.
 
 ## 1. Status and boundaries
@@ -64,8 +71,10 @@ strategy "Charter of Agora"; that flow remains legacy.
   "Charter of Agora" flow; it is absent from the production catalog
   `configs/roles/roles.json`. The role has the `legacy` tag, so
   `RoleSelectScreen` does not show it in the ordinary list.
-* The legacy combat layer (`warfare*.py`, `lod.py`) has been removed.
-  `campaign/world.py` does not import pygame and does not depend on RTS state.
+* The legacy combat layer (`warfare*.py`) has been removed. `campaign/lod.py`
+  remains in the tree, but in free mode LOD is deferred and the layer is not
+  used. `campaign/world.py` does not import pygame and does not depend on RTS
+  state.
 * **`campaign/core41_world.py` is a library module, not an entry point.** The game
   must be launched via `venv/bin/python main.py --view` (or `--campaign`), and
   presets via `venv/bin/python -m campaign ...`. A direct
@@ -110,9 +119,9 @@ office -> intro -> WorldScreen`.
 > rewind. **Project invariant: there are no finale scenes (win/lose/neutral) —
 > no victory or defeat scenes at all.** The game stops only on character death
 > (`health <= 0`) or organization collapse; dismissal is a role change.
-> `WorldEngine` is not used in free mode; clock and intraday slots work
-> through `FreeWorldFacade`. `FreeClock` converts physical seconds into days
-> and slots via `FreeWorldFacade.tick()`/`advance_days()`. The production world
+> The main free mode does not use `WorldEngine`; clock and intraday slots work
+> through `Core41WorldEngine`. `FreeClock` converts physical seconds into days
+> and slots via `Core41WorldEngine.tick()`/`advance_days()`. The production world
 > of free mode declares `sandbox`/`realtime`; authored worlds with `storyline`
 > do not get chapters — storyline chapters are not implemented. The target
 > model is described in [`WORLD_CORE_MODEL.md`](WORLD_CORE_MODEL.md).
@@ -367,7 +376,7 @@ no finale scenes).
 | `view/support/world_text.py` | qualitative forecasts, relations, ranks and refusal reasons |
 | `view/ui/world_art.py` | portraits, coats of arms, icons and tileset background |
 | `view/support/storyline.py` | world loading, storyline selection by `storyline_tags` and `world_*` conditions |
-| `view/app.py` | routing, saving and loading of the world snapshot |
+| `view/app.py` (facade) + `app_storyline.py`/`app_saves.py` | routing, saving and loading of the world snapshot |
 | `assets/README.md` | file names of portraits, coats of arms, items, skills and tilesets |
 
 The distribution already contains roles, storylines, biography and the

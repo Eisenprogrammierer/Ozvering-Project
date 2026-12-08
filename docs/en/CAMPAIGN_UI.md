@@ -45,8 +45,8 @@ contains four lore roles (Emperor, Speaker of Parliament, High Priest,
 Director General) and the free citizen `free_citizen`. Lore roles reference
 their own automata storylines, `free_citizen` references `agora_campaign` and
 the daily world. The launch mode is taken from the role's `story_mode`, then
-from the storyline's `mode`: `free` opens `WorldEngine`, `chapter` opens the
-automata campaign. Roles are added by separate `configs/roles/*.json` files
+from the storyline's `mode`: `free` opens `Core41WorldEngine`, `chapter` opens
+the automata campaign. Roles are added by separate `configs/roles/*.json` files
 (a single object or `{"roles": [...]}`).
 
 **New game** in the current distribution follows the chain

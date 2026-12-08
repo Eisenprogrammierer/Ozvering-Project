@@ -9,10 +9,12 @@
 > projections. Named works are preserved as capability templates;
 > the effect is computed by
 > `configs/campaigns/base/handlers/*.json`. The daily world so far remains a
-> separate pipeline (phase 4b). Free-mode screens run on
-> `campaign/core41_world.py` based on `core41` automata 4-2-1; `WorldEngine`
-> and the transitional facades (``free_facade``, ``free_characters``,
-> ``free_time``, ``world_campaign``) have been removed. Coalitions are
+> separate pipeline (phase 4b). The main free-mode flow runs on
+> `campaign/core41_world.py` based on `core41` automata 4-2-1; the
+> transitional facades (``free_facade``, ``free_characters``, ``free_time``)
+> have been removed, while the compatible ``WorldEngine`` (`world.py` +
+> `world_*.py`) and the ``world_campaign.py`` adapter remain for
+> ``CampaignEnv``, parity tests and ``free_start_entry``. Coalitions are
 > cancelled as a free-mode layer; LOD is deferred indefinitely; storyline
 > chapters are not implemented. There are no finale scenes (win/lose/neutral)
 > — project invariant. The intraday tick A5 is implemented via
@@ -895,9 +897,12 @@ on success and takes `essence` from the trace (§3.0.1). The price, cooldown, li
 wear of the organ are spent regardless of the outcome.
 
 **What remains.** The daily world (`Core41WorldEngine`) runs on `core41`
-automata 4-2-1; `WorldEngine` and the transitional facades (``free_facade``,
-``free_characters``, ``free_time``, ``world_campaign``) have been removed.
-The free mode screens use `Core41WorldEngine`. Coalitions are cancelled as a
+automata 4-2-1; the transitional facades (``free_facade``,
+``free_characters``, ``free_time``) have been removed, while the compatible
+``WorldEngine`` (`world.py` + `world_*.py`) and the ``world_campaign.py``
+adapter remain for ``CampaignEnv``, parity tests and ``free_start_entry``.
+The main free-mode flow uses `Core41WorldEngine`, the quick campaign from the
+menu — `CampaignEnv`/`WorldEngine`. Coalitions are cancelled as a
 free-mode layer; LOD is deferred indefinitely; storyline chapters are not
 implemented. There are no finale scenes (win/lose/neutral) — project
 invariant. The

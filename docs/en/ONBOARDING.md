@@ -5,8 +5,8 @@
 > tests and documents to read. The document does not replace the canon and the
 > specifications but helps you find the right one quickly.
 >
-> **Verification date:** 2026-12-03. Checked against code and tests, not only
-> against the README. The full suite is 2363 tests, the run is green (the Soar
+> **Verification date:** 2026-12-08. Checked against code and tests, not only
+> against the README. The full suite is 2408 tests, the run is green (the Soar
 > timing test under full load is unstable and passes separately). If the document
 > diverges from the code, trust the code and tests; a divergence is better fixed
 > immediately.
@@ -154,7 +154,7 @@ The game is launched via `main.py --view`, and help and the core demo — via
 |---|---|---|---|
 | "I just want to play" | §1.3, [`HOWTO.md`](HOWTO.md) §1 | `main.py`, `view/app.py` | `tests/test_gui_smoke.py` |
 | "I want to launch a specific mode" | §1.4, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `main.py` | `tests/test_view_strategy.py` |
-| "I want to understand the world model" | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/`, `campaign/agent_model.py` | `tests/test_core41.py`, `tests/test_lore_characters.py` |
+| "I want to understand the world model" | §5.1, [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md) | `core41/`, `campaign/core41_world.py`, `campaign/agent_model.py` | `tests/test_core41.py`, `tests/test_lore_characters.py`, `tests/test_free_mode.py` |
 | "I want to understand the formulas" | [`FORMULAS.md`](FORMULAS.md) | `core41/model.py`, `core41/arena.py`, `campaign/` | `tests/test_math_model.py`, profile tests |
 | "I want to edit content without code" | §5.2, [`CONTENT.md`](CONTENT.md) | `configs/` | `tests/test_content_pipeline.py` |
 | "I want to edit the modern GUI" | §5.3, [`CAMPAIGN_UI.md`](CAMPAIGN_UI.md) | `view/` | `tests/test_gui_smoke.py`, `tests/test_view_*.py` |
@@ -181,7 +181,7 @@ control to one of the applications.
 | `view/` | modern client | menu, roles, novella, automata campaign, civil strategy, daily world, chat, saves |
 | `automata/` | automata editor | state/transition graph, JSON storage, no game model |
 | `core41/` | target 4-2-1 slice | arena, duel, health/illness/wounds, clock, environment |
-| `campaign/` | daily world and campaign | roles, presets, `WorldEngine`, `CampaignEnv`, `AutomataCampaign`, BDI of the player and NPCs (`actor.py`, `character.py`), daily routine `routine.py`, NPC policy `npc_policy.py` and decision metrics `npc_decisions.py`, organ network `fractal.py`, derived assets `faction_state.py`, reports (`dispatch.py` + `dispatch_*.py`), metrics `qualitative.py`, audit `audit.py`, saves |
+| `campaign/` | daily world and campaign | roles, presets, the active `Core41WorldEngine` (`core41_world.py`), the compatible `WorldEngine` (`world.py` + `world_*.py`) for `CampaignEnv` and parity tests, `CampaignEnv`, `AutomataCampaign`, BDI of the player and NPCs (`actor.py`, `character.py`), daily routine `routine.py`, NPC policy `npc_policy.py` and decision metrics `npc_decisions.py`, organ network `fractal.py`, derived assets `faction_state.py`, reports (`dispatch.py` + `dispatch_*.py`), metrics `qualitative.py`, audit `audit.py`, saves |
 | `campaign/dialogue/` | deterministic dialogue | parser, inference, answer plan, synthesis, styles, discourse, comparisons, counterfactuals, speech acts, memory |
 | `agents/` | trainable policies | BDI/QTable/MLP, checkpoints, `agents.train` |
 | `campaign/agent_model.py` | campaign character-agent | BDI, 16 needs, traits, morale, panic, role divisions; death by health |
@@ -207,6 +207,13 @@ Practical rules:
 * `core41/` — the target 4-2-1 core; arena physics changes belong here.
 * `campaign/` — daily world and campaign rules; do not rewrite arena
   constants without recalibration.
+* `campaign/core41_world.py` — the active daily world of free mode
+  (`Core41WorldEngine`); this is what the main "New game" flow opens.
+  The quick campaign from the menu remains on `CampaignEnv`/`WorldEngine`.
+  `campaign/world.py` and `world_*.py` remain the compatible `WorldEngine`
+  for `CampaignEnv` and parity tests, and `campaign/world_campaign.py` is a
+  data adapter (in particular `free_start_entry`); they are not a second
+  game engine.
 * `campaign/dialogue/` — dialogue layer: parser, inference, plans, synthesis,
   styles, state, speech acts, discursive layer, comparisons,
   counterfactuals, goals/bridge to actions and the headless text client. Fully
@@ -267,7 +274,7 @@ Verified:
 * `tests/test_view_world.py`, `tests/test_view_strategy.py`,
   `tests/test_campaign.py` contain
   headless checks of the modern client.
-* Full suite on 2026-12-03: **2363 tests**, green (the Soar timing
+* Full suite on 2026-12-08: **2408 tests**, green (the Soar timing
   test under full load is unstable and passes separately).
 * Profile dialogue tests D0–D5.4 are green: `test_dialogue.py`,
   `test_d1_dialogue.py`, `test_d1_5_synthesis.py`, `test_d2_state.py`,
@@ -311,6 +318,9 @@ Verified:
   starts immediately. If the file is deleted, a request appears to add a world to
   `configs/worlds/*.json`. "New game" does not depend on this: it goes
   through automata campaigns or the free `agora_campaign` mode.
+* **The quick campaign remains on the compatible `WorldEngine`.**
+  `CampaignQuickScreen` uses `CampaignEnv` (the training layer), while the
+  main "New game" free flow uses `Core41WorldEngine`.
 * **Assets are placeholders.** `configs/view/presentation.json` is absent from
   the package, so `AssetLoader` uses procedural stubs;
   real JPG/PNG files are not required to launch.
@@ -383,12 +393,18 @@ Code:
   the library arena;
 * `campaign/agent_model.py` — campaign character: BDI, needs,
   traits, morale and panic; death by health;
-* `campaign/world.py` — the daily world of an official: the
-  `WorldEngine` facade, implementation in `world_core.py`, `world_entities.py`,
-  `world_relations.py`, `world_career.py`, `world_actions.py`,
-  `world_day.py`, `world_snapshot.py`, shared primitives in
-  `world_support.py` (a library module; to launch the game — `main.py --view`,
-  not `python3 campaign/world.py`);
+* `campaign/core41_world.py` — the active daily world of an official
+  (`Core41WorldEngine`) on `core41`: nodes, offices and characters are
+  automata, actions are `Work`, resolution is `resolve_work`. This is the
+  engine behind the `view/` screens; a library module, to launch the game —
+  `main.py --view`, not `python3 campaign/core41_world.py`;
+* `campaign/world.py` — the compatible `WorldEngine` (implementation in
+  `world_core.py`, `world_entities.py`, `world_relations.py`,
+  `world_career.py`, `world_actions.py`, `world_day.py`,
+  `world_snapshot.py`, shared primitives in `world_support.py`). It is used
+  by `CampaignEnv`, parity tests and the quick campaign from the menu; the
+  main free flow in `view/` no longer relies on it. To launch the game —
+  `main.py --view`, not `python3 campaign/world.py`;
 * `campaign/automata.py` — the faction-automata campaign: the
   `AutomataCampaign` facade, implementation in `automata_core.py`,
   `automata_actions.py`, `automata_processes.py`, `automata_ai.py`,
@@ -763,7 +779,7 @@ venv/bin/python -m pytest -q tests/test_dialogue.py \
 | 4-2-1 core and arena | `test_core41.py`, `test_clock.py`, `test_health.py`, `test_sickness.py`, `test_environment.py` | energy/force/health, illness, wounds, clock, environment |
 | Campaign character | `test_lore_characters.py`, `test_archetypes.py` | needs, traits, role divisions, morale |
 | Architecture boundaries | `test_architecture_boundaries.py` | no top-level imports of legacy in `campaign/`; `campaign.automata` does not load legacy combat |
-| Daily world | `test_world.py`, `test_campaign_env.py`, `test_campaign_planner.py`, `test_campaign_clock.py`, `test_campaign_energy.py` | `WorldEngine`, `CampaignEnv`, planner, time |
+| Daily world | `test_world.py`, `test_campaign_env.py`, `test_campaign_planner.py`, `test_campaign_clock.py`, `test_campaign_energy.py`, `test_free_mode.py`, `test_view_world.py`, `test_world_campaign.py` | `Core41WorldEngine`, compatible `WorldEngine`, `CampaignEnv`, planner, time |
 | Automata campaign | `test_automata_campaign.py`, `test_identity.py` | works, cooldowns, outcomes, organs, identity, codex, determinism, snapshots |
 | Reports and news | `test_campaign_dispatch.py`, `test_campaign_reports_overlay.py`, `test_campaign_overlays.py` | report queue, distortion, player choice, source memory, rumours, interceptions and countermeasures |
 | Routine, metrics, audit | `test_campaign_routine.py`, `test_campaign_stats.py` | BDI daily routine, `CampaignStats`, qualitative levels, summaries |

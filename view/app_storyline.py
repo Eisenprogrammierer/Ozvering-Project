@@ -25,7 +25,7 @@ class AppStorylineMixin:
         self.dialogue_memory = None
         self.dialogue_states = None
         self.soar_snapshots = None
-        # Мир живёт на WorldEngine и не требует военного состояния,
+        # Мир живёт на Core41WorldEngine и не требует военного состояния,
         # фракции или пресета. Субъект отделён от кампании-автомата.
         self.state = None
         self.engine = None
