@@ -47,14 +47,15 @@ SDL drivers.
   works: organs, sub-factions, source reports, BDI characters and a structured
   chronicle. A work has a price and a duration, and an unavailable action has a
   refusal reason.
-* **Day-based world.** An infinite sandbox of an officeholder on `WorldEngine`:
-  seven domains — order, meaning, provision, status, knowledge, care and
-  exchange. Time moves on its own, the career includes promotion, transfer and
-  dismissal, and unavailable actions are labelled with their reason. Free mode
-  is moved to the shared campaign (`campaign/world_campaign.py`,
-  `campaign/free_facade.py`). **Project invariant: there are no finale scenes
-  (win/lose/neutral) — no victory or defeat scenes at all.** The game stops
-  only on character death or organization collapse.
+* **Day-based world.** An infinite sandbox of an officeholder on
+  `Core41WorldEngine` (`campaign/core41_world.py`) based on `core41`
+  automata 4-2-1: seven domains — order, meaning, provision, status,
+  knowledge, care and exchange. Time moves on its own, the career includes
+  promotion, transfer and dismissal, and unavailable actions are labelled
+  with their reason. `WorldEngine` and the transitional facades have been
+  removed. **Project invariant: there are no finale scenes (win/lose/neutral)
+  — no victory or defeat scenes at all.** The game stops only on character
+  death or organization collapse.
 * **LINK chat.** Free text is parsed locally, with no cloud and no external
   models. The interlocutor answers using relations, beliefs, conversation
   memory and their own position; key phrases are translated into English.

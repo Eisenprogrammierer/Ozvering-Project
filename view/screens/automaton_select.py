@@ -28,7 +28,7 @@ class AutomatonSelectScreen(BaseScreen):
 
     def __init__(self, app, config_path=None, engine=None):
         super().__init__(app)
-        from campaign.free_facade import FreeWorldFacade
+        from campaign.core41_world import Core41WorldEngine
         from campaign.world import (
             build_player_profile,
             load_biography,
@@ -63,7 +63,7 @@ class AutomatonSelectScreen(BaseScreen):
                     seed=app._campaign_seed(storyline),
                 )
                 app.player_profile = self.profile
-            self.engine = FreeWorldFacade(
+            self.engine = Core41WorldEngine(
                 self.config,
                 profile=self.profile,
                 seed=app._campaign_seed(storyline),
@@ -171,7 +171,7 @@ class AutomatonSelectScreen(BaseScreen):
                 return
 
     def _start(self):
-        from campaign.free_facade import FreeWorldFacade
+        from campaign.core41_world import Core41WorldEngine
 
         if not self.selected_node_id or not self.selected_office_id:
             self.message = "Выберите доступную должность."
@@ -187,7 +187,7 @@ class AutomatonSelectScreen(BaseScreen):
                 return
             self.engine.dismissed = False
         else:
-            self.engine = FreeWorldFacade(
+            self.engine = Core41WorldEngine(
                 self.config,
                 profile=self.profile,
                 node_id=self.selected_node_id,

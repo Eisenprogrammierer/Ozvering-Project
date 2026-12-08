@@ -9,13 +9,14 @@
 > projections. Named works are preserved as capability templates;
 > the effect is computed by
 > `configs/campaigns/base/handlers/*.json`. The daily world so far remains a
-> separate pipeline (phase 4b). Free-mode screens are already on
-> `campaign/free_facade.py`; `WorldEngine` is not used in free mode.
-> Coalitions are cancelled as a free-mode layer; LOD is deferred
-> indefinitely; storyline chapters are not implemented. There are no
-> finale scenes (win/lose/neutral) — project invariant. The intraday
-> tick A5 is implemented via `campaign/free_time.py` with the
-> `IntentQueue` of intentions. Status —
+> separate pipeline (phase 4b). Free-mode screens run on
+> `campaign/core41_world.py` based on `core41` automata 4-2-1; `WorldEngine`
+> and the transitional facades (``free_facade``, ``free_characters``,
+> ``free_time``, ``world_campaign``) have been removed. Coalitions are
+> cancelled as a free-mode layer; LOD is deferred indefinitely; storyline
+> chapters are not implemented. There are no finale scenes (win/lose/neutral)
+> — project invariant. The intraday tick A5 is implemented via
+> `campaign/core41_world.py`. Status —
 > [`WORK_MECHANIC_PLAN.md`](../history/WORK_MECHANIC_PLAN.md) §2, analysis —
 > [`WORK_MECHANIC_GAP.md`](../history/WORK_MECHANIC_GAP.md) §0.1.
 
@@ -893,12 +894,13 @@ Publication of the intention `(target, essence)` into the leader's BDI happens o
 on success and takes `essence` from the trace (§3.0.1). The price, cooldown, limit and
 wear of the organ are spent regardless of the outcome.
 
-**What remains.** The daily world (`WorldEngine.execute`) keeps a separate
-pipeline `immediate/success/failure` — this is phase 4b and GAP-11. The free
-mode screens are already switched to `FreeWorldFacade`, so `WorldEngine`
-is not used in free mode. Coalitions are cancelled as a free-mode layer;
-LOD is deferred indefinitely; storyline chapters are not implemented.
-There are no finale scenes (win/lose/neutral) — project invariant. The
+**What remains.** The daily world (`Core41WorldEngine`) runs on `core41`
+automata 4-2-1; `WorldEngine` and the transitional facades (``free_facade``,
+``free_characters``, ``free_time``, ``world_campaign``) have been removed.
+The free mode screens use `Core41WorldEngine`. Coalitions are cancelled as a
+free-mode layer; LOD is deferred indefinitely; storyline chapters are not
+implemented. There are no finale scenes (win/lose/neutral) — project
+invariant. The
 quintuples
 `configs/naming/interactions` are not connected (GAP-12); the chance is still
 computed from a pair of assets from the `chance` block plus a relation shift

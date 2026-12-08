@@ -11,12 +11,13 @@
 
 ## 1. Кампания, время и работа
 
-- [x] **Перевести экраны свободного режима на общую кампанию.**
-  `campaign/world_campaign.py`, `campaign/free_facade.py` и
-  `campaign/free_characters.py` уже повторяют узлы, посты, сцены,
-  предметы, журнал, персонажей и разговоры. Экраны переключены на
-  `FreeWorldFacade`; `WorldEngine` не используется в свободном режиме.
-  Критерий: свободная партия идёт через `AutomataCampaign`,
+- [x] **Перевести дневной мир на движок `core41`.**
+  `campaign/core41_world.py` реализует мир на базе `core41`
+  автоматов 4-2-1: узлы, должности, персонажи и действия — это
+  ``core41.Automaton``, ``core41.Work`` и ``core41.resolve_work``.
+  ``WorldEngine`` и промежуточные фасады (``free_facade``,
+  ``free_characters``, ``free_time``, ``world_campaign``) удалены.
+  Критерий: свободная партия идёт через `Core41WorldEngine`,
   `test_free_mode.py` и parity-тесты зелёные.
 - [ ] **Отказ от коалиций как слоя свободного режима.**
   `campaign/coalitions.py` не используется; коалиции отменены как слой

@@ -19,10 +19,10 @@
 |---|---|---|
 | `core41/` + `agents/` | целевой срез 4-2-1 и обучаемые политики арены | `core41/`, `agents/` |
 | Кампания автоматов | фракции, органы, работы, BDI персонажей, реальное время | `campaign/automata.py`, `configs/campaigns/` |
-| Дневной мир (`free_citizen`/`world_actor`) | должности, свободная жизнь, `FreeWorldFacade` | `campaign/world.py`, `campaign/free_facade.py`, `campaign/world_campaign.py`, `configs/worlds/` |
+| Дневной мир (`free_citizen`/`world_actor`) | должности, свободная жизнь, `Core41WorldEngine` | `campaign/core41_world.py`, `configs/worlds/` |
 
-Свободный режим работает на общей кампании через
-`campaign/free_facade.py`; `WorldEngine` не используется в свободном
+Свободный режим работает на движке `Core41WorldEngine` на базе `core41`
+автоматов 4-2-1; `WorldEngine` не используется в свободном
 режиме. Коалиции отменены как слой свободного режима; LOD отложен на
 неопределённый срок; сюжетные главы и финальные сцены не реализуются
 (инвариант проекта — нет сцен win/lose/neutral).
