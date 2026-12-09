@@ -160,6 +160,12 @@ class AutomataScreen(AutomataDrawMixin, BaseScreen):
         return risk_warning(self.campaign)
 
     def _progress_text(self):
+        """Строка прогресса: на главном экране не рисуется.
+
+        Оставлена как API — используется докладами и снимками, но с
+        главного экрана плашка «прогресс» убрана.
+        """
+
         rules = getattr(self.campaign, "outcome_rules", None) or {}
         if rules.get("score_margin") is None:
             return ""

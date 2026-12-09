@@ -82,7 +82,12 @@ class SettingsMenuScreen(BaseScreen):
     def toggle(self, key):
         self.settings[key] = not bool(self.settings.get(key))
         if key == "fullscreen":
-            self.app.toggle_fullscreen()
+            # Если режим сменили горячей клавишей (F11) вне этого экрана,
+            # переключение ниже синхронизирует окно с сохранённой настройкой.
+            if bool(getattr(self.app, "fullscreen", False)) != self.settings[
+                key
+            ]:
+                self.app.toggle_fullscreen()
         logger.info(
             "Настройка переключена: %s -> %s",
             key,

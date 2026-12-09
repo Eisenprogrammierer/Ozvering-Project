@@ -34,6 +34,12 @@ class AppCoreMixin:
         return language
 
     def toggle_fullscreen(self):
+        """Переключить полноэкранный режим и запомнить выбор.
+
+        Флаг живёт в ``settings["fullscreen"]``: следующий запуск
+        (или кнопка «Полный экран» в настройках) восстанавливает то же
+        состояние окна.
+        """
         self.fullscreen = not self.fullscreen
         if self.fullscreen:
             self.screen = pygame.display.set_mode(
@@ -44,6 +50,11 @@ class AppCoreMixin:
             self.screen = pygame.display.set_mode(
                 (SCREEN_WIDTH, SCREEN_HEIGHT)
             )
+        from view.support.settings_store import save_settings
+
+        settings = dict(getattr(self, "settings", {}) or {})
+        settings["fullscreen"] = self.fullscreen
+        self.settings = save_settings(settings)
         logger.info("Полноэкранный режим: %s", self.fullscreen)
 
     def new_game(self):

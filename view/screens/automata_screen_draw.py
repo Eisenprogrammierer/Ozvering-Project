@@ -465,14 +465,8 @@ class AutomataDrawMixin:
                 ),
                 (430, 71),
             )
-        progress = self._progress_text()
-        if progress:
-            screen.blit(
-                self.app.font_tiny.render(
-                    fit_line(self.app.font_tiny, progress, 826), True, DIM
-                ),
-                (430, 86),
-            )
+        # Плашка «прогресс» с главного экрана убрана: точные значения
+        # остаются в докладах и снимках, на кадре — только цель и курс.
         risk = self._risk_text()
         if risk:
             screen.blit(
@@ -481,7 +475,6 @@ class AutomataDrawMixin:
                 ),
                 (24, 88),
             )
-        self._draw_progress_bar(screen)
 
     def _draw_top_buttons(self, screen):
         self._draw_button(
